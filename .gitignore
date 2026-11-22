@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+lab_queue/
+lab_output/
+neuron_results/
+publish/
+*.pyc
