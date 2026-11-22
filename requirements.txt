@@ -1,0 +1,4 @@
+# Install PyTorch with CUDA support first (see https://pytorch.org), then:
+transformers>=5
+accelerate
+safetensors
