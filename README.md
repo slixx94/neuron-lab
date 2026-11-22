@@ -2,6 +2,8 @@
 
 A small, self-contained toolkit for finding and steering concepts inside a language model, plus the full results of two experiment campaigns on **Qwen/Qwen3.5-2B** (21–22 November 2026, about 300 jobs on one RTX 3070 with 8 GB).
 
+**Steering vectors:** the 11 cleanest directions are on Hugging Face as ready-to-use files: [slixx94/qwen3.5-2b-steering-vectors](https://huggingface.co/slixx94/qwen3.5-2b-steering-vectors).
+
 It started as a hobby project after Lyra's "evil Qwen" demo, where pushing two MLP neurons turned Qwen3.5-4B hostile. The question here was simple: how far do you get with single neurons on a smaller model, and what changes if you push a concept's whole direction instead?
 
 This is not peer-reviewed research. Every cell rests on few prompts (2 to 8), decoding is greedy, and the automatic scores have known blind spots (see [Caveats](#caveats)). Everything is in `results/`, so you can check each claim against the raw answers.
