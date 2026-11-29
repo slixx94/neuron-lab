@@ -1,0 +1,1 @@
+{"args": ["introspect", "--quick"], "timeout_minutes": 15, "note": "smoke test: 4 words, 2 layers, strength 4"}

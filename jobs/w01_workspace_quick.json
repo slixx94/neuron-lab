@@ -1,0 +1,1 @@
+{"args": ["workspace", "ignition", "--quick"], "timeout_minutes": 15, "note": "smoke test for workspace_tests.py"}

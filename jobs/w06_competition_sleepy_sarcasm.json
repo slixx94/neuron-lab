@@ -1,0 +1,1 @@
+{"args": ["workspace", "competition", "--concepts", "sleepy", "sarcasm"], "timeout_minutes": 60, "note": "replication with a new concept pair"}

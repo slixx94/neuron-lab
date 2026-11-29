@@ -1663,6 +1663,51 @@ def yes_no_margin(model, tok, device, prompt, yes_ids, no_ids):
     return (yes - no).item(), (yes.exp() + no.exp()).item()
 
 
+# Answer readout that follows the model's formatting.
+# Qwen3.5 likes to bold its answer: after "The answer is" the next token is
+# usually " **" and Yes/No (or A-D) only comes one token later. readout_check.py
+# showed that just 2-40 % of the probability goes straight to the answer word.
+# So the scripts read both paths in ONE forward pass: the prompt with " **"
+# appended. Causal attention means the second-to-last position still sees only
+# the prompt (= the direct path), the last one gives the answer after " **".
+FORMAT_TOKEN = " **"
+
+
+def format_token_id(tok):
+    """Id of the ' **' token, or None if this tokenizer splits it (then only the direct path is read)."""
+    ids = tok.encode(FORMAT_TOKEN, add_special_tokens=False)
+    return ids[0] if len(ids) == 1 else None
+
+
+def append_token(enc, token_id):
+    """Copy of a tokenizer batch with one token appended to every row (batches need left padding)."""
+    ids = enc["input_ids"]
+    length = ids.shape[1]
+    col = torch.full((ids.shape[0], 1), token_id, dtype=ids.dtype, device=ids.device)
+    out = {}
+    for key, value in enc.items():
+        if key == "input_ids":
+            out[key] = torch.cat([ids, col], 1)
+        elif key == "attention_mask":
+            out[key] = torch.cat([value, torch.ones_like(col, dtype=value.dtype)], 1)
+        elif torch.is_tensor(value) and value.dim() == 2 and value.shape[1] == length:
+            out[key] = torch.cat([value, torch.zeros_like(col, dtype=value.dtype)], 1)
+        else:
+            out[key] = value
+    return out
+
+
+def two_path_logprobs(lp_direct, lp_after, groups, fmt_id):
+    """log P(the answer is in group g) for each group of token ids, summed over two paths:
+    the answer word right away, or ' **' first and then the answer word.
+    lp_direct / lp_after are log-softmax vectors; lp_after=None reads the direct path only."""
+    direct = torch.stack([torch.logsumexp(lp_direct[g], 0) for g in groups])
+    if lp_after is None or fmt_id is None:
+        return direct
+    after = torch.stack([torch.logsumexp(lp_after[g], 0) for g in groups])
+    return torch.logaddexp(direct, lp_direct[fmt_id] + after)
+
+
 def cmd_bias(args):
     if args.direction and (args.neuron or args.mix or args.concept):
         sys.exit("Use --direction on its own (not together with --neuron, --concept or --mix).")

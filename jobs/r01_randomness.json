@@ -1,0 +1,1 @@
+{"args": ["randomness"], "timeout_minutes": 20, "note": "exact random-number favourites + coin flips through the Aaronson oracle"}

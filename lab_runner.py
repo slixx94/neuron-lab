@@ -15,7 +15,8 @@ and read files from it. So this runner works like a mailbox:
   lab_output\log.txt     one line per finished job
 
 Safety: the runner ONLY runs  neuron_lab.py  with its normal commands (list,
-find, inspect, steer, bias, score) - options it doesn't know are rejected.
+find, inspect, steer, bias, score), plus  introspect.py  and  workspace_tests.py  via the
+pseudo-commands "introspect" and "workspace" - options they don't know are rejected.
 It never runs other programs or shell commands, it only accepts models from a
 few well-known publishers, and --file may only point to files inside this folder.
 
@@ -30,6 +31,10 @@ reach this folder.
 
 A job file looks like this (lab_queue\a01_find_truth.json):
     {"args": ["find", "--concept", "truth"], "timeout_minutes": 30}
+An introspection job (runs  python introspect.py --layers 8 12):
+    {"args": ["introspect", "--layers", "8", "12"], "timeout_minutes": 90}
+A workspace job (runs  python workspace_tests.py ignition --concept space):
+    {"args": ["workspace", "ignition", "--concept", "space"], "timeout_minutes": 60}
 Jobs run in alphabetical order of their file names.
 """
 
@@ -47,6 +52,11 @@ if hasattr(sys.stdout, "reconfigure"):
 
 LAB = Path(__file__).resolve().parent
 SCRIPT = LAB / "neuron_lab.py"
+INTROSPECT_SCRIPT = LAB / "introspect.py"
+# pseudo-commands -> fixed extra scripts (nothing else can be launched)
+EXTRA_SCRIPTS = {"introspect": INTROSPECT_SCRIPT, "workspace": LAB / "workspace_tests.py",
+                 "persona": LAB / "persona.py", "myths": LAB / "prompt_myths.py",
+                 "report": LAB / "lab_report.py", "randomness": LAB / "ai_randomness.py"}
 QUEUE = LAB / "lab_queue"
 DONE = QUEUE / "done"
 REJECTED = QUEUE / "rejected"
@@ -54,7 +64,8 @@ OUTPUT = LAB / "lab_output"
 STATUS = OUTPUT / "status.json"
 LOG = OUTPUT / "log.txt"
 
-ALLOWED_COMMANDS = {"list", "find", "inspect", "steer", "bias", "score"}
+ALLOWED_COMMANDS = {"list", "find", "inspect", "steer", "bias", "score", "introspect", "workspace", "persona",
+                    "myths", "report", "randomness"}
 # Options must look like "--some-name". neuron_lab.py itself rejects options it
 # doesn't know and doesn't accept abbreviations. --model and --file are checked
 # here, and any abbreviation of them ("--mod", "--fi") is refused as well.
@@ -202,17 +213,22 @@ def run_job(job_file, args, timeout):
     partial_path = OUTPUT / f"{name}.running.txt"
     started = time.time()
     started_text = now()
-    say(f"running {name}:  python neuron_lab.py {subprocess.list2cmdline(args)}")
+    if args[0] in EXTRA_SCRIPTS:             # pseudo-command: a fixed extra script, nothing else
+        script, script_args = EXTRA_SCRIPTS[args[0]], args[1:]
+    else:
+        script, script_args = SCRIPT, args
+    shown = f"python {script.name} {subprocess.list2cmdline(script_args)}"
+    say(f"running {name}:  {shown}")
     write_status("running", name, started_text)
 
     env = dict(os.environ, PYTHONIOENCODING="utf-8", PYTHONUNBUFFERED="1",
                HF_HUB_DISABLE_SYMLINKS_WARNING="1", HF_HUB_DISABLE_PROGRESS_BARS="1", TQDM_DISABLE="1")
     timed_out = False
     with open(partial_path, "w", encoding="utf-8", newline="\n") as out:
-        out.write(f"# job: {name}\n# command: python neuron_lab.py {subprocess.list2cmdline(args)}\n"
+        out.write(f"# job: {name}\n# command: {shown}\n"
                   f"# started: {started_text}\n\n")
         out.flush()
-        proc = subprocess.Popen([sys.executable, str(SCRIPT), *args], cwd=LAB,
+        proc = subprocess.Popen([sys.executable, str(script), *script_args], cwd=LAB,
                                 stdout=out, stderr=subprocess.STDOUT, env=env)
         try:
             last_beat = 0.0

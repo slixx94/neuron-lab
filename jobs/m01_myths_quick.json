@@ -1,0 +1,1 @@
+{"args": ["myths", "--quick"], "timeout_minutes": 15, "note": "40 MMLU questions; needs: pip install datasets"}

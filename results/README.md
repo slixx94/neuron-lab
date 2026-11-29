@@ -2,6 +2,8 @@
 
 All results of the two campaigns on Qwen/Qwen3.5-2B (21–22 November 2026). Each Markdown file holds the raw outputs of one or two batches: the exact command, every prompt, the unsteered answer, the answer at each strength, and the automatic score. `summary.json` holds every score and bias result in machine-readable form.
 
+The third campaign (29 November 2026: introspection, persona vectors, workspace tests, prompt myths) has its own folder: [`campaign3/`](campaign3/README.md).
+
 | File | Batch | What it tests |
 |---|---|---|
 | [A_find_neurons.md](A_find_neurons.md) | A | Neuron rankings (`find`) for 9 concepts |

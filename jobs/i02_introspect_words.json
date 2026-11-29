@@ -1,0 +1,1 @@
+{"args": ["introspect"], "timeout_minutes": 120, "note": "main logit sweep: 50 words x 5 layers x 4 strengths, 3+3 random twins"}

@@ -1,0 +1,1 @@
+{"args": ["myths"], "timeout_minutes": 90, "note": "2,000 MMLU questions x 11 prompts"}

@@ -1,0 +1,1 @@
+{"args": ["myths", "--limit", "0"], "timeout_minutes": 240, "note": "all 14,042 MMLU test questions; only if m02 looks interesting"}

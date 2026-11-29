@@ -1,0 +1,1 @@
+{"args": ["persona", "extract", "--trait", "evil_twin"], "timeout_minutes": 45, "note": "Evil Neuro vs Neuro-sama style prompts"}

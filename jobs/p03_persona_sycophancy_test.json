@@ -1,0 +1,1 @@
+{"args": ["persona", "sycophancy"], "timeout_minutes": 60, "note": "objective test at the extraction layer, strengths -2 +1 +2, 6 data-shaped + 2 isotropic random controls"}

@@ -1,0 +1,1 @@
+{"args": ["introspect", "--readout", "sample", "--thinking", "--layers", "20", "--strengths", "2", "--samples", "3"], "timeout_minutes": 240, "note": "same with thinking on - slow (~2-3 h), run overnight"}

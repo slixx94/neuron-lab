@@ -2,3 +2,4 @@
 transformers>=5
 accelerate
 safetensors
+datasets  # only for prompt_myths.py (downloads MMLU)

@@ -1,0 +1,1 @@
+{"args": ["introspect", "--readout", "sample", "--layers", "20", "--strengths", "2", "--samples", "5"], "timeout_minutes": 120, "note": "free answers at the i02 near-miss cell (L20 @ 2): does the model say it notices something, and name the word?"}

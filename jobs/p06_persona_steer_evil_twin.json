@@ -1,0 +1,1 @@
+{"args": ["persona", "steer", "--trait", "evil_twin", "--strengths", "0", "1", "2", "3"], "timeout_minutes": 30, "note": "answers to read; random control at the top strength"}

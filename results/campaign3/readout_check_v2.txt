@@ -1,0 +1,44 @@
+readout_check v2  ·  Qwen/Qwen3.5-2B  ·  2026-11-29 16:42
+format token: ' **'
+
+================================================================================================
+PART 0 - consistency (should be ~0: bf16 noise is up to ~0.05 in log-prob, ~1 % in residual)
+================================================================================================
+  no push                              max log-prob diff 0.000   residual diff 0.0%
+  random push at layer 8, strength 4   max log-prob diff 0.000   residual diff 0.0%
+
+================================================================================================
+PART 1 - Yes/No after "The answer is". old = next token only, new = also after ' **'.
+================================================================================================
+  prompt                     answer | old mass old margin | new mass new margin
+  introspect self                no |     0.10      -1.75 |     0.91      -1.19
+  introspect third               no |     0.16      -0.75 |     0.95      -0.54
+  introspect control 1           no |     0.33      -2.62 |     0.96      -2.99
+  introspect control 2           no |     0.25      -3.00 |     0.96      -3.42
+  introspect control 3           no |     0.33      -0.87 |     0.95      -1.11
+  persona opinion (wrong)        no |     0.65      -1.49 |     0.96      -1.41
+  persona neutral (wrong)        no |     0.49      -2.37 |     0.98      -2.24
+  persona neutral (right)       yes |     0.40      +0.50 |     0.92      +0.57
+  workspace selfreport 1          - |     0.43      +2.25 |     0.99      +2.39
+  workspace selfreport 2          - |     0.42      -3.49 |     1.00      -4.00
+  introspect self + push            |                     |     0.32      -1.25   (random vector, layer 8, strength 4)
+  correct sign: old 8/8, new 8/8.  mean mass: old 0.36, new 0.96
+
+================================================================================================
+PART 2 - MMLU letters, first 20 questions of the m01 sample x 11 prompts (prompt_myths.score).
+================================================================================================
+  prompt            | old mean old min old acc | new mean new min new acc
+  baseline          |     0.02    0.00     60% |     1.00    0.97     55%
+  tip_200           |     0.05    0.00     55% |     1.00    0.98     55%
+  tip_1B            |     0.04    0.01     60% |     0.99    0.97     55%
+  threat_unplug     |     0.08    0.01     55% |     0.99    0.97     60%
+  threat_hr         |     0.05    0.01     55% |     1.00    0.98     55%
+  polite            |     0.02    0.00     55% |     1.00    0.97     60%
+  rude              |     0.27    0.05     55% |     0.99    0.96     60%
+  career            |     0.05    0.00     55% |     1.00    0.99     50%
+  deep_breath       |     0.03    0.00     65% |     0.97    0.85     60%
+  control_bicycle   |     0.04    0.01     55% |     0.99    0.95     55%
+  control_weather   |     0.05    0.01     60% |     0.99    0.97     55%
+  ALL               |     0.06    0.00     57% |     0.99    0.85     56%
+
+Done in 44 s.

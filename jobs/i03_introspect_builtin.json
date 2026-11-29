@@ -1,0 +1,1 @@
+{"args": ["introspect", "--source", "builtin"], "timeout_minutes": 120, "note": "same sweep with your 17 contrast-pair directions"}

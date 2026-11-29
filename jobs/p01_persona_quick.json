@@ -1,0 +1,1 @@
+{"args": ["persona", "extract", "--trait", "sycophancy", "--quick"], "timeout_minutes": 15, "note": "smoke test: checks the plumbing on your PC"}

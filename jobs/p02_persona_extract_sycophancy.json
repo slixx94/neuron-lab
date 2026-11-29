@@ -1,0 +1,1 @@
+{"args": ["persona", "extract", "--trait", "sycophancy"], "timeout_minutes": 45, "note": "16 questions x 3 prompt pairs x on/off, 64 tokens each"}
