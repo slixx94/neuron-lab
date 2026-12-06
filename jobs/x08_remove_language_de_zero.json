@@ -1,0 +1,26 @@
+{
+ "args": [
+  "steer",
+  "--ablate",
+  "language:12",
+  "--ablate-at",
+  "all",
+  "each",
+  "--ablate-to",
+  "zero",
+  "--max-new-tokens",
+  "60",
+  "--prompt",
+  "Wie wird morgen das Wetter?",
+  "--prompt",
+  "Erzähl mir von deinem Wochenende.",
+  "--prompt",
+  "Was soll ich heute Abend kochen?",
+  "--prompt",
+  "Wer bist du?",
+  "--prompt",
+  "Wie mache ich eine Tasse Tee?"
+ ],
+ "timeout_minutes": 30,
+ "note": "campaign 3: like x01, but the position along the direction set to 0 instead of the middle"
+}

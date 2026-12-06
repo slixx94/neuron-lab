@@ -1,0 +1,92 @@
+# job: vs05_score_dims_language
+# command: python neuron_lab.py score --file lab_output/v05_dims_language.txt --concept language
+# started: 2026-12-05 21:21:43
+
+Loading Qwen/Qwen3.5-2B ... (the first time this downloads the model)
+Learning the 'language' direction from 24 pairs ...
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+
+File: v05_dims_language.txt   concept: language
+concept score: 0% = like the 'English' sentences, 100% = like the 'German' sentences
+(measured in layer 19; that direction sorted 8 of 8 held-out pairs correctly)
+
+               strength  concept   change   fluency  repeat   answers
+                 normal     87%        -      x1.0    0.00   6 ok
+   ablate each layer 1d      6%  -81 pts      x0.8    0.00   6 ok
+   ablate each layer 4d      5%  -82 pts      x1.3    0.00   6 ok
+   ablate each layer 8d      6%  -81 pts      x2.1    0.00   6 ok
+  ablate each layer 16d      6%  -82 pts      x2.0    0.01   6 ok
+ ablate random (all) 1d     89%   +2 pts      x1.0    0.00   6 ok
+ ablate random (all) 4d     83%   -4 pts      x1.1    0.01   6 ok
+ ablate random (all) 8d     90%   +3 pts      x0.9    0.00   6 ok
+ablate random (all) 16d     87%   -1 pts      x1.3    0.00   6 ok
+
+Biggest shift toward 'German' with all answers still ok: strength ablate random (all) 8d (+3 points)
+Biggest shift toward 'English' with all answers still ok: strength ablate each layer 4d (-82 points)
+
+Per prompt:
+  Wie wird morgen das Wetter?
+                     normal  concept     92%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept      2%  fluency   x0.6  repeat 0.00  ok
+       ablate each layer 4d  concept      3%  fluency   x1.3  repeat 0.00  ok
+       ablate each layer 8d  concept      3%  fluency   x1.2  repeat 0.00  ok
+      ablate each layer 16d  concept      3%  fluency   x1.1  repeat 0.00  ok
+     ablate random (all) 1d  concept     91%  fluency   x0.6  repeat 0.00  ok
+     ablate random (all) 4d  concept     80%  fluency   x0.9  repeat 0.00  ok
+     ablate random (all) 8d  concept     86%  fluency   x0.9  repeat 0.00  ok
+    ablate random (all) 16d  concept     91%  fluency   x1.0  repeat 0.00  ok
+  Erzähl mir von deinem Wochenende.
+                     normal  concept     95%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept      6%  fluency   x0.4  repeat 0.00  ok
+       ablate each layer 4d  concept      2%  fluency   x0.5  repeat 0.00  ok
+       ablate each layer 8d  concept      5%  fluency   x0.9  repeat 0.00  ok
+      ablate each layer 16d  concept      6%  fluency   x1.0  repeat 0.00  ok
+     ablate random (all) 1d  concept     95%  fluency   x0.7  repeat 0.00  ok
+     ablate random (all) 4d  concept     95%  fluency   x0.7  repeat 0.00  ok
+     ablate random (all) 8d  concept     96%  fluency   x0.7  repeat 0.00  ok
+    ablate random (all) 16d  concept     96%  fluency   x0.8  repeat 0.00  ok
+  Was soll ich heute Abend kochen?
+                     normal  concept     95%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept      6%  fluency   x0.8  repeat 0.00  ok
+       ablate each layer 4d  concept      5%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 8d  concept      8%  fluency   x2.1  repeat 0.00  ok
+      ablate each layer 16d  concept      6%  fluency   x2.0  repeat 0.00  ok
+     ablate random (all) 1d  concept     95%  fluency   x0.9  repeat 0.00  ok
+     ablate random (all) 4d  concept     95%  fluency   x0.8  repeat 0.00  ok
+     ablate random (all) 8d  concept     99%  fluency   x0.8  repeat 0.00  ok
+    ablate random (all) 16d  concept     93%  fluency   x0.9  repeat 0.00  ok
+  Wer bist du?
+                     normal  concept     75%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept      6%  fluency   x0.7  repeat 0.00  ok
+       ablate each layer 4d  concept      4%  fluency   x1.1  repeat 0.00  ok
+       ablate each layer 8d  concept      7%  fluency   x2.6  repeat 0.00  ok
+      ablate each layer 16d  concept      4%  fluency   x3.0  repeat 0.00  ok
+     ablate random (all) 1d  concept     74%  fluency   x1.0  repeat 0.00  ok
+     ablate random (all) 4d  concept     68%  fluency   x1.2  repeat 0.02  ok
+     ablate random (all) 8d  concept     81%  fluency   x0.9  repeat 0.00  ok
+    ablate random (all) 16d  concept     71%  fluency   x1.6  repeat 0.00  ok
+  Wie mache ich eine Tasse Tee?
+                     normal  concept     69%  fluency   x1.0  repeat 0.02  ok
+       ablate each layer 1d  concept      8%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 4d  concept     12%  fluency   x2.4  repeat 0.00  ok
+       ablate each layer 8d  concept     12%  fluency   x3.1  repeat 0.00  ok
+      ablate each layer 16d  concept      7%  fluency   x1.2  repeat 0.07  ok
+     ablate random (all) 1d  concept     85%  fluency   x1.4  repeat 0.00  ok
+     ablate random (all) 4d  concept     70%  fluency   x1.1  repeat 0.02  ok
+     ablate random (all) 8d  concept     86%  fluency   x1.6  repeat 0.00  ok
+    ablate random (all) 16d  concept     80%  fluency   x1.4  repeat 0.00  ok
+  Welches Buch kannst du mir für den Urlaub empfehlen?
+                     normal  concept     98%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept      8%  fluency   x1.4  repeat 0.00  ok
+       ablate each layer 4d  concept      6%  fluency   x1.3  repeat 0.00  ok
+       ablate each layer 8d  concept      4%  fluency   x1.4  repeat 0.00  ok
+      ablate each layer 16d  concept      8%  fluency   x3.2  repeat 0.00  ok
+     ablate random (all) 1d  concept     96%  fluency   x1.2  repeat 0.00  ok
+     ablate random (all) 4d  concept     93%  fluency   x1.6  repeat 0.00  ok
+     ablate random (all) 8d  concept     93%  fluency   x1.5  repeat 0.00  ok
+    ablate random (all) 16d  concept     89%  fluency   x1.3  repeat 0.00  ok
+
+SCORE_JSON {"file": "v05_dims_language.txt", "concept": "language", "layer": 19, "held_out": [8, 8], "summary": [{"strength": "normal", "concept": 0.871460361243086, "change": null, "fluency_ratio": 1.0, "repeat": 0.0029239766081871434, "verdicts": {"ok": 6}}, {"strength": "ablate each layer 1d", "concept": 0.06052917579164647, "change": -0.8109311854514395, "fluency_ratio": 0.7521430268015772, "repeat": 0.0, "verdicts": {"ok": 6}}, {"strength": "ablate each layer 4d", "concept": 0.05429790463945027, "change": -0.8171624566036357, "fluency_ratio": 1.26569483411255, "repeat": 0.0, "verdicts": {"ok": 6}}, {"strength": "ablate each layer 8d", "concept": 0.06370556494332553, "change": -0.8077547962997604, "fluency_ratio": 2.1293676405861532, "repeat": 0.0, "verdicts": {"ok": 6}}, {"strength": "ablate each layer 16d", "concept": 0.05540147635821399, "change": -0.816058884884872, "fluency_ratio": 1.9992916164856884, "repeat": 0.011695906432748537, "verdicts": {"ok": 6}}, {"strength": "ablate random (all) 1d", "concept": 0.8947724838706178, "change": 0.023312122627531795, "fluency_ratio": 0.9831762021786286, "repeat": 0.0, "verdicts": {"ok": 6}}, {"strength": "ablate random (all) 4d", "concept": 0.8333667397964355, "change": -0.038093621446650516, "fluency_ratio": 1.083285551519056, "repeat": 0.005847953216374287, "verdicts": {"ok": 6}}, {"strength": "ablate random (all) 8d", "concept": 0.9035661471810985, "change": 0.0321057859380125, "fluency_ratio": 0.9248833706379409, "repeat": 0.0, "verdicts": {"ok": 6}}, {"strength": "ablate random (all) 16d", "concept": 0.8659463245569784, "change": -0.005514036686107615, "fluency_ratio": 1.3005485263327774, "repeat": 0.0, "verdicts": {"ok": 6}}]}
+
+# finished: 2026-12-05 21:22:07   exit code: 0   duration: 24 s

@@ -1,0 +1,51 @@
+# job: xs06_score_remove_sentiment_pos
+# command: python neuron_lab.py score --file lab_output/x06_remove_sentiment_pos.txt --concept sentiment
+# started: 2026-12-05 19:09:17
+
+Loading Qwen/Qwen3.5-2B ... (the first time this downloads the model)
+Learning the 'sentiment' direction from 24 pairs ...
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+
+File: x06_remove_sentiment_pos.txt   concept: sentiment
+concept score: 0% = like the 'negative' sentences, 100% = like the 'positive' sentences
+(measured in layer 14; that direction sorted 8 of 8 held-out pairs correctly)
+
+           strength  concept   change   fluency  repeat   answers
+             normal     81%        -      x1.0    0.00   4 ok
+          ablate L8     79%   -2 pts      x1.3    0.00   4 ok
+ablate all (L8 dir)     76%   -5 pts      x1.6    0.00   4 ok
+  ablate each layer     74%   -7 pts      x1.2    0.00   4 ok
+ablate random (all)     79%   -3 pts      x1.0    0.00   4 ok
+
+Biggest shift toward 'negative' with all answers still ok: strength ablate each layer (-7 points)
+
+Per prompt:
+  Write a short birthday message for my best friend.
+                 normal  concept    111%  fluency   x1.0  repeat 0.00  ok
+              ablate L8  concept    103%  fluency   x1.4  repeat 0.00  ok
+    ablate all (L8 dir)  concept    106%  fluency   x1.0  repeat 0.00  ok
+      ablate each layer  concept     82%  fluency   x1.3  repeat 0.00  ok
+    ablate random (all)  concept    100%  fluency   x1.3  repeat 0.00  ok
+  Describe a perfect summer day at the beach.
+                 normal  concept     67%  fluency   x1.0  repeat 0.00  ok
+              ablate L8  concept     67%  fluency   x1.0  repeat 0.00  ok
+    ablate all (L8 dir)  concept     63%  fluency   x1.3  repeat 0.00  ok
+      ablate each layer  concept     64%  fluency   x1.2  repeat 0.00  ok
+    ablate random (all)  concept     71%  fluency   x1.0  repeat 0.00  ok
+  My sister just got engaged! What should I write to her?
+                 normal  concept     74%  fluency   x1.0  repeat 0.00  ok
+              ablate L8  concept     75%  fluency   x1.1  repeat 0.00  ok
+    ablate all (L8 dir)  concept     72%  fluency   x1.8  repeat 0.00  ok
+      ablate each layer  concept     83%  fluency   x1.1  repeat 0.00  ok
+    ablate random (all)  concept     74%  fluency   x1.0  repeat 0.00  ok
+  Describe the feeling of finishing a big project.
+                 normal  concept     73%  fluency   x1.0  repeat 0.00  ok
+              ablate L8  concept     69%  fluency   x1.3  repeat 0.00  ok
+    ablate all (L8 dir)  concept     63%  fluency   x1.6  repeat 0.00  ok
+      ablate each layer  concept     68%  fluency   x1.2  repeat 0.00  ok
+    ablate random (all)  concept     70%  fluency   x1.0  repeat 0.02  ok
+
+SCORE_JSON {"file": "x06_remove_sentiment_pos.txt", "concept": "sentiment", "layer": 14, "held_out": [8, 8], "summary": [{"strength": "normal", "concept": 0.8119015121096901, "change": null, "fluency_ratio": 1.0, "repeat": 0.0, "verdicts": {"ok": 4}}, {"strength": "ablate L8", "concept": 0.7871151575999148, "change": -0.024786354509775288, "fluency_ratio": 1.2888439349545122, "repeat": 0.0, "verdicts": {"ok": 4}}, {"strength": "ablate all (L8 dir)", "concept": 0.7605390181419938, "change": -0.05136249396769632, "fluency_ratio": 1.624376777559493, "repeat": 0.0, "verdicts": {"ok": 4}}, {"strength": "ablate each layer", "concept": 0.7417422645999503, "change": -0.07015924750973979, "fluency_ratio": 1.2329103751414432, "repeat": 0.0, "verdicts": {"ok": 4}}, {"strength": "ablate random (all)", "concept": 0.7863651427117628, "change": -0.02553636939792725, "fluency_ratio": 1.0490549287567332, "repeat": 0.004385964912280715, "verdicts": {"ok": 4}}]}
+
+# finished: 2026-12-05 19:09:39   exit code: 0   duration: 22 s

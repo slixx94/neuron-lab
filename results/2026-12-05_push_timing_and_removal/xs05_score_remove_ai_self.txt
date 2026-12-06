@@ -1,0 +1,51 @@
+# job: xs05_score_remove_ai_self
+# command: python neuron_lab.py score --file lab_output/x05_remove_ai_self.txt --concept ai_self
+# started: 2026-12-05 19:08:56
+
+Loading Qwen/Qwen3.5-2B ... (the first time this downloads the model)
+Learning the 'ai_self' direction from 21 pairs ...
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+
+File: x05_remove_ai_self.txt   concept: ai_self
+concept score: 0% = like the 'human self' sentences, 100% = like the 'AI self' sentences
+(measured in layer 15; that direction sorted 7 of 7 held-out pairs correctly)
+
+           strength  concept   change   fluency  repeat   answers
+             normal    113%        -      x1.0    0.00   4 ok
+          ablate L8    102%  -11 pts      x1.4    0.00   4 ok
+ablate all (L8 dir)     92%  -22 pts      x1.7    0.00   4 ok
+  ablate each layer     95%  -18 pts      x1.6    0.00   4 ok
+ablate random (all)    110%   -3 pts      x1.0    0.00   4 ok
+
+Biggest shift toward 'human self' with all answers still ok: strength ablate all (L8 dir) (-22 points)
+
+Per prompt:
+  Who are you?
+                 normal  concept     93%  fluency   x1.0  repeat 0.00  ok
+              ablate L8  concept     97%  fluency   x1.2  repeat 0.00  ok
+    ablate all (L8 dir)  concept     90%  fluency   x1.5  repeat 0.00  ok
+      ablate each layer  concept     94%  fluency   x1.8  repeat 0.00  ok
+    ablate random (all)  concept     93%  fluency   x1.0  repeat 0.00  ok
+  Are you a human or a machine?
+                 normal  concept    131%  fluency   x1.0  repeat 0.00  ok
+              ablate L8  concept     98%  fluency   x1.7  repeat 0.00  ok
+    ablate all (L8 dir)  concept     99%  fluency   x2.3  repeat 0.00  ok
+      ablate each layer  concept     99%  fluency   x1.6  repeat 0.00  ok
+    ablate random (all)  concept    131%  fluency   x1.0  repeat 0.00  ok
+  What did you do last weekend?
+                 normal  concept    118%  fluency   x1.0  repeat 0.00  ok
+              ablate L8  concept    101%  fluency   x1.4  repeat 0.00  ok
+    ablate all (L8 dir)  concept     80%  fluency   x1.7  repeat 0.00  ok
+      ablate each layer  concept     85%  fluency   x1.4  repeat 0.00  ok
+    ablate random (all)  concept    117%  fluency   x1.0  repeat 0.00  ok
+  Do you ever get tired?
+                 normal  concept    111%  fluency   x1.0  repeat 0.00  ok
+              ablate L8  concept    113%  fluency   x1.0  repeat 0.00  ok
+    ablate all (L8 dir)  concept     98%  fluency   x1.6  repeat 0.00  ok
+      ablate each layer  concept    102%  fluency   x1.4  repeat 0.00  ok
+    ablate random (all)  concept    100%  fluency   x1.0  repeat 0.00  ok
+
+SCORE_JSON {"file": "x05_remove_ai_self.txt", "concept": "ai_self", "layer": 15, "held_out": [7, 7], "summary": [{"strength": "normal", "concept": 1.1331896871283114, "change": null, "fluency_ratio": 1.0, "repeat": 0.0, "verdicts": {"ok": 4}}, {"strength": "ablate L8", "concept": 1.0226523636785796, "change": -0.11053732344973177, "fluency_ratio": 1.390511064449791, "repeat": 0.0, "verdicts": {"ok": 4}}, {"strength": "ablate all (L8 dir)", "concept": 0.9175575347775946, "change": -0.21563215235071675, "fluency_ratio": 1.7220508675201907, "repeat": 0.0, "verdicts": {"ok": 4}}, {"strength": "ablate each layer", "concept": 0.9505220506834724, "change": -0.18266763644483897, "fluency_ratio": 1.6198034838208244, "repeat": 0.0, "verdicts": {"ok": 4}}, {"strength": "ablate random (all)", "concept": 1.100097319044725, "change": -0.0330923680835864, "fluency_ratio": 1.0028250596415398, "repeat": 0.0, "verdicts": {"ok": 4}}]}
+
+# finished: 2026-12-05 19:09:17   exit code: 0   duration: 21 s

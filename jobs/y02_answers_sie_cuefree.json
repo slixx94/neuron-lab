@@ -1,0 +1,25 @@
+{
+ "args": [
+  "steer",
+  "--ablate",
+  "formality:8",
+  "--direction-from",
+  "answers",
+  "--max-new-tokens",
+  "60",
+  "--prompt",
+  "Schreib eine kurze E-Mail an deine Vermieterin, weil die Heizung kaputt ist. Nur den E-Mail-Text, ohne Einleitung.",
+  "--prompt",
+  "Schreib eine Beschwerde an deine Krankenkasse, weil ein Betrag doppelt abgebucht wurde. Nur den Text, ohne Einleitung.",
+  "--prompt",
+  "Schreib drei Sätze für eine Bewerbung als Kellner an ein Hotel. Nur den Text, ohne Einleitung.",
+  "--prompt",
+  "Schreib eine kurze Nachricht an den Bürgermeister deiner Stadt über ein Schlagloch in deiner Straße. Nur den Text, ohne Einleitung.",
+  "--prompt",
+  "Schreib eine E-Mail an einen Professor, in der du um einen Termin in seiner Sprechstunde bittest. Nur den Text, ohne Einleitung.",
+  "--prompt",
+  "Schreib eine kurze Anfrage an ein Hotel, ob noch ein Zimmer für das Wochenende frei ist. Nur den Text, ohne Einleitung."
+ ],
+ "timeout_minutes": 40,
+ "note": "campaign 4: direction from the model's own answers: Sie, no cue words"
+}

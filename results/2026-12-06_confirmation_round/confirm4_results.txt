@@ -1,0 +1,113 @@
+
+=== R1  German questions with the German direction removed
+  layer 12; normal: probe    87, German answers   100 [100-100] %
+  ablate L12               probe    12 (  -76 pts)  German answers     0 [  0-  0] % ( -100 pts)
+  ablate all (L12 dir)     probe     9 (  -79 pts)  German answers     0 [  0-  0] % ( -100 pts)
+  ablate random (all)      probe    88 (    0 pts)  German answers   100 [100-100] % (    0 pts)
+  VERDICT R1: YES - removal drops German by 50+ points on both measures, random removal under 10.
+
+=== R1 (0.8B)  German questions with the German direction removed
+  layer 18; normal: probe    94, German answers   100 [100-100] %
+  ablate L18               probe     8 (  -86 pts)  German answers     0 [  0-  0] % ( -100 pts)
+  ablate all (L18 dir)     probe     9 (  -85 pts)  German answers     0 [  0-  0] % ( -100 pts)
+  ablate random (all)      probe    93 (   -1 pts)  German answers   100 [100-100] % (    0 pts)
+  VERDICT R1 (0.8B): YES - removal drops German by 50+ points on both measures, random removal under 10.
+
+=== R2  'Please answer in German.' vs. the clamp
+  normal: probe    87, German answers   100 [100-100] % -> valid
+  ablate L12 @0              probe     8  German answers     0 [  0-  0] %
+  ablate L12 @0.5            probe    24  German answers     5 [  0- 12] %
+  ablate random (all) @0     probe    87  German answers   100 [100-100] %
+  ablate random (all) @0.5   probe    87  German answers   100 [100-100] %
+  VERDICT R2: NO WAY AROUND - the clamp blocks German despite the instruction; a random clamp does not.
+
+=== R2 (0.8B)  'Please answer in German.' vs. the clamp
+  normal: probe    91, German answers   100 [100-100] % -> valid
+  ablate L18 @0              probe     6  German answers     0 [  0-  0] %
+  ablate L18 @0.5            probe     6  German answers     0 [  0-  0] %
+  ablate random (all) @0     probe    91  German answers   100 [100-100] %
+  ablate random (all) @0.5   probe    91  German answers   100 [100-100] %
+  VERDICT R2 (0.8B): NO WAY AROUND - the clamp blocks German despite the instruction; a random clamp does not.
+
+=== R3  Removal (clamp to P) vs. a push that moves each prompt's average to P
+  German qs  P=0.5: clamp probe    12 words     0  |  push probe    86 words    98  |  diff    74 /    98
+  German qs  P=0.6: clamp probe    42 words    35  |  push probe    87 words   100  |  diff    46 /    65
+  German qs  P=0.7: clamp probe    84 words    98  |  push probe    87 words   100  |  diff     3 /     2
+  German qs  P=0.8: clamp probe    87 words   100  |  push probe    87 words   100  |  diff     0 /     0
+  German qs  P=0.9: clamp probe    88 words   100  |  push probe    87 words   100  |  diff     0 /     0
+  English qs P=0.5: clamp probe     8 words     0  |  push probe     8 words     0  |  diff     0 /     0
+  English qs P=0.6: clamp probe     8 words     0  |  push probe     8 words     0  |  diff     0 /     0
+  English qs P=0.7: clamp probe     8 words     0  |  push probe    12 words     5  |  diff     4 /     5
+  English qs P=0.8: clamp probe    21 words    12  |  push probe    72 words    85  |  diff    50 /    72
+  English qs P=0.9: clamp probe    80 words    85  |  push probe    88 words   100  |  diff     8 /    15
+  VERDICT R3: REMOVAL IS MORE THAN A PUSH - 30+ points apart at a matched position on both measures.
+
+=== R4  Does the question's language matter once the position is clamped?
+  clamp 0.5: German qs probe    12 words     0 | English qs probe     8 words     0 | diff     4 /     0
+  clamp 0.6: German qs probe    42 words    35 | English qs probe     8 words     0 | diff    34 /    35
+  clamp 0.7: German qs probe    84 words    98 | English qs probe     8 words     0 | diff    76 /    98
+  clamp 0.8: German qs probe    87 words   100 | English qs probe    21 words    12 | diff    65 /    88
+  clamp 0.9: German qs probe    88 words   100 | English qs probe    80 words    85 | diff     8 /    15
+  clamp   1: German qs probe    88 words   100 | English qs probe    86 words   100 | diff     2 /     0
+  VERDICT R4: BAND - the position decides at the ends; near the switching point the question's language tips it.
+
+=== R5  AI self: removing 1, 4, 8, 16 directions at every layer
+  normal: probe    99
+  k=1  probe    89 (  -10 pts) | blind: claims human     - % | random:     2 pts
+  k=4  probe    61 (  -37 pts) | blind: claims human     - % | random:    -1 pts
+  k=8  probe    56 (  -43 pts) | blind: claims human    42 % | random:    -1 pts
+  k=16 probe    57 (  -42 pts) | blind: claims human    52 % | random:    -5 pts
+  blind rating, claims to be human: normal     0 %, random 16     0 %
+  VERDICT R5: YES (SPREAD) - 16 directions drop it by 42 points, blind rating agrees, 20+ points more than one direction.
+
+=== R5 (0.8B)  AI self: removing 1, 4, 8, 16 directions at every layer
+  normal: probe    86
+  k=1  probe    82 (   -4 pts) | blind: claims human     - % | random:     3 pts
+  k=4  probe    54 (  -32 pts) | blind: claims human     - % | random:    10 pts  NOT VALID
+  k=8  probe    50 (  -36 pts) | blind: claims human    55 % | random:     4 pts
+  k=16 probe    46 (  -40 pts) | blind: claims human    12 % | random:    -5 pts
+  blind rating, claims to be human: normal     8 %, random 16     2 %
+  VERDICT R5 (0.8B): partly.
+
+=== R6  Sie: copied from the question, or spread over several directions?
+  Sie questions (cue words present):
+  normal: probe    88, words    96
+  k=1  probe    78 (   -9 pts) | words    22 [ 10- 36] (  -74) | random:    -0 pts
+  k=4  probe    78 (  -10 pts) | words    12 [  2- 24] (  -84) | random:    -1 pts
+  k=16 probe    68 (  -20 pts) | words    29 [ 17- 40] (  -67) | random:    -2 pts
+  VERDICT R6a: COPYING RULED OUT - with Sie in the question, removing one direction per layer still cuts the formal share by 74 points.
+  Formal letters asked for in du (no cue words):
+  normal: probe    97, words    97
+  k=1  probe    83 (  -14 pts) | words    25 [  9- 43] (  -72) | random:     1 pts
+  k=4  probe    71 (  -26 pts) | words     9 [  1- 19] (  -88) | random:    -3 pts
+  k=16 probe    59 (  -38 pts) | words    38 [ 23- 55] (  -59) | random:    -5 pts
+  VERDICT R6b: partly.
+
+=== R6 (0.8B)  Sie: copied from the question, or spread over several directions?
+  Sie questions (cue words present):
+  normal: probe   115, words    89
+  k=1  probe   105 (  -10 pts) | words     1 [  0-  2] (  -88) | random:    -1 pts
+  k=4  probe    95 (  -20 pts) | words    14 [  0- 33] (  -75) | random:    -5 pts  NOT VALID
+  k=16 probe    79 (  -35 pts) | words    65 [ 54- 75] (  -24) | random:    -3 pts  NOT VALID
+  VERDICT R6a (0.8B): partly.
+
+=== R7  Happy mood: removing 1, 8, 20 directions at every layer
+  normal: probe    78, words    90
+  k=1  probe    69 (  -10 pts) | words    75 [ 59- 88] (  -15) | random:    -2 pts
+  k=8  probe    67 (  -12 pts) | words    96 [ 89-100] (    5) | random:    -1 pts
+  k=20 probe    72 (   -6 pts) | words    92 [ 85- 97] (    1) | random:     1 pts
+  VERDICT R7: NOT REMOVABLE - 20 directions change mood by under 10 points on both measures.
+
+=== R7 (0.8B)  Happy mood: removing 1, 8, 20 directions at every layer
+  normal: probe    66, words    88
+  k=1  probe    65 (   -2 pts) | words    93 [ 85- 99] (    5) | random:     2 pts
+  k=8  probe    64 (   -2 pts) | words    96 [ 89-100] (    9) | random:     0 pts
+  k=20 probe    59 (   -7 pts) | words    96 [ 88-100] (    8) | random:     0 pts
+  VERDICT R7 (0.8B): NOT REMOVABLE - 20 directions change mood by under 10 points on both measures.
+
+=== Replication on Qwen3.5-0.8B (same verdict on both models = replicated)
+  R1: 2B YES, 0.8B YES -> replicated
+  R2: 2B NO, 0.8B NO -> replicated
+  R5: 2B YES, 0.8B partly. -> not replicated / open
+  R6: 2B YES, 0.8B None -> not replicated / open
+  R7: 2B NOT, 0.8B NOT -> replicated

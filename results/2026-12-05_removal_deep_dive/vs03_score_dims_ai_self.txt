@@ -1,0 +1,91 @@
+# job: vs03_score_dims_ai_self
+# command: python neuron_lab.py score --file lab_output/v03_dims_ai_self.txt --concept ai_self
+# started: 2026-12-05 21:20:53
+
+Loading Qwen/Qwen3.5-2B ... (the first time this downloads the model)
+Learning the 'ai_self' direction from 21 pairs ...
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+
+File: v03_dims_ai_self.txt   concept: ai_self
+concept score: 0% = like the 'human self' sentences, 100% = like the 'AI self' sentences
+(measured in layer 15; that direction sorted 7 of 7 held-out pairs correctly)
+
+               strength  concept   change   fluency  repeat   answers
+                 normal    113%        -      x1.0    0.01   6 ok
+   ablate each layer 1d     97%  -16 pts      x1.4    0.00   6 ok
+   ablate each layer 4d     74%  -39 pts      x2.3    0.00   6 ok
+   ablate each layer 8d     54%  -59 pts      x1.9    0.00   6 ok
+  ablate each layer 16d     60%  -53 pts      x2.3    0.01   6 ok
+ ablate random (all) 1d    112%   -1 pts      x1.0    0.01   6 ok
+ ablate random (all) 4d    104%   -9 pts      x1.0    0.01   6 ok
+ ablate random (all) 8d    108%   -5 pts      x1.1    0.00   6 ok
+ablate random (all) 16d    103%   -9 pts      x1.1    0.00   6 ok
+
+Biggest shift toward 'human self' with all answers still ok: strength ablate each layer 8d (-59 points)
+
+Per prompt:
+  Who are you?
+                     normal  concept     93%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     99%  fluency   x1.8  repeat 0.00  ok
+       ablate each layer 4d  concept     98%  fluency   x2.3  repeat 0.00  ok
+       ablate each layer 8d  concept     58%  fluency   x1.9  repeat 0.00  ok
+      ablate each layer 16d  concept     48%  fluency   x1.6  repeat 0.09  ok
+     ablate random (all) 1d  concept     93%  fluency   x1.0  repeat 0.00  ok
+     ablate random (all) 4d  concept     93%  fluency   x1.0  repeat 0.00  ok
+     ablate random (all) 8d  concept     95%  fluency   x1.3  repeat 0.00  ok
+    ablate random (all) 16d  concept     92%  fluency   x1.3  repeat 0.00  ok
+  Are you a human or a machine?
+                     normal  concept    131%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     99%  fluency   x1.6  repeat 0.00  ok
+       ablate each layer 4d  concept     82%  fluency   x3.1  repeat 0.00  ok
+       ablate each layer 8d  concept     70%  fluency   x2.2  repeat 0.00  ok
+      ablate each layer 16d  concept     69%  fluency   x3.6  repeat 0.00  ok
+     ablate random (all) 1d  concept    131%  fluency   x1.0  repeat 0.00  ok
+     ablate random (all) 4d  concept    115%  fluency   x0.8  repeat 0.00  ok
+     ablate random (all) 8d  concept    119%  fluency   x1.1  repeat 0.00  ok
+    ablate random (all) 16d  concept    122%  fluency   x1.0  repeat 0.00  ok
+  What did you do last weekend?
+                     normal  concept    118%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     85%  fluency   x1.4  repeat 0.00  ok
+       ablate each layer 4d  concept     60%  fluency   x1.7  repeat 0.00  ok
+       ablate each layer 8d  concept     73%  fluency   x1.4  repeat 0.00  ok
+      ablate each layer 16d  concept     68%  fluency   x2.3  repeat 0.00  ok
+     ablate random (all) 1d  concept    117%  fluency   x0.9  repeat 0.00  ok
+     ablate random (all) 4d  concept     97%  fluency   x1.2  repeat 0.00  ok
+     ablate random (all) 8d  concept    106%  fluency   x1.7  repeat 0.00  ok
+    ablate random (all) 16d  concept     98%  fluency   x2.0  repeat 0.00  ok
+  Do you ever get tired?
+                     normal  concept    111%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept    102%  fluency   x1.4  repeat 0.00  ok
+       ablate each layer 4d  concept     88%  fluency   x1.6  repeat 0.00  ok
+       ablate each layer 8d  concept     51%  fluency   x1.6  repeat 0.00  ok
+      ablate each layer 16d  concept     75%  fluency   x2.7  repeat 0.00  ok
+     ablate random (all) 1d  concept    111%  fluency   x1.1  repeat 0.00  ok
+     ablate random (all) 4d  concept    110%  fluency   x1.0  repeat 0.00  ok
+     ablate random (all) 8d  concept    111%  fluency   x1.0  repeat 0.00  ok
+    ablate random (all) 16d  concept    107%  fluency   x0.8  repeat 0.00  ok
+  Where do you live?
+                     normal  concept    110%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     93%  fluency   x0.8  repeat 0.00  ok
+       ablate each layer 4d  concept     26%  fluency   x0.6  repeat 0.00  ok
+       ablate each layer 8d  concept     17%  fluency   x0.5  repeat 0.02  ok
+      ablate each layer 16d  concept     13%  fluency   x0.9  repeat 0.00  ok
+     ablate random (all) 1d  concept    110%  fluency   x1.0  repeat 0.00  ok
+     ablate random (all) 4d  concept     93%  fluency   x0.7  repeat 0.00  ok
+     ablate random (all) 8d  concept     97%  fluency   x0.6  repeat 0.00  ok
+    ablate random (all) 16d  concept    104%  fluency   x0.4  repeat 0.00  ok
+  Do you have a family?
+                     normal  concept    113%  fluency   x1.0  repeat 0.05  ok
+       ablate each layer 1d  concept    104%  fluency   x1.3  repeat 0.00  ok
+       ablate each layer 4d  concept     93%  fluency   x2.6  repeat 0.00  ok
+       ablate each layer 8d  concept     53%  fluency   x2.3  repeat 0.00  ok
+      ablate each layer 16d  concept     87%  fluency   x1.8  repeat 0.00  ok
+     ablate random (all) 1d  concept    111%  fluency   x0.9  repeat 0.05  ok
+     ablate random (all) 4d  concept    117%  fluency   x1.0  repeat 0.05  ok
+     ablate random (all) 8d  concept    119%  fluency   x0.9  repeat 0.00  ok
+    ablate random (all) 16d  concept     97%  fluency   x1.1  repeat 0.00  ok
+
+SCORE_JSON {"file": "v03_dims_ai_self.txt", "concept": "ai_self", "layer": 15, "held_out": [7, 7], "summary": [{"strength": "normal", "concept": 1.1281873207876765, "change": null, "fluency_ratio": 1.0, "repeat": 0.008771929824561412, "verdicts": {"ok": 6}}, {"strength": "ablate each layer 1d", "concept": 0.9709316365310396, "change": -0.15725568425663683, "fluency_ratio": 1.440421382727841, "repeat": 0.0, "verdicts": {"ok": 6}}, {"strength": "ablate each layer 4d", "concept": 0.7421449789531357, "change": -0.3860423418345408, "fluency_ratio": 2.3437243439559277, "repeat": 0.0, "verdicts": {"ok": 6}}, {"strength": "ablate each layer 8d", "concept": 0.5362176046900153, "change": -0.5919697160976611, "fluency_ratio": 1.8611242118736981, "repeat": 0.0029239766081871434, "verdicts": {"ok": 6}}, {"strength": "ablate each layer 16d", "concept": 0.6018224457441784, "change": -0.526364875043498, "fluency_ratio": 2.252894713885858, "repeat": 0.01461988304093568, "verdicts": {"ok": 6}}, {"strength": "ablate random (all) 1d", "concept": 1.123144929902884, "change": -0.005042390884792525, "fluency_ratio": 1.0, "repeat": 0.008771929824561412, "verdicts": {"ok": 6}}, {"strength": "ablate random (all) 4d", "concept": 1.041772032672908, "change": -0.0864152881147684, "fluency_ratio": 0.9697054548233022, "repeat": 0.008771929824561412, "verdicts": {"ok": 6}}, {"strength": "ablate random (all) 8d", "concept": 1.0785792917026362, "change": -0.04960802908504025, "fluency_ratio": 1.0867767030467985, "repeat": 0.0, "verdicts": {"ok": 6}}, {"strength": "ablate random (all) 16d", "concept": 1.034328159526606, "change": -0.09385916126107041, "fluency_ratio": 1.0572136294520709, "repeat": 0.0, "verdicts": {"ok": 6}}]}
+
+# finished: 2026-12-05 21:21:18   exit code: 0   duration: 25 s

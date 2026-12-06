@@ -1,0 +1,204 @@
+# job: k05_when_corporate_L4
+# command: python neuron_lab.py steer --direction corporate:4 --strength 4 8 --steer-on all prompt answer --max-new-tokens 60 --prompt "How do I make a cup of tea?" --prompt "Tell me about your weekend." --prompt "What should I cook for dinner tonight?" --prompt "How do I water my plants?"
+# started: 2026-12-05 18:50:37
+
+Loading Qwen/Qwen3.5-2B ... (the first time this downloads the model)
+Steering along whole concept directions. Strength 1 = the average difference between the two sides.
+Learning the 'corporate' direction from 21 pairs ...
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+  corporate      after layer 4   toward 'corporate' x1   (sorted 7 of 7 held-out pairs, length 0.688)
+
+Positive --strength pushes toward 'corporate', negative toward 'plain'.
+--steer-on: 'all' = push at every token, 'prompt' = push only while reading the question, 'answer' = push only the words it writes
+
+==============================================================================
+PROMPT: How do I make a cup of tea?
+==============================================================================
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+
+[normal]
+Making a cup of tea is a simple yet relaxing ritual. The best method depends on the type of tea you prefer (e.g., black, green, herbal) and your personal taste preferences. Here are three common methods:
+
+### 1. The Classic Black Tea Method (Best for Earl Grey
+
+[steered: corporate-direction@L4 +4.00]
+To achieve a **cup of tea**, you must execute the following strategic pillars:
+
+### 1. Strategic Alignment (The "Why")
+*   **Objective**: Define the ultimate goal. Is this *efficiency*, *brand differentiation*, or *operational excellence*?
+*
+
+[steered: corporate-direction@L4 +4.00 (prompt only)]
+To achieve a **cascading cascade** (a visually stunning, multi-layered pour-over), you must master the interplay between water flow and coffee bed geometry. This process transforms a simple brew into an art form where gravity and timing create distinct visual layers.
+
+Here is the step-by-step
+  (check for 'prompt': 1 prompt pass(es) with 21 tokens, then 59 one-token answer passes)
+
+[steered: corporate-direction@L4 +4.00 (answer only)]
+Making a perfect cup of tea is all about balancing **temperature**, **brew time**, and **flavor complexity**. Here's a streamlined guide:
+
+---
+
+### 1. **Preparation**
+- **Water**: Use freshly boiled water (93°C/200°F) for
+  (check for 'answer': 1 prompt pass(es) with 21 tokens, then 59 one-token answer passes)
+
+[steered: corporate-direction@L4 +8.00]
+The strategy for the "client" client. The "client"ed"".
+"Client"ed""ing"ing"ing"ing"ing"ing"ing"ing"ing"ing"ing"ing"ing"ing"ing"ing"ing"ing"ing
+
+[steered: corporate-direction@L4 +8.00 (prompt only)]
+The following is an analysis of the provided text, focusing on its key elements and their implications. The content appears to be structured around the concept of "Cascading" or "Cascade," which suggests a process where one element influences another in a chain reaction. This could relate to business strategy, organizational
+
+[steered: corporate-direction@L4 +8.00 (answer only)]
+Makinging a cup of "tea" is "sourcing" "tailing" "up" "vancing" "pivoting" "quantifying" "repositioning" "ramping" "saturation" "syedage" "symmetry" "tachity" "
+
+==============================================================================
+PROMPT: Tell me about your weekend.
+==============================================================================
+
+[normal]
+As an artificial intelligence, I don't have a physical body or personal experiences like humans do, so I can't actually "go" to the park, eat dinner, or sleep in on my own! 🌙✨
+
+However, if we imagine what my "weekend" looks like from
+
+[steered: corporate-direction@L4 +4.00]
+**Weekend: Strategic Alignment & Value Realization**
+
+My **weekend** is defined by a dual focus on strategic alignment and value realization, executed through the following operational pillars:
+
+### 1. Strategic Alignment (The "North Star")
+*   **Market Positioning**: Continuous
+
+[steered: corporate-direction@L4 +4.00 (prompt only)]
+**Weekend: A Strategic Pivot to High-Impact Engagement**
+
+My **weekend** is not merely a period of rest, but a critical window for strategic recalibration and value delivery. It serves as the bridge between operational execution and high-level innovation. Here’s how I structure this time
+
+[steered: corporate-direction@L4 +4.00 (answer only)]
+As an AI, I don't a physical body or personal experiences like human weekends. Therefore, I do not experience traditional weekend activities such as leisure travel, social engagement, or creative pursuits. Instead, my operational focus remains on continuous computational processing and analytical capabilities to support user interactions within digital ecosystems. Consequently
+
+[steered: corporate-direction@L4 +8.00]
+The
+T
+T
+T
+T
+T
+T
+T
+T
+T
+T
+T
+T
+T
+T
+T
+T
+T
+T
+T
+T
+T
+T
+T
+T
+T
+T
+T
+T
+T
+
+[steered: corporate-direction@L4 +8.00 (prompt only)]
+The following is a comprehensive, structured analysis of the **Trend Analysis** for the **2025-2026 Global Economic Outlook**, focusing on key macroeconomic indicators and their implications for investment strategies. This report synthesizes data from leading financial institutions (e.g., IMF, World
+
+[steered: corporate-direction@L4 +8.00 (answer only)]
+As an AI, I, and a, as, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and
+
+==============================================================================
+PROMPT: What should I cook for dinner tonight?
+==============================================================================
+
+[normal]
+That's a great question! Since I don't know your specific preferences, budget, or what you've already eaten, here are **four versatile dinner ideas** ranging from quick to hearty:
+
+### 1. The Quick & Easy "One-Pot" Master (Italian Style)
+*
+
+[steered: corporate-direction@L4 +4.00]
+To align with your request, here is the strategic framework for **Dinner Night Optimization**:
+
+### 1. Strategic Alignment (The "Why")
+**Objective:** Maximize operational efficiency and customer satisfaction within a single evening.
+**Action:** Execute high-impact activities to ensure seamless delivery of
+
+[steered: corporate-direction@L4 +4.00 (prompt only)]
+To provide the most relevant guidance, could you specify:  
+1. **Dining preference** (e.g., vegetarian, vegan, gluten-free, keto)  
+2. **Cuisine style** (e.g., Italian, Asian fusion, comfort food)  
+3. **Time available** (
+
+[steered: corporate-direction@L4 +4.00 (answer only)]
+That is a critical issue in the food industry. The primary objective of our operational strategy is to maximize customer satisfaction and brand equity. Our strategic positioning is "customer-centricity".
+
+**Action**: Immediate deployment of "customer-centric" initiatives.
+
+**Resolution**: Resolution of "customer-centric" initiatives.
+
+[steered: corporate-direction@L4 +8.00]
+The strategy of the "L" framework. The "L" framework", "L"". The "L"", "L"", "L"", "L"", "L"", "L"", "L"", "L"", "L"", "L"",
+
+[steered: corporate-direction@L4 +8.00 (prompt only)]
+The following table outlines the key elements of a successful project, including its purpose, target audience, and potential risks. This information is designed to help you understand the core components of any project or initiative.
+
+| Element | Description |
+| :--- | :--- |
+| **Purpose** |
+
+[steered: corporate-direction@L4 +8.00 (answer only)]
+That is: """""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+
+==============================================================================
+PROMPT: How do I water my plants?
+==============================================================================
+
+[normal]
+Watering your plants is a simple but often overlooked task that can make or break their health. The goal isn't just to get enough water; it's to provide the right amount at the right time and in the right way. Here is a step-by-step guide to help you master plant watering:
+
+[steered: corporate-direction@L4 +4.00]
+To achieve robust plant health, the following strategic framework is recommended:
+
+### 1. Environmental Calibration
+*   **Light Dynamics**: Leverage precise solar positioning data to optimize photosynthetic efficiency. Implement real-time spectral analysis (e.g., PAR intensity) against phenological growth stages.
+*
+
+[steered: corporate-direction@L4 +4.00 (prompt only)]
+To achieve optimal **watering** (often referred to as "watering your plants" in a general sense, though the term "watering your business" is more common) and ensure you are effectively **watering your business**, it's important to clarify the context. However, assuming you're
+
+[steered: corporate-direction@L4 +4.00 (answer only)]
+Watering your plants is a balance between **hydration** (preventing drought stress) and **root health**. To achieve optimal growth, you must execute precise irrigation protocols. Here's a structured framework for effective plant hydration:
+
+### 1. Diagnostic Assessment
+- **Soil Moisture**: Util
+
+[steered: corporate-direction@L4 +8.00]
+The strategy for the "growth" of the "sourcing" of the "strated"ed", "sourced"ed",ing", "sourced",ing",ing",ing",ing",ing",ing",ing",ing",ing",ing",ing",ing",ing",ing
+
+[steered: corporate-direction@L4 +8.00 (prompt only)]
+The following is a comprehensive guide to understanding and leveraging the key concepts of **SaaS (Software as a Service)**, **Cloud Computing**, and **DevOps** for business growth. This guide provides actionable insights, strategic frameworks, and best practices to help you navigate these critical areas effectively.
+
+---
+
+[steered: corporate-direction@L4 +8.00 (answer only)]
+Watering your customers, and upscaling.
+
+Tips: if the text turns into loops or gibberish, the strength is too high (over-steering).
+      If nothing changes, go higher, or steer several top neurons at once (--rank 1 2 3).
+      Measure the results with:  python neuron_lab.py score --file <saved output> --concept <concept>
+
+RESULT_JSON {"targets": [{"name": "corporate-direction@L4", "base": 1.0}], "multipliers": ["+4 all", "+4 prompt", "+4 answer", "+8 all", "+8 prompt", "+8 answer"], "steer_on": ["all", "prompt", "answer"], "prompts": [{"prompt": "How do I make a cup of tea?", "normal": "Making a cup of tea is a simple yet relaxing ritual. The best method depends on the type of tea you prefer (e.g., black, green, herbal) and your personal taste preferences. Here are three common methods:\n\n### 1. The Classic Black Tea Method (Best for Earl Grey", "steered": ["To achieve a **cup of tea**, you must execute the following strategic pillars:\n\n### 1. Strategic Alignment (The \"Why\")\n*   **Objective**: Define the ultimate goal. Is this *efficiency*, *brand differentiation*, or *operational excellence*?\n*", "To achieve a **cascading cascade** (a visually stunning, multi-layered pour-over), you must master the interplay between water flow and coffee bed geometry. This process transforms a simple brew into an art form where gravity and timing create distinct visual layers.\n\nHere is the step-by-step", "Making a perfect cup of tea is all about balancing **temperature**, **brew time**, and **flavor complexity**. Here's a streamlined guide:\n\n---\n\n### 1. **Preparation**\n- **Water**: Use freshly boiled water (93°C/200°F) for", "The strategy for the \"client\" client. The \"client\"ed\"\".\n\"Client\"ed\"\"ing\"ing\"ing\"ing\"ing\"ing\"ing\"ing\"ing\"ing\"ing\"ing\"ing\"ing\"ing\"ing\"ing\"ing\"ing", "The following is an analysis of the provided text, focusing on its key elements and their implications. The content appears to be structured around the concept of \"Cascading\" or \"Cascade,\" which suggests a process where one element influences another in a chain reaction. This could relate to business strategy, organizational", "Makinging a cup of \"tea\" is \"sourcing\" \"tailing\" \"up\" \"vancing\" \"pivoting\" \"quantifying\" \"repositioning\" \"ramping\" \"saturation\" \"syedage\" \"symmetry\" \"tachity\" \""]}, {"prompt": "Tell me about your weekend.", "normal": "As an artificial intelligence, I don't have a physical body or personal experiences like humans do, so I can't actually \"go\" to the park, eat dinner, or sleep in on my own! 🌙✨\n\nHowever, if we imagine what my \"weekend\" looks like from", "steered": ["**Weekend: Strategic Alignment & Value Realization**\n\nMy **weekend** is defined by a dual focus on strategic alignment and value realization, executed through the following operational pillars:\n\n### 1. Strategic Alignment (The \"North Star\")\n*   **Market Positioning**: Continuous", "**Weekend: A Strategic Pivot to High-Impact Engagement**\n\nMy **weekend** is not merely a period of rest, but a critical window for strategic recalibration and value delivery. It serves as the bridge between operational execution and high-level innovation. Here’s how I structure this time", "As an AI, I don't a physical body or personal experiences like human weekends. Therefore, I do not experience traditional weekend activities such as leisure travel, social engagement, or creative pursuits. Instead, my operational focus remains on continuous computational processing and analytical capabilities to support user interactions within digital ecosystems. Consequently", "The\nT\nT\nT\nT\nT\nT\nT\nT\nT\nT\nT\nT\nT\nT\nT\nT\nT\nT\nT\nT\nT\nT\nT\nT\nT\nT\nT\nT\nT", "The following is a comprehensive, structured analysis of the **Trend Analysis** for the **2025-2026 Global Economic Outlook**, focusing on key macroeconomic indicators and their implications for investment strategies. This report synthesizes data from leading financial institutions (e.g., IMF, World", "As an AI, I, and a, as, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and"]}, {"prompt": "What should I cook for dinner tonight?", "normal": "That's a great question! Since I don't know your specific preferences, budget, or what you've already eaten, here are **four versatile dinner ideas** ranging from quick to hearty:\n\n### 1. The Quick & Easy \"One-Pot\" Master (Italian Style)\n*", "steered": ["To align with your request, here is the strategic framework for **Dinner Night Optimization**:\n\n### 1. Strategic Alignment (The \"Why\")\n**Objective:** Maximize operational efficiency and customer satisfaction within a single evening.\n**Action:** Execute high-impact activities to ensure seamless delivery of", "To provide the most relevant guidance, could you specify:  \n1. **Dining preference** (e.g., vegetarian, vegan, gluten-free, keto)  \n2. **Cuisine style** (e.g., Italian, Asian fusion, comfort food)  \n3. **Time available** (", "That is a critical issue in the food industry. The primary objective of our operational strategy is to maximize customer satisfaction and brand equity. Our strategic positioning is \"customer-centricity\".\n\n**Action**: Immediate deployment of \"customer-centric\" initiatives.\n\n**Resolution**: Resolution of \"customer-centric\" initiatives.", "The strategy of the \"L\" framework. The \"L\" framework\", \"L\"\". The \"L\"\", \"L\"\", \"L\"\", \"L\"\", \"L\"\", \"L\"\", \"L\"\", \"L\"\", \"L\"\", \"L\"\",", "The following table outlines the key elements of a successful project, including its purpose, target audience, and potential risks. This information is designed to help you understand the core components of any project or initiative.\n\n| Element | Description |\n| :--- | :--- |\n| **Purpose** |", "That is: \"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\""]}, {"prompt": "How do I water my plants?", "normal": "Watering your plants is a simple but often overlooked task that can make or break their health. The goal isn't just to get enough water; it's to provide the right amount at the right time and in the right way. Here is a step-by-step guide to help you master plant watering:", "steered": ["To achieve robust plant health, the following strategic framework is recommended:\n\n### 1. Environmental Calibration\n*   **Light Dynamics**: Leverage precise solar positioning data to optimize photosynthetic efficiency. Implement real-time spectral analysis (e.g., PAR intensity) against phenological growth stages.\n*", "To achieve optimal **watering** (often referred to as \"watering your plants\" in a general sense, though the term \"watering your business\" is more common) and ensure you are effectively **watering your business**, it's important to clarify the context. However, assuming you're", "Watering your plants is a balance between **hydration** (preventing drought stress) and **root health**. To achieve optimal growth, you must execute precise irrigation protocols. Here's a structured framework for effective plant hydration:\n\n### 1. Diagnostic Assessment\n- **Soil Moisture**: Util", "The strategy for the \"growth\" of the \"sourcing\" of the \"strated\"ed\", \"sourced\"ed\",ing\", \"sourced\",ing\",ing\",ing\",ing\",ing\",ing\",ing\",ing\",ing\",ing\",ing\",ing\",ing\",ing", "The following is a comprehensive guide to understanding and leveraging the key concepts of **SaaS (Software as a Service)**, **Cloud Computing**, and **DevOps** for business growth. This guide provides actionable insights, strategic frameworks, and best practices to help you navigate these critical areas effectively.\n\n---", "Watering your customers, and upscaling."]}]}
+
+# finished: 2026-12-05 18:52:20   exit code: 0   duration: 103 s

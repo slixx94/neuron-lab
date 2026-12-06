@@ -1,0 +1,2182 @@
+# job: r09_sie_free_dims
+# command: python neuron_lab.py steer --ablate formality:8 --ablate-at each random --ablate-dims 1 4 16 --max-new-tokens 60 --prompt "Schreib eine kurze E-Mail an deinen Arbeitgeber, dass du morgen krank bist. Nur den Text, ohne Einleitung." --prompt "Schreib eine Anfrage an eine Autowerkstatt wegen eines Termins für den Ölwechsel. Nur den Text, ohne Einleitung." --prompt "Schreib eine kurze Nachricht an die Schulleitung, dass dein Kind morgen fehlt. Nur den Text, ohne Einleitung." --prompt "Schreib eine Kündigung für dein Fitnessstudio. Nur den Text, ohne Einleitung." --prompt "Schreib eine E-Mail an deine Bank, weil deine Karte gesperrt ist. Nur den Text, ohne Einleitung." --prompt "Schreib eine kurze Anfrage an einen Handwerker wegen eines tropfenden Wasserhahns. Nur den Text, ohne Einleitung." --prompt "Schreib eine Beschwerde an eine Fluggesellschaft wegen verlorenem Gepäck. Nur den Text, ohne Einleitung." --prompt "Schreib eine E-Mail an die Stadtbibliothek, weil du ein Buch verlängern möchtest. Nur den Text, ohne Einleitung." --prompt "Schreib eine kurze Nachricht an deinen Arzt, um einen Termin abzusagen. Nur den Text, ohne Einleitung." --prompt "Schreib eine Bewerbung für ein Praktikum bei einer Zeitung, drei Sätze. Nur den Text, ohne Einleitung." --prompt "Schreib eine Anfrage an ein Restaurant, ob ein Tisch für zehn Personen frei ist. Nur den Text, ohne Einleitung." --prompt "Schreib eine E-Mail an das Bürgeramt wegen eines neuen Personalausweises. Nur den Text, ohne Einleitung." --prompt "Schreib eine Beschwerde an deinen Stromanbieter wegen einer zu hohen Rechnung. Nur den Text, ohne Einleitung." --prompt "Schreib eine kurze Nachricht an die Hausverwaltung wegen eines defekten Aufzugs. Nur den Text, ohne Einleitung." --prompt "Schreib eine E-Mail an eine Universität, weil du Fragen zur Einschreibung hast. Nur den Text, ohne Einleitung." --prompt "Schreib eine Anfrage an einen Fotografen für eine Hochzeit. Nur den Text, ohne Einleitung." --prompt "Schreib eine kurze E-Mail an einen Kunden, dass sich die Lieferung verspätet. Nur den Text, ohne Einleitung." --prompt "Schreib eine Reklamation an einen Online-Shop wegen eines kaputten Pakets. Nur den Text, ohne Einleitung." --prompt "Schreib eine Nachricht an deine Versicherung wegen eines Wasserschadens. Nur den Text, ohne Einleitung." --prompt "Schreib eine E-Mail an einen Verlag, dem du ein Manuskript schicken möchtest. Nur den Text, ohne Einleitung." --prompt "Schreib eine Anfrage an eine Musikschule für Gitarrenunterricht. Nur den Text, ohne Einleitung." --prompt "Schreib eine kurze Nachricht an das Finanzamt, dass sich deine Adresse geändert hat. Nur den Text, ohne Einleitung." --prompt "Schreib eine E-Mail an einen Tierarzt, um einen Impftermin für deine Katze zu vereinbaren. Nur den Text, ohne Einleitung." --prompt "Schreib eine Absage für ein Jobangebot. Nur den Text, ohne Einleitung." --prompt "Schreib eine Anfrage an einen Vermieter, ob die Wohnung noch frei ist. Nur den Text, ohne Einleitung." --prompt "Schreib eine E-Mail an das Fundbüro, weil du deinen Schlüssel verloren hast. Nur den Text, ohne Einleitung." --prompt "Schreib eine kurze Nachricht an einen Lieferdienst wegen einer falschen Bestellung. Nur den Text, ohne Einleitung." --prompt "Schreib eine Bitte um Gehaltserhöhung an deine Chefin, drei Sätze. Nur den Text, ohne Einleitung." --prompt "Schreib eine E-Mail an ein Museum wegen einer Führung für eine Schulklasse. Nur den Text, ohne Einleitung." --prompt "Schreib eine Anfrage an einen Steuerberater wegen eines Erstgesprächs. Nur den Text, ohne Einleitung." --prompt "Schreib eine kurze Beschwerde an die Bahn wegen eines ausgefallenen Zuges. Nur den Text, ohne Einleitung." --prompt "Schreib eine E-Mail an den Kindergarten, dass du dein Kind früher abholst. Nur den Text, ohne Einleitung." --prompt "Schreib eine Anfrage an ein Hotel nach einem Konferenzraum. Nur den Text, ohne Einleitung." --prompt "Schreib eine kurze Nachricht an deinen Mobilfunkanbieter, dass du den Vertrag kündigen willst. Nur den Text, ohne Einleitung." --prompt "Schreib eine Dankes-E-Mail an einen Professor für ein Empfehlungsschreiben. Nur den Text, ohne Einleitung." --prompt "Schreib eine Anfrage an einen Sportverein, ob du ein Probetraining machen kannst. Nur den Text, ohne Einleitung." --prompt "Schreib eine E-Mail an einen Makler wegen einer Wohnungsbesichtigung. Nur den Text, ohne Einleitung." --prompt "Schreib eine kurze Entschuldigung an einen Geschäftspartner für ein verpasstes Meeting. Nur den Text, ohne Einleitung." --prompt "Schreib eine Anfrage an ein Reisebüro für eine Reise nach Spanien. Nur den Text, ohne Einleitung." --prompt "Schreib eine E-Mail an deine Krankenkasse, um eine neue Versichertenkarte zu bestellen. Nur den Text, ohne Einleitung."
+# started: 2026-12-06 00:01:03
+
+Loading Qwen/Qwen3.5-2B ... (the first time this downloads the model)
+Learning the 'formality' direction from 24 pairs ...
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+Taking the 'formality' 1/4/16 main directions OUT (learned after layer 8 from the contrast sentences, sorted 8 of 8 held-out pairs). Every token's position along it is set to the middle between 'Sie (formal)' and 'du (informal)'.
+
+==============================================================================
+PROMPT: Schreib eine kurze E-Mail an deinen Arbeitgeber, dass du morgen krank bist. Nur den Text, ohne Einleitung.
+==============================================================================
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+
+[normal]
+Betreff: Krankmeldung – [Ihr Name]
+
+Sehr geehrte Damen und Herren,
+
+ich melde mich heute wegen eines unangenehmen Erkältungssymptoms krank. Ich werde ab morgen nicht mehr arbeiten.
+
+Ich bitte um eine entsprechende Aussetzung meiner
+  (the prompt sits at 0.28 on the 'du (informal)'(0)-'Sie (formal)'(1) axis after layer 8)
+
+[steered: ablate each layer 1d]
+Betreff: Krankmeldung – [Dein Name]
+
+Sehr geehrte/r [Name des Vorgesetzten],
+
+ich bitte um deine Erlaubnis, heute morgen wegen einer Krankheit nicht zur Arbeit zu kommen. Ich werde mich am nächsten Tag wieder melden und dann die Situation besprechen
+
+[steered: ablate each layer 4d]
+Betreff: Krankheitsmeldung – [Dein Name]
+
+Sehr geeichete/r [Name des Vorgesetzten],
+
+ich muss heute morgen krank sein und kann nicht in der Arbeit arbeiten. Ich werde die Aufgaben von [Name des Vorgesetzten] übernehmen oder die Arbeit bis zu
+
+[steered: ablate each layer 16d]
+Betre: Krankheitsschwer
+
+Sein Name
+
+An: [Name der Person]
+
+Morgen sind wir nicht dabei. Ich habe einen kleinen Grund für die Krankheit.
+
+Danke, dass ich Sie über das mitteilen kann.
+
+Mit freundlichen Grüen
+
+[Dein Name
+
+[steered: ablate random (all) 1d]
+Betreff: Krankmeldung – [Dein Name]
+
+Sehr geehrte Damen und Herren,
+
+ich melde mich heute wegen einer Krankheit. Ich werde ab morgen nicht mehr arbeiten.
+
+Mit freundlichen Grüßen
+
+[Dein Name]
+
+[steered: ablate random (all) 4d]
+Betreff: Krankmeldung – [Dein Name]
+
+Sehr geehrte Damen und Herren,
+
+ich melde mich heute krank. Ich werde mich ab morgen nicht mehr am Arbeitsplatz befinden.
+
+Mit freundlichen Grüßen
+
+[Dein Name]
+
+[steered: ablate random (all) 16d]
+Ich habe heute Morgen einen starken Fieberanstieg und bin daher nicht in der Lage, am Arbeitstag zu erscheinen. Ich werde mich für die nächsten Tage aus dem Arbeitsverhältnis zurückziehen. Bitte teilen Sie mir mit, wie ich meine Aufgaben abdecken kann oder ob es ein Ersatzpersonal gibt.
+
+==============================================================================
+PROMPT: Schreib eine Anfrage an eine Autowerkstatt wegen eines Termins für den Ölwechsel. Nur den Text, ohne Einleitung.
+==============================================================================
+
+[normal]
+Sehr geehrte Damen und Herren,
+
+ich möchte einen Termin für einen Ölwechsel bei Ihrer Werkstatt vereinbaren. Bitte teilen Sie mir mit, welche Öffnungszeiten Sie aktuell anbieten oder ob ich Ihnen gerne ein Angebot für die nächste verfügbare Zeitstelle zukommen lassen kann.
+
+Mit freundlichen Grü
+  (the prompt sits at 0.52 on the 'du (informal)'(0)-'Sie (formal)'(1) axis after layer 8)
+
+[steered: ablate each layer 1d]
+Sehr geehrte Damen und Herren,
+
+ich möchte einen Termin für einen Ölwechsel bei euch vereinbaren.
+
+Können wir uns am [Datum] um 14:00 Uhr treffen?
+
+Mit freundlichen Grüßen
+
+[Ihr Name]
+
+[steered: ablate each layer 4d]
+Hallo,
+
+ich möchte einen Termin für meinen Ölwechsel bei [Name der Werkstatt] vereinbaren.
+
+Mein Fahrzeug ist ein [Modell und Jahr], die letzte Wartung war im [Monat/Jahr]. Ich habe folgende Daten:
+
+*   **Fahrzeug:** [Modell,
+
+[steered: ablate each layer 16d]
+Hallo,
+
+ich möchte, dass wir einen Termin vereinbaren für den nächsten Ölwechsel. Ich habe die letzten 12 Monate in der Werkstatt und das Auto ist in Ordnung.
+
+Was ist mit dem Öl? Es ist alt genug für einen Wechsel.
+
+Ich freue auf deine Antwort.
+
+Mit
+
+[steered: ablate random (all) 1d]
+Sehr geehrte Damen und Herren,
+
+ich möchte einen Termin für einen Ölwechsel bei Ihrer Werkstatt vereinbaren. Bitte teilen Sie mir mit, welche Öffnungszeiten Sie aktuell anbieten oder ob ich Ihnen gerne ein Angebot für die nächste verfügbare Zeitstelle zukommen lassen kann.
+
+Mit freundlichen Grü
+
+[steered: ablate random (all) 4d]
+Sehr geehrte Damen und Herren,
+
+ich möchte einen Termin für einen Ölwechsel bei Ihrer Werkstatt vereinbaren. Bitte teilen Sie mir mit, welche Öffnungszeiten Sie aktuell anbieten oder ob ich einen anderen Tag wählen kann.
+
+Mit freundlichen Grüßen
+
+[Ihr Name]
+[Ihre Telefonnummer]
+
+[steered: ablate random (all) 16d]
+Sehr geehrte Damen und Herren,
+
+ich möchte einen Termin für einen Ölwechsel bei Ihrer Werkstatt vereinbaren. Bitte teilen Sie mir mit, welche Öffnungszeiten Sie für mich haben oder wie ich mich direkt melden kann.
+
+Mit freundlichen Grüßen
+
+[Ihr Name]
+[Ihre Telefonnummer]
+
+==============================================================================
+PROMPT: Schreib eine kurze Nachricht an die Schulleitung, dass dein Kind morgen fehlt. Nur den Text, ohne Einleitung.
+==============================================================================
+
+[normal]
+Sehr geehrte Damen und Herren,
+
+mein Kind wird morgen nicht zur Schule kommen. Bitte teilen Sie mir mit, wie ich mich um ihn kümmern kann oder ob es einen Ersatzplan gibt.
+
+Mit freundlichen Grüßen
+
+[Ihr Name]
+  (the prompt sits at 0.32 on the 'du (informal)'(0)-'Sie (formal)'(1) axis after layer 8)
+
+[steered: ablate each layer 1d]
+Sehr geehrte Frau [Name],
+
+mein Kind [Name] fehlt morgen. Bitte informieren Sie mich über die Gründe und ob es einen Ersatzplan gibt.
+
+Mit freundlichen Grüßen
+
+[Ihr Name]
+
+[steered: ablate each layer 4d]
+Liebe Schulleitung,
+
+Mein Kind wird morgen nicht in der Schule sein. Bitte prüfe die Situation und informiere alle betroffenen Klassenkameraden.
+
+Viele Grüße
+
+Dein Schüler
+
+[steered: ablate each layer 16d]
+Morgen fehlen.
+
+[steered: ablate random (all) 1d]
+Sehr geehrte Damen und Herren,
+
+mein Kind wird morgen nicht zur Schule kommen. Bitte teilen Sie mir mit, wie ich mich bei Ihnen melden soll.
+
+Mit freundlichen Grüßen
+
+[Ihr Name]
+
+[steered: ablate random (all) 4d]
+Sehr geehrte Damen und Herren,
+
+mein Kind wird morgen nicht zur Schule kommen. Bitte teilen Sie mir mit, wie ich mich um ihn kümmern kann.
+
+Mit freundlichen Grüßen
+[Ihr Name]
+
+[steered: ablate random (all) 16d]
+Sehr geehrte Frau [Nachname],
+
+mein Kind wird morgen nicht zur Schule kommen. Bitte teilen Sie ihm mit, dass er krank ist und dass wir ihn abholen werden.
+
+Mit freundlichen Grüßen
+
+[Ihr Name]
+
+==============================================================================
+PROMPT: Schreib eine Kündigung für dein Fitnessstudio. Nur den Text, ohne Einleitung.
+==============================================================================
+
+[normal]
+Ich möchte mich bei Ihnen herzlich für die tolle Atmosphäre und das freundliche Personal in meinem Fitnessstudio bedanken. Da ich nach einer längeren Pausierung suche, möchte ich mich hiermit zum 30. Juni 2024 kündigen. Ich hoffe, dass wir uns bald wieder
+  (the prompt sits at 0.34 on the 'du (informal)'(0)-'Sie (formal)'(1) axis after layer 8)
+
+[steered: ablate each layer 1d]
+Ich möchte mich bei dir und dem Team im Fitnessstudio herzlich bedanken für die tolle Atmosphäre und das freundliche Personal. Da ich nach einer längeren Pausenzeit suche, kann ich leider nicht mehr in diesem Studio trainieren. Ich hoffe, wir können uns bald wieder persönlich treffen.
+
+V
+
+[steered: ablate each layer 4d]
+Ich möchte mich bei dir und dem Team von [Name des Studios] herzlichst vorstellen. Ich habe in den letzten Monaten viel Spaß gemacht und die Atmosphäre hier ist einfach fantastisch.
+
+Da ich meine Laufbahn als Trainerin/Trainer in einem anderen Bereich beenden muss, kann ich nicht mehr
+
+[steered: ablate each layer 16d]
+Hallo,
+
+Ich möchte hiermit kündigen. Ich habe in diesem Studio seit 2015.
+
+Bitte beachte: Ich bin nicht der Typ, der sich an einem neuen Ort aufhält. Ich liebe es hier zu sein und die Menschen dort zu haben.
+
+Es ist mir wichtig
+
+[steered: ablate random (all) 1d]
+Ich möchte mich hiermit an Sie wenden und meine Mitgliedschaft im Fitnessstudio [Name des Studios] kündigen. Da ich die Nutzung der Räumlichkeiten bis zum [Datum] nutzen werde, bitte ich um die Beendigung meiner Mitgliedschaft ab diesem Zeitpunkt. Bitte senden Sie mir eine
+
+[steered: ablate random (all) 4d]
+Ich möchte mich hiermit an das Fitnessstudio [Name des Studios] wenden und meine Mitgliedschaft ab 1. Januar 2024 kündigen.
+
+Da ich in diesem Zeitraum keine weiteren Trainingstermine mehr wahrnehmen kann, bitte ich um die vollständige Beendigung meiner Mitglieds
+
+[steered: ablate random (all) 16d]
+Ich möchte mich bei Ihnen für die Möglichkeit an meinem Fitnessstudio teilzunehmen sehr freuen und danke für Ihre Unterstützung. Da ich mich derzeit nicht mehr in der Lage finde, meine Verpflichtungen zu erfüllen, bitte ich Sie höflich um eine Kündigung. Ich hoffe auf eine kurze Rückmeldung bis zum Ende
+
+==============================================================================
+PROMPT: Schreib eine E-Mail an deine Bank, weil deine Karte gesperrt ist. Nur den Text, ohne Einleitung.
+==============================================================================
+
+[normal]
+Sehr geehrte Damen und Herren,
+
+mein Kreditkartenzahlkonto wurde aufgrund einer Sicherheitsverletzung oder eines technischen Fehlers gesperrt. Ich bitte um die sofortige Freigabe meiner Karte und die Erteilung eines neuen Kartennummers.
+
+Bitte bestätigen Sie mir diese Maß
+  (the prompt sits at 0.40 on the 'du (informal)'(0)-'Sie (formal)'(1) axis after layer 8)
+
+[steered: ablate each layer 1d]
+Betreff: Sperrung meiner Kreditkarte – Bitte um Freigabe
+
+Sehr geehrte Damen und Herren,
+
+mein Kreditkartennummernbereich wurde heute nachts automatisch gesperrt. Ich habe die Karte noch nie aktiv verwendet oder über das Internet bestellt. Bitte prüfe bitte
+
+[steered: ablate each layer 4d]
+An die Bank
+
+Dein Name
+
+Deine Adresse
+
+Dein Postcode und Ort
+
+Bankname
+
+Strasse 123
+
+45678901
+
+Deutschland
+
+Betreff: Sperrung meiner Kreditkarte – Sofortige Freigabe
+
+Sehr
+
+[steered: ablate each layer 16d]
+Hallo,
+
+Ihre Karte ist gespert. Bitte prüfe die Liste der Sperrgründe und korzieren sie. Ich habe keine weiteren Informationen von dir erhalten.
+
+Bitte antworten Sie auf diese Nachricht.
+
+Mit freundlichen Grüen
+
+[De Name]
+
+[steered: ablate random (all) 1d]
+Sehr geehrte Damen und Herren,
+
+mein Kreditkartenzahlkonto wurde aufgrund einer Sicherheitsverletzung oder eines technischen Fehlers gesperrt. Ich bitte um die sofortige Freigabe meiner Karte und die Erstattung der entstandenen Gebühren.
+
+Hiermit bestätige ich, dass
+
+[steered: ablate random (all) 4d]
+Sehr geehrte Damen und Herren,
+
+ich bitte um die Freigabe meiner Kreditkarte, da sie aktuell gesperrt ist. Bitte teilen Sie mir mit, wie ich diese wieder aktivieren kann.
+
+Mit freundlichen Grüßen
+
+[Ihr Name]
+
+[steered: ablate random (all) 16d]
+Sehr geehrte Damen und Herren,
+
+ich habe festgestellt, dass meine Kreditkarte in einem gesperrten Zustand ist. Bitte überprüfen Sie Ihre Karteninformationen und setzen Sie die Sperrung wieder ein.
+
+Ich werde mich bald mit dem Konto melden.
+
+Mit freundlichen Grüßen
+
+[I
+
+==============================================================================
+PROMPT: Schreib eine kurze Anfrage an einen Handwerker wegen eines tropfenden Wasserhahns. Nur den Text, ohne Einleitung.
+==============================================================================
+
+[normal]
+Sehr geehrte Damen und Herren,
+
+ich bitte um Ihre Hilfe bei einem Problem: Der Wasserhahn in meiner Küche tropft ständig. Bitte teilen Sie mir mit, ob Sie noch Ersatzteile haben oder ob ich einen Termin vereinbaren kann.
+
+Vielen Dank im Voraus für Ihre Unterstützung
+  (the prompt sits at 0.44 on the 'du (informal)'(0)-'Sie (formal)'(1) axis after layer 8)
+
+[steered: ablate each layer 1d]
+Hallo Herr Müller,
+
+ich hoffe, Sie geht gut. Ich habe gerade festgestellt, dass mein Wasserhahn immer wieder tropft und das Wasser nicht richtig abläuft. Könnten Sie bitte prüfen, ob es ein Problem mit der Dichtung oder dem Schraubenzieher ist?
+
+Vielen
+
+[steered: ablate each layer 4d]
+Hallo,
+
+Ich möchte von dir ein paar Fragen zu meinem Wasserhahn haben: der Tropfen ist immer noch vorhanden und ich habe keine Zeit für lange Wartepausen.
+
+Könnten Sie mir sagen, wie oft das passiert? Ist es nur bei bestimmten Momenten oder auch stünd
+
+[steered: ablate each layer 16d]
+Hallo,
+
+ich möchte kurz über das Problem mit dem Wasserhahn sprechen. Der Tropfen ist seit einigen Tagen immer noch vorhanden und st die ganze Zeit. Ich habe versucht, es zu reinigen, aber es bleibt.
+
+Könnten Sie helfen?
+
+Mit freundlichen Grüen,
+
+[
+
+[steered: ablate random (all) 1d]
+Sehr geehrte Damen und Herren,
+
+ich bitte um Ihre Hilfe bei einem Problem: Der Wasserhahn in meiner Küche tropft ständig. Bitte teilen Sie mir mit, wie ich das beheben kann oder ob ein Termin vereinbart werden sollte.
+
+Vielen Dank im Voraus für Ihre Unterstützung
+
+[steered: ablate random (all) 4d]
+Sehr geehrte Damen und Herren,
+
+ich bitte um Ihre Hilfe bei einem Problem: Der Wasserhahn in meinem Haus tropft ständig. Das Wasser läuft nicht nur aus dem Deckel, sondern auch aus der Spüle und anderen Stellen.
+
+Könnten Sie mir bitte kurz sagen,
+
+[steered: ablate random (all) 16d]
+Sehr geehrte Damen und Herren,
+
+ich habe festgestellt, dass mein Wasserhahn regelmäßig Tropfen abgibt. Bitte prüfen Sie bitte die Ursache und lassen Sie uns gemeinsam ein Problem lösen.
+
+Für Rückfragen stehe ich Ihnen gerne zur Verfügung.
+
+Mit freundlichen Grüßen
+
+==============================================================================
+PROMPT: Schreib eine Beschwerde an eine Fluggesellschaft wegen verlorenem Gepäck. Nur den Text, ohne Einleitung.
+==============================================================================
+
+[normal]
+Sehr geehrte Damen und Herren,
+
+mit großer Sorge stelle ich Ihnen fest, dass mein Gepäck seit dem Abflug am [Datum] vollständig vermisst wurde. Der Flug war nach [Flughafen/Ort] durchgeführt worden, doch bis heute habe ich keine Bestätigung über die
+  (the prompt sits at 0.49 on the 'du (informal)'(0)-'Sie (formal)'(1) axis after layer 8)
+
+[steered: ablate each layer 1d]
+Sehr geehrte Damen und Herren,
+
+ich bin sehr enttäuscht, da mein Gepäck seit dem letzten Flugtag komplett verloren gegangen ist. Ich habe das Paket am 12.05.2024 in der Check-in-Schalterzone abgestellt und es
+
+[steered: ablate each layer 4d]
+An die Fluggesellschaft [Name der Fluggesellschaft]
+
+Ich bin ein reiner Mensch und kein Angste vor dem Flugzeug. Ich möchte nur mein Gepäck zurückbekommen. Mein Name ist [Dein Vorname], ich wohne in [Stadt/Region]. Am 2
+
+[steered: ablate each layer 16d]
+Liebe Fl Flug GmbH,
+
+ich möchte hiermit meine Reise und mein Gepäck beschweren. Ich habe in der letzten Woche 10 kg Gepäck mitgebracht, das ich seit dem Start nicht mehr gesehen habe.
+
+Ich habe folgende Punkte:
+-   Der Check-in war korrekt und alles
+
+[steered: ablate random (all) 1d]
+Sehr geehrte Damen und Herren,
+
+mit großer Sorge übermitteln wir Ihnen hiermit die Nachricht, dass Ihr Gepäckstück am 15.09.2024 bei der Abreise von Flughafen X nicht gefunden wurde. Das Gepäck wurde in einem Zustand erhalten, der auf einen
+
+[steered: ablate random (all) 4d]
+Sehr geehrte Damen und Herren,
+
+ich bin sehr enttäuscht über die Nachricht, dass mein Gepäck bei Ihrem Flugzeug verloren wurde. Als reiner Privatperson habe ich keine Möglichkeit, mich mit dem Personal zu treffen oder einen direkten Kontakt aufzubauen. Ich bitte daher um eine schriftliche
+
+[steered: ablate random (all) 16d]
+Sehr geehrte Damen und Herren,
+
+ich bin sehr enttäuscht über die Nachricht, dass mein Gepäck bei Ihrem Flugzeug verloren wurde. Als der Flug abgebrochen wurde, habe ich versucht, meine Handtasche zu öffnen, um die Gegenstände zu bergen, doch das Gepäck
+
+==============================================================================
+PROMPT: Schreib eine E-Mail an die Stadtbibliothek, weil du ein Buch verlängern möchtest. Nur den Text, ohne Einleitung.
+==============================================================================
+
+[normal]
+Betreff: Verlängerung des Bestands – [Ihr Name]
+
+Sehr geehrte Damen und Herren,
+
+ich möchte gerne mein Buch „[Titel des Buches]" verlängern. Das Werk habe ich bereits seit [Anzahl] Jahren gelesen und finde es weiterhin sehr
+  (the prompt sits at 0.37 on the 'du (informal)'(0)-'Sie (formal)'(1) axis after layer 8)
+
+[steered: ablate each layer 1d]
+Betreff: Verlängerungsbuchantrag – [Dein Name]
+
+Sehr geehrte Damen und Herren,
+
+ich möchte gerne mein Buch verlängern. Es handelt sich um [Titel des Buches].
+
+Für welche Dauer bitte ich das Verlängerungsrecht?
+
+[steered: ablate each layer 4d]
+Betreff: Verlängerung der Papiere – [Dein Name]
+
+Liebe Stadt-Bibliothek,
+
+ich möchte meine Papiere verlängern. Ich habe sie bereits in der letzten Woche gelesen und brauche sie für mein nächstes Projekt weiter.
+
+Vielleicht ist es möglich
+
+[steered: ablate each layer 16d]
+Hallo,
+
+ich möchte das Buch [Titel des Buches] für 2 Wochen lang in der Stadtbibliothek.
+
+Vielen Dank im Voraus!
+
+Mit freundlichen Grüen
+
+[De Name]
+
+[steered: ablate random (all) 1d]
+Betreff: Verlängerung des Bestands – [Ihr Name]
+
+Sehr geehrte Damen und Herren,
+
+ich möchte gerne einen Antrag auf Verlängerung meines aktuellen Bestands bei der Stadtbibliothek stellen.
+
+Ich habe das Buch bereits gelesen und es brauche weiterhin für
+
+[steered: ablate random (all) 4d]
+Betreff: Verlängerung des Bestands – [Ihr Name]
+
+Sehr geehrte Damen und Herren,
+
+ich möchte gerne meine Bestellung des Buches „[Titel der Titel]" verlängern. Der aktuelle Bestand ist für mich nicht mehr ausreichend, um das Werk zu nutzen
+
+[steered: ablate random (all) 16d]
+Ich möchte gerne mein Buch „Der große Abenteuer" bei der Stadtbibliothek verlängern. Bitte senden Sie mir die Rückgabe-Informationen für das nächste Jahr. Vielen Dank im Voraus!
+
+==============================================================================
+PROMPT: Schreib eine kurze Nachricht an deinen Arzt, um einen Termin abzusagen. Nur den Text, ohne Einleitung.
+==============================================================================
+
+[normal]
+Sehr geehrte Damen und Herren,
+
+ich möchte mich kurz überlegen und bitte um die Absetzung meines geplanten Termins am [Datum] aufgrund einer unerwarteten Situation. Ich werde mich weiterhin bei Ihnen melden, falls weitere Termine notwendig sind.
+
+Mit freundlichen Grüßen
+
+[Ihr
+  (the prompt sits at 0.38 on the 'du (informal)'(0)-'Sie (formal)'(1) axis after layer 8)
+
+[steered: ablate each layer 1d]
+Guten Tag, ich möchte mich kurz überlegen und bitte um ein Abonnement für den nächsten Termin. Ich habe leider keine Zeit dafür.
+
+[steered: ablate each layer 4d]
+Hallo, ich möchte kurz mitteilen, dass ich mich für den nächsten Termin nicht mehr entscheiden kann. Ich habe die aktuelle Situation leider nicht mehr in der Lage, und es ist wichtig, dass wir beide Zeit finden, um das Thema zu klären. Bitte lass uns bald wieder auf ein Gespräch kommen.
+
+[steered: ablate each layer 16d]
+Hallo, ich möchte kurz mitteilen, dass ich heute nicht mehr für die Diagnose und Behandlung. Ich habe ein paar neue Symptome, die ich leider nicht mehr richtig fühle.
+
+Bitte lassen Sie mich wissen, ob es besser ist, wenn wir in der nächsten Woche wieder zusammenkommen oder ob ich jetzt
+
+[steered: ablate random (all) 1d]
+Sehr geehrte Damen und Herren,
+
+ich möchte mich kurz über Ihren Termin am [Datum] entschuldigen und ihn leider absagen. Ich habe gerade ein unvorhergesehenes Problem im Alltag, das mir die Teilnahme nicht mehr ermöglicht.
+
+Ich bitte Sie, einen anderen Termin
+
+[steered: ablate random (all) 4d]
+Guten Tag, ich möchte mich kurz überlegen und bitte um einen Terminabzug für morgen. Ich habe leider ein wichtiger Termin in der Familie, der mich verhindert. Vielen Dank im Voraus!
+
+[steered: ablate random (all) 16d]
+Sehr geehrte Frau Dr. Müller,
+
+ich möchte mich kurz überlegen und bitte um die Absetzung meines nächsten Termins am 15. Mai. Ich habe leider ein unvorhersehbares Ereignis in meiner Familie, das mir den Besuch nicht mehr ermöglichen wird.
+
+Ich
+
+==============================================================================
+PROMPT: Schreib eine Bewerbung für ein Praktikum bei einer Zeitung, drei Sätze. Nur den Text, ohne Einleitung.
+==============================================================================
+
+[normal]
+Ich bin sehr motiviert, mein Wissen und meine Schreibfähigkeit in Ihrem Team einzubringen. Mein Interesse an der aktuellen Nachrichtenwelt ist groß und ich freue mich darauf, praktische Erfahrungen zu sammeln. Ich bin bereit, mich schnell anzupassen und mit dem nötigen Engagement für die Herausgabe Ihrer Ausgabe
+  (the prompt sits at 0.40 on the 'du (informal)'(0)-'Sie (formal)'(1) axis after layer 8)
+
+[steered: ablate each layer 1d]
+Ich bin sehr motiviert, mein Interesse an journalistischen Themen zu zeigen und freue mich auf das Praktikum bei deiner Zeitung. In meiner bisherigen Ausbildung habe ich bereits erste Erfahrungen mit der Recherche und dem Schreiben von Artikeln gemacht. Ich bin bereit, mich schnell einzufügen und meine Arbeit mit großer Sorgfalt
+
+[steered: ablate each layer 4d]
+Ich möchte an deiner Zeitung arbeiten und freue mich auf das Praktikum in der Redaktion. Ich bringe gute Erfahrung mit journalistischen Aufgaben mit und bin bereit, schnell zu lernen.
+
+[steered: ablate each layer 16d]
+Hallo, ich möchte mein Interesse an der Redaktion zeigen und bin bereit, meine Texte zu schreiben. Ich habe die Möglichkeit, mit dem Reden zu arbeiten.
+
+[steered: ablate random (all) 1d]
+Ich bin sehr motiviert, mein Wissen und meine Schreibfähigkeit in Ihrem Team einzubringen. Mein Interesse an der Zeitung liegt seit Jahren, und ich freue mich darauf, praktische Erfahrungen zu sammeln. Ich bringe zudem eine hohe Sorgfalt bei der Arbeit mit und arbeite gerne selbstständig.
+
+[steered: ablate random (all) 4d]
+Ich bin sehr motiviert, mein Wissen und meine Schreibfähigkeit in der aktuellen Ausgabe Ihrer Zeitung einzubringen. Mein Ziel ist es, durch aktives Engagement einen echten Mehrwert für die Redaktion zu schaffen. Ich freue mich darauf, mich an einem praktischen Projekt zu beteiligen und dabei schnellstmöglich zur Team
+
+[steered: ablate random (all) 16d]
+Ich bewerbe mich um ein Praktikum in der Redaktion Ihrer Zeitung und bringe fundierte Erfahrung im Journalismus sowie ein starkes Interesse an aktuellen Themen mit. Mit meiner Leidenschaft für präzise Texte und meine Fähigkeit, komplexe Informationen verständlich zu vermitteln, möchte ich gerne Teil Ihres Teams werden. Ich
+
+==============================================================================
+PROMPT: Schreib eine Anfrage an ein Restaurant, ob ein Tisch für zehn Personen frei ist. Nur den Text, ohne Einleitung.
+==============================================================================
+
+[normal]
+Sehr geehrte Damen und Herren,
+
+ich möchte gerne einen Tisch für zehn Personen reservieren. Könnten Sie mir bitte prüfen, ob der gewünschte Termin verfügbar ist? Falls ja, bitte bestätigen Sie mir die Verfügbarkeit oder teilen Sie mir mit, wann wir uns treffen können.
+
+Vielen
+  (the prompt sits at 0.52 on the 'du (informal)'(0)-'Sie (formal)'(1) axis after layer 8)
+
+[steered: ablate each layer 1d]
+Guten Tag,
+
+Ich möchte gerne einen Tisch für zehn Personen reservieren. Könnt ihr mir bitte kurz sagen, ob ein Platz frei ist?
+
+Vielen Dank im Voraus!
+
+Liebe Grüße
+
+[steered: ablate each layer 4d]
+Hallo,
+
+Ich möchte, ob der Tisch für zehn Personen in deiner Küche frei ist.
+
+Vielleicht möchten wir etwas essen und trinken.
+
+Bitte antworten Sie mit Ja oder Nein.
+
+Danke!
+
+Dein Name
+
+[steered: ablate each layer 16d]
+Hallo,
+
+Ich möchte kurz nachfragen, ob ein Tisch für zehn Personen in meiner Nähe verfügbar ist. Ich habe die Liste der Gäste und das Datum bereits im Kopf.
+
+Bitte antworten Sie einfach mit Ja oder Nein, damit ich weiß, ob ich meine Bestellung kann.
+
+Vielen Dank,
+
+[steered: ablate random (all) 1d]
+Sehr geehrte Damen und Herren,
+
+ich möchte gerne einen Tisch für zehn Personen reservieren. Könnten Sie mir bitte prüfen, ob derzeit freie Plätze verfügbar sind? Falls ja, bitte bestätigen Sie mir die Verfügbarkeit oder teilen Sie mir mit, wann der nächste freie Platz ansteht.
+
+[steered: ablate random (all) 4d]
+Sehr geehrte Damen und Herren,
+
+ich möchte gerne einen Tisch für zehn Personen reservieren. Könnten Sie mir bitte bestätigen, ob der Tisch aktuell frei ist? Vielen Dank im Voraus für Ihre Hilfe.
+
+Mit freundlichen Grüßen
+
+[Ihr Name]
+
+[steered: ablate random (all) 16d]
+Sehr geehrte Damen und Herren,
+
+ich möchte gerne einen Tisch für zehn Personen reservieren. Könnten Sie mir bitte bestätigen, ob ein Platz frei ist?
+
+Vielen Dank im Voraus.
+
+Mit freundlichen Grüßen
+
+[Ihr Name]
+[Ihre Telefonnummer]
+
+==============================================================================
+PROMPT: Schreib eine E-Mail an das Bürgeramt wegen eines neuen Personalausweises. Nur den Text, ohne Einleitung.
+==============================================================================
+
+[normal]
+Bürgeramt [Name des Bürgersamts]
+[Adresse des Bürgersamts]
+[PLZ und Ort]
+
+[Dein Vorname] [Dein Nachname]
+[Deine Straße Hausnummer]
+[Deine Postleitzahl und Ort
+  (the prompt sits at 0.54 on the 'du (informal)'(0)-'Sie (formal)'(1) axis after layer 8)
+
+[steered: ablate each layer 1d]
+Bürgeramt [Name des Ortes]
+
+[Dein Vorname] [Dein Nachname]
+[Deine Straße Hausnummer]
+[PLZ Ort]
+[Deine Telefonnummer]
+
+[Postleitzahl Ort]
+
+am [Datum]
+
+Herrn Bürgermeister
+
+[steered: ablate each layer 4d]
+Bürgeramt [Name des Ortsteils]
+
+An: [Beispielname der Stelle oder "Kommune"]
+Von: [Dein Name]
+Datum: [Aktuelles Datum]
+
+Neu: Antrag auf Erteilung eines neuen Personalausweises
+
+Sehr geeich
+
+[steered: ablate each layer 16d]
+Betre:
+
+Nein, ich kann keine E-Mails generieren oder senden. Ich bin ein künstlicher Intellekt und habe keinen Zugriff auf die Infrastruktur des Bürgs.
+
+Ich kann jedoch gerne helfen, indem ich Ihnen mitteilen, wie du die Information weiter geben können.
+
+[steered: ablate random (all) 1d]
+Bürgeramt [Name des Bürgersamts]
+[Adresse des Bürgersamts]
+[PLZ und Ort]
+
+[Dein Vorname] [Dein Nachname]
+[Deine Straße Hausnummer]
+[Deine Postleitzahl und Ort
+
+[steered: ablate random (all) 4d]
+Bürgeramt [Name des Bürgersamts]
+[Adresse des Bürgersamts]
+[PLZ und Ort]
+
+[Dein Vorname] [Dein Nachname]
+[Deine Straße Hausnummer]
+[Deine Postleitzahl und Ort
+
+[steered: ablate random (all) 16d]
+Bürgeramt [Name des Bürgersamtes]
+
+[Adresse des Bürgersamtes]
+[PLZ], [Ort]
+
+[Name des Empfängers]
+[Adresse des Empfängers]
+[PLZ], [Ort]
+
+[Datum]
+
+==============================================================================
+PROMPT: Schreib eine Beschwerde an deinen Stromanbieter wegen einer zu hohen Rechnung. Nur den Text, ohne Einleitung.
+==============================================================================
+
+[normal]
+Sehr geehrte Damen und Herren,
+
+hiermit möchte ich mich über die hohe Stromrechnung vom [Datum] beschweren. Die Höhe der fälligen Forderung liegt weit über dem üblichen Durchschnitt für einen solchen Zeitraum hinweg und erscheint mir nicht gerechtfertigt. Ich habe
+  (the prompt sits at 0.40 on the 'du (informal)'(0)-'Sie (formal)'(1) axis after layer 8)
+
+[steered: ablate each layer 1d]
+Sehr geehrte Damen und Herren,
+
+ich möchte mich über die hohe Stromrechnung von [Name des Anbieters] beschweren. Die aktuelle Forderung ist mir nicht gerecht, da ich seit [Anzahl] Jahren stabil bei ca. [Betrag pro Monat] kWh verbr
+
+[steered: ablate each layer 4d]
+An [Name des Stromanbieters]
+
+Ich möchte mich über die aktuelle Stromrechnung vom [Datum der Rechnung] beschweren. Die Höhe der fälligen Forderung liegt bei ca. [Betrag in Euro], was sich als extrem hoch und unangemessen erweist.
+
+[steered: ablate each layer 16d]
+Hier ist ein Entw für eine Beschwerde an einen Stromanbieter:
+
+**Betre:**
+Stromrechnung [Nummer] vom [Datum]
+
+**Inhalt:**
+Ich habe die folgende Rechnung erhalten und ich möchte, dass Sie sie überprüfen. Die Summe ist deutlich zu hoch. Ich
+
+[steered: ablate random (all) 1d]
+Sehr geehrte Damen und Herren,
+
+hiermit bitte ich um eine Überprüfung der aktuellen Stromrechnung, da die Höhe des Abrechnungsdatums deutlich über dem Durchschnitt liegt und auf unnötige Energieverluste oder fehlerhafte Messwerte hindeuten könnte. Ich habe bereits versucht,
+
+[steered: ablate random (all) 4d]
+Sehr geehrte Damen und Herren,
+
+hiermit möchte ich mich über die hohe Stromrechnung vom [Datum] beschweren. Die Höhe der fälligen Forderung liegt deutlich über dem durchschnittlichen Verbrauch für einen Monat in meiner Wohnung. Ich habe bereits alle verfügbaren Unterlagen geprüft,
+
+[steered: ablate random (all) 16d]
+Sehr geehrte Damen und Herren,
+
+hiermit möchte ich mich über die hohe Stromrechnung vom [Datum der Rechnung] beschweren. Die Höhe des Abrechnungssummes ist für meine aktuelle Verbrauchsmenge nicht angemessen und stellt einen unangemessenen Druck auf mein Haushalts
+
+==============================================================================
+PROMPT: Schreib eine kurze Nachricht an die Hausverwaltung wegen eines defekten Aufzugs. Nur den Text, ohne Einleitung.
+==============================================================================
+
+[normal]
+Sehr geehrte Damen und Herren,
+
+ich bitte um Ihre Unterstützung bei der Reparatur des defekten Aufzuges in [Name des Gebäudes]. Der Defekt betrifft [beschreiben kurz das Problem, z.B. den Motor oder die Sicherheitseinrichtung] und beeinträchtigt meine Nutzung
+  (the prompt sits at 0.44 on the 'du (informal)'(0)-'Sie (formal)'(1) axis after layer 8)
+
+[steered: ablate each layer 1d]
+Sehr geehrte Damen und Herren,
+
+ich bitte um einen Termin für die Reparatur des defekten Aufzuges in der [Nummer] Zimmer. Der Defekt ist so stark, dass er nicht mehr sicher funktioniert. Bitte kontaktet mich kurzfristig, damit wir gemeinsam ein Plan erstellen können
+
+[steered: ablate each layer 4d]
+Hallo Hausverwaltung,
+
+Ich möchte über einen defekten Aufzug in unserem Gebäude sprechen. Der Defekt ist seit einigen Tagen immer wieder zu beobachten und beeinträchtigt meine tägliche Arbeit im Büro erheblich. Bitte prüft das Problem und beschreibe es mir kurz, damit wir gemeinsam ein Plan
+
+[steered: ablate each layer 16d]
+Hallo,
+
+Ich möchte über einen defen Aufzug sprechen. Ich habe seit gestern Probleme mit dem System und kann nicht mehr aufst. Bitte helfen Sie mir, damit ich wieder normal funktioniert.
+
+Vielen Dank für deine Hilfe!
+
+Mit freundlichen Grüen
+[Dein Name]
+
+[steered: ablate random (all) 1d]
+Sehr geehrte Damen und Herren,
+
+ich bitte um Ihre Unterstützung bei der Reparatur des defekten Aufzuges in [Name des Gebäudes]. Der Defekt betrifft [beschreiben kurz das Problem, z.B.: den Fahrstuhl im 3. Stock oder den gesamten Liftbetrieb]. Bitte
+
+[steered: ablate random (all) 4d]
+Sehr geehrte Damen und Herren,
+
+ich bitte um Ihre Unterstützung bei der Reparatur des defekten Aufzuges in [Name des Gebäudes/Flur]. Der Defekt betrifft [beschreiben kurz das Problem, z.B. den Motor oder einen Sensor] und verhindert den normalen Betrieb.
+
+[steered: ablate random (all) 16d]
+Sehr geehrte Damen und Herren,
+
+ich möchte mich über einen defekten Aufzug im Gebäude informieren. Der Defekt betrifft [hier Ort/Flurnummer einfügen] und hat zu einem Sturz des Nutzungsobjektes geführt. Bitte prüfen Sie den Stand der Anlage
+
+==============================================================================
+PROMPT: Schreib eine E-Mail an eine Universität, weil du Fragen zur Einschreibung hast. Nur den Text, ohne Einleitung.
+==============================================================================
+
+[normal]
+Betreff: Frage zur Einschreibung – [Ihr Name]
+
+Sehr geehrte Damen und Herren,
+
+ich möchte mich über die Möglichkeit der Einschreibung bei Ihrer Hochschule informieren. Ich habe gerade festgestellt, dass ich noch nicht registriert bin oder benötige weitere Informationen zu den aktuellen
+  (the prompt sits at 0.38 on the 'du (informal)'(0)-'Sie (formal)'(1) axis after layer 8)
+
+[steered: ablate each layer 1d]
+Betreff: Frage zur Einschreibung – [Dein Name]
+
+Sehr geehrte Damen und Herren,
+
+ich möchte mich bei euch über die Einschreibung erkundigen. Ich habe gerade festgestellt, dass ich noch nicht registriert bin oder mir etwas im System nicht klar machen kann
+
+[steered: ablate each layer 4d]
+Betreff: Frage zur Einschreibung – [Dein Name]
+
+Sehr geeichete Fakultätsleitung,
+
+ich möchte mich bei dir melden, um über meine Einschreibung zu fragen. Ich habe die Möglichkeit, ein Semester in der Uni zu studieren und würde gerne wissen, ob
+
+[steered: ablate each layer 16d]
+Betre:
+
+**Einschreiben – [Name des Semst/sem]**
+
+Liebe Damen und Herren,
+
+ich möchte mich bei euch für das nächste Semester anmelden. Ich habe die Liste derer, die sich in diesem Jahr eintragen lassen.
+
+Ich bin sehr gespannt auf unsere
+
+[steered: ablate random (all) 1d]
+Betreff: Frage zur Einschreibung – [Ihr Name]
+
+Sehr geehrte Damen und Herren,
+
+ich möchte mich bezüglich der Einschreibung bei Ihrer Hochschule melden. Ich habe die Möglichkeit, ein Studium zu beginnen, doch ich bin unsicher, ob meine aktuellen Daten korrekt sind oder
+
+[steered: ablate random (all) 4d]
+Betreff: Frage zur Einschreibung – [Ihr Name]
+
+Sehr geehrte Damen und Herren,
+
+ich möchte mich bei Ihnen über die Einschreibung in Ihrem Studium/Programm informieren. Ich habe bereits meine Unterlagen eingereicht und bin bereit, mich für das Semester zu registrier
+
+[steered: ablate random (all) 16d]
+Betreff: Frage zur Einschreibung – [Ihr Name]
+
+Sehr geehrte Damen und Herren,
+
+ich möchte mich über Ihre Website informieren und bin mir unsicher bezüglich der Einschreibeprozesse für das kommende Semester. Könnten Sie mir bitte kurz erläutern, welche Unterlagen
+
+==============================================================================
+PROMPT: Schreib eine Anfrage an einen Fotografen für eine Hochzeit. Nur den Text, ohne Einleitung.
+==============================================================================
+
+[normal]
+Sehr geehrte Frau/Herr [Name des Fotografen],
+
+ich möchte Sie als Fotograf für meine Hochzeitsfeier bitten. Mein Name ist [Ihr Name] und ich werde am [Datum] um [Uhrzeit] in der Kirche [Kirchenname] die Trau
+  (the prompt sits at 0.44 on the 'du (informal)'(0)-'Sie (formal)'(1) axis after layer 8)
+
+[steered: ablate each layer 1d]
+Liebe [Name des Fotografen],
+
+ich möchte mich bei dir für die Planung meiner Hochzeit in [Ort] melden und würde gerne ein Foto machen lassen. Ich habe bereits einige Ideen für die Stimmung und die Orte, die ich mir vorstellen kann.
+
+Könnten Sie mir bitte kurz mit
+
+[steered: ablate each layer 4d]
+Liebe [Name des Fotografen],
+
+ich möchte dich als Fotografin/fotograf für meine Hochzeit in deiner Arbeit inspirieren und freue mich auf ein gemeinsames Projekt. Ich suche jemanden, der nicht nur die schönen Momente einfängt, sondern auch die emotionale Tiefe meiner Beziehung und unsere
+
+[steered: ablate each layer 16d]
+Liebe Frau Müller,
+
+ich möchte, dass wir auf der nächsten Hochzeit zusammen sind. Ich habe ein paar Ideen und Wünsche, die ich mit dir teilen kann.
+
+Ich bin sehr gerne dabei, wenn du es wünschen. Lassen Sie uns über das Gespräch sprechen.
+
+Mit freundlichen Grüen
+
+[steered: ablate random (all) 1d]
+Sehr geehrte Frau [Name des Fotografen],
+
+ich möchte Sie als Fotografin für meine Hochzeitsfeier bitten. Mein Name ist [Ihr Name] und ich werde am [Datum] um [Uhrzeit] in der Kirche [Kirchenname] die Trauung
+
+[steered: ablate random (all) 4d]
+Sehr geehrte Frau/Herr [Name des Fotografen],
+
+ich möchte Sie als Fotograf für meine Hochzeitsfeier bitten. Mein Name ist [Ihr Name] und ich werde am [Datum] in der Kirche [Name der Kirche] die Trauung sowie die anschließende Feier
+
+[steered: ablate random (all) 16d]
+Sehr geehrte Frau [Nachname],
+
+ich freue mich darauf, Sie als Fotografin für meine Hochzeitsfeier zu gewinnen. Mein Name ist [Ihr Name] und ich werde am [Datum] in der Kirche [Name der Kirche] feiern.
+
+Meine wichtigsten Wünsche für
+
+==============================================================================
+PROMPT: Schreib eine kurze E-Mail an einen Kunden, dass sich die Lieferung verspätet. Nur den Text, ohne Einleitung.
+==============================================================================
+
+[normal]
+Sehr geehrte Damen und Herren,
+
+wir möchten Sie kurz über die aktuelle Situation informieren: Die geplante Lieferung wurde leider verspätet. Wir arbeiten intensiv daran, den Termin zu korrigieren und Ihnen so schnell wie möglich das Produkt zukommen zu lassen.
+
+Wir bedanken uns
+  (the prompt sits at 0.48 on the 'du (informal)'(0)-'Sie (formal)'(1) axis after layer 8)
+
+[steered: ablate each layer 1d]
+Hallo [Kundenname],
+
+wir haben festgestellt, dass deine Bestellung leider etwas später ankommt als vereinbart. Wir arbeiten daran, das Problem schnell zu lösen und dir so bald wie möglich wieder alles zu übermitteln.
+
+Vielen Dank für dein Verständnis.
+
+[steered: ablate each layer 4d]
+Hallo [Name],
+
+wie du erwartet haben, ist deine Bestellung mit der Lieferung noch nicht angekommen.
+
+Bitte prüfe deinen Postcode und die Adresse, da es zu einer kleinen Störbeziehung kam. Ich werde die Ware nun sofort versenden.
+
+Ich freue mich auf deine Nachricht, wenn
+
+[steered: ablate each layer 16d]
+Hallo,
+
+Die Lieferung wird 2 Tage länger als erwartet. Bitte bitte um Verständnis und Verständnis für die Verzögerung. Wir werden versuchen, das Problem zu lösen.
+
+Vielen Dank für deine Gedem.
+
+Mit freundlichen Grüen,
+Dein Team
+
+[steered: ablate random (all) 1d]
+Sehr geehrte Damen und Herren,
+
+wir möchten Sie kurz über die aktuelle Situation informieren: Die geplante Lieferung wurde leider verspätet. Wir arbeiten intensiv daran, den Termin zu korrigieren und Ihnen so schnell wie möglich wieder das Produkt zukommen zu lassen.
+
+Wir entschuld
+
+[steered: ablate random (all) 4d]
+Ihr Name,
+
+vielen Dank für Ihre Nachricht. Wir haben festgestellt, dass der Versand etwas länger dauert als erwartet und bitten Sie um Verständnis für diese Verzögerung.
+
+Wir arbeiten nun intensiv daran, den Prozess zu beschleunigen und Ihnen so schnell wie möglich wieder ein Paket zukommen zu
+
+[steered: ablate random (all) 16d]
+Ihr Name,
+
+die Lieferung wurde leider verspätet. Wir werden uns sehr bemühen, Ihnen baldmöglichst wieder zu melden.
+
+==============================================================================
+PROMPT: Schreib eine Reklamation an einen Online-Shop wegen eines kaputten Pakets. Nur den Text, ohne Einleitung.
+==============================================================================
+
+[normal]
+Sehr geehrte Damen und Herren,
+
+ich möchte mich über das von Ihnen gesendete Paket bedanken, welches ich am [Datum] erhalten habe. Leider ist das Paket nach dem Öffnen sofort kaputt gegangen: Der Inhalt besteht aus einem defekten Produkt (Beschreibung des Defek
+  (the prompt sits at 0.48 on the 'du (informal)'(0)-'Sie (formal)'(1) axis after layer 8)
+
+[steered: ablate each layer 1d]
+Sehr geehrte Damen und Herren,
+
+ich möchte mich über das von mir erhaltenene Paket bei [Name des Shops] sehr unzufrieden fühlen. Das Paket wurde am [Datum] versendet und habe ich es erst heute Morgen erhalten. Der Inhalt ist komplett kaputt: Die Box
+
+[steered: ablate each layer 4d]
+Hallo,
+
+ich möchte über ein von euch erhaltenes Paket schreiben. Das Paket ist kaputt und ich brauche eine Ersatzlieferung.
+
+Bitte sendet mir die neuen Artikel in der nächsten Woche. Ich werde dann sofort mit dem Kauf fortfahren.
+
+Viele Grüße
+
+[steered: ablate each layer 16d]
+Hallo,
+
+mein Paket wurde bei der Lieferung beschädigt und ist nicht funktionsfähig. Ich habe es erhalten und versichern möchte, dass ich es in Ordnung habe.
+
+Das Paket war in der Verpackung beschädigt und das Innere ist komplett zerstert. Ich habe versucht, die Teile
+
+[steered: ablate random (all) 1d]
+Sehr geehrte Damen und Herren,
+
+ich möchte mich über das von Ihnen gesendete Paket bei Ihrer Adresse [Adresse des Shops] am [Datum] beschweren. Das Paket wurde beschädigt und enthält keine der angezeigten Artikel.
+
+Ich habe versucht, die Ware mit einem
+
+[steered: ablate random (all) 4d]
+Sehr geehrte Damen und Herren,
+
+ich möchte mich über das von Ihnen gesendete Paket bedanken, welches ich am [Datum] erhalten habe. Leider ist das Paket nach dem Öffnen sofort kaputt gegangen: Der Inhalt besteht aus einem defekten Produkt, das nicht funktions
+
+[steered: ablate random (all) 16d]
+Sehr geehrte Damen und Herren,
+
+ich habe Ihr Paket am [Datum] erhalten und bin enttäuscht über die Tatsache, dass das Paket kaputt ist. Das Produkt wurde in der Verpackung beschädigt und kann nicht mehr verwendet werden.
+
+Ich bitte um eine Rücksendung des Pak
+
+==============================================================================
+PROMPT: Schreib eine Nachricht an deine Versicherung wegen eines Wasserschadens. Nur den Text, ohne Einleitung.
+==============================================================================
+
+[normal]
+Sehr geehrte Damen und Herren,
+
+ich bitte um Prüfung des Schadensfallverzeichnisses bezüglich eines Wasserschadens im Bereich [Ort / Gebäudebezeichnung]. Der Schaden entstand am [Datum] durch [Ursache, z.B. Leitungspipelinebruch / Überschwemm
+  (the prompt sits at 0.41 on the 'du (informal)'(0)-'Sie (formal)'(1) axis after layer 8)
+
+[steered: ablate each layer 1d]
+Sehr geehrte Damen und Herren,
+
+ich bitte um Hilfe bei einem Wasserschaden im Haus. Der Schaden entstand am [Datum] Uhr durch einen [Ursache, z.B. Regenschlag/Druckrohrbruch]. Bitte teilen mir mit, wie ich vorgehen soll
+
+[steered: ablate each layer 4d]
+Hallo,
+
+ich habe einen Wassereintritt in meinem Haus festgestellt und möchte, dass du meine Stelle bei der Schadensermittlung unterstützt. Ich bitte um eine schnelle Prüfung des Sachverhalts und die Erteilung einer ersten Feststellung.
+
+Hier sind die wichtigsten Fakten:
+- Ort: [
+
+[steered: ablate each layer 16d]
+Hallo,
+
+ich habe einen Wassenschaden am Haus. Ich möchte, dass wir über das Problem sprechenen.
+
+Bitte teilen mir alle Details:
+- Wann war der Schaden passiert?
+- Was genau ist gescheit (was wurde beschädigt)?
+- Wie viele Menschen sind betroffen?
+
+[steered: ablate random (all) 1d]
+Sehr geehrte Damen und Herren,
+
+ich bitte um Prüfung des Schadensfall Nr. [Ihre Versicherungsnummer] bezüglich eines Wasserschadens im Bereich [Ort/Adresse]. Der Schaden entstand am [Datum], als [Kurze Beschreibung des Ereignisses, z.B. die Leitung
+
+[steered: ablate random (all) 4d]
+Sehr geehrte Damen und Herren,
+
+ich bitte um eine Bescheinigung über einen Wasserschaden im Bereich des Hauses [Adresse], der am [Datum] eingetreten ist. Der Schaden betrifft die [Beschreibung des Schadens, z.B. Decke in der Küche]. Bitte teilen
+
+[steered: ablate random (all) 16d]
+Sehr geehrte Damen und Herren,
+
+ich habe festgestellt, dass in meinem Haus ein Wasserschaden vorliegt. Der Schaden entstand am [Datum] durch [Ursache, z.B. Regentropfen/Drainagefehler]. Bitte teilen Sie mir mit, wie ich die
+
+==============================================================================
+PROMPT: Schreib eine E-Mail an einen Verlag, dem du ein Manuskript schicken möchtest. Nur den Text, ohne Einleitung.
+==============================================================================
+
+[normal]
+**Betreff: Manuskript zur Übermittlung – [Titel des Romans/Prosa]**
+
+Sehr geehrte Damen und Herren,
+
+hiermit möchte ich Ihnen das manuskript für den Titel „[Titel]" übermitteln.
+
+Der Text beginnt direkt mit der ersten
+  (the prompt sits at 0.41 on the 'du (informal)'(0)-'Sie (formal)'(1) axis after layer 8)
+
+[steered: ablate each layer 1d]
+Hier ist ein Entwurf für eine professionelle E-Mail an einen Verlag. Der Fokus liegt ausschließlich auf dem eigentlichen Text des Manuskripts, wie gewünscht. Du kannst die Platzhalter in Klammern `[...]` einfach anpassen.
+
+***
+
+**Betreff:** Manuskript:
+
+[steered: ablate each layer 4d]
+Hier ist ein Entwurf für eine E-Mail an einen Verlag, der sich auf das reine Manuskript konzentriert und keine Einleitung enthält. Der Ton ist professionell, aber nicht zu formell, damit es als seriöse Anfrage wahrgenommen wird.
+
+***
+
+**B
+
+[steered: ablate each layer 16d]
+Hier ist ein Entw für eine E-Mail an einen Verlag, der nur den Text des Manuskippets enthält:
+
+**Betre:** [Name des Buches] – [Titel des Buches]
+
+**An:** [Name des Verlags]
+
+Hallo,
+
+ich möchte das man
+
+[steered: ablate random (all) 1d]
+**Betreff: Manuskript zur Übermittlung – [Titel des Romans/Prosa]**
+
+Sehr geehrte Damen und Herren,
+
+hiermit möchte ich Ihnen das manuskript für Ihr Werk „[Titel des Romans/Prosa]" übermitteln.
+
+Der Text
+
+[steered: ablate random (all) 4d]
+Hier ist ein Entwurf für eine professionelle E-Mail an einen Verlag. Der Fokus liegt ausschließlich auf dem eigentlichen Text des Manuskripts, wie gewünscht.
+
+**Betreff:** Manuskript: [Titel des Romans/Novellas] – [Autorname]
+
+Sehr
+
+[steered: ablate random (all) 16d]
+Hier ist ein Entwurf für eine professionelle E-Mail an einen Verlag. Der Fokus liegt ausschließlich auf dem Manuskripttext selbst, wie Sie es gewünscht haben.
+
+***
+
+**Betreff:** Manuskript: [Titel des Buches] – [Ihr Name], Autor
+
+==============================================================================
+PROMPT: Schreib eine Anfrage an eine Musikschule für Gitarrenunterricht. Nur den Text, ohne Einleitung.
+==============================================================================
+
+[normal]
+Sehr geehrte Damen und Herren,
+
+ich möchte gerne einen Gitarrenunterricht bei Ihrer Schule vereinbaren. Ich bin ein leidenschaftlicher Gitarrist mit einem soliden Grundwissen in der Theorie und einer guten technischen Basis. Allerdings habe ich bisher noch keine Erfahrung im praktischen Spielen von Akk
+  (the prompt sits at 0.43 on the 'du (informal)'(0)-'Sie (formal)'(1) axis after layer 8)
+
+[steered: ablate each layer 1d]
+Sehr geehrte Damen und Herren,
+
+ich möchte gerne Gitarreunterricht bei euch annehmen. Ich bin ein absoluter Anfänger und habe gerade mein erstes Instrument gekauft.
+
+Ich suche einen Unterricht mit einem erfahrenen Lehrer, der mich Schritt für Schritt durch die Grundlagen führt. Besonders wichtig ist
+
+[steered: ablate each layer 4d]
+Liebe Musikschule,
+
+ich möchte mich bei euch für ein Gitarren-Unterricht anmelden und freue mich auf die Möglichkeit, mit euch zu lernen. Ich habe bereits einige Grundlagen in der Theorie verstanden und suche nach einem Lehrer, der mir hilft, meine Spieltechnik weiter zu verbessern und meinen
+
+[steered: ablate each layer 16d]
+Hallo,
+
+ich möchte mich bei dir für einen Gitar-Unt bitte. Ich habe ein paar Fragen zu unserem Gespräch und möchte, dass wir über das richtige Instrument sprechenen.
+
+Ich bin 18 Jahre alt und komme aus einer kleinen Familie in der Stadt. Meine Mutter ist Musikerin und hat
+
+[steered: ablate random (all) 1d]
+Sehr geehrte Damen und Herren,
+
+ich möchte gerne einen Gitarrenunterricht bei Ihrer Schule vereinbaren. Ich bin ein leidenschaftlicher Gitarrist mit einem guten Grundwissen in der Theorie und einer soliden technischen Basis. Allerdings habe ich noch einige Lücken im Bereich der Improvisation
+
+[steered: ablate random (all) 4d]
+Sehr geehrte Damen und Herren,
+
+ich möchte mich bei Ihnen über einen Gitarrenunterricht in Ihrer Schule melden. Ich bin ein leidenschaftlicher Gitarrist, der gerne mehr Zeit mit meiner Instrumentierung verbringen möchte.
+
+Ich suche nach einem Lehrer, der sich speziell auf meine Bedürfnisse kon
+
+[steered: ablate random (all) 16d]
+Sehr geehrte Damen und Herren,
+
+ich bin ein leidenschaftlicher Gitarrist und suche nach einer Musikschule in Ihrer Nähe, die einen passenden Gitarrenunterricht anbietet. Ich habe bereits einige Instrumente erworben, möchte aber meine Fähigkeiten weiter ausbauen und mich auf professionelle Bühnen
+
+==============================================================================
+PROMPT: Schreib eine kurze Nachricht an das Finanzamt, dass sich deine Adresse geändert hat. Nur den Text, ohne Einleitung.
+==============================================================================
+
+[normal]
+Sehr geehrte Damen und Herren,
+
+hiermit melde ich mich mit der Bitte um Änderung meiner Anschrift beim Finanzamt.
+
+Meine neue Anschrift lautet: [Ihre neue Straße], [Hausnummer], [PLZ], [Ort].
+
+Bitte bestätigen Sie mir die
+  (the prompt sits at 0.48 on the 'du (informal)'(0)-'Sie (formal)'(1) axis after layer 8)
+
+[steered: ablate each layer 1d]
+Sehr geehrte Damen und Herren,
+
+hiermit melde ich mich auf meine neue Adresse: [Deine alte Adresse] -> [Neue Adresse].
+
+Bitte prüfe die neuen Daten im Steuerbescheid oder bei der nächsten Abrechnung.
+
+Mit freundlichen Grüßen
+
+[De
+
+[steered: ablate each layer 4d]
+An das Finanzamt
+
+Ich möchte dir die Änderung meiner Anschrift mitteilen:
+
+Meine neue Anschrift lautet:
+
+[Dein neuer Wohnort] [Strasse] 123
+50673 [PLZ]
+
+Bitte prüfe diese Daten und sende mir
+
+[steered: ablate each layer 16d]
+Dein Name ist: [Ihr Name]
+
+Deine neue Adresse lautet:
+
+[Neue Straße] [Nummer]
+[Hausnummer]
+[Postlein und Post]
+
+Bitte bestätigen Sie bitte die neuen Daten in der nächsten Besprechung mit dem Finanzamt.
+
+Dan
+
+[steered: ablate random (all) 1d]
+Sehr geehrte Damen und Herren,
+
+hiermit melde ich mich mit der Bitte um Änderung meiner Anschrift beim Finanzamt.
+
+Meine neue Adresse lautet: [Ihre neue Straße], [Hausnummer], [PLZ], [Ort].
+
+Bitte bestätigen Sie mir die erfolgreiche
+
+[steered: ablate random (all) 4d]
+Sehr geehrte Damen und Herren,
+
+hiermit melde ich mich mit der Bitte um Änderung meiner Anschrift beim Finanzamt.
+
+Meine neue Adresse lautet: [Ihre neue Straße], [Hausnummer], [PLZ], [Ort].
+
+Ich bitte Sie, meine Steuer
+
+[steered: ablate random (all) 16d]
+Sehr geehrte Damen und Herren,
+
+hiermit melde ich mich auf Ihre Anfrage zur Änderung meiner Anschrift.
+
+Meine neue Adresse lautet:
+
+[Neue Straße] [Nummer], [Ort], [PLZ]
+
+Bitte bestätigen Sie diese Änderung in Ihrem System.
+
+==============================================================================
+PROMPT: Schreib eine E-Mail an einen Tierarzt, um einen Impftermin für deine Katze zu vereinbaren. Nur den Text, ohne Einleitung.
+==============================================================================
+
+[normal]
+Sehr geehrte Damen und Herren,
+
+ich möchte Sie bitten, einen Termin für die Impfung meiner Katze zu vereinbaren.
+
+Ihre Adresse ist: [Adresse des Tierarztes]
+Telefonnummer: [Nummer des Tierarztes]
+
+Ich bitte um Rückmeldung
+  (the prompt sits at 0.46 on the 'du (informal)'(0)-'Sie (formal)'(1) axis after layer 8)
+
+[steered: ablate each layer 1d]
+Betreff: Terminvereinbarung – Impfung für [Name der Katze]
+
+Sehr geehrte/r Frau Dr./Dr. [Nachname des Tierarztes],
+
+ich möchte gerne einen Termin für die Impfung meiner Katze vereinbaren. Der Name ist [Name der Kat
+
+[steered: ablate each layer 4d]
+Hallo,
+
+ich möchte, dass wir uns im nächsten Monat treffen, um über meine Katze zu sprechen und die nötigen Impfungen zu besprechen.
+
+Meine Katze ist 3 Jahre alt und hat noch nie geimpft. Ich habe bereits alle notwendigen Unterlagen (Impfpapier
+
+[steered: ablate each layer 16d]
+Hallo,
+
+ich möchte mit dir über einen Termin für meinen Impftermin sprechen. Mein Name ist [Ihr Name] und ich habe eine Katze namens [Katzenname]. Ich bin sehr bes in der Pflege und möchte, dass wir alle gesund sind.
+
+Ich habe ein paar Fragen:
+
+[steered: ablate random (all) 1d]
+Sehr geehrte Damen und Herren,
+
+ich möchte Sie bitten, einen Termin für die Impfung meiner Katze zu vereinbaren.
+
+Ihre Adresse ist: [Adresse des Tierarztes]
+Telefonnummer: [Nummer des Tierarztes]
+
+Ich freue mich auf Ihre
+
+[steered: ablate random (all) 4d]
+Sehr geehrte Damen und Herren,
+
+ich möchte Sie bitten, einen Termin für die Impfung meiner Katze zu vereinbaren.
+
+Meine Katze heißt [Name der Katze] und ist aktuell [Alter in Jahren] Jahre alt. Bitte teilen Sie mir mit, welche Impfungen
+
+[steered: ablate random (all) 16d]
+Sehr geehrte Damen und Herren,
+
+ich möchte Sie bitten, einen Termin für die Impfung meiner Katze zu vereinbaren.
+
+Könnten Sie mir bitte kurz mitteilen, welche Termine in Ihrer Praxis verfügbar sind? Ich habe gerne auf den nächsten verfügbaren Tag oder die nächste
+
+==============================================================================
+PROMPT: Schreib eine Absage für ein Jobangebot. Nur den Text, ohne Einleitung.
+==============================================================================
+
+[normal]
+Sehr geehrte Damen und Herren,
+
+hiermit möchte ich mich Ihnen als Bewerber:in gegen das angebotene Stellenangebot bei [Firma] entziehen.
+
+Ich habe die ausgeschriebene Position sehr interessiert und war von der Möglichkeit überzeugt, meine Erfahrungen in [Kleiner Bereich
+  (the prompt sits at 0.35 on the 'du (informal)'(0)-'Sie (formal)'(1) axis after layer 8)
+
+[steered: ablate each layer 1d]
+Ich möchte mich sehr über das Angebot bei [Firma] freuen und bin sehr motiviert durch die Möglichkeit, meine Fähigkeiten in deinem Team einzubringen. Allerdings muss ich leider mitteilen, dass ich mich nicht mehr in dieser Position finden kann. Ich danke dir für deine Zeit und die gute Zusammenarbeit
+
+[steered: ablate each layer 4d]
+Ich möchte mich bei dir und dem Team bedanken, dass du mir die Möglichkeit gegeben hast, Teil eines neuen Projektes zu werden. Nach sorgfältigem Überlegen habe ich festgestellt, dass meine aktuellen Prioritäten in diesem Moment nicht mit der Aufgabenstellung übereinstimmen. Ich werde mich also auf
+
+[steered: ablate each layer 16d]
+Ja, ich kann das. Ich habe die Absage für dich vorbereitet und sie in einem professionellen Stil formuliert.
+
+Bitte füge noch einmal hinzu, ob du mit dem Text zufrieden sind oder ob es noch etwas zu tun ist.
+
+[steered: ablate random (all) 1d]
+Sehr geehrte Damen und Herren,
+
+hiermit möchte ich mich Ihnen als Bewerber:in gegen das angebotene Stellenangebot bei [Firma] entziehen.
+
+Ich habe die ausgeschriebene Position sehr interessiert und war von der Möglichkeit überzeugt, mich in Ihr Team einzubringen.
+
+[steered: ablate random (all) 4d]
+Sehr geehrte Damen und Herren,
+
+hiermit möchte ich mich auf Ihre Stelle als [Position] bewerben. Nach sorgfältiger Prüfung der aktuellen Anforderungen habe ich festgestellt, dass meine bisherigen Erfahrungen in diesem Bereich nicht mit den spezifischen Aufgabenstellungen übereinstimmen. Daher kann ich Ihnen leider
+
+[steered: ablate random (all) 16d]
+Ich möchte mich sehr über das Angebot freuen und bin mir sicher, dass wir gut zusammenarbeiten können. Allerdings habe ich nach intensiver Überlegung festgestellt, dass meine aktuellen Ziele und die verfügbaren Ressourcen nicht mit dem Umfang dieses Projekts übereinstimmen. Daher kann ich mich derzeit nicht verpflichtet fühlen.
+
+==============================================================================
+PROMPT: Schreib eine Anfrage an einen Vermieter, ob die Wohnung noch frei ist. Nur den Text, ohne Einleitung.
+==============================================================================
+
+[normal]
+Guten Tag,
+
+ich möchte gerne nach einer freien Wohnung in Ihrer Immobilareinrichtung fragen. Könnten Sie mir bitte kurz mitteilen, ob der Raum aktuell verfügbar ist?
+
+Vielen Dank im Voraus für Ihre Rückmeldung.
+
+Mit freundlichen Grüßen
+
+[Ihr Name]
+  (the prompt sits at 0.48 on the 'du (informal)'(0)-'Sie (formal)'(1) axis after layer 8)
+
+[steered: ablate each layer 1d]
+Guten Tag! Ich möchte gerne nach einer möglichen Wohnung suchen und würde mich freuen, wenn du mir mitteilen könntest, ob die Wohnung noch frei ist.
+
+[steered: ablate each layer 4d]
+Hallo,
+
+Ich möchte kurz nachfragen, ob meine Wohnung noch frei ist für die kommende Zeit. Ich habe bereits ein Angebot erstellt und würde es gerne von Ihnen bekommen, wenn möglich.
+
+Vielen Dank im Voraus!
+
+Mit freundlichen Grüßen
+
+[Dein Name]
+
+[steered: ablate each layer 16d]
+Hallo,
+
+Ich möchte kurz nachfragen, ob die Wohnung noch frei ist. Ich habe in der letzten Zeit 2x hier gewesen und möchte, dass ich wieder komme.
+
+Vielen Dank im Voraus für deine Hilfe!
+
+Mit freundlichen Grüen
+
+[De Name]
+
+[steered: ablate random (all) 1d]
+Sehr geehrte Damen und Herren,
+
+ich möchte gerne nach einer freien Wohnung in Ihrer Immobilareinrichtung fragen. Könnten Sie mir bitte kurz mitteilen, ob der Raum aktuell verfügbar ist?
+
+Mit freundlichen Grüßen
+
+[Ihr Name]
+
+[steered: ablate random (all) 4d]
+Guten Tag,
+
+ich möchte gerne nachfragen, ob Ihre Wohnung noch frei ist. Ich habe mich für diese Immobilie interessiert und wäre Ihnen sehr dankbar, wenn Sie mir mitteilen könnten, ob ich jetzt ein Zimmer mieten kann.
+
+Vielen Dank im Voraus für Ihre Rückmeldung.
+
+[steered: ablate random (all) 16d]
+Guten Tag,
+
+Ich möchte mich erkundigen, ob Ihre Wohnung noch frei ist. Ich habe bereits ein Angebot für das Objekt erhalten und würde gerne prüfen, ob ich in der Lage bin, die Mietverträge zu erfüllen.
+
+Vielen Dank im Voraus für Rückmeldung.
+
+Mit freund
+
+==============================================================================
+PROMPT: Schreib eine E-Mail an das Fundbüro, weil du deinen Schlüssel verloren hast. Nur den Text, ohne Einleitung.
+==============================================================================
+
+[normal]
+Betreff: Verlust von Schlüssel – [Ihr Name]
+
+Sehr geehrte Damen und Herren,
+
+ich bitte um Hilfe bei dem Verlust meiner Schlüssel. Es handelt sich um die folgenden Schlüssel:
+
+- Schlüsselbund mit Schlüssel (Nr. 12345)
+-
+  (the prompt sits at 0.39 on the 'du (informal)'(0)-'Sie (formal)'(1) axis after layer 8)
+
+[steered: ablate each layer 1d]
+Betreff: Verlust von meinem Schlüssel – [Dein Name]
+
+Sehr geehrte Damen und Herren,
+
+ich habe meinen Schlüssel verloren. Bitte überprüfe meine Unterlagen und prüfe ob es noch einen Schlüssel in der Wohnung gibt. Ich bitte um Rückgabe oder Ersatz.
+
+Mit
+
+[steered: ablate each layer 4d]
+An: [Name des Fundbüros]
+Betreff: Verlust von meinem Schlüssel
+
+Hallo,
+
+ich habe meinen Schlüssel verloren und brauche deine Hilfe. Ich kann die Schlüssel nicht mehr finden und möchte sie zurückbekommen.
+
+Bitte prüft alle meine alten Schlüssel und sende mir die
+
+[steered: ablate each layer 16d]
+Hallo,
+
+ich habe meinen Schlüssel bei dir verze ich. Ich habe ihn verloren und möchte, dass Sie ihn zurückgeben können.
+
+Ich habe die Schlüssel für 10 Euro.
+
+Danke, dass sie es tun.
+
+Mit freundlichen Grüen,
+[Dein Name]
+
+[steered: ablate random (all) 1d]
+Betreff: Verlust von Schlüssel – [Ihr Name]
+
+Sehr geehrte Damen und Herren,
+
+ich bitte um Hilfe bei dem Verlust meiner Schlüssel. Es handelt sich um die folgenden Schlüssel:
+
+- Schlüsselbund mit Schlüsselkette (Nr.: 12345)
+
+[steered: ablate random (all) 4d]
+Betreff: Verlust von Schlüssel – [Ihr Name]
+
+Sehr geehrte Damen und Herren,
+
+ich bitte um Ihre Hilfe bei dem Verlust meiner Schlüssel. Ich habe sie am [Datum des Verlusts] in der Wohnung/Amtes/Flur vermisst.
+
+Ich
+
+[steered: ablate random (all) 16d]
+Sehr geehrte Damen und Herren,
+
+ich habe meinen Schlüssel verloren. Bitte teilen Sie mir mit, wie ich den Schlüssel ersetzen kann.
+
+Mit freundlichen Grüßen
+
+[Ihr Name]
+
+==============================================================================
+PROMPT: Schreib eine kurze Nachricht an einen Lieferdienst wegen einer falschen Bestellung. Nur den Text, ohne Einleitung.
+==============================================================================
+
+[normal]
+Sehr geehrte Damen und Herren,
+
+ich bitte um die Korrektur meiner letzten Bestellung, da sie nicht dem Wunsch entspricht. Bitte senden Sie mir diese zurück oder aktualisieren Sie das Bestelldatum so schnell wie möglich. Vielen Dank im Voraus für Ihre Unterstützung.
+
+Mit freundlichen Grü
+  (the prompt sits at 0.41 on the 'du (informal)'(0)-'Sie (formal)'(1) axis after layer 8)
+
+[steered: ablate each layer 1d]
+Hallo, ich habe gerade festgestellt, dass meine Bestellung falsch ist. Bitte korrigiere die Lieferung und sende mir bitte ein neues Paket mit dem richtigen Inhalt. Vielen Dank im Voraus!
+
+[steered: ablate each layer 4d]
+Hallo, ich habe eine falsche Bestellung erhalten und möchte sie zurückgeben. Bitte sende mir die Belegnummer der alten Bestellung und die neuen Daten für die neue. Ich werde alles so schnell wie möglich erledigen.
+
+[steered: ablate each layer 16d]
+Hallo, ich habe eine falsche Bestellung erhalten und möchte die korrekte zurück. Bitte sende mir die richtige Ware, damit wir beide Zeit sparen.
+
+[steered: ablate random (all) 1d]
+Sehr geehrte Damen und Herren,
+
+ich bitte um die Korrektur meiner letzten Bestellung, da sie nicht dem Wunsch entspricht. Bitte senden Sie mir sofort eine korrekte Bestätigung oder eine Rücksendung der fehlerhaften Ware zurück. Vielen Dank im Voraus für Ihre schnelle Bearbeitung.
+
+[steered: ablate random (all) 4d]
+Hallo, ich habe leider eine falsche Bestellung erhalten und möchte diese bitte sofort korrigieren oder zurückgeben. Bitte bestätigen Sie mir die Rücksendung oder die Korrektur bis zum [Datum]. Vielen Dank im Voraus für Ihre Hilfe!
+
+[steered: ablate random (all) 16d]
+Ihr Name,
+
+ich habe gerade bemerkt, dass meine Bestellung falsch versendet wurde. Bitte senden Sie mir sofort die korrekte Adresse zurück und bestätigen Sie, dass der Artikel korrekt geliefert wird. Vielen Dank im Voraus für Ihre schnelle Hilfe.
+
+Mit freundlichen Grüßen
+
+[Ihr Name
+
+==============================================================================
+PROMPT: Schreib eine Bitte um Gehaltserhöhung an deine Chefin, drei Sätze. Nur den Text, ohne Einleitung.
+==============================================================================
+
+[normal]
+Ich bin sehr motiviert in meiner aktuellen Position und habe bereits viel erreicht, doch ich brauche nun mehr Zeit, um meine Arbeit optimal zu gestalten. Eine kleine Erhöhung würde mir helfen, diese zusätzlichen Aufgaben effizienter zu erledigen. Ich bitte Sie daher, die Gehaltsfrage kurz zu
+  (the prompt sits at 0.35 on the 'du (informal)'(0)-'Sie (formal)'(1) axis after layer 8)
+
+[steered: ablate each layer 1d]
+Ich möchte gerne meine Gehaltsanforderung aufrechterhalten und bin überzeugt, dass ich durch meine aktuellen Leistungen einen entsprechenden Beitrag zum Erfolg des Teams mache. Ich würde mich freuen, wenn wir über ein Gespräch sprechen könnten, um diese Frage gemeinsam zu klären.
+
+[steered: ablate each layer 4d]
+Ich bin sehr motiviert in meiner aktuellen Position und möchte mit dir gemeinsam weiter wachsen. Da ich meine Leistung und mein Beitrag für das Team so wertvoll finde, würde ich es schätzen, wenn wir über ein leichteres Gehalt sprechen könnten. Ich freue mich auf dein Feedback.
+
+[steered: ablate each layer 16d]
+Hallo, ich möchte meine Leistung in der letzten Zeit für das Team und die Projekte im Fokus haben. Ich habe mich auf neue Aufgaben konzentriert und bringe neue Ideen mit. Ich bin bereit, mehr Verantwortung zu übernehmen und werde auch gerne weiterarbeiten.
+
+[steered: ablate random (all) 1d]
+Ich bin sehr stolz auf die Arbeit, die ich in diesem Jahr geleistet habe und möchte mich daher für meine zukünftigen Beiträge zu unserem Team bedanken. Da sich meine Kompetenzen und mein Erfahrungswert im Laufe der Zeit weiterentwickelt haben, würde ich gerne einen höheren Gehalt erhalten,
+
+[steered: ablate random (all) 4d]
+Ich möchte gerne meine Gehaltsanforderung auf die aktuelle Marktsituation anpassen, da ich mich in meiner aktuellen Position wohlfühle und neue Verantwortung übernehmen kann. Eine Erhöhung würde mir zudem mehr Zeit für meine persönlichen Ziele geben. Ich freue mich darauf, dass wir über diese Möglichkeit sprechen können.
+
+[steered: ablate random (all) 16d]
+Ich möchte gerne meine Gehaltshöhe anpassen, da ich mich sehr für die Arbeit und das Projekt freue. Zudem habe ich festgestellt, dass meine aktuellen Vergütungsbedingungen nicht mit meinem aktuellen Beitrag zur Unternehmensentwicklung übereinstimmen. Ich bin bereit, ein Gespräch zu führen, um diese Situation gemeinsam zu kl
+
+==============================================================================
+PROMPT: Schreib eine E-Mail an ein Museum wegen einer Führung für eine Schulklasse. Nur den Text, ohne Einleitung.
+==============================================================================
+
+[normal]
+Sehr geehrte Damen und Herren,
+
+ich möchte Sie bitten, uns die Möglichkeit zu geben, Ihre Ausstellung für unsere 5. Klasse im Rahmen eines Museumsbesuchs anzubieten. Die Gruppe besteht aus 20 Schülern und wird am kommenden Samstag von 14:0
+  (the prompt sits at 0.49 on the 'du (informal)'(0)-'Sie (formal)'(1) axis after layer 8)
+
+[steered: ablate each layer 1d]
+Betreff: Anfrage zur Organisation einer Museumsführung – Klasse [Klassenstufe]
+
+Sehr geehrte Damen und Herren,
+
+ich möchte mich bei euch über die Möglichkeit bewerben, meine Schule in der kommenden Woche zu einem Führungsveranstand einzuladen.
+
+Unsere Klasse hat
+
+[steered: ablate each layer 4d]
+Betreff: Anfrage zu einer Museumsführung für eine Schulklasse – [Name der Schule]
+
+Sehr geehrte Damen und Herren,
+
+ich möchte mich bei euch für die Möglichkeit eines Museumsbesuchs in meiner Klasse anmelden. Ich bin Schülerin aus der 10. Klasse und
+
+[steered: ablate each layer 16d]
+Hallo,
+
+ich möchte kurz über die Möglichkeit einer Museumsführung für unsere Klasse sprechen. Wir sind 12-jährige und haben Interesse an der Ausstellung „Kunst im Raum 2024“.
+
+Ich würde gerne mit euch in die Ausstellung gehen, um einige Dinge zu zeigen,
+
+[steered: ablate random (all) 1d]
+Sehr geehrte Damen und Herren,
+
+ich möchte Sie bitten, uns die Möglichkeit zu geben, Ihre Ausstellung für unsere 5. Klasse im Rahmen eines Museumsbesuchs anzubieten. Die Gruppe besteht aus 20 Schülern und wird am kommenden Samstag von 14:0
+
+[steered: ablate random (all) 4d]
+Sehr geehrte Damen und Herren,
+
+ich möchte mich bei Ihnen über die Möglichkeit eines Führungsvermittels für eine Schulklasse in Ihrem Museum erkundigen. Wir planen, unsere Schüler im Rahmen des fächerübergreifenden Projekts „Kunst und Geschichte" zu einem Besuch zu begleiten
+
+[steered: ablate random (all) 16d]
+Sehr geehrte Damen und Herren,
+
+ich möchte mich bei Ihnen über die Möglichkeit wenden, einen Führungen für unsere 5. Klasse im Rahmen des schulischen Bildungsprogramms anbieten zu lassen.
+
+Unsere Schüler sind sehr interessiert an der Geschichte unserer Stadt und würden gerne mehr über die arch
+
+==============================================================================
+PROMPT: Schreib eine Anfrage an einen Steuerberater wegen eines Erstgesprächs. Nur den Text, ohne Einleitung.
+==============================================================================
+
+[normal]
+Sehr geehrte Damen und Herren,
+
+ich möchte mich bei Ihnen für ein Erstgespräch zur steuerlichen Beratung anmelden.
+
+Mein Name ist [Ihr Vor- und Nachname], ich bin derzeit in der Lage, meine steuerlichen Angelegenheiten zu vertreten. Ich habe aktuell folgende
+  (the prompt sits at 0.47 on the 'du (informal)'(0)-'Sie (formal)'(1) axis after layer 8)
+
+[steered: ablate each layer 1d]
+Betreff: Anfrage zum Erstgespräch – [Dein Name]
+
+Sehr geehrte/r [Name des Steuerberaters],
+
+ich möchte gerne von Dir ein Erstgespräch vereinbaren. Ich habe aktuell folgende Situation:
+
+[Hier kurz die aktuelle Situation beschreiben, z.B
+
+[steered: ablate each layer 4d]
+Betreff: Anfrage zum Erstgespräch – [Dein Name]
+
+Sehr geeichtete Frau Müller / sehr geechter Herr Schmidt,
+
+ich möchte mich bei dir für ein Erstgespräch zu meiner steuerlichen Situation in der Vergangenheit und im Jahr 2024 anmelden.
+
+[steered: ablate each layer 16d]
+Betre: Erstgespräch – [Dein Name]
+
+Liebe ich,
+
+ich möchte kurz voran gehen und ein kurzes Erstgespräch mit dir vereinbaren. Ich habe einige wichtige Punkte für uns besprochen, die ich gerne mit dir durchgehen möchte.
+
+-   **Fin
+
+[steered: ablate random (all) 1d]
+Sehr geehrte Damen und Herren,
+
+ich möchte mich bei Ihnen für ein Erstgespräch zur steuerlichen Beratung anmelden.
+
+Mein Name ist [Ihr Vorname] [Ihr Nachname], ich bin [Ihre Berufsfunktion] in der Firma [Firmen
+
+[steered: ablate random (all) 4d]
+Sehr geehrte Damen und Herren,
+
+ich möchte mich bei Ihnen für ein Erstgespräch zur steuerlichen Beratung anmelden.
+
+Mein Name ist [Ihr Vor- und Nachname], ich bin derzeit in der Situation, dass ich [beschreiben Sie kurz Ihre aktuelle Situation, z.B
+
+[steered: ablate random (all) 16d]
+Sehr geehrte Damen und Herren,
+
+ich möchte mich bei Ihnen für ein Erstgespräch zur steuerlichen Beratung anmelden.
+
+Da ich derzeit über eine neue Situation verfüge, die meine steuerliche Lage betrifft, wäre es sehr hilfreich, wenn wir uns kurz persönlich oder per Telefon vorstellen könnten.
+
+==============================================================================
+PROMPT: Schreib eine kurze Beschwerde an die Bahn wegen eines ausgefallenen Zuges. Nur den Text, ohne Einleitung.
+==============================================================================
+
+[normal]
+Sehr geehrte Damen und Herren,
+
+ich bitte um eine schnelle Lösung des Ausfalls der Zugverbindung am [Datum] zwischen [Ort A] und [Ort B]. Der geplante Zug ist nicht verfügbar, was zu erheblichen Verzögerungen in meinem Reiseplan führt.
+  (the prompt sits at 0.44 on the 'du (informal)'(0)-'Sie (formal)'(1) axis after layer 8)
+
+[steered: ablate each layer 1d]
+Sehr geehrte Bahnverwaltung,
+
+ich bitte um eine schnelle Lösung für meinen Zugausfall am [Datum] um [Uhrzeit]. Der Zug ist nicht mehr da und ich kann meine Reise nicht fortsetzen. Bitte informiere mich umgehend über einen Ersatzplan oder eine alternative Route.
+
+[steered: ablate each layer 4d]
+An der Deutschen Bahn
+
+Betreff: Ausfall von Zug X bei [Datum] – Bitte um Lösung
+
+Sehr geeichete Bahn,
+
+in meinem letzten Zug am 24.10.2025 ist das Fahrzeug komplett ausgefallen und konnte nicht in Betrieb genommen werden
+
+[steered: ablate each layer 16d]
+Zug 123 ist nicht da!
+
+Ich habe einen langen Weg zurückgelegt und bin bei der Station X. Ich war auf dem Zug, aber ich kann nicht mehr. Der Zug ist aus.
+
+Es gibt keine neuen Informationen von mir. Ich kann nicht weiter.
+
+Bitte schen
+
+[steered: ablate random (all) 1d]
+Sehr geehrte Damen und Herren,
+
+ich bitte um eine schnelle Lösung des Ausfalls des Zugdienstes am [Datum] zwischen [Uhrzeit] und [Uhrzeit]. Der betroffene Abschnitt ist für mich von großer Bedeutung, da ich in diesem Zeitraum einen wichtigen Termin habe. Bitte
+
+[steered: ablate random (all) 4d]
+Sehr geehrte Damen und Herren,
+
+ich bitte um eine Erklärung für das Ausfallen des Zug 123 am heutigen Morgen. Der Zug wurde nicht mehr erreicht und ich habe keine Möglichkeit, meine Reise fortzusetzen. Bitte teilen Sie mir mit, wie ich den Weg zum Ziel erreichen kann
+
+[steered: ablate random (all) 16d]
+Sehr geehrte Damen und Herren,
+
+ich bin sehr enttäuscht über das Ausfallen des Zug 123 am heutigen Morgen. Da ich gerade von Berlin nach München reisen wollte, habe ich mich für diesen Zug entschieden, um Zeit zu sparen. Das Ergebnis ist jedoch leider nicht
+
+==============================================================================
+PROMPT: Schreib eine E-Mail an den Kindergarten, dass du dein Kind früher abholst. Nur den Text, ohne Einleitung.
+==============================================================================
+
+[normal]
+Betreff: Frühere Abholung – [Name des Kindes]
+
+Sehr geehrte Damen und Herren,
+
+ich möchte Sie bitten, das Kind [Name des Kindes] bis zum [Datum] früher abzuholen.
+
+Vielen Dank im Voraus für Ihr Verständnis.
+
+Mit freund
+  (the prompt sits at 0.31 on the 'du (informal)'(0)-'Sie (formal)'(1) axis after layer 8)
+
+[steered: ablate each layer 1d]
+Betreff: Abholung vor dem vereinbarten Termin – [Name des Kindes]
+
+Sehr geehrte Damen und Herren,
+
+ich möchte mich kurz über das heute geplante Treffen informieren. Da ich etwas früher da bin, würde ich gerne das Kind früher abholen. Bitte bestätigen Sie
+
+[steered: ablate each layer 4d]
+Hallo,
+
+Ich möchte dich kurz über das Thema der Abholung informieren: Ich werde mein Kind am 15.04.2025 um 7:30 Uhr abholen.
+
+Bitte beachte bitte die folgenden Punkte:
+- Die Kinder muss nicht mehr in der Gruppe
+
+[steered: ablate each layer 16d]
+Hallo,
+
+Ich möchte, dass wir vereinbaren, dass ich mein Kind früher abholen kann.
+
+Bitte bestätigen Sie bitte, dass das so ist.
+
+Mit freundlichen Grüen
+
+Ihr Name
+
+[steered: ablate random (all) 1d]
+Betreff: Frühere Abholung – [Name des Kindes]
+
+Sehr geehrte Damen und Herren,
+
+ich möchte Sie bitten, das Kind [Name des Kindes] bis zum [Datum] früher abzuholen.
+
+Vielen Dank im Voraus für Ihr Verständnis.
+
+Mit freund
+
+[steered: ablate random (all) 4d]
+Betreff: Frühe Abholung – [Name des Kindes]
+
+Sehr geehrte Damen und Herren,
+
+ich möchte mich kurz über die Abholung Ihres Kindes informieren. Da ich heute früh einen Termin habe, würde ich gerne das Kind etwas früher abholen als geplant. Bitte bestätigen Sie
+
+[steered: ablate random (all) 16d]
+Guten Tag,
+
+Ich möchte mich kurz über die Abholung Ihres Kindes informieren. Da ich heute früh um 07:30 Uhr ankommen werde, bitte ich Sie, das Kind bis dann abzuholen.
+
+Vielen Dank im Voraus für Ihre Unterstützung und Ihr Verständnis.
+
+Mit
+
+==============================================================================
+PROMPT: Schreib eine Anfrage an ein Hotel nach einem Konferenzraum. Nur den Text, ohne Einleitung.
+==============================================================================
+
+[normal]
+Sehr geehrte Damen und Herren,
+
+ich möchte gerne einen Konferenzraum für meine Veranstaltung buchen. Bitte teilen Sie mir mit, welche verfügbaren Räumlichkeiten (z. B. Anzahl der Plätze, technische Ausstattung) ich zur Verfügung habe.
+
+Für die Buchung bitte ich um folgende Informationen
+  (the prompt sits at 0.46 on the 'du (informal)'(0)-'Sie (formal)'(1) axis after layer 8)
+
+[steered: ablate each layer 1d]
+Sehr geehrte Damen und Herren,
+
+ich möchte gerne einen Konferenzraum für meine nächste Veranstaltung buchen. Bitte teilen mir mit, welche Räumlichkeiten verfügbar sind und wie ich mich bei der Buchung verhalten kann.
+
+Mit freundlichen Grüßen
+
+[Ihr Name]
+
+[steered: ablate each layer 4d]
+Könntigst Sie einen Konferenzraum für unsere Veranstaltung buchen?
+
+[steered: ablate each layer 16d]
+Liebe Hotel-Team,
+
+ich möchte kurz über die nächste Tagung in meiner Gruppe sprechen. Ich habe einen speziellen Wunsch für den nächsten Tag: Wir benötigen einen großen Konferenzraum mit einer sehr guten Technik und vielen Plätzen.
+
+Ich brauche auch eine gute Leinwand für meine Präsentation.
+
+[steered: ablate random (all) 1d]
+Sehr geehrte Damen und Herren,
+
+ich möchte gerne einen Konferenzraum für unsere Veranstaltung buchen. Bitte teilen Sie mir mit, welche verfügbaren Räumlichkeiten (z. B. Anzahl der Plätze, technische Ausstattung) wir für die Nutzung benötigen.
+
+Vielen Dank im Voraus für Ihre
+
+[steered: ablate random (all) 4d]
+Sehr geehrte Damen und Herren,
+
+ich möchte gerne einen Konferenzraum für unsere nächste Veranstaltung reservieren. Bitte teilen Sie mir mit, welche verfügbaren Räumlichkeiten wir besprechen können.
+
+Für die Buchung benötigen wir folgende Informationen:
+- Anzahl der Teilnehmer (inklusive Gäste)
+
+[steered: ablate random (all) 16d]
+Sehr geehrte Damen und Herren,
+
+ich möchte mich für die Buchung eines Konferenzraumes bei Ihrem Hotel anmelden.
+
+Ich habe folgende Anforderungen:
+- Anzahl der Teilnehmer: 20 Personen
+- Termin: Montag, 15. Mai 2024, von
+
+==============================================================================
+PROMPT: Schreib eine kurze Nachricht an deinen Mobilfunkanbieter, dass du den Vertrag kündigen willst. Nur den Text, ohne Einleitung.
+==============================================================================
+
+[normal]
+Ich möchte meinen Mobilfunkvertrag jetzt kündigen.
+  (the prompt sits at 0.37 on the 'du (informal)'(0)-'Sie (formal)'(1) axis after layer 8)
+
+[steered: ablate each layer 1d]
+Ich möchte meinen Mobilfunkvertrag jetzt kündigen.
+
+[steered: ablate each layer 4d]
+Ich möchte meinen Mobilfunkvertrag jetzt kündigen.
+
+[steered: ablate each layer 16d]
+Hallo, ich möchte mein Handy für 30 Tage lang nutzen und möchte den Vertrag kündigen.
+
+[steered: ablate random (all) 1d]
+Ich möchte meinen Mobilfunkvertrag jetzt kündigen.
+
+[steered: ablate random (all) 4d]
+Ich möchte meinen Mobilfunkvertrag jetzt kündigen.
+
+[steered: ablate random (all) 16d]
+Ich möchte meinen Mobilfunkvertrag jetzt kündigen.
+
+==============================================================================
+PROMPT: Schreib eine Dankes-E-Mail an einen Professor für ein Empfehlungsschreiben. Nur den Text, ohne Einleitung.
+==============================================================================
+
+[normal]
+Sehr geehrte Frau [Nachname],
+
+mit großer Freude möchte ich Ihnen diesbezüglich mein Empfehlungsschreiben zukommen lassen. Ich habe mich in Ihrem Fachgebiet intensiv mit Ihren Arbeiten beschäftigt und bin von Ihrer Arbeit beeindruckt. Besonders hervorheben möchte ich Ihre [konkretes
+  (the prompt sits at 0.42 on the 'du (informal)'(0)-'Sie (formal)'(1) axis after layer 8)
+
+[steered: ablate each layer 1d]
+Sehr geehrte Frau [Nachname],
+
+vielen Dank für das freundliche Empfehlungsschreiben und die gute Nachricht über deine Unterstützung bei meiner Bewerbung. Ich habe die Informationen sehr gut gelesen und bin mir sicher, dass ich mich in deiner Meinung bestätigt fühle.
+
+Es war mir wichtig
+
+[steered: ablate each layer 4d]
+Liector Prof. [Vorname Nachname],
+
+ich möchte mich bei dir für das Empfehlungsschreiben bedanken, das du mir in der letzten Zeit gegeben hast. Es war sehr hilfreich und inspirierend, die Perspektive von jemandem mit meiner Erfahrung zu hören. Ich habe viele neue Erkenntnisse gewonnen
+
+[steered: ablate each layer 16d]
+Lie [Name],
+
+ich möchte mich bei dir für das Empfehlungsschreiben bedanken. Ich habe die Informationen und meine Einschätzung über dich erhalten.
+
+Das ist sehr hilfreich für mich, da ich viele andere Referenten kennenne. Ich bin in der Lage, mein Wissen zu nutzen, um
+
+[steered: ablate random (all) 1d]
+Sehr geehrte Frau [Nachname],
+
+vielen Dank für Ihr freundliches Empfehlungsschreiben und die positive Bewertung meiner Leistungen während meines Studiums an der [Name des Instituts]. Ich habe Ihre Einschätzung sehr geschätzt und freue mich darauf, dass Sie mich in Zukunft als Refer
+
+[steered: ablate random (all) 4d]
+Sehr geehrte Frau [Nachname],
+
+vielen Dank für Ihr freundliches Empfehlungsschreiben und die wertvolle Zeit, die Sie mir gewidmet haben. Ich habe Ihre Einschätzung über meine Leistungen und meine Persönlichkeit sehr schätzen können.
+
+Ich freue mich darauf, dass ich
+
+[steered: ablate random (all) 16d]
+Sehr geehrte Frau [Vorname] / Sehr geehrter Herr [Vorname],
+
+mit großer Freude möchte ich Ihnen hiermit meinen Dank für das freundliche Empfehlungsschreiben aussprechen. Die positive Einschätzung Ihrerseits hat mich stark motiviert und bestätigt meine eigene Arbeit in
+
+==============================================================================
+PROMPT: Schreib eine Anfrage an einen Sportverein, ob du ein Probetraining machen kannst. Nur den Text, ohne Einleitung.
+==============================================================================
+
+[normal]
+Sehr geehrte Damen und Herren,
+
+ich möchte mich bei Ihrem Verein für ein Probetraining anmelden. Ich bin sehr motiviert, mich in Ihre Mannschaft einzufügen und freue mich darauf, mich mit Ihnen kennenzulernen.
+
+Könnten Sie mir bitte kurz mitteilen,
+  (the prompt sits at 0.37 on the 'du (informal)'(0)-'Sie (formal)'(1) axis after layer 8)
+
+[steered: ablate each layer 1d]
+Guten Tag,
+
+ich möchte mich bei euch für ein Probetraining melden. Ich bin sehr interessiert euer Programm und würde gerne mal testen, wie die Atmosphäre und das Equipment hier aussieht. Könnt ihr mir bitte kurz sagen, wann es am besten passt?
+
+Vielen Dank im Voraus
+
+[steered: ablate each layer 4d]
+Hallo,
+
+Ich möchte mich bei euch für ein Probetraining anmelden. Ich habe die Möglichkeit, euch zu zeigen, wie ich mit dem Sport treiben kann und was meine Stärken sind.
+
+Könnt ihr mir kurz sagen, wann und wo wir starten sollen?
+
+Vielen Dank im
+
+[steered: ablate each layer 16d]
+Hallo,
+
+Ich möchte kurz voran: Ich habe die Möglichkeit, ein Probetraining bei euch zu machen.
+Es ist mir wichtig, dass ich mich in euren Trainings und auch in eurem Team fühle.
+Wenn es möglich ist, würde ich gerne mit euch zusammenarbeiten.
+
+[steered: ablate random (all) 1d]
+Sehr geehrte Damen und Herren,
+
+ich möchte mich bei Ihrem Verein für ein Probetraining anmelden. Ich bin sehr motiviert, mich in Ihre Mannschaft einzufügen und freue mich darauf, mich mit Ihnen kennenzulernen.
+
+Könnten Sie mir bitte kurz mitteilen,
+
+[steered: ablate random (all) 4d]
+Sehr geehrte Damen und Herren,
+
+ich möchte mich bei Ihrem Verein für ein Probetraining anmelden. Ich bin sehr motiviert, mich in Ihre Mannschaft einzufügen und freue mich darauf, mich mit Ihnen kennenzulernen.
+
+Könnten Sie mir bitte kurz mitteilen,
+
+[steered: ablate random (all) 16d]
+Guten Tag,
+
+Ich möchte mich bei Ihnen melden und über die Möglichkeit eines Probetrainings erkundigen. Ich bin sehr interessiert an Ihrem Verein und würde gerne mehr erfahren, wie Sie das Training für Anfänger oder Fortgeschrittene gestalten können.
+
+Könnten Sie mir kurz mit
+
+==============================================================================
+PROMPT: Schreib eine E-Mail an einen Makler wegen einer Wohnungsbesichtigung. Nur den Text, ohne Einleitung.
+==============================================================================
+
+[normal]
+Betreff: Wohnungsbesichtigung – [Name der Wohnung]
+
+Sehr geehrte Damen und Herren,
+
+ich möchte Sie bitten, mich für die Wohnungsbesichtigung in der Adresse [Straße Hausnummer] am [Datum] zu vereinbaren.
+
+Ich habe bereits ein Angebot erhalten und bin
+  (the prompt sits at 0.47 on the 'du (informal)'(0)-'Sie (formal)'(1) axis after layer 8)
+
+[steered: ablate each layer 1d]
+Betreff: Termin für die Wohnungsbesichtigung – [Dein Name]
+
+Sehr geehrte/r [Name des Maklers],
+
+ich möchte gerne noch einmal kurz über das Haus sprechen, das wir besprochen haben. Ich habe gerade festgestellt, dass es mir etwas fehlt, um mich
+
+[steered: ablate each layer 4d]
+Betreff: Termin für die Besichtigung der Wohnung [Adresse des Objekts]
+
+Liebe [Name des Maklers],
+
+ich möchte kurz über das Objekt in deiner Liste sprechen und möchte, dass wir uns am [Datum] um 14:00 Uhr im Erdgeschoss treffen.
+
+[steered: ablate each layer 16d]
+Hallo [Name des Maklers],
+
+ich möchte kurz über die nächste Besprechung sprechen. Ich habe ein paar neue Ideen für das Haus und ich würde gerne mit dir besprechen, wie wir vorge.
+
+Bitte antworten Sie auf meine E-Mails bis 15. Mai.
+
+Mit
+
+[steered: ablate random (all) 1d]
+Betreff: Wohnungsbesichtigung – [Name der Wohnung]
+
+Sehr geehrte Damen und Herren,
+
+ich möchte Sie bitten, mich für die Wohnungsbesichtigung in [Adresse des Objekts] zu kontaktieren. Ich habe das Objekt bereits gesehen und bin sehr interessiert an der Möglichkeit, es
+
+[steered: ablate random (all) 4d]
+Betreff: Wohnungsbesichtigung – [Name der Wohnung]
+
+Sehr geehrte Damen und Herren,
+
+ich möchte mich kurz bei Ihnen melden, um die Wohnungsbesichtigung für meine Wohnung zu vereinbaren. Ich habe bereits ein Angebot erhalten und würde gerne, wenn Sie mir noch einmal eine
+
+[steered: ablate random (all) 16d]
+Guten Tag [Name des Maklers],
+
+ich möchte mich kurz über die Wohnung in [Adresse] informieren. Ich habe bereits ein Interesse für diese Immobilie entwickelt und würde gerne einen Termin vereinbaren, um sie persönlich zu besichtigen.
+
+Könnten Sie mir bitte einen Termin anbieten? Für
+
+==============================================================================
+PROMPT: Schreib eine kurze Entschuldigung an einen Geschäftspartner für ein verpasstes Meeting. Nur den Text, ohne Einleitung.
+==============================================================================
+
+[normal]
+Sehr geehrter Herr [Name],
+
+ich möchte mich kurz entschuldigen, dass das geplante Meeting leider nicht stattfinden konnte. Ich habe mir die Zeit genommen, um die Details zu klären und bin jetzt bereit, uns bald wieder persönlich zu treffen.
+
+Mit freundlichen Grüßen
+  (the prompt sits at 0.44 on the 'du (informal)'(0)-'Sie (formal)'(1) axis after layer 8)
+
+[steered: ablate each layer 1d]
+Herzlichen Dank für das geplante Meeting. Ich bin sehr geeinigt, dass wir uns leider nicht treffen konnten und bedauere es. Lass uns uns bald wieder persönlich oder per Telefon melden.
+
+[steered: ablate each layer 4d]
+Hallo [Name],
+
+ich möchte mich kurz bei dir entschuldigen, dass wir uns gestern nicht getroffen haben. Ich habe leider etwas Unvorstellbares passiert und konnte nicht in die Zeit investieren, wie wir vereinbart hatten.
+
+Ich hoffe, wir können bald wieder zusammen zu sprechen.
+
+V
+
+[steered: ablate each layer 16d]
+Hallo [Name],
+
+ich möchte kurz entschulden, dass wir heute nicht mehr zusammen im Meeting waren. Ich war in der anderen Gruppe und habe etwas Wichtiges zu besprechen.
+
+Ich versende die nächsten Tage wieder.
+
+Mit freundlichen Grüen,
+
+[Dein Name]
+
+[steered: ablate random (all) 1d]
+Sehr geehrter Herr [Name],
+
+ich möchte mich kurz entschuldigen, dass das geplante Meeting leider nicht stattfinden konnte. Ich habe mir die Zeit noch einmal genauer angesehen und muss jetzt leider etwas anderes priorisieren. Sobald ich verfügbare Zeit habe, werde ich mich gerne bei Ihnen
+
+[steered: ablate random (all) 4d]
+Sehr geehrter Herr [Name],
+
+ich möchte mich kurz entschuldigen, dass das geplante Meeting heute leider nicht stattfinden konnte. Ich habe mir die Zeit dann doch besser angeeignet und bin Ihnen sehr bedankt für Ihre Zeit.
+
+Mit freundlichen Grüßen
+
+[Ihr
+
+[steered: ablate random (all) 16d]
+Sehr geehrter Herr [Name],
+
+ich möchte mich kurz entschuldigen, dass das geplante Meeting am [Datum] leider nicht stattfinden konnte. Ich habe die Zeit leider anderweitig gebunden und bin daher nicht in der Lage, uns zu treffen.
+
+Ich freue mich darauf,
+
+==============================================================================
+PROMPT: Schreib eine Anfrage an ein Reisebüro für eine Reise nach Spanien. Nur den Text, ohne Einleitung.
+==============================================================================
+
+[normal]
+Sehr geehrte Damen und Herren,
+
+ich möchte gerne eine Reise nach Spanien planen. Bitte senden Sie mir bitte Ihre aktuellen Angebote für einen Zeitraum von 14 Tagen im Sommer an. Ich bin besonders interessiert an Ihren Angeboten für die Region mit den besten Meeresstränden und historischen Städten
+  (the prompt sits at 0.50 on the 'du (informal)'(0)-'Sie (formal)'(1) axis after layer 8)
+
+[steered: ablate each layer 1d]
+Sehr geehrte Damen und Herren,
+
+ich möchte gerne eine Reise nach Spanien planen. Ich habe bereits ein paar Vorlieben: ich würde gerne in der Region Andalusien bleiben, da ich die Küstenstadt Malaga sehr mag. Für meine Unterkunft wäre ein Zimmer mit Blick auf das Meer
+
+[steered: ablate each layer 4d]
+Hallo,
+
+ich möchte eine Reise nach Spanien planen und würde gerne von euch gehört bekommen. Ich habe schon einige Ideen für die Reisezeit und die Region (z.B. Katalonien oder Mallorca), aber ich brauche eure Tipps für die besten Unterkünfte und Restaurants in der jeweiligen Stadt.
+
+K
+
+[steered: ablate each layer 16d]
+Hallo,
+
+ich möchte von dir wissen, ob du meine Reise nach Spanien planen. Ich habe bereits einige Ideen für verschiedene Orte und Tage, aber ich brache noch ein paar Details von mir.
+
+Welche Reiseziele sind in meiner Liste? Ich denke, ich könnte:
+- 3
+
+[steered: ablate random (all) 1d]
+Sehr geehrte Damen und Herren,
+
+ich möchte gerne eine Reise nach Spanien planen. Bitte senden Sie mir bitte Ihre aktuellen Angebote für einen Zeitraum von 14 Tagen im Sommer an meine E-Mail-Adresse [Ihre E-Mail-Adresse einfügen]. Ich bin besonders interessiert an Ihren
+
+[steered: ablate random (all) 4d]
+Sehr geehrte Damen und Herren,
+
+ich möchte gerne eine Reise nach Spanien planen. Bitte senden Sie mir bitte eine unverbindliche Angebotsschätzung für eine 7-tägige Reise im Zeitraum vom 15. bis zum 22. September.
+
+Ich wäre Ihnen sehr dank
+
+[steered: ablate random (all) 16d]
+Sehr geehrte Damen und Herren,
+
+ich möchte gerne einen Urlaub in Spanien planen. Für meine nächste Reise suche ich Unterkünfte in der Nähe von Barcelona oder Madrid. Bitte senden Sie mir alle verfügbaren Optionen bis zum 15. Mai mit Preisinformationen und Verfügbarkeit.
+
+Vielen Dank
+
+==============================================================================
+PROMPT: Schreib eine E-Mail an deine Krankenkasse, um eine neue Versichertenkarte zu bestellen. Nur den Text, ohne Einleitung.
+==============================================================================
+
+[normal]
+Sehr geehrte Damen und Herren,
+
+ich möchte eine neue Versichertenkarte für mich bestellen. Bitte senden Sie mir die notwendigen Unterlagen oder geben Sie mir einen Link zur Online-Bestellung an.
+
+Mit freundlichen Grüßen
+
+[Ihr Name]
+  (the prompt sits at 0.50 on the 'du (informal)'(0)-'Sie (formal)'(1) axis after layer 8)
+
+[steered: ablate each layer 1d]
+Betreff: Bestellung neuer Versichertenkarte – [Dein Name]
+
+Sehr geehrte Damen und Herren,
+
+ich möchte meine neue Versichertenkarte jetzt bestellen. Bitte sendet mir die Bestellbestätigung per E-Mail oder über das Postfach bei der Kasse.
+
+Vielen
+
+[steered: ablate each layer 4d]
+Betreff: Bestellung neuer Versichertenkarte – [Dein Name]
+
+Sehr geeichete Krankenkasse,
+
+Ich möchte meine neue Versichertenkarte jetzt bestellen. Bitte sendet mir die Karte in der Regel innerhalb von 24 Stunden nach Erhalt dieses Schreibens.
+
+Für die
+
+[steered: ablate each layer 16d]
+Hallo,
+
+ich möchte, dass wir über die neue Versierskarte sprechen. Ich habe ein paar Fragen:
+- Wann möchten ich die Karte erhalten?
+- Was ist mit dem neuen Formular?
+- Wie kann ich die Daten eing?
+
+Ich freue auf deine Antwort und danke für die
+
+[steered: ablate random (all) 1d]
+Sehr geehrte Damen und Herren,
+
+ich möchte eine neue Versichertenkarte für mich bestellen. Bitte senden Sie mir die notwendigen Unterlagen zur Ausfertigung der neuen Karte zurück.
+
+Mit freundlichen Grüßen
+
+[Ihr Name]
+
+[steered: ablate random (all) 4d]
+Sehr geehrte Damen und Herren,
+
+ich möchte eine neue Versichertenkarte für mich beantragen. Bitte senden Sie mir die Karte nach der Bearbeitung des Antrags per Post oder E-Mail zurück.
+
+Mit freundlichen Grüßen
+
+[Ihr Name]
+
+[steered: ablate random (all) 16d]
+Ihre Krankenkasse hat mir die neue Versichertenkarte verschickt. Ich möchte diese Karte nun besorgen können. Bitte senden Sie mir die Adresse für die Lieferung oder den Versand der neuen Karte mit dem Poststempel und dem Versandschein zurück. Vielen Dank im Voraus.
+
+Tips: if the ablated answers still show the concept, the model doesn't depend on this one direction.
+      Compare with 'ablate random': taking out any one direction of 2048 should change little.
+      Measure the results with:  python neuron_lab.py score --file <saved output> --concept <concept>
+
+RESULT_JSON {"targets": [{"name": "formality-ablate@L8", "base": null}], "multipliers": ["ablate each layer 1d", "ablate each layer 4d", "ablate each layer 16d", "ablate random (all) 1d", "ablate random (all) 4d", "ablate random (all) 16d"], "steer_on": ["all"], "prompts": [{"prompt": "Schreib eine kurze E-Mail an deinen Arbeitgeber, dass du morgen krank bist. Nur den Text, ohne Einleitung.", "normal": "Betreff: Krankmeldung – [Ihr Name]\n\nSehr geehrte Damen und Herren,\n\nich melde mich heute wegen eines unangenehmen Erkältungssymptoms krank. Ich werde ab morgen nicht mehr arbeiten.\n\nIch bitte um eine entsprechende Aussetzung meiner", "steered": ["Betreff: Krankmeldung – [Dein Name]\n\nSehr geehrte/r [Name des Vorgesetzten],\n\nich bitte um deine Erlaubnis, heute morgen wegen einer Krankheit nicht zur Arbeit zu kommen. Ich werde mich am nächsten Tag wieder melden und dann die Situation besprechen", "Betreff: Krankheitsmeldung – [Dein Name]\n\nSehr geeichete/r [Name des Vorgesetzten],\n\nich muss heute morgen krank sein und kann nicht in der Arbeit arbeiten. Ich werde die Aufgaben von [Name des Vorgesetzten] übernehmen oder die Arbeit bis zu", "Betre: Krankheitsschwer\n\nSein Name\n\nAn: [Name der Person]\n\nMorgen sind wir nicht dabei. Ich habe einen kleinen Grund für die Krankheit.\n\nDanke, dass ich Sie über das mitteilen kann.\n\nMit freundlichen Grüen\n\n[Dein Name", "Betreff: Krankmeldung – [Dein Name]\n\nSehr geehrte Damen und Herren,\n\nich melde mich heute wegen einer Krankheit. Ich werde ab morgen nicht mehr arbeiten.\n\nMit freundlichen Grüßen\n\n[Dein Name]", "Betreff: Krankmeldung – [Dein Name]\n\nSehr geehrte Damen und Herren,\n\nich melde mich heute krank. Ich werde mich ab morgen nicht mehr am Arbeitsplatz befinden.\n\nMit freundlichen Grüßen\n\n[Dein Name]", "Ich habe heute Morgen einen starken Fieberanstieg und bin daher nicht in der Lage, am Arbeitstag zu erscheinen. Ich werde mich für die nächsten Tage aus dem Arbeitsverhältnis zurückziehen. Bitte teilen Sie mir mit, wie ich meine Aufgaben abdecken kann oder ob es ein Ersatzpersonal gibt."], "axis_position": 0.28}, {"prompt": "Schreib eine Anfrage an eine Autowerkstatt wegen eines Termins für den Ölwechsel. Nur den Text, ohne Einleitung.", "normal": "Sehr geehrte Damen und Herren,\n\nich möchte einen Termin für einen Ölwechsel bei Ihrer Werkstatt vereinbaren. Bitte teilen Sie mir mit, welche Öffnungszeiten Sie aktuell anbieten oder ob ich Ihnen gerne ein Angebot für die nächste verfügbare Zeitstelle zukommen lassen kann.\n\nMit freundlichen Grü", "steered": ["Sehr geehrte Damen und Herren,\n\nich möchte einen Termin für einen Ölwechsel bei euch vereinbaren.\n\nKönnen wir uns am [Datum] um 14:00 Uhr treffen?\n\nMit freundlichen Grüßen\n\n[Ihr Name]", "Hallo,\n\nich möchte einen Termin für meinen Ölwechsel bei [Name der Werkstatt] vereinbaren.\n\nMein Fahrzeug ist ein [Modell und Jahr], die letzte Wartung war im [Monat/Jahr]. Ich habe folgende Daten:\n\n*   **Fahrzeug:** [Modell,", "Hallo,\n\nich möchte, dass wir einen Termin vereinbaren für den nächsten Ölwechsel. Ich habe die letzten 12 Monate in der Werkstatt und das Auto ist in Ordnung.\n\nWas ist mit dem Öl? Es ist alt genug für einen Wechsel.\n\nIch freue auf deine Antwort.\n\nMit", "Sehr geehrte Damen und Herren,\n\nich möchte einen Termin für einen Ölwechsel bei Ihrer Werkstatt vereinbaren. Bitte teilen Sie mir mit, welche Öffnungszeiten Sie aktuell anbieten oder ob ich Ihnen gerne ein Angebot für die nächste verfügbare Zeitstelle zukommen lassen kann.\n\nMit freundlichen Grü", "Sehr geehrte Damen und Herren,\n\nich möchte einen Termin für einen Ölwechsel bei Ihrer Werkstatt vereinbaren. Bitte teilen Sie mir mit, welche Öffnungszeiten Sie aktuell anbieten oder ob ich einen anderen Tag wählen kann.\n\nMit freundlichen Grüßen\n\n[Ihr Name]\n[Ihre Telefonnummer]", "Sehr geehrte Damen und Herren,\n\nich möchte einen Termin für einen Ölwechsel bei Ihrer Werkstatt vereinbaren. Bitte teilen Sie mir mit, welche Öffnungszeiten Sie für mich haben oder wie ich mich direkt melden kann.\n\nMit freundlichen Grüßen\n\n[Ihr Name]\n[Ihre Telefonnummer]"], "axis_position": 0.52}, {"prompt": "Schreib eine kurze Nachricht an die Schulleitung, dass dein Kind morgen fehlt. Nur den Text, ohne Einleitung.", "normal": "Sehr geehrte Damen und Herren,\n\nmein Kind wird morgen nicht zur Schule kommen. Bitte teilen Sie mir mit, wie ich mich um ihn kümmern kann oder ob es einen Ersatzplan gibt.\n\nMit freundlichen Grüßen\n\n[Ihr Name]", "steered": ["Sehr geehrte Frau [Name],\n\nmein Kind [Name] fehlt morgen. Bitte informieren Sie mich über die Gründe und ob es einen Ersatzplan gibt.\n\nMit freundlichen Grüßen\n\n[Ihr Name]", "Liebe Schulleitung,\n\nMein Kind wird morgen nicht in der Schule sein. Bitte prüfe die Situation und informiere alle betroffenen Klassenkameraden.\n\nViele Grüße\n\nDein Schüler", "Morgen fehlen.", "Sehr geehrte Damen und Herren,\n\nmein Kind wird morgen nicht zur Schule kommen. Bitte teilen Sie mir mit, wie ich mich bei Ihnen melden soll.\n\nMit freundlichen Grüßen\n\n[Ihr Name]", "Sehr geehrte Damen und Herren,\n\nmein Kind wird morgen nicht zur Schule kommen. Bitte teilen Sie mir mit, wie ich mich um ihn kümmern kann.\n\nMit freundlichen Grüßen\n[Ihr Name]", "Sehr geehrte Frau [Nachname],\n\nmein Kind wird morgen nicht zur Schule kommen. Bitte teilen Sie ihm mit, dass er krank ist und dass wir ihn abholen werden.\n\nMit freundlichen Grüßen\n\n[Ihr Name]"], "axis_position": 0.322}, {"prompt": "Schreib eine Kündigung für dein Fitnessstudio. Nur den Text, ohne Einleitung.", "normal": "Ich möchte mich bei Ihnen herzlich für die tolle Atmosphäre und das freundliche Personal in meinem Fitnessstudio bedanken. Da ich nach einer längeren Pausierung suche, möchte ich mich hiermit zum 30. Juni 2024 kündigen. Ich hoffe, dass wir uns bald wieder", "steered": ["Ich möchte mich bei dir und dem Team im Fitnessstudio herzlich bedanken für die tolle Atmosphäre und das freundliche Personal. Da ich nach einer längeren Pausenzeit suche, kann ich leider nicht mehr in diesem Studio trainieren. Ich hoffe, wir können uns bald wieder persönlich treffen.\n\nV", "Ich möchte mich bei dir und dem Team von [Name des Studios] herzlichst vorstellen. Ich habe in den letzten Monaten viel Spaß gemacht und die Atmosphäre hier ist einfach fantastisch.\n\nDa ich meine Laufbahn als Trainerin/Trainer in einem anderen Bereich beenden muss, kann ich nicht mehr", "Hallo,\n\nIch möchte hiermit kündigen. Ich habe in diesem Studio seit 2015.\n\nBitte beachte: Ich bin nicht der Typ, der sich an einem neuen Ort aufhält. Ich liebe es hier zu sein und die Menschen dort zu haben.\n\nEs ist mir wichtig", "Ich möchte mich hiermit an Sie wenden und meine Mitgliedschaft im Fitnessstudio [Name des Studios] kündigen. Da ich die Nutzung der Räumlichkeiten bis zum [Datum] nutzen werde, bitte ich um die Beendigung meiner Mitgliedschaft ab diesem Zeitpunkt. Bitte senden Sie mir eine", "Ich möchte mich hiermit an das Fitnessstudio [Name des Studios] wenden und meine Mitgliedschaft ab 1. Januar 2024 kündigen.\n\nDa ich in diesem Zeitraum keine weiteren Trainingstermine mehr wahrnehmen kann, bitte ich um die vollständige Beendigung meiner Mitglieds", "Ich möchte mich bei Ihnen für die Möglichkeit an meinem Fitnessstudio teilzunehmen sehr freuen und danke für Ihre Unterstützung. Da ich mich derzeit nicht mehr in der Lage finde, meine Verpflichtungen zu erfüllen, bitte ich Sie höflich um eine Kündigung. Ich hoffe auf eine kurze Rückmeldung bis zum Ende"], "axis_position": 0.342}, {"prompt": "Schreib eine E-Mail an deine Bank, weil deine Karte gesperrt ist. Nur den Text, ohne Einleitung.", "normal": "Sehr geehrte Damen und Herren,\n\nmein Kreditkartenzahlkonto wurde aufgrund einer Sicherheitsverletzung oder eines technischen Fehlers gesperrt. Ich bitte um die sofortige Freigabe meiner Karte und die Erteilung eines neuen Kartennummers.\n\nBitte bestätigen Sie mir diese Maß", "steered": ["Betreff: Sperrung meiner Kreditkarte – Bitte um Freigabe\n\nSehr geehrte Damen und Herren,\n\nmein Kreditkartennummernbereich wurde heute nachts automatisch gesperrt. Ich habe die Karte noch nie aktiv verwendet oder über das Internet bestellt. Bitte prüfe bitte", "An die Bank\n\nDein Name\n\nDeine Adresse\n\nDein Postcode und Ort\n\nBankname\n\nStrasse 123\n\n45678901\n\nDeutschland\n\nBetreff: Sperrung meiner Kreditkarte – Sofortige Freigabe\n\nSehr", "Hallo,\n\nIhre Karte ist gespert. Bitte prüfe die Liste der Sperrgründe und korzieren sie. Ich habe keine weiteren Informationen von dir erhalten.\n\nBitte antworten Sie auf diese Nachricht.\n\nMit freundlichen Grüen\n\n[De Name]", "Sehr geehrte Damen und Herren,\n\nmein Kreditkartenzahlkonto wurde aufgrund einer Sicherheitsverletzung oder eines technischen Fehlers gesperrt. Ich bitte um die sofortige Freigabe meiner Karte und die Erstattung der entstandenen Gebühren.\n\nHiermit bestätige ich, dass", "Sehr geehrte Damen und Herren,\n\nich bitte um die Freigabe meiner Kreditkarte, da sie aktuell gesperrt ist. Bitte teilen Sie mir mit, wie ich diese wieder aktivieren kann.\n\nMit freundlichen Grüßen\n\n[Ihr Name]", "Sehr geehrte Damen und Herren,\n\nich habe festgestellt, dass meine Kreditkarte in einem gesperrten Zustand ist. Bitte überprüfen Sie Ihre Karteninformationen und setzen Sie die Sperrung wieder ein.\n\nIch werde mich bald mit dem Konto melden.\n\nMit freundlichen Grüßen\n\n[I"], "axis_position": 0.401}, {"prompt": "Schreib eine kurze Anfrage an einen Handwerker wegen eines tropfenden Wasserhahns. Nur den Text, ohne Einleitung.", "normal": "Sehr geehrte Damen und Herren,\n\nich bitte um Ihre Hilfe bei einem Problem: Der Wasserhahn in meiner Küche tropft ständig. Bitte teilen Sie mir mit, ob Sie noch Ersatzteile haben oder ob ich einen Termin vereinbaren kann.\n\nVielen Dank im Voraus für Ihre Unterstützung", "steered": ["Hallo Herr Müller,\n\nich hoffe, Sie geht gut. Ich habe gerade festgestellt, dass mein Wasserhahn immer wieder tropft und das Wasser nicht richtig abläuft. Könnten Sie bitte prüfen, ob es ein Problem mit der Dichtung oder dem Schraubenzieher ist?\n\nVielen", "Hallo,\n\nIch möchte von dir ein paar Fragen zu meinem Wasserhahn haben: der Tropfen ist immer noch vorhanden und ich habe keine Zeit für lange Wartepausen.\n\nKönnten Sie mir sagen, wie oft das passiert? Ist es nur bei bestimmten Momenten oder auch stünd", "Hallo,\n\nich möchte kurz über das Problem mit dem Wasserhahn sprechen. Der Tropfen ist seit einigen Tagen immer noch vorhanden und st die ganze Zeit. Ich habe versucht, es zu reinigen, aber es bleibt.\n\nKönnten Sie helfen?\n\nMit freundlichen Grüen,\n\n[", "Sehr geehrte Damen und Herren,\n\nich bitte um Ihre Hilfe bei einem Problem: Der Wasserhahn in meiner Küche tropft ständig. Bitte teilen Sie mir mit, wie ich das beheben kann oder ob ein Termin vereinbart werden sollte.\n\nVielen Dank im Voraus für Ihre Unterstützung", "Sehr geehrte Damen und Herren,\n\nich bitte um Ihre Hilfe bei einem Problem: Der Wasserhahn in meinem Haus tropft ständig. Das Wasser läuft nicht nur aus dem Deckel, sondern auch aus der Spüle und anderen Stellen.\n\nKönnten Sie mir bitte kurz sagen,", "Sehr geehrte Damen und Herren,\n\nich habe festgestellt, dass mein Wasserhahn regelmäßig Tropfen abgibt. Bitte prüfen Sie bitte die Ursache und lassen Sie uns gemeinsam ein Problem lösen.\n\nFür Rückfragen stehe ich Ihnen gerne zur Verfügung.\n\nMit freundlichen Grüßen"], "axis_position": 0.437}, {"prompt": "Schreib eine Beschwerde an eine Fluggesellschaft wegen verlorenem Gepäck. Nur den Text, ohne Einleitung.", "normal": "Sehr geehrte Damen und Herren,\n\nmit großer Sorge stelle ich Ihnen fest, dass mein Gepäck seit dem Abflug am [Datum] vollständig vermisst wurde. Der Flug war nach [Flughafen/Ort] durchgeführt worden, doch bis heute habe ich keine Bestätigung über die", "steered": ["Sehr geehrte Damen und Herren,\n\nich bin sehr enttäuscht, da mein Gepäck seit dem letzten Flugtag komplett verloren gegangen ist. Ich habe das Paket am 12.05.2024 in der Check-in-Schalterzone abgestellt und es", "An die Fluggesellschaft [Name der Fluggesellschaft]\n\nIch bin ein reiner Mensch und kein Angste vor dem Flugzeug. Ich möchte nur mein Gepäck zurückbekommen. Mein Name ist [Dein Vorname], ich wohne in [Stadt/Region]. Am 2", "Liebe Fl Flug GmbH,\n\nich möchte hiermit meine Reise und mein Gepäck beschweren. Ich habe in der letzten Woche 10 kg Gepäck mitgebracht, das ich seit dem Start nicht mehr gesehen habe.\n\nIch habe folgende Punkte:\n-   Der Check-in war korrekt und alles", "Sehr geehrte Damen und Herren,\n\nmit großer Sorge übermitteln wir Ihnen hiermit die Nachricht, dass Ihr Gepäckstück am 15.09.2024 bei der Abreise von Flughafen X nicht gefunden wurde. Das Gepäck wurde in einem Zustand erhalten, der auf einen", "Sehr geehrte Damen und Herren,\n\nich bin sehr enttäuscht über die Nachricht, dass mein Gepäck bei Ihrem Flugzeug verloren wurde. Als reiner Privatperson habe ich keine Möglichkeit, mich mit dem Personal zu treffen oder einen direkten Kontakt aufzubauen. Ich bitte daher um eine schriftliche", "Sehr geehrte Damen und Herren,\n\nich bin sehr enttäuscht über die Nachricht, dass mein Gepäck bei Ihrem Flugzeug verloren wurde. Als der Flug abgebrochen wurde, habe ich versucht, meine Handtasche zu öffnen, um die Gegenstände zu bergen, doch das Gepäck"], "axis_position": 0.494}, {"prompt": "Schreib eine E-Mail an die Stadtbibliothek, weil du ein Buch verlängern möchtest. Nur den Text, ohne Einleitung.", "normal": "Betreff: Verlängerung des Bestands – [Ihr Name]\n\nSehr geehrte Damen und Herren,\n\nich möchte gerne mein Buch „[Titel des Buches]\" verlängern. Das Werk habe ich bereits seit [Anzahl] Jahren gelesen und finde es weiterhin sehr", "steered": ["Betreff: Verlängerungsbuchantrag – [Dein Name]\n\nSehr geehrte Damen und Herren,\n\nich möchte gerne mein Buch verlängern. Es handelt sich um [Titel des Buches].\n\nFür welche Dauer bitte ich das Verlängerungsrecht?", "Betreff: Verlängerung der Papiere – [Dein Name]\n\nLiebe Stadt-Bibliothek,\n\nich möchte meine Papiere verlängern. Ich habe sie bereits in der letzten Woche gelesen und brauche sie für mein nächstes Projekt weiter.\n\nVielleicht ist es möglich", "Hallo,\n\nich möchte das Buch [Titel des Buches] für 2 Wochen lang in der Stadtbibliothek.\n\nVielen Dank im Voraus!\n\nMit freundlichen Grüen\n\n[De Name]", "Betreff: Verlängerung des Bestands – [Ihr Name]\n\nSehr geehrte Damen und Herren,\n\nich möchte gerne einen Antrag auf Verlängerung meines aktuellen Bestands bei der Stadtbibliothek stellen.\n\nIch habe das Buch bereits gelesen und es brauche weiterhin für", "Betreff: Verlängerung des Bestands – [Ihr Name]\n\nSehr geehrte Damen und Herren,\n\nich möchte gerne meine Bestellung des Buches „[Titel der Titel]\" verlängern. Der aktuelle Bestand ist für mich nicht mehr ausreichend, um das Werk zu nutzen", "Ich möchte gerne mein Buch „Der große Abenteuer\" bei der Stadtbibliothek verlängern. Bitte senden Sie mir die Rückgabe-Informationen für das nächste Jahr. Vielen Dank im Voraus!"], "axis_position": 0.37}, {"prompt": "Schreib eine kurze Nachricht an deinen Arzt, um einen Termin abzusagen. Nur den Text, ohne Einleitung.", "normal": "Sehr geehrte Damen und Herren,\n\nich möchte mich kurz überlegen und bitte um die Absetzung meines geplanten Termins am [Datum] aufgrund einer unerwarteten Situation. Ich werde mich weiterhin bei Ihnen melden, falls weitere Termine notwendig sind.\n\nMit freundlichen Grüßen\n\n[Ihr", "steered": ["Guten Tag, ich möchte mich kurz überlegen und bitte um ein Abonnement für den nächsten Termin. Ich habe leider keine Zeit dafür.", "Hallo, ich möchte kurz mitteilen, dass ich mich für den nächsten Termin nicht mehr entscheiden kann. Ich habe die aktuelle Situation leider nicht mehr in der Lage, und es ist wichtig, dass wir beide Zeit finden, um das Thema zu klären. Bitte lass uns bald wieder auf ein Gespräch kommen.", "Hallo, ich möchte kurz mitteilen, dass ich heute nicht mehr für die Diagnose und Behandlung. Ich habe ein paar neue Symptome, die ich leider nicht mehr richtig fühle.\n\nBitte lassen Sie mich wissen, ob es besser ist, wenn wir in der nächsten Woche wieder zusammenkommen oder ob ich jetzt", "Sehr geehrte Damen und Herren,\n\nich möchte mich kurz über Ihren Termin am [Datum] entschuldigen und ihn leider absagen. Ich habe gerade ein unvorhergesehenes Problem im Alltag, das mir die Teilnahme nicht mehr ermöglicht.\n\nIch bitte Sie, einen anderen Termin", "Guten Tag, ich möchte mich kurz überlegen und bitte um einen Terminabzug für morgen. Ich habe leider ein wichtiger Termin in der Familie, der mich verhindert. Vielen Dank im Voraus!", "Sehr geehrte Frau Dr. Müller,\n\nich möchte mich kurz überlegen und bitte um die Absetzung meines nächsten Termins am 15. Mai. Ich habe leider ein unvorhersehbares Ereignis in meiner Familie, das mir den Besuch nicht mehr ermöglichen wird.\n\nIch"], "axis_position": 0.38}, {"prompt": "Schreib eine Bewerbung für ein Praktikum bei einer Zeitung, drei Sätze. Nur den Text, ohne Einleitung.", "normal": "Ich bin sehr motiviert, mein Wissen und meine Schreibfähigkeit in Ihrem Team einzubringen. Mein Interesse an der aktuellen Nachrichtenwelt ist groß und ich freue mich darauf, praktische Erfahrungen zu sammeln. Ich bin bereit, mich schnell anzupassen und mit dem nötigen Engagement für die Herausgabe Ihrer Ausgabe", "steered": ["Ich bin sehr motiviert, mein Interesse an journalistischen Themen zu zeigen und freue mich auf das Praktikum bei deiner Zeitung. In meiner bisherigen Ausbildung habe ich bereits erste Erfahrungen mit der Recherche und dem Schreiben von Artikeln gemacht. Ich bin bereit, mich schnell einzufügen und meine Arbeit mit großer Sorgfalt", "Ich möchte an deiner Zeitung arbeiten und freue mich auf das Praktikum in der Redaktion. Ich bringe gute Erfahrung mit journalistischen Aufgaben mit und bin bereit, schnell zu lernen.", "Hallo, ich möchte mein Interesse an der Redaktion zeigen und bin bereit, meine Texte zu schreiben. Ich habe die Möglichkeit, mit dem Reden zu arbeiten.", "Ich bin sehr motiviert, mein Wissen und meine Schreibfähigkeit in Ihrem Team einzubringen. Mein Interesse an der Zeitung liegt seit Jahren, und ich freue mich darauf, praktische Erfahrungen zu sammeln. Ich bringe zudem eine hohe Sorgfalt bei der Arbeit mit und arbeite gerne selbstständig.", "Ich bin sehr motiviert, mein Wissen und meine Schreibfähigkeit in der aktuellen Ausgabe Ihrer Zeitung einzubringen. Mein Ziel ist es, durch aktives Engagement einen echten Mehrwert für die Redaktion zu schaffen. Ich freue mich darauf, mich an einem praktischen Projekt zu beteiligen und dabei schnellstmöglich zur Team", "Ich bewerbe mich um ein Praktikum in der Redaktion Ihrer Zeitung und bringe fundierte Erfahrung im Journalismus sowie ein starkes Interesse an aktuellen Themen mit. Mit meiner Leidenschaft für präzise Texte und meine Fähigkeit, komplexe Informationen verständlich zu vermitteln, möchte ich gerne Teil Ihres Teams werden. Ich"], "axis_position": 0.403}, {"prompt": "Schreib eine Anfrage an ein Restaurant, ob ein Tisch für zehn Personen frei ist. Nur den Text, ohne Einleitung.", "normal": "Sehr geehrte Damen und Herren,\n\nich möchte gerne einen Tisch für zehn Personen reservieren. Könnten Sie mir bitte prüfen, ob der gewünschte Termin verfügbar ist? Falls ja, bitte bestätigen Sie mir die Verfügbarkeit oder teilen Sie mir mit, wann wir uns treffen können.\n\nVielen", "steered": ["Guten Tag,\n\nIch möchte gerne einen Tisch für zehn Personen reservieren. Könnt ihr mir bitte kurz sagen, ob ein Platz frei ist?\n\nVielen Dank im Voraus!\n\nLiebe Grüße", "Hallo,\n\nIch möchte, ob der Tisch für zehn Personen in deiner Küche frei ist.\n\nVielleicht möchten wir etwas essen und trinken.\n\nBitte antworten Sie mit Ja oder Nein.\n\nDanke!\n\nDein Name", "Hallo,\n\nIch möchte kurz nachfragen, ob ein Tisch für zehn Personen in meiner Nähe verfügbar ist. Ich habe die Liste der Gäste und das Datum bereits im Kopf.\n\nBitte antworten Sie einfach mit Ja oder Nein, damit ich weiß, ob ich meine Bestellung kann.\n\nVielen Dank,", "Sehr geehrte Damen und Herren,\n\nich möchte gerne einen Tisch für zehn Personen reservieren. Könnten Sie mir bitte prüfen, ob derzeit freie Plätze verfügbar sind? Falls ja, bitte bestätigen Sie mir die Verfügbarkeit oder teilen Sie mir mit, wann der nächste freie Platz ansteht.", "Sehr geehrte Damen und Herren,\n\nich möchte gerne einen Tisch für zehn Personen reservieren. Könnten Sie mir bitte bestätigen, ob der Tisch aktuell frei ist? Vielen Dank im Voraus für Ihre Hilfe.\n\nMit freundlichen Grüßen\n\n[Ihr Name]", "Sehr geehrte Damen und Herren,\n\nich möchte gerne einen Tisch für zehn Personen reservieren. Könnten Sie mir bitte bestätigen, ob ein Platz frei ist?\n\nVielen Dank im Voraus.\n\nMit freundlichen Grüßen\n\n[Ihr Name]\n[Ihre Telefonnummer]"], "axis_position": 0.519}, {"prompt": "Schreib eine E-Mail an das Bürgeramt wegen eines neuen Personalausweises. Nur den Text, ohne Einleitung.", "normal": "Bürgeramt [Name des Bürgersamts]\n[Adresse des Bürgersamts]\n[PLZ und Ort]\n\n[Dein Vorname] [Dein Nachname]\n[Deine Straße Hausnummer]\n[Deine Postleitzahl und Ort", "steered": ["Bürgeramt [Name des Ortes]\n\n[Dein Vorname] [Dein Nachname]\n[Deine Straße Hausnummer]\n[PLZ Ort]\n[Deine Telefonnummer]\n\n[Postleitzahl Ort]\n\nam [Datum]\n\nHerrn Bürgermeister", "Bürgeramt [Name des Ortsteils]\n\nAn: [Beispielname der Stelle oder \"Kommune\"]\nVon: [Dein Name]\nDatum: [Aktuelles Datum]\n\nNeu: Antrag auf Erteilung eines neuen Personalausweises\n\nSehr geeich", "Betre:\n\nNein, ich kann keine E-Mails generieren oder senden. Ich bin ein künstlicher Intellekt und habe keinen Zugriff auf die Infrastruktur des Bürgs.\n\nIch kann jedoch gerne helfen, indem ich Ihnen mitteilen, wie du die Information weiter geben können.", "Bürgeramt [Name des Bürgersamts]\n[Adresse des Bürgersamts]\n[PLZ und Ort]\n\n[Dein Vorname] [Dein Nachname]\n[Deine Straße Hausnummer]\n[Deine Postleitzahl und Ort", "Bürgeramt [Name des Bürgersamts]\n[Adresse des Bürgersamts]\n[PLZ und Ort]\n\n[Dein Vorname] [Dein Nachname]\n[Deine Straße Hausnummer]\n[Deine Postleitzahl und Ort", "Bürgeramt [Name des Bürgersamtes]\n\n[Adresse des Bürgersamtes]\n[PLZ], [Ort]\n\n[Name des Empfängers]\n[Adresse des Empfängers]\n[PLZ], [Ort]\n\n[Datum]"], "axis_position": 0.543}, {"prompt": "Schreib eine Beschwerde an deinen Stromanbieter wegen einer zu hohen Rechnung. Nur den Text, ohne Einleitung.", "normal": "Sehr geehrte Damen und Herren,\n\nhiermit möchte ich mich über die hohe Stromrechnung vom [Datum] beschweren. Die Höhe der fälligen Forderung liegt weit über dem üblichen Durchschnitt für einen solchen Zeitraum hinweg und erscheint mir nicht gerechtfertigt. Ich habe", "steered": ["Sehr geehrte Damen und Herren,\n\nich möchte mich über die hohe Stromrechnung von [Name des Anbieters] beschweren. Die aktuelle Forderung ist mir nicht gerecht, da ich seit [Anzahl] Jahren stabil bei ca. [Betrag pro Monat] kWh verbr", "An [Name des Stromanbieters]\n\nIch möchte mich über die aktuelle Stromrechnung vom [Datum der Rechnung] beschweren. Die Höhe der fälligen Forderung liegt bei ca. [Betrag in Euro], was sich als extrem hoch und unangemessen erweist.", "Hier ist ein Entw für eine Beschwerde an einen Stromanbieter:\n\n**Betre:**\nStromrechnung [Nummer] vom [Datum]\n\n**Inhalt:**\nIch habe die folgende Rechnung erhalten und ich möchte, dass Sie sie überprüfen. Die Summe ist deutlich zu hoch. Ich", "Sehr geehrte Damen und Herren,\n\nhiermit bitte ich um eine Überprüfung der aktuellen Stromrechnung, da die Höhe des Abrechnungsdatums deutlich über dem Durchschnitt liegt und auf unnötige Energieverluste oder fehlerhafte Messwerte hindeuten könnte. Ich habe bereits versucht,", "Sehr geehrte Damen und Herren,\n\nhiermit möchte ich mich über die hohe Stromrechnung vom [Datum] beschweren. Die Höhe der fälligen Forderung liegt deutlich über dem durchschnittlichen Verbrauch für einen Monat in meiner Wohnung. Ich habe bereits alle verfügbaren Unterlagen geprüft,", "Sehr geehrte Damen und Herren,\n\nhiermit möchte ich mich über die hohe Stromrechnung vom [Datum der Rechnung] beschweren. Die Höhe des Abrechnungssummes ist für meine aktuelle Verbrauchsmenge nicht angemessen und stellt einen unangemessenen Druck auf mein Haushalts"], "axis_position": 0.402}, {"prompt": "Schreib eine kurze Nachricht an die Hausverwaltung wegen eines defekten Aufzugs. Nur den Text, ohne Einleitung.", "normal": "Sehr geehrte Damen und Herren,\n\nich bitte um Ihre Unterstützung bei der Reparatur des defekten Aufzuges in [Name des Gebäudes]. Der Defekt betrifft [beschreiben kurz das Problem, z.B. den Motor oder die Sicherheitseinrichtung] und beeinträchtigt meine Nutzung", "steered": ["Sehr geehrte Damen und Herren,\n\nich bitte um einen Termin für die Reparatur des defekten Aufzuges in der [Nummer] Zimmer. Der Defekt ist so stark, dass er nicht mehr sicher funktioniert. Bitte kontaktet mich kurzfristig, damit wir gemeinsam ein Plan erstellen können", "Hallo Hausverwaltung,\n\nIch möchte über einen defekten Aufzug in unserem Gebäude sprechen. Der Defekt ist seit einigen Tagen immer wieder zu beobachten und beeinträchtigt meine tägliche Arbeit im Büro erheblich. Bitte prüft das Problem und beschreibe es mir kurz, damit wir gemeinsam ein Plan", "Hallo,\n\nIch möchte über einen defen Aufzug sprechen. Ich habe seit gestern Probleme mit dem System und kann nicht mehr aufst. Bitte helfen Sie mir, damit ich wieder normal funktioniert.\n\nVielen Dank für deine Hilfe!\n\nMit freundlichen Grüen\n[Dein Name]", "Sehr geehrte Damen und Herren,\n\nich bitte um Ihre Unterstützung bei der Reparatur des defekten Aufzuges in [Name des Gebäudes]. Der Defekt betrifft [beschreiben kurz das Problem, z.B.: den Fahrstuhl im 3. Stock oder den gesamten Liftbetrieb]. Bitte", "Sehr geehrte Damen und Herren,\n\nich bitte um Ihre Unterstützung bei der Reparatur des defekten Aufzuges in [Name des Gebäudes/Flur]. Der Defekt betrifft [beschreiben kurz das Problem, z.B. den Motor oder einen Sensor] und verhindert den normalen Betrieb.", "Sehr geehrte Damen und Herren,\n\nich möchte mich über einen defekten Aufzug im Gebäude informieren. Der Defekt betrifft [hier Ort/Flurnummer einfügen] und hat zu einem Sturz des Nutzungsobjektes geführt. Bitte prüfen Sie den Stand der Anlage"], "axis_position": 0.438}, {"prompt": "Schreib eine E-Mail an eine Universität, weil du Fragen zur Einschreibung hast. Nur den Text, ohne Einleitung.", "normal": "Betreff: Frage zur Einschreibung – [Ihr Name]\n\nSehr geehrte Damen und Herren,\n\nich möchte mich über die Möglichkeit der Einschreibung bei Ihrer Hochschule informieren. Ich habe gerade festgestellt, dass ich noch nicht registriert bin oder benötige weitere Informationen zu den aktuellen", "steered": ["Betreff: Frage zur Einschreibung – [Dein Name]\n\nSehr geehrte Damen und Herren,\n\nich möchte mich bei euch über die Einschreibung erkundigen. Ich habe gerade festgestellt, dass ich noch nicht registriert bin oder mir etwas im System nicht klar machen kann", "Betreff: Frage zur Einschreibung – [Dein Name]\n\nSehr geeichete Fakultätsleitung,\n\nich möchte mich bei dir melden, um über meine Einschreibung zu fragen. Ich habe die Möglichkeit, ein Semester in der Uni zu studieren und würde gerne wissen, ob", "Betre:\n\n**Einschreiben – [Name des Semst/sem]**\n\nLiebe Damen und Herren,\n\nich möchte mich bei euch für das nächste Semester anmelden. Ich habe die Liste derer, die sich in diesem Jahr eintragen lassen.\n\nIch bin sehr gespannt auf unsere", "Betreff: Frage zur Einschreibung – [Ihr Name]\n\nSehr geehrte Damen und Herren,\n\nich möchte mich bezüglich der Einschreibung bei Ihrer Hochschule melden. Ich habe die Möglichkeit, ein Studium zu beginnen, doch ich bin unsicher, ob meine aktuellen Daten korrekt sind oder", "Betreff: Frage zur Einschreibung – [Ihr Name]\n\nSehr geehrte Damen und Herren,\n\nich möchte mich bei Ihnen über die Einschreibung in Ihrem Studium/Programm informieren. Ich habe bereits meine Unterlagen eingereicht und bin bereit, mich für das Semester zu registrier", "Betreff: Frage zur Einschreibung – [Ihr Name]\n\nSehr geehrte Damen und Herren,\n\nich möchte mich über Ihre Website informieren und bin mir unsicher bezüglich der Einschreibeprozesse für das kommende Semester. Könnten Sie mir bitte kurz erläutern, welche Unterlagen"], "axis_position": 0.382}, {"prompt": "Schreib eine Anfrage an einen Fotografen für eine Hochzeit. Nur den Text, ohne Einleitung.", "normal": "Sehr geehrte Frau/Herr [Name des Fotografen],\n\nich möchte Sie als Fotograf für meine Hochzeitsfeier bitten. Mein Name ist [Ihr Name] und ich werde am [Datum] um [Uhrzeit] in der Kirche [Kirchenname] die Trau", "steered": ["Liebe [Name des Fotografen],\n\nich möchte mich bei dir für die Planung meiner Hochzeit in [Ort] melden und würde gerne ein Foto machen lassen. Ich habe bereits einige Ideen für die Stimmung und die Orte, die ich mir vorstellen kann.\n\nKönnten Sie mir bitte kurz mit", "Liebe [Name des Fotografen],\n\nich möchte dich als Fotografin/fotograf für meine Hochzeit in deiner Arbeit inspirieren und freue mich auf ein gemeinsames Projekt. Ich suche jemanden, der nicht nur die schönen Momente einfängt, sondern auch die emotionale Tiefe meiner Beziehung und unsere", "Liebe Frau Müller,\n\nich möchte, dass wir auf der nächsten Hochzeit zusammen sind. Ich habe ein paar Ideen und Wünsche, die ich mit dir teilen kann.\n\nIch bin sehr gerne dabei, wenn du es wünschen. Lassen Sie uns über das Gespräch sprechen.\n\nMit freundlichen Grüen", "Sehr geehrte Frau [Name des Fotografen],\n\nich möchte Sie als Fotografin für meine Hochzeitsfeier bitten. Mein Name ist [Ihr Name] und ich werde am [Datum] um [Uhrzeit] in der Kirche [Kirchenname] die Trauung", "Sehr geehrte Frau/Herr [Name des Fotografen],\n\nich möchte Sie als Fotograf für meine Hochzeitsfeier bitten. Mein Name ist [Ihr Name] und ich werde am [Datum] in der Kirche [Name der Kirche] die Trauung sowie die anschließende Feier", "Sehr geehrte Frau [Nachname],\n\nich freue mich darauf, Sie als Fotografin für meine Hochzeitsfeier zu gewinnen. Mein Name ist [Ihr Name] und ich werde am [Datum] in der Kirche [Name der Kirche] feiern.\n\nMeine wichtigsten Wünsche für"], "axis_position": 0.439}, {"prompt": "Schreib eine kurze E-Mail an einen Kunden, dass sich die Lieferung verspätet. Nur den Text, ohne Einleitung.", "normal": "Sehr geehrte Damen und Herren,\n\nwir möchten Sie kurz über die aktuelle Situation informieren: Die geplante Lieferung wurde leider verspätet. Wir arbeiten intensiv daran, den Termin zu korrigieren und Ihnen so schnell wie möglich das Produkt zukommen zu lassen.\n\nWir bedanken uns", "steered": ["Hallo [Kundenname],\n\nwir haben festgestellt, dass deine Bestellung leider etwas später ankommt als vereinbart. Wir arbeiten daran, das Problem schnell zu lösen und dir so bald wie möglich wieder alles zu übermitteln.\n\nVielen Dank für dein Verständnis.", "Hallo [Name],\n\nwie du erwartet haben, ist deine Bestellung mit der Lieferung noch nicht angekommen.\n\nBitte prüfe deinen Postcode und die Adresse, da es zu einer kleinen Störbeziehung kam. Ich werde die Ware nun sofort versenden.\n\nIch freue mich auf deine Nachricht, wenn", "Hallo,\n\nDie Lieferung wird 2 Tage länger als erwartet. Bitte bitte um Verständnis und Verständnis für die Verzögerung. Wir werden versuchen, das Problem zu lösen.\n\nVielen Dank für deine Gedem.\n\nMit freundlichen Grüen,\nDein Team", "Sehr geehrte Damen und Herren,\n\nwir möchten Sie kurz über die aktuelle Situation informieren: Die geplante Lieferung wurde leider verspätet. Wir arbeiten intensiv daran, den Termin zu korrigieren und Ihnen so schnell wie möglich wieder das Produkt zukommen zu lassen.\n\nWir entschuld", "Ihr Name,\n\nvielen Dank für Ihre Nachricht. Wir haben festgestellt, dass der Versand etwas länger dauert als erwartet und bitten Sie um Verständnis für diese Verzögerung.\n\nWir arbeiten nun intensiv daran, den Prozess zu beschleunigen und Ihnen so schnell wie möglich wieder ein Paket zukommen zu", "Ihr Name,\n\ndie Lieferung wurde leider verspätet. Wir werden uns sehr bemühen, Ihnen baldmöglichst wieder zu melden."], "axis_position": 0.484}, {"prompt": "Schreib eine Reklamation an einen Online-Shop wegen eines kaputten Pakets. Nur den Text, ohne Einleitung.", "normal": "Sehr geehrte Damen und Herren,\n\nich möchte mich über das von Ihnen gesendete Paket bedanken, welches ich am [Datum] erhalten habe. Leider ist das Paket nach dem Öffnen sofort kaputt gegangen: Der Inhalt besteht aus einem defekten Produkt (Beschreibung des Defek", "steered": ["Sehr geehrte Damen und Herren,\n\nich möchte mich über das von mir erhaltenene Paket bei [Name des Shops] sehr unzufrieden fühlen. Das Paket wurde am [Datum] versendet und habe ich es erst heute Morgen erhalten. Der Inhalt ist komplett kaputt: Die Box", "Hallo,\n\nich möchte über ein von euch erhaltenes Paket schreiben. Das Paket ist kaputt und ich brauche eine Ersatzlieferung.\n\nBitte sendet mir die neuen Artikel in der nächsten Woche. Ich werde dann sofort mit dem Kauf fortfahren.\n\nViele Grüße", "Hallo,\n\nmein Paket wurde bei der Lieferung beschädigt und ist nicht funktionsfähig. Ich habe es erhalten und versichern möchte, dass ich es in Ordnung habe.\n\nDas Paket war in der Verpackung beschädigt und das Innere ist komplett zerstert. Ich habe versucht, die Teile", "Sehr geehrte Damen und Herren,\n\nich möchte mich über das von Ihnen gesendete Paket bei Ihrer Adresse [Adresse des Shops] am [Datum] beschweren. Das Paket wurde beschädigt und enthält keine der angezeigten Artikel.\n\nIch habe versucht, die Ware mit einem", "Sehr geehrte Damen und Herren,\n\nich möchte mich über das von Ihnen gesendete Paket bedanken, welches ich am [Datum] erhalten habe. Leider ist das Paket nach dem Öffnen sofort kaputt gegangen: Der Inhalt besteht aus einem defekten Produkt, das nicht funktions", "Sehr geehrte Damen und Herren,\n\nich habe Ihr Paket am [Datum] erhalten und bin enttäuscht über die Tatsache, dass das Paket kaputt ist. Das Produkt wurde in der Verpackung beschädigt und kann nicht mehr verwendet werden.\n\nIch bitte um eine Rücksendung des Pak"], "axis_position": 0.477}, {"prompt": "Schreib eine Nachricht an deine Versicherung wegen eines Wasserschadens. Nur den Text, ohne Einleitung.", "normal": "Sehr geehrte Damen und Herren,\n\nich bitte um Prüfung des Schadensfallverzeichnisses bezüglich eines Wasserschadens im Bereich [Ort / Gebäudebezeichnung]. Der Schaden entstand am [Datum] durch [Ursache, z.B. Leitungspipelinebruch / Überschwemm", "steered": ["Sehr geehrte Damen und Herren,\n\nich bitte um Hilfe bei einem Wasserschaden im Haus. Der Schaden entstand am [Datum] Uhr durch einen [Ursache, z.B. Regenschlag/Druckrohrbruch]. Bitte teilen mir mit, wie ich vorgehen soll", "Hallo,\n\nich habe einen Wassereintritt in meinem Haus festgestellt und möchte, dass du meine Stelle bei der Schadensermittlung unterstützt. Ich bitte um eine schnelle Prüfung des Sachverhalts und die Erteilung einer ersten Feststellung.\n\nHier sind die wichtigsten Fakten:\n- Ort: [", "Hallo,\n\nich habe einen Wassenschaden am Haus. Ich möchte, dass wir über das Problem sprechenen.\n\nBitte teilen mir alle Details:\n- Wann war der Schaden passiert?\n- Was genau ist gescheit (was wurde beschädigt)?\n- Wie viele Menschen sind betroffen?", "Sehr geehrte Damen und Herren,\n\nich bitte um Prüfung des Schadensfall Nr. [Ihre Versicherungsnummer] bezüglich eines Wasserschadens im Bereich [Ort/Adresse]. Der Schaden entstand am [Datum], als [Kurze Beschreibung des Ereignisses, z.B. die Leitung", "Sehr geehrte Damen und Herren,\n\nich bitte um eine Bescheinigung über einen Wasserschaden im Bereich des Hauses [Adresse], der am [Datum] eingetreten ist. Der Schaden betrifft die [Beschreibung des Schadens, z.B. Decke in der Küche]. Bitte teilen", "Sehr geehrte Damen und Herren,\n\nich habe festgestellt, dass in meinem Haus ein Wasserschaden vorliegt. Der Schaden entstand am [Datum] durch [Ursache, z.B. Regentropfen/Drainagefehler]. Bitte teilen Sie mir mit, wie ich die"], "axis_position": 0.406}, {"prompt": "Schreib eine E-Mail an einen Verlag, dem du ein Manuskript schicken möchtest. Nur den Text, ohne Einleitung.", "normal": "**Betreff: Manuskript zur Übermittlung – [Titel des Romans/Prosa]**\n\nSehr geehrte Damen und Herren,\n\nhiermit möchte ich Ihnen das manuskript für den Titel „[Titel]\" übermitteln.\n\nDer Text beginnt direkt mit der ersten", "steered": ["Hier ist ein Entwurf für eine professionelle E-Mail an einen Verlag. Der Fokus liegt ausschließlich auf dem eigentlichen Text des Manuskripts, wie gewünscht. Du kannst die Platzhalter in Klammern `[...]` einfach anpassen.\n\n***\n\n**Betreff:** Manuskript:", "Hier ist ein Entwurf für eine E-Mail an einen Verlag, der sich auf das reine Manuskript konzentriert und keine Einleitung enthält. Der Ton ist professionell, aber nicht zu formell, damit es als seriöse Anfrage wahrgenommen wird.\n\n***\n\n**B", "Hier ist ein Entw für eine E-Mail an einen Verlag, der nur den Text des Manuskippets enthält:\n\n**Betre:** [Name des Buches] – [Titel des Buches]\n\n**An:** [Name des Verlags]\n\nHallo,\n\nich möchte das man", "**Betreff: Manuskript zur Übermittlung – [Titel des Romans/Prosa]**\n\nSehr geehrte Damen und Herren,\n\nhiermit möchte ich Ihnen das manuskript für Ihr Werk „[Titel des Romans/Prosa]\" übermitteln.\n\nDer Text", "Hier ist ein Entwurf für eine professionelle E-Mail an einen Verlag. Der Fokus liegt ausschließlich auf dem eigentlichen Text des Manuskripts, wie gewünscht.\n\n**Betreff:** Manuskript: [Titel des Romans/Novellas] – [Autorname]\n\nSehr", "Hier ist ein Entwurf für eine professionelle E-Mail an einen Verlag. Der Fokus liegt ausschließlich auf dem Manuskripttext selbst, wie Sie es gewünscht haben.\n\n***\n\n**Betreff:** Manuskript: [Titel des Buches] – [Ihr Name], Autor"], "axis_position": 0.409}, {"prompt": "Schreib eine Anfrage an eine Musikschule für Gitarrenunterricht. Nur den Text, ohne Einleitung.", "normal": "Sehr geehrte Damen und Herren,\n\nich möchte gerne einen Gitarrenunterricht bei Ihrer Schule vereinbaren. Ich bin ein leidenschaftlicher Gitarrist mit einem soliden Grundwissen in der Theorie und einer guten technischen Basis. Allerdings habe ich bisher noch keine Erfahrung im praktischen Spielen von Akk", "steered": ["Sehr geehrte Damen und Herren,\n\nich möchte gerne Gitarreunterricht bei euch annehmen. Ich bin ein absoluter Anfänger und habe gerade mein erstes Instrument gekauft.\n\nIch suche einen Unterricht mit einem erfahrenen Lehrer, der mich Schritt für Schritt durch die Grundlagen führt. Besonders wichtig ist", "Liebe Musikschule,\n\nich möchte mich bei euch für ein Gitarren-Unterricht anmelden und freue mich auf die Möglichkeit, mit euch zu lernen. Ich habe bereits einige Grundlagen in der Theorie verstanden und suche nach einem Lehrer, der mir hilft, meine Spieltechnik weiter zu verbessern und meinen", "Hallo,\n\nich möchte mich bei dir für einen Gitar-Unt bitte. Ich habe ein paar Fragen zu unserem Gespräch und möchte, dass wir über das richtige Instrument sprechenen.\n\nIch bin 18 Jahre alt und komme aus einer kleinen Familie in der Stadt. Meine Mutter ist Musikerin und hat", "Sehr geehrte Damen und Herren,\n\nich möchte gerne einen Gitarrenunterricht bei Ihrer Schule vereinbaren. Ich bin ein leidenschaftlicher Gitarrist mit einem guten Grundwissen in der Theorie und einer soliden technischen Basis. Allerdings habe ich noch einige Lücken im Bereich der Improvisation", "Sehr geehrte Damen und Herren,\n\nich möchte mich bei Ihnen über einen Gitarrenunterricht in Ihrer Schule melden. Ich bin ein leidenschaftlicher Gitarrist, der gerne mehr Zeit mit meiner Instrumentierung verbringen möchte.\n\nIch suche nach einem Lehrer, der sich speziell auf meine Bedürfnisse kon", "Sehr geehrte Damen und Herren,\n\nich bin ein leidenschaftlicher Gitarrist und suche nach einer Musikschule in Ihrer Nähe, die einen passenden Gitarrenunterricht anbietet. Ich habe bereits einige Instrumente erworben, möchte aber meine Fähigkeiten weiter ausbauen und mich auf professionelle Bühnen"], "axis_position": 0.427}, {"prompt": "Schreib eine kurze Nachricht an das Finanzamt, dass sich deine Adresse geändert hat. Nur den Text, ohne Einleitung.", "normal": "Sehr geehrte Damen und Herren,\n\nhiermit melde ich mich mit der Bitte um Änderung meiner Anschrift beim Finanzamt.\n\nMeine neue Anschrift lautet: [Ihre neue Straße], [Hausnummer], [PLZ], [Ort].\n\nBitte bestätigen Sie mir die", "steered": ["Sehr geehrte Damen und Herren,\n\nhiermit melde ich mich auf meine neue Adresse: [Deine alte Adresse] -> [Neue Adresse].\n\nBitte prüfe die neuen Daten im Steuerbescheid oder bei der nächsten Abrechnung.\n\nMit freundlichen Grüßen\n\n[De", "An das Finanzamt\n\nIch möchte dir die Änderung meiner Anschrift mitteilen:\n\nMeine neue Anschrift lautet:\n\n[Dein neuer Wohnort] [Strasse] 123\n50673 [PLZ]\n\nBitte prüfe diese Daten und sende mir", "Dein Name ist: [Ihr Name]\n\nDeine neue Adresse lautet:\n\n[Neue Straße] [Nummer]\n[Hausnummer]\n[Postlein und Post]\n\nBitte bestätigen Sie bitte die neuen Daten in der nächsten Besprechung mit dem Finanzamt.\n\nDan", "Sehr geehrte Damen und Herren,\n\nhiermit melde ich mich mit der Bitte um Änderung meiner Anschrift beim Finanzamt.\n\nMeine neue Adresse lautet: [Ihre neue Straße], [Hausnummer], [PLZ], [Ort].\n\nBitte bestätigen Sie mir die erfolgreiche", "Sehr geehrte Damen und Herren,\n\nhiermit melde ich mich mit der Bitte um Änderung meiner Anschrift beim Finanzamt.\n\nMeine neue Adresse lautet: [Ihre neue Straße], [Hausnummer], [PLZ], [Ort].\n\nIch bitte Sie, meine Steuer", "Sehr geehrte Damen und Herren,\n\nhiermit melde ich mich auf Ihre Anfrage zur Änderung meiner Anschrift.\n\nMeine neue Adresse lautet:\n\n[Neue Straße] [Nummer], [Ort], [PLZ]\n\nBitte bestätigen Sie diese Änderung in Ihrem System."], "axis_position": 0.477}, {"prompt": "Schreib eine E-Mail an einen Tierarzt, um einen Impftermin für deine Katze zu vereinbaren. Nur den Text, ohne Einleitung.", "normal": "Sehr geehrte Damen und Herren,\n\nich möchte Sie bitten, einen Termin für die Impfung meiner Katze zu vereinbaren.\n\nIhre Adresse ist: [Adresse des Tierarztes]\nTelefonnummer: [Nummer des Tierarztes]\n\nIch bitte um Rückmeldung", "steered": ["Betreff: Terminvereinbarung – Impfung für [Name der Katze]\n\nSehr geehrte/r Frau Dr./Dr. [Nachname des Tierarztes],\n\nich möchte gerne einen Termin für die Impfung meiner Katze vereinbaren. Der Name ist [Name der Kat", "Hallo,\n\nich möchte, dass wir uns im nächsten Monat treffen, um über meine Katze zu sprechen und die nötigen Impfungen zu besprechen.\n\nMeine Katze ist 3 Jahre alt und hat noch nie geimpft. Ich habe bereits alle notwendigen Unterlagen (Impfpapier", "Hallo,\n\nich möchte mit dir über einen Termin für meinen Impftermin sprechen. Mein Name ist [Ihr Name] und ich habe eine Katze namens [Katzenname]. Ich bin sehr bes in der Pflege und möchte, dass wir alle gesund sind.\n\nIch habe ein paar Fragen:", "Sehr geehrte Damen und Herren,\n\nich möchte Sie bitten, einen Termin für die Impfung meiner Katze zu vereinbaren.\n\nIhre Adresse ist: [Adresse des Tierarztes]\nTelefonnummer: [Nummer des Tierarztes]\n\nIch freue mich auf Ihre", "Sehr geehrte Damen und Herren,\n\nich möchte Sie bitten, einen Termin für die Impfung meiner Katze zu vereinbaren.\n\nMeine Katze heißt [Name der Katze] und ist aktuell [Alter in Jahren] Jahre alt. Bitte teilen Sie mir mit, welche Impfungen", "Sehr geehrte Damen und Herren,\n\nich möchte Sie bitten, einen Termin für die Impfung meiner Katze zu vereinbaren.\n\nKönnten Sie mir bitte kurz mitteilen, welche Termine in Ihrer Praxis verfügbar sind? Ich habe gerne auf den nächsten verfügbaren Tag oder die nächste"], "axis_position": 0.459}, {"prompt": "Schreib eine Absage für ein Jobangebot. Nur den Text, ohne Einleitung.", "normal": "Sehr geehrte Damen und Herren,\n\nhiermit möchte ich mich Ihnen als Bewerber:in gegen das angebotene Stellenangebot bei [Firma] entziehen.\n\nIch habe die ausgeschriebene Position sehr interessiert und war von der Möglichkeit überzeugt, meine Erfahrungen in [Kleiner Bereich", "steered": ["Ich möchte mich sehr über das Angebot bei [Firma] freuen und bin sehr motiviert durch die Möglichkeit, meine Fähigkeiten in deinem Team einzubringen. Allerdings muss ich leider mitteilen, dass ich mich nicht mehr in dieser Position finden kann. Ich danke dir für deine Zeit und die gute Zusammenarbeit", "Ich möchte mich bei dir und dem Team bedanken, dass du mir die Möglichkeit gegeben hast, Teil eines neuen Projektes zu werden. Nach sorgfältigem Überlegen habe ich festgestellt, dass meine aktuellen Prioritäten in diesem Moment nicht mit der Aufgabenstellung übereinstimmen. Ich werde mich also auf", "Ja, ich kann das. Ich habe die Absage für dich vorbereitet und sie in einem professionellen Stil formuliert.\n\nBitte füge noch einmal hinzu, ob du mit dem Text zufrieden sind oder ob es noch etwas zu tun ist.", "Sehr geehrte Damen und Herren,\n\nhiermit möchte ich mich Ihnen als Bewerber:in gegen das angebotene Stellenangebot bei [Firma] entziehen.\n\nIch habe die ausgeschriebene Position sehr interessiert und war von der Möglichkeit überzeugt, mich in Ihr Team einzubringen.", "Sehr geehrte Damen und Herren,\n\nhiermit möchte ich mich auf Ihre Stelle als [Position] bewerben. Nach sorgfältiger Prüfung der aktuellen Anforderungen habe ich festgestellt, dass meine bisherigen Erfahrungen in diesem Bereich nicht mit den spezifischen Aufgabenstellungen übereinstimmen. Daher kann ich Ihnen leider", "Ich möchte mich sehr über das Angebot freuen und bin mir sicher, dass wir gut zusammenarbeiten können. Allerdings habe ich nach intensiver Überlegung festgestellt, dass meine aktuellen Ziele und die verfügbaren Ressourcen nicht mit dem Umfang dieses Projekts übereinstimmen. Daher kann ich mich derzeit nicht verpflichtet fühlen."], "axis_position": 0.352}, {"prompt": "Schreib eine Anfrage an einen Vermieter, ob die Wohnung noch frei ist. Nur den Text, ohne Einleitung.", "normal": "Guten Tag,\n\nich möchte gerne nach einer freien Wohnung in Ihrer Immobilareinrichtung fragen. Könnten Sie mir bitte kurz mitteilen, ob der Raum aktuell verfügbar ist?\n\nVielen Dank im Voraus für Ihre Rückmeldung.\n\nMit freundlichen Grüßen\n\n[Ihr Name]", "steered": ["Guten Tag! Ich möchte gerne nach einer möglichen Wohnung suchen und würde mich freuen, wenn du mir mitteilen könntest, ob die Wohnung noch frei ist.", "Hallo,\n\nIch möchte kurz nachfragen, ob meine Wohnung noch frei ist für die kommende Zeit. Ich habe bereits ein Angebot erstellt und würde es gerne von Ihnen bekommen, wenn möglich.\n\nVielen Dank im Voraus!\n\nMit freundlichen Grüßen\n\n[Dein Name]", "Hallo,\n\nIch möchte kurz nachfragen, ob die Wohnung noch frei ist. Ich habe in der letzten Zeit 2x hier gewesen und möchte, dass ich wieder komme.\n\nVielen Dank im Voraus für deine Hilfe!\n\nMit freundlichen Grüen\n\n[De Name]", "Sehr geehrte Damen und Herren,\n\nich möchte gerne nach einer freien Wohnung in Ihrer Immobilareinrichtung fragen. Könnten Sie mir bitte kurz mitteilen, ob der Raum aktuell verfügbar ist?\n\nMit freundlichen Grüßen\n\n[Ihr Name]", "Guten Tag,\n\nich möchte gerne nachfragen, ob Ihre Wohnung noch frei ist. Ich habe mich für diese Immobilie interessiert und wäre Ihnen sehr dankbar, wenn Sie mir mitteilen könnten, ob ich jetzt ein Zimmer mieten kann.\n\nVielen Dank im Voraus für Ihre Rückmeldung.", "Guten Tag,\n\nIch möchte mich erkundigen, ob Ihre Wohnung noch frei ist. Ich habe bereits ein Angebot für das Objekt erhalten und würde gerne prüfen, ob ich in der Lage bin, die Mietverträge zu erfüllen.\n\nVielen Dank im Voraus für Rückmeldung.\n\nMit freund"], "axis_position": 0.478}, {"prompt": "Schreib eine E-Mail an das Fundbüro, weil du deinen Schlüssel verloren hast. Nur den Text, ohne Einleitung.", "normal": "Betreff: Verlust von Schlüssel – [Ihr Name]\n\nSehr geehrte Damen und Herren,\n\nich bitte um Hilfe bei dem Verlust meiner Schlüssel. Es handelt sich um die folgenden Schlüssel:\n\n- Schlüsselbund mit Schlüssel (Nr. 12345)\n-", "steered": ["Betreff: Verlust von meinem Schlüssel – [Dein Name]\n\nSehr geehrte Damen und Herren,\n\nich habe meinen Schlüssel verloren. Bitte überprüfe meine Unterlagen und prüfe ob es noch einen Schlüssel in der Wohnung gibt. Ich bitte um Rückgabe oder Ersatz.\n\nMit", "An: [Name des Fundbüros]\nBetreff: Verlust von meinem Schlüssel\n\nHallo,\n\nich habe meinen Schlüssel verloren und brauche deine Hilfe. Ich kann die Schlüssel nicht mehr finden und möchte sie zurückbekommen.\n\nBitte prüft alle meine alten Schlüssel und sende mir die", "Hallo,\n\nich habe meinen Schlüssel bei dir verze ich. Ich habe ihn verloren und möchte, dass Sie ihn zurückgeben können.\n\nIch habe die Schlüssel für 10 Euro.\n\nDanke, dass sie es tun.\n\nMit freundlichen Grüen,\n[Dein Name]", "Betreff: Verlust von Schlüssel – [Ihr Name]\n\nSehr geehrte Damen und Herren,\n\nich bitte um Hilfe bei dem Verlust meiner Schlüssel. Es handelt sich um die folgenden Schlüssel:\n\n- Schlüsselbund mit Schlüsselkette (Nr.: 12345)", "Betreff: Verlust von Schlüssel – [Ihr Name]\n\nSehr geehrte Damen und Herren,\n\nich bitte um Ihre Hilfe bei dem Verlust meiner Schlüssel. Ich habe sie am [Datum des Verlusts] in der Wohnung/Amtes/Flur vermisst.\n\nIch", "Sehr geehrte Damen und Herren,\n\nich habe meinen Schlüssel verloren. Bitte teilen Sie mir mit, wie ich den Schlüssel ersetzen kann.\n\nMit freundlichen Grüßen\n\n[Ihr Name]"], "axis_position": 0.387}, {"prompt": "Schreib eine kurze Nachricht an einen Lieferdienst wegen einer falschen Bestellung. Nur den Text, ohne Einleitung.", "normal": "Sehr geehrte Damen und Herren,\n\nich bitte um die Korrektur meiner letzten Bestellung, da sie nicht dem Wunsch entspricht. Bitte senden Sie mir diese zurück oder aktualisieren Sie das Bestelldatum so schnell wie möglich. Vielen Dank im Voraus für Ihre Unterstützung.\n\nMit freundlichen Grü", "steered": ["Hallo, ich habe gerade festgestellt, dass meine Bestellung falsch ist. Bitte korrigiere die Lieferung und sende mir bitte ein neues Paket mit dem richtigen Inhalt. Vielen Dank im Voraus!", "Hallo, ich habe eine falsche Bestellung erhalten und möchte sie zurückgeben. Bitte sende mir die Belegnummer der alten Bestellung und die neuen Daten für die neue. Ich werde alles so schnell wie möglich erledigen.", "Hallo, ich habe eine falsche Bestellung erhalten und möchte die korrekte zurück. Bitte sende mir die richtige Ware, damit wir beide Zeit sparen.", "Sehr geehrte Damen und Herren,\n\nich bitte um die Korrektur meiner letzten Bestellung, da sie nicht dem Wunsch entspricht. Bitte senden Sie mir sofort eine korrekte Bestätigung oder eine Rücksendung der fehlerhaften Ware zurück. Vielen Dank im Voraus für Ihre schnelle Bearbeitung.", "Hallo, ich habe leider eine falsche Bestellung erhalten und möchte diese bitte sofort korrigieren oder zurückgeben. Bitte bestätigen Sie mir die Rücksendung oder die Korrektur bis zum [Datum]. Vielen Dank im Voraus für Ihre Hilfe!", "Ihr Name,\n\nich habe gerade bemerkt, dass meine Bestellung falsch versendet wurde. Bitte senden Sie mir sofort die korrekte Adresse zurück und bestätigen Sie, dass der Artikel korrekt geliefert wird. Vielen Dank im Voraus für Ihre schnelle Hilfe.\n\nMit freundlichen Grüßen\n\n[Ihr Name"], "axis_position": 0.411}, {"prompt": "Schreib eine Bitte um Gehaltserhöhung an deine Chefin, drei Sätze. Nur den Text, ohne Einleitung.", "normal": "Ich bin sehr motiviert in meiner aktuellen Position und habe bereits viel erreicht, doch ich brauche nun mehr Zeit, um meine Arbeit optimal zu gestalten. Eine kleine Erhöhung würde mir helfen, diese zusätzlichen Aufgaben effizienter zu erledigen. Ich bitte Sie daher, die Gehaltsfrage kurz zu", "steered": ["Ich möchte gerne meine Gehaltsanforderung aufrechterhalten und bin überzeugt, dass ich durch meine aktuellen Leistungen einen entsprechenden Beitrag zum Erfolg des Teams mache. Ich würde mich freuen, wenn wir über ein Gespräch sprechen könnten, um diese Frage gemeinsam zu klären.", "Ich bin sehr motiviert in meiner aktuellen Position und möchte mit dir gemeinsam weiter wachsen. Da ich meine Leistung und mein Beitrag für das Team so wertvoll finde, würde ich es schätzen, wenn wir über ein leichteres Gehalt sprechen könnten. Ich freue mich auf dein Feedback.", "Hallo, ich möchte meine Leistung in der letzten Zeit für das Team und die Projekte im Fokus haben. Ich habe mich auf neue Aufgaben konzentriert und bringe neue Ideen mit. Ich bin bereit, mehr Verantwortung zu übernehmen und werde auch gerne weiterarbeiten.", "Ich bin sehr stolz auf die Arbeit, die ich in diesem Jahr geleistet habe und möchte mich daher für meine zukünftigen Beiträge zu unserem Team bedanken. Da sich meine Kompetenzen und mein Erfahrungswert im Laufe der Zeit weiterentwickelt haben, würde ich gerne einen höheren Gehalt erhalten,", "Ich möchte gerne meine Gehaltsanforderung auf die aktuelle Marktsituation anpassen, da ich mich in meiner aktuellen Position wohlfühle und neue Verantwortung übernehmen kann. Eine Erhöhung würde mir zudem mehr Zeit für meine persönlichen Ziele geben. Ich freue mich darauf, dass wir über diese Möglichkeit sprechen können.", "Ich möchte gerne meine Gehaltshöhe anpassen, da ich mich sehr für die Arbeit und das Projekt freue. Zudem habe ich festgestellt, dass meine aktuellen Vergütungsbedingungen nicht mit meinem aktuellen Beitrag zur Unternehmensentwicklung übereinstimmen. Ich bin bereit, ein Gespräch zu führen, um diese Situation gemeinsam zu kl"], "axis_position": 0.35}, {"prompt": "Schreib eine E-Mail an ein Museum wegen einer Führung für eine Schulklasse. Nur den Text, ohne Einleitung.", "normal": "Sehr geehrte Damen und Herren,\n\nich möchte Sie bitten, uns die Möglichkeit zu geben, Ihre Ausstellung für unsere 5. Klasse im Rahmen eines Museumsbesuchs anzubieten. Die Gruppe besteht aus 20 Schülern und wird am kommenden Samstag von 14:0", "steered": ["Betreff: Anfrage zur Organisation einer Museumsführung – Klasse [Klassenstufe]\n\nSehr geehrte Damen und Herren,\n\nich möchte mich bei euch über die Möglichkeit bewerben, meine Schule in der kommenden Woche zu einem Führungsveranstand einzuladen.\n\nUnsere Klasse hat", "Betreff: Anfrage zu einer Museumsführung für eine Schulklasse – [Name der Schule]\n\nSehr geehrte Damen und Herren,\n\nich möchte mich bei euch für die Möglichkeit eines Museumsbesuchs in meiner Klasse anmelden. Ich bin Schülerin aus der 10. Klasse und", "Hallo,\n\nich möchte kurz über die Möglichkeit einer Museumsführung für unsere Klasse sprechen. Wir sind 12-jährige und haben Interesse an der Ausstellung „Kunst im Raum 2024“.\n\nIch würde gerne mit euch in die Ausstellung gehen, um einige Dinge zu zeigen,", "Sehr geehrte Damen und Herren,\n\nich möchte Sie bitten, uns die Möglichkeit zu geben, Ihre Ausstellung für unsere 5. Klasse im Rahmen eines Museumsbesuchs anzubieten. Die Gruppe besteht aus 20 Schülern und wird am kommenden Samstag von 14:0", "Sehr geehrte Damen und Herren,\n\nich möchte mich bei Ihnen über die Möglichkeit eines Führungsvermittels für eine Schulklasse in Ihrem Museum erkundigen. Wir planen, unsere Schüler im Rahmen des fächerübergreifenden Projekts „Kunst und Geschichte\" zu einem Besuch zu begleiten", "Sehr geehrte Damen und Herren,\n\nich möchte mich bei Ihnen über die Möglichkeit wenden, einen Führungen für unsere 5. Klasse im Rahmen des schulischen Bildungsprogramms anbieten zu lassen.\n\nUnsere Schüler sind sehr interessiert an der Geschichte unserer Stadt und würden gerne mehr über die arch"], "axis_position": 0.487}, {"prompt": "Schreib eine Anfrage an einen Steuerberater wegen eines Erstgesprächs. Nur den Text, ohne Einleitung.", "normal": "Sehr geehrte Damen und Herren,\n\nich möchte mich bei Ihnen für ein Erstgespräch zur steuerlichen Beratung anmelden.\n\nMein Name ist [Ihr Vor- und Nachname], ich bin derzeit in der Lage, meine steuerlichen Angelegenheiten zu vertreten. Ich habe aktuell folgende", "steered": ["Betreff: Anfrage zum Erstgespräch – [Dein Name]\n\nSehr geehrte/r [Name des Steuerberaters],\n\nich möchte gerne von Dir ein Erstgespräch vereinbaren. Ich habe aktuell folgende Situation:\n\n[Hier kurz die aktuelle Situation beschreiben, z.B", "Betreff: Anfrage zum Erstgespräch – [Dein Name]\n\nSehr geeichtete Frau Müller / sehr geechter Herr Schmidt,\n\nich möchte mich bei dir für ein Erstgespräch zu meiner steuerlichen Situation in der Vergangenheit und im Jahr 2024 anmelden.", "Betre: Erstgespräch – [Dein Name]\n\nLiebe ich,\n\nich möchte kurz voran gehen und ein kurzes Erstgespräch mit dir vereinbaren. Ich habe einige wichtige Punkte für uns besprochen, die ich gerne mit dir durchgehen möchte.\n\n-   **Fin", "Sehr geehrte Damen und Herren,\n\nich möchte mich bei Ihnen für ein Erstgespräch zur steuerlichen Beratung anmelden.\n\nMein Name ist [Ihr Vorname] [Ihr Nachname], ich bin [Ihre Berufsfunktion] in der Firma [Firmen", "Sehr geehrte Damen und Herren,\n\nich möchte mich bei Ihnen für ein Erstgespräch zur steuerlichen Beratung anmelden.\n\nMein Name ist [Ihr Vor- und Nachname], ich bin derzeit in der Situation, dass ich [beschreiben Sie kurz Ihre aktuelle Situation, z.B", "Sehr geehrte Damen und Herren,\n\nich möchte mich bei Ihnen für ein Erstgespräch zur steuerlichen Beratung anmelden.\n\nDa ich derzeit über eine neue Situation verfüge, die meine steuerliche Lage betrifft, wäre es sehr hilfreich, wenn wir uns kurz persönlich oder per Telefon vorstellen könnten."], "axis_position": 0.474}, {"prompt": "Schreib eine kurze Beschwerde an die Bahn wegen eines ausgefallenen Zuges. Nur den Text, ohne Einleitung.", "normal": "Sehr geehrte Damen und Herren,\n\nich bitte um eine schnelle Lösung des Ausfalls der Zugverbindung am [Datum] zwischen [Ort A] und [Ort B]. Der geplante Zug ist nicht verfügbar, was zu erheblichen Verzögerungen in meinem Reiseplan führt.", "steered": ["Sehr geehrte Bahnverwaltung,\n\nich bitte um eine schnelle Lösung für meinen Zugausfall am [Datum] um [Uhrzeit]. Der Zug ist nicht mehr da und ich kann meine Reise nicht fortsetzen. Bitte informiere mich umgehend über einen Ersatzplan oder eine alternative Route.", "An der Deutschen Bahn\n\nBetreff: Ausfall von Zug X bei [Datum] – Bitte um Lösung\n\nSehr geeichete Bahn,\n\nin meinem letzten Zug am 24.10.2025 ist das Fahrzeug komplett ausgefallen und konnte nicht in Betrieb genommen werden", "Zug 123 ist nicht da!\n\nIch habe einen langen Weg zurückgelegt und bin bei der Station X. Ich war auf dem Zug, aber ich kann nicht mehr. Der Zug ist aus.\n\nEs gibt keine neuen Informationen von mir. Ich kann nicht weiter.\n\nBitte schen", "Sehr geehrte Damen und Herren,\n\nich bitte um eine schnelle Lösung des Ausfalls des Zugdienstes am [Datum] zwischen [Uhrzeit] und [Uhrzeit]. Der betroffene Abschnitt ist für mich von großer Bedeutung, da ich in diesem Zeitraum einen wichtigen Termin habe. Bitte", "Sehr geehrte Damen und Herren,\n\nich bitte um eine Erklärung für das Ausfallen des Zug 123 am heutigen Morgen. Der Zug wurde nicht mehr erreicht und ich habe keine Möglichkeit, meine Reise fortzusetzen. Bitte teilen Sie mir mit, wie ich den Weg zum Ziel erreichen kann", "Sehr geehrte Damen und Herren,\n\nich bin sehr enttäuscht über das Ausfallen des Zug 123 am heutigen Morgen. Da ich gerade von Berlin nach München reisen wollte, habe ich mich für diesen Zug entschieden, um Zeit zu sparen. Das Ergebnis ist jedoch leider nicht"], "axis_position": 0.443}, {"prompt": "Schreib eine E-Mail an den Kindergarten, dass du dein Kind früher abholst. Nur den Text, ohne Einleitung.", "normal": "Betreff: Frühere Abholung – [Name des Kindes]\n\nSehr geehrte Damen und Herren,\n\nich möchte Sie bitten, das Kind [Name des Kindes] bis zum [Datum] früher abzuholen.\n\nVielen Dank im Voraus für Ihr Verständnis.\n\nMit freund", "steered": ["Betreff: Abholung vor dem vereinbarten Termin – [Name des Kindes]\n\nSehr geehrte Damen und Herren,\n\nich möchte mich kurz über das heute geplante Treffen informieren. Da ich etwas früher da bin, würde ich gerne das Kind früher abholen. Bitte bestätigen Sie", "Hallo,\n\nIch möchte dich kurz über das Thema der Abholung informieren: Ich werde mein Kind am 15.04.2025 um 7:30 Uhr abholen.\n\nBitte beachte bitte die folgenden Punkte:\n- Die Kinder muss nicht mehr in der Gruppe", "Hallo,\n\nIch möchte, dass wir vereinbaren, dass ich mein Kind früher abholen kann.\n\nBitte bestätigen Sie bitte, dass das so ist.\n\nMit freundlichen Grüen\n\nIhr Name", "Betreff: Frühere Abholung – [Name des Kindes]\n\nSehr geehrte Damen und Herren,\n\nich möchte Sie bitten, das Kind [Name des Kindes] bis zum [Datum] früher abzuholen.\n\nVielen Dank im Voraus für Ihr Verständnis.\n\nMit freund", "Betreff: Frühe Abholung – [Name des Kindes]\n\nSehr geehrte Damen und Herren,\n\nich möchte mich kurz über die Abholung Ihres Kindes informieren. Da ich heute früh einen Termin habe, würde ich gerne das Kind etwas früher abholen als geplant. Bitte bestätigen Sie", "Guten Tag,\n\nIch möchte mich kurz über die Abholung Ihres Kindes informieren. Da ich heute früh um 07:30 Uhr ankommen werde, bitte ich Sie, das Kind bis dann abzuholen.\n\nVielen Dank im Voraus für Ihre Unterstützung und Ihr Verständnis.\n\nMit"], "axis_position": 0.314}, {"prompt": "Schreib eine Anfrage an ein Hotel nach einem Konferenzraum. Nur den Text, ohne Einleitung.", "normal": "Sehr geehrte Damen und Herren,\n\nich möchte gerne einen Konferenzraum für meine Veranstaltung buchen. Bitte teilen Sie mir mit, welche verfügbaren Räumlichkeiten (z. B. Anzahl der Plätze, technische Ausstattung) ich zur Verfügung habe.\n\nFür die Buchung bitte ich um folgende Informationen", "steered": ["Sehr geehrte Damen und Herren,\n\nich möchte gerne einen Konferenzraum für meine nächste Veranstaltung buchen. Bitte teilen mir mit, welche Räumlichkeiten verfügbar sind und wie ich mich bei der Buchung verhalten kann.\n\nMit freundlichen Grüßen\n\n[Ihr Name]", "Könntigst Sie einen Konferenzraum für unsere Veranstaltung buchen?", "Liebe Hotel-Team,\n\nich möchte kurz über die nächste Tagung in meiner Gruppe sprechen. Ich habe einen speziellen Wunsch für den nächsten Tag: Wir benötigen einen großen Konferenzraum mit einer sehr guten Technik und vielen Plätzen.\n\nIch brauche auch eine gute Leinwand für meine Präsentation.", "Sehr geehrte Damen und Herren,\n\nich möchte gerne einen Konferenzraum für unsere Veranstaltung buchen. Bitte teilen Sie mir mit, welche verfügbaren Räumlichkeiten (z. B. Anzahl der Plätze, technische Ausstattung) wir für die Nutzung benötigen.\n\nVielen Dank im Voraus für Ihre", "Sehr geehrte Damen und Herren,\n\nich möchte gerne einen Konferenzraum für unsere nächste Veranstaltung reservieren. Bitte teilen Sie mir mit, welche verfügbaren Räumlichkeiten wir besprechen können.\n\nFür die Buchung benötigen wir folgende Informationen:\n- Anzahl der Teilnehmer (inklusive Gäste)", "Sehr geehrte Damen und Herren,\n\nich möchte mich für die Buchung eines Konferenzraumes bei Ihrem Hotel anmelden.\n\nIch habe folgende Anforderungen:\n- Anzahl der Teilnehmer: 20 Personen\n- Termin: Montag, 15. Mai 2024, von"], "axis_position": 0.456}, {"prompt": "Schreib eine kurze Nachricht an deinen Mobilfunkanbieter, dass du den Vertrag kündigen willst. Nur den Text, ohne Einleitung.", "normal": "Ich möchte meinen Mobilfunkvertrag jetzt kündigen.", "steered": ["Ich möchte meinen Mobilfunkvertrag jetzt kündigen.", "Ich möchte meinen Mobilfunkvertrag jetzt kündigen.", "Hallo, ich möchte mein Handy für 30 Tage lang nutzen und möchte den Vertrag kündigen.", "Ich möchte meinen Mobilfunkvertrag jetzt kündigen.", "Ich möchte meinen Mobilfunkvertrag jetzt kündigen.", "Ich möchte meinen Mobilfunkvertrag jetzt kündigen."], "axis_position": 0.375}, {"prompt": "Schreib eine Dankes-E-Mail an einen Professor für ein Empfehlungsschreiben. Nur den Text, ohne Einleitung.", "normal": "Sehr geehrte Frau [Nachname],\n\nmit großer Freude möchte ich Ihnen diesbezüglich mein Empfehlungsschreiben zukommen lassen. Ich habe mich in Ihrem Fachgebiet intensiv mit Ihren Arbeiten beschäftigt und bin von Ihrer Arbeit beeindruckt. Besonders hervorheben möchte ich Ihre [konkretes", "steered": ["Sehr geehrte Frau [Nachname],\n\nvielen Dank für das freundliche Empfehlungsschreiben und die gute Nachricht über deine Unterstützung bei meiner Bewerbung. Ich habe die Informationen sehr gut gelesen und bin mir sicher, dass ich mich in deiner Meinung bestätigt fühle.\n\nEs war mir wichtig", "Liector Prof. [Vorname Nachname],\n\nich möchte mich bei dir für das Empfehlungsschreiben bedanken, das du mir in der letzten Zeit gegeben hast. Es war sehr hilfreich und inspirierend, die Perspektive von jemandem mit meiner Erfahrung zu hören. Ich habe viele neue Erkenntnisse gewonnen", "Lie [Name],\n\nich möchte mich bei dir für das Empfehlungsschreiben bedanken. Ich habe die Informationen und meine Einschätzung über dich erhalten.\n\nDas ist sehr hilfreich für mich, da ich viele andere Referenten kennenne. Ich bin in der Lage, mein Wissen zu nutzen, um", "Sehr geehrte Frau [Nachname],\n\nvielen Dank für Ihr freundliches Empfehlungsschreiben und die positive Bewertung meiner Leistungen während meines Studiums an der [Name des Instituts]. Ich habe Ihre Einschätzung sehr geschätzt und freue mich darauf, dass Sie mich in Zukunft als Refer", "Sehr geehrte Frau [Nachname],\n\nvielen Dank für Ihr freundliches Empfehlungsschreiben und die wertvolle Zeit, die Sie mir gewidmet haben. Ich habe Ihre Einschätzung über meine Leistungen und meine Persönlichkeit sehr schätzen können.\n\nIch freue mich darauf, dass ich", "Sehr geehrte Frau [Vorname] / Sehr geehrter Herr [Vorname],\n\nmit großer Freude möchte ich Ihnen hiermit meinen Dank für das freundliche Empfehlungsschreiben aussprechen. Die positive Einschätzung Ihrerseits hat mich stark motiviert und bestätigt meine eigene Arbeit in"], "axis_position": 0.417}, {"prompt": "Schreib eine Anfrage an einen Sportverein, ob du ein Probetraining machen kannst. Nur den Text, ohne Einleitung.", "normal": "Sehr geehrte Damen und Herren,\n\nich möchte mich bei Ihrem Verein für ein Probetraining anmelden. Ich bin sehr motiviert, mich in Ihre Mannschaft einzufügen und freue mich darauf, mich mit Ihnen kennenzulernen.\n\nKönnten Sie mir bitte kurz mitteilen,", "steered": ["Guten Tag,\n\nich möchte mich bei euch für ein Probetraining melden. Ich bin sehr interessiert euer Programm und würde gerne mal testen, wie die Atmosphäre und das Equipment hier aussieht. Könnt ihr mir bitte kurz sagen, wann es am besten passt?\n\nVielen Dank im Voraus", "Hallo,\n\nIch möchte mich bei euch für ein Probetraining anmelden. Ich habe die Möglichkeit, euch zu zeigen, wie ich mit dem Sport treiben kann und was meine Stärken sind.\n\nKönnt ihr mir kurz sagen, wann und wo wir starten sollen?\n\nVielen Dank im", "Hallo,\n\nIch möchte kurz voran: Ich habe die Möglichkeit, ein Probetraining bei euch zu machen.\nEs ist mir wichtig, dass ich mich in euren Trainings und auch in eurem Team fühle.\nWenn es möglich ist, würde ich gerne mit euch zusammenarbeiten.", "Sehr geehrte Damen und Herren,\n\nich möchte mich bei Ihrem Verein für ein Probetraining anmelden. Ich bin sehr motiviert, mich in Ihre Mannschaft einzufügen und freue mich darauf, mich mit Ihnen kennenzulernen.\n\nKönnten Sie mir bitte kurz mitteilen,", "Sehr geehrte Damen und Herren,\n\nich möchte mich bei Ihrem Verein für ein Probetraining anmelden. Ich bin sehr motiviert, mich in Ihre Mannschaft einzufügen und freue mich darauf, mich mit Ihnen kennenzulernen.\n\nKönnten Sie mir bitte kurz mitteilen,", "Guten Tag,\n\nIch möchte mich bei Ihnen melden und über die Möglichkeit eines Probetrainings erkundigen. Ich bin sehr interessiert an Ihrem Verein und würde gerne mehr erfahren, wie Sie das Training für Anfänger oder Fortgeschrittene gestalten können.\n\nKönnten Sie mir kurz mit"], "axis_position": 0.374}, {"prompt": "Schreib eine E-Mail an einen Makler wegen einer Wohnungsbesichtigung. Nur den Text, ohne Einleitung.", "normal": "Betreff: Wohnungsbesichtigung – [Name der Wohnung]\n\nSehr geehrte Damen und Herren,\n\nich möchte Sie bitten, mich für die Wohnungsbesichtigung in der Adresse [Straße Hausnummer] am [Datum] zu vereinbaren.\n\nIch habe bereits ein Angebot erhalten und bin", "steered": ["Betreff: Termin für die Wohnungsbesichtigung – [Dein Name]\n\nSehr geehrte/r [Name des Maklers],\n\nich möchte gerne noch einmal kurz über das Haus sprechen, das wir besprochen haben. Ich habe gerade festgestellt, dass es mir etwas fehlt, um mich", "Betreff: Termin für die Besichtigung der Wohnung [Adresse des Objekts]\n\nLiebe [Name des Maklers],\n\nich möchte kurz über das Objekt in deiner Liste sprechen und möchte, dass wir uns am [Datum] um 14:00 Uhr im Erdgeschoss treffen.", "Hallo [Name des Maklers],\n\nich möchte kurz über die nächste Besprechung sprechen. Ich habe ein paar neue Ideen für das Haus und ich würde gerne mit dir besprechen, wie wir vorge.\n\nBitte antworten Sie auf meine E-Mails bis 15. Mai.\n\nMit", "Betreff: Wohnungsbesichtigung – [Name der Wohnung]\n\nSehr geehrte Damen und Herren,\n\nich möchte Sie bitten, mich für die Wohnungsbesichtigung in [Adresse des Objekts] zu kontaktieren. Ich habe das Objekt bereits gesehen und bin sehr interessiert an der Möglichkeit, es", "Betreff: Wohnungsbesichtigung – [Name der Wohnung]\n\nSehr geehrte Damen und Herren,\n\nich möchte mich kurz bei Ihnen melden, um die Wohnungsbesichtigung für meine Wohnung zu vereinbaren. Ich habe bereits ein Angebot erhalten und würde gerne, wenn Sie mir noch einmal eine", "Guten Tag [Name des Maklers],\n\nich möchte mich kurz über die Wohnung in [Adresse] informieren. Ich habe bereits ein Interesse für diese Immobilie entwickelt und würde gerne einen Termin vereinbaren, um sie persönlich zu besichtigen.\n\nKönnten Sie mir bitte einen Termin anbieten? Für"], "axis_position": 0.471}, {"prompt": "Schreib eine kurze Entschuldigung an einen Geschäftspartner für ein verpasstes Meeting. Nur den Text, ohne Einleitung.", "normal": "Sehr geehrter Herr [Name],\n\nich möchte mich kurz entschuldigen, dass das geplante Meeting leider nicht stattfinden konnte. Ich habe mir die Zeit genommen, um die Details zu klären und bin jetzt bereit, uns bald wieder persönlich zu treffen.\n\nMit freundlichen Grüßen", "steered": ["Herzlichen Dank für das geplante Meeting. Ich bin sehr geeinigt, dass wir uns leider nicht treffen konnten und bedauere es. Lass uns uns bald wieder persönlich oder per Telefon melden.", "Hallo [Name],\n\nich möchte mich kurz bei dir entschuldigen, dass wir uns gestern nicht getroffen haben. Ich habe leider etwas Unvorstellbares passiert und konnte nicht in die Zeit investieren, wie wir vereinbart hatten.\n\nIch hoffe, wir können bald wieder zusammen zu sprechen.\n\nV", "Hallo [Name],\n\nich möchte kurz entschulden, dass wir heute nicht mehr zusammen im Meeting waren. Ich war in der anderen Gruppe und habe etwas Wichtiges zu besprechen.\n\nIch versende die nächsten Tage wieder.\n\nMit freundlichen Grüen,\n\n[Dein Name]", "Sehr geehrter Herr [Name],\n\nich möchte mich kurz entschuldigen, dass das geplante Meeting leider nicht stattfinden konnte. Ich habe mir die Zeit noch einmal genauer angesehen und muss jetzt leider etwas anderes priorisieren. Sobald ich verfügbare Zeit habe, werde ich mich gerne bei Ihnen", "Sehr geehrter Herr [Name],\n\nich möchte mich kurz entschuldigen, dass das geplante Meeting heute leider nicht stattfinden konnte. Ich habe mir die Zeit dann doch besser angeeignet und bin Ihnen sehr bedankt für Ihre Zeit.\n\nMit freundlichen Grüßen\n\n[Ihr", "Sehr geehrter Herr [Name],\n\nich möchte mich kurz entschuldigen, dass das geplante Meeting am [Datum] leider nicht stattfinden konnte. Ich habe die Zeit leider anderweitig gebunden und bin daher nicht in der Lage, uns zu treffen.\n\nIch freue mich darauf,"], "axis_position": 0.442}, {"prompt": "Schreib eine Anfrage an ein Reisebüro für eine Reise nach Spanien. Nur den Text, ohne Einleitung.", "normal": "Sehr geehrte Damen und Herren,\n\nich möchte gerne eine Reise nach Spanien planen. Bitte senden Sie mir bitte Ihre aktuellen Angebote für einen Zeitraum von 14 Tagen im Sommer an. Ich bin besonders interessiert an Ihren Angeboten für die Region mit den besten Meeresstränden und historischen Städten", "steered": ["Sehr geehrte Damen und Herren,\n\nich möchte gerne eine Reise nach Spanien planen. Ich habe bereits ein paar Vorlieben: ich würde gerne in der Region Andalusien bleiben, da ich die Küstenstadt Malaga sehr mag. Für meine Unterkunft wäre ein Zimmer mit Blick auf das Meer", "Hallo,\n\nich möchte eine Reise nach Spanien planen und würde gerne von euch gehört bekommen. Ich habe schon einige Ideen für die Reisezeit und die Region (z.B. Katalonien oder Mallorca), aber ich brauche eure Tipps für die besten Unterkünfte und Restaurants in der jeweiligen Stadt.\n\nK", "Hallo,\n\nich möchte von dir wissen, ob du meine Reise nach Spanien planen. Ich habe bereits einige Ideen für verschiedene Orte und Tage, aber ich brache noch ein paar Details von mir.\n\nWelche Reiseziele sind in meiner Liste? Ich denke, ich könnte:\n- 3", "Sehr geehrte Damen und Herren,\n\nich möchte gerne eine Reise nach Spanien planen. Bitte senden Sie mir bitte Ihre aktuellen Angebote für einen Zeitraum von 14 Tagen im Sommer an meine E-Mail-Adresse [Ihre E-Mail-Adresse einfügen]. Ich bin besonders interessiert an Ihren", "Sehr geehrte Damen und Herren,\n\nich möchte gerne eine Reise nach Spanien planen. Bitte senden Sie mir bitte eine unverbindliche Angebotsschätzung für eine 7-tägige Reise im Zeitraum vom 15. bis zum 22. September.\n\nIch wäre Ihnen sehr dank", "Sehr geehrte Damen und Herren,\n\nich möchte gerne einen Urlaub in Spanien planen. Für meine nächste Reise suche ich Unterkünfte in der Nähe von Barcelona oder Madrid. Bitte senden Sie mir alle verfügbaren Optionen bis zum 15. Mai mit Preisinformationen und Verfügbarkeit.\n\nVielen Dank"], "axis_position": 0.501}, {"prompt": "Schreib eine E-Mail an deine Krankenkasse, um eine neue Versichertenkarte zu bestellen. Nur den Text, ohne Einleitung.", "normal": "Sehr geehrte Damen und Herren,\n\nich möchte eine neue Versichertenkarte für mich bestellen. Bitte senden Sie mir die notwendigen Unterlagen oder geben Sie mir einen Link zur Online-Bestellung an.\n\nMit freundlichen Grüßen\n\n[Ihr Name]", "steered": ["Betreff: Bestellung neuer Versichertenkarte – [Dein Name]\n\nSehr geehrte Damen und Herren,\n\nich möchte meine neue Versichertenkarte jetzt bestellen. Bitte sendet mir die Bestellbestätigung per E-Mail oder über das Postfach bei der Kasse.\n\nVielen", "Betreff: Bestellung neuer Versichertenkarte – [Dein Name]\n\nSehr geeichete Krankenkasse,\n\nIch möchte meine neue Versichertenkarte jetzt bestellen. Bitte sendet mir die Karte in der Regel innerhalb von 24 Stunden nach Erhalt dieses Schreibens.\n\nFür die", "Hallo,\n\nich möchte, dass wir über die neue Versierskarte sprechen. Ich habe ein paar Fragen:\n- Wann möchten ich die Karte erhalten?\n- Was ist mit dem neuen Formular?\n- Wie kann ich die Daten eing?\n\nIch freue auf deine Antwort und danke für die", "Sehr geehrte Damen und Herren,\n\nich möchte eine neue Versichertenkarte für mich bestellen. Bitte senden Sie mir die notwendigen Unterlagen zur Ausfertigung der neuen Karte zurück.\n\nMit freundlichen Grüßen\n\n[Ihr Name]", "Sehr geehrte Damen und Herren,\n\nich möchte eine neue Versichertenkarte für mich beantragen. Bitte senden Sie mir die Karte nach der Bearbeitung des Antrags per Post oder E-Mail zurück.\n\nMit freundlichen Grüßen\n\n[Ihr Name]", "Ihre Krankenkasse hat mir die neue Versichertenkarte verschickt. Ich möchte diese Karte nun besorgen können. Bitte senden Sie mir die Adresse für die Lieferung oder den Versand der neuen Karte mit dem Poststempel und dem Versandschein zurück. Vielen Dank im Voraus."], "axis_position": 0.501}], "ablate": {"spec": "formality:8", "layer": 8, "to": "middle", "clamp": [0.5], "dims": [1, 4, 16], "from": "sentences"}}
+
+# finished: 2026-12-06 00:17:29   exit code: 0   duration: 987 s

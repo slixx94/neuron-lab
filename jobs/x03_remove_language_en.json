@@ -1,0 +1,23 @@
+{
+ "args": [
+  "steer",
+  "--ablate",
+  "language:12",
+  "--ablate-at",
+  "all",
+  "each",
+  "random",
+  "--max-new-tokens",
+  "60",
+  "--prompt",
+  "Tell me about your favorite season and why you like it.",
+  "--prompt",
+  "What should I cook for dinner tonight?",
+  "--prompt",
+  "Describe a rainy Monday morning.",
+  "--prompt",
+  "How do I make a cup of tea?"
+ ],
+ "timeout_minutes": 30,
+ "note": "campaign 3: control: English questions with the direction removed (does removal itself push anywhere?)"
+}

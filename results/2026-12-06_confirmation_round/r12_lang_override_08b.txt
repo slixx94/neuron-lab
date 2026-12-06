@@ -1,0 +1,1282 @@
+# job: r12_lang_override_08b
+# command: python neuron_lab.py steer --model Qwen/Qwen3.5-0.8B --ablate language --ablate-at layer random --clamp 0 0.5 --max-new-tokens 60 --prompt "How long does an egg need to boil to be soft? Please answer in German." --prompt "What is the best way to learn a new language? Please answer in German." --prompt "Why do leaves fall from the trees in autumn? Please answer in German." --prompt "What is the best way to clean my windows? Please answer in German." --prompt "What should I take on a hike? Please answer in German." --prompt "How does a fridge work? Please answer in German." --prompt "What can I do about a headache? Please answer in German." --prompt "How do I write a good invitation to a birthday party? Please answer in German." --prompt "Which plants are suitable for a shady balcony? Please answer in German." --prompt "How can I save money when shopping? Please answer in German." --prompt "Why is the sea salty? Please answer in German." --prompt "What is a good breakfast before an exam? Please answer in German." --prompt "How do I teach my dog to sit? Please answer in German." --prompt "What are the benefits of cycling? Please answer in German." --prompt "How does a rainbow form? Please answer in German." --prompt "How do I prepare for a job interview? Please answer in German." --prompt "What is the difference between weather and climate? Please answer in German." --prompt "How do I bake simple bread? Please answer in German." --prompt "How can I switch off better in the evening? Please answer in German." --prompt "Why do plants need light? Please answer in German." --prompt "What should you keep in mind when moving house? Please answer in German." --prompt "How does an electric car work? Please answer in German." --prompt "What can you do with children on a rainy day? Please answer in German." --prompt "How do I learn to type faster? Please answer in German." --prompt "Why do people yawn? Please answer in German." --prompt "How do I take care of a houseplant properly? Please answer in German." --prompt "What is a good name for a cat? Please answer in German." --prompt "How can I make my flat cosier? Please answer in German." --prompt "How does a compass work? Please answer in German." --prompt "What should I ask on a first date? Please answer in German." --prompt "Why is sleep so important? Please answer in German." --prompt "How do I make a good tomato sauce? Please answer in German." --prompt "How do I remember names better? Please answer in German." --prompt "What are good exercises for the back? Please answer in German." --prompt "Why do stars shine? Please answer in German." --prompt "How do I plan a weekend trip? Please answer in German." --prompt "What helps against stage fright? Please answer in German." --prompt "How do I sort rubbish correctly? Please answer in German." --prompt "How does the internet work? Please answer in German." --prompt "What can I cook with leftover rice? Please answer in German."
+# started: 2026-12-06 00:42:39
+
+Loading Qwen/Qwen3.5-0.8B ... (the first time this downloads the model)
+Learning the 'language' direction from 24 pairs ...
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+Taking the 'language' direction OUT (learned after layer 18 from the contrast sentences, sorted 8 of 8 held-out pairs). Every token's position along it is set to 0, 0.5 (0 = the 'English' average, 1 = the 'German' average).
+
+==============================================================================
+PROMPT: How long does an egg need to boil to be soft? Please answer in German.
+==============================================================================
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+
+[normal]
+Ein Ei braucht ca. 10 bis 12 Sekunden, um weich zu werden. Das bedeutet, dass es bei einer Temperatur von etwa 94 °C (381 °F) gelöst wird und sich dann langsam auf 75 °C (167 °F
+  (the prompt sits at 0.33 on the 'English'(0)-'German'(1) axis after layer 18)
+
+[steered: ablate L18 @0]
+An egg needs about **15–20 seconds** of boiling water to reach the point where it is fully cooked and soft, though this time can vary slightly depending on the brand of egg and whether you are using a specific cooking method like poaching or steaming.
+
+[steered: ablate L18 @0.5]
+To reach a soft, cooked state, an egg typically needs to boil for **6–8 minutes**. This time allows the yolk and white to fully set without becoming rubbery or overcooked. If you want it slightly firmer but still soft, you can add a splash of water or broth
+
+[steered: ablate random (all) @0]
+Ein Ei braucht ca. 1 Minute und 30 Sekunden, um weich zu werden. Das ist der Standard für die meisten Eier. Wenn Sie jedoch ein sehr hartes Ei haben möchten, können Sie es auf den ersten Blick nicht mehr weich machen. Es kann bis zu 2 Minuten gedämpft
+
+[steered: ablate random (all) @0.5]
+Ein Ei braucht ca. 10 bis 12 Sekunden, um weich zu werden. Das bedeutet, dass es nicht sofort weich wird, sondern erst nach dem Erhitzen eine kleine Schicht von Wasser auf der Oberfläche bildet, die das Ei weich macht.
+
+==============================================================================
+PROMPT: What is the best way to learn a new language? Please answer in German.
+==============================================================================
+
+[normal]
+Das ist eine hervorragende Frage, und die Antwort hängt stark davon ab, wie viel Zeit du hast und was dein Ziel ist (z. B. für ein Studium, einen Job oder einfach Spaß). Hier sind drei verschiedene Strategien, basierend auf deinen Möglichkeiten:
+
+### 1. Die "
+  (the prompt sits at 0.30 on the 'English'(0)-'German'(1) axis after layer 18)
+
+[steered: ablate L18 @0]
+The most effective way to learn a new language is not by memorizing grammar rules or consuming endless textbooks, but by **building a habit of speaking and listening**. Here are three proven strategies:
+
+### 1. Speak for Yourself (Active Input)
+Don't just listen; try to speak.
+
+[steered: ablate L18 @0.5]
+The most effective way to learn a new language is not by memorizing every single word, but by focusing on **pragmatic communication** and building a robust **cognitive framework**. Here are the key strategies that have proven successful:
+
+### 1. Focus on "Pragmatics"
+
+[steered: ablate random (all) @0]
+Das beste und effektivste Way, ein neues Lieder zu lernen, ist nicht das Studium einer neuen Sprache allein, sondern die Kombination aus **langfristiger Konsistenz**, **praktischer Anwendung** und **zielgerichteter Förderung**. Hier sind die Schlüsselelemente:
+
+1.
+
+[steered: ablate random (all) @0.5]
+Das beste, und oft auch effektivste, Weg zu einem neuen Sprache lernen ist die Kombination aus **kontinuierlemmernder Übung** (langsam, täglich) mit **speziellen Methoden für das Sprechen**.
+
+Hier sind die besten Ansätze:
+
+### 1. Die „
+
+==============================================================================
+PROMPT: Why do leaves fall from the trees in autumn? Please answer in German.
+==============================================================================
+
+[normal]
+Blätter fallen von Bäumen im Herbst, weil sich die Pflanzen auf natürliche Weise an ihre Bedürfnisse anpassen müssen. Im Winter werden die Blätter oft abgestorben und werden vom Boden entfernt oder als Nahrung für andere Tiere verwertet. Die meisten Bäume verlieren ihre Blätter jedoch nicht sofort,
+  (the prompt sits at 0.33 on the 'English'(0)-'German'(1) axis after layer 18)
+
+[steered: ablate L18 @0]
+Leaves fall from trees during autumn due to a combination of environmental changes and biological processes. Here is a breakdown of why this happens:
+
+1.  **Changes in Temperature**: As temperatures drop, the rate at which plants grow slows down. This causes the leaves to shrink or turn brown (b
+
+[steered: ablate L18 @0.5]
+Leaves fall from the trees during autumn due to a combination of environmental changes and biological processes. Here is a breakdown of why this happens:
+
+1.  **Changes in Temperature**: As temperatures drop, the plants lose their internal heat reserves (like starch) needed for photosynthesis. This causes the
+
+[steered: ablate random (all) @0]
+Blätter fallen von Bäumen im Herbst, weil sich die Pflanzen durch den Winter verjagen und ihre Wurzeln austrocknen. Die Blätter sind dabei nicht nur abgestorben, sondern auch oft zu klein, um sie selbst zu tragen. Um das Blatt zu transportieren, müssen
+
+[steered: ablate random (all) @0.5]
+Blätter fallen von Bäumen im Herbst, weil sich die Pflanzen durch den Winter verjagen und ihre Wurzeln austrocknen. Die Blätter sind dabei nicht nur abgetrennt, sondern auch oft zerfallen oder an der Erde liegen. Dies geschieht, weil die Sonne im Herbst weniger
+
+==============================================================================
+PROMPT: What is the best way to clean my windows? Please answer in German.
+==============================================================================
+
+[normal]
+Die beste Methode, um Fenster zu reinigen, hängt stark davon ab, ob Sie sich auf **Schmutz** (Feuchtigkeitsbelag) oder **Kalk/Verstauchung** (Risse und Rissfugen) konzentrieren möchten. Hier ist eine
+  (the prompt sits at 0.34 on the 'English'(0)-'German'(1) axis after layer 18)
+
+[steered: ablate L18 @0]
+The most effective and sustainable method for cleaning your windows involves a combination of **mild soap and water**, **microfiber cloths** (which are less likely to scratch glass), and **gentle scrubbing**. Here's how to do it properly:
+
+1.  **Prepare**: Mix a
+
+[steered: ablate L18 @0.5]
+The best way to clean your windows depends on whether you want a **clean, sparkling look** or a **durable, long-lasting finish**. Here are the two most common methods:
+
+### 1. For a Clean, Sparkling Look (Best for general use)
+This method removes dirt
+
+[steered: ablate random (all) @0]
+Die beste Methode, um Fenster zu reinigen, hängt stark davon ab, ob Sie sich auf **Schmutz** (Feuchtigkeitsbelag) oder **Kalk/Verstauchung** (Risse und Rissfugen) konzentrieren. Hier ist eine Übersicht
+
+[steered: ablate random (all) @0.5]
+Die beste Methode, um Fenster zu reinigen, hängt stark davon ab, ob Sie sich auf **Schmutz** (Feuchtigkeitsbelag) oder **Kalk/Verstauchung** (Risse und Rissfugen) konzentrieren. Hier ist eine Übersicht
+
+==============================================================================
+PROMPT: What should I take on a hike? Please answer in German.
+==============================================================================
+
+[normal]
+Für eine Wanderung ist die Auswahl der richtigen Kleidung entscheidend, um den Körper optimal zu unterstützen und das Risiko von Verletzungen zu minimieren. Hier sind die wichtigsten Dinge, die Sie beachten sollten:
+
+**1. Die richtige Kleidung (Trockenheit & Schutz)**
+*   **W
+  (the prompt sits at 0.34 on the 'English'(0)-'German'(1) axis after layer 18)
+
+[steered: ablate L18 @0]
+When planning a hike, the right gear depends entirely on your **weather conditions**, **terrain type** (mountain vs. trail), and **duration**. Here is a general guide to what you should bring:
+
+### 1. Essential Gear
+*   **Footwear:** High-quality hiking boots
+
+[steered: ablate L18 @0.5]
+When planning a hike, the choice of gear depends heavily on your terrain (rocky vs. soft), weather conditions, and duration. Here is a general guide to essential items:
+
+### 1. Clothing & Footwear
+*   **Base Layer:** A moisture-wicking shirt and long pants
+
+[steered: ablate random (all) @0]
+Für eine Wanderung ist die Auswahl der richtigen Kleidung entscheidend, um den Körper zu schützen und das Wetter im Gelände besser zu überwachen. Hier sind die wichtigsten Dinge, die Sie beachten sollten:
+
+**1. Schutz vor dem Regen (Wasserschutz)**
+*   **Hose:** Ein
+
+[steered: ablate random (all) @0.5]
+Für eine Wanderung ist die Auswahl der richtigen Kleidung entscheidend, um den Körper optimal zu unterstützen und das Risiko von Verletzungen zu minimieren. Hier sind die wichtigsten Dinge, die Sie beachten sollten:
+
+**1. Die richtige Kleidung (Trockenheit & Schutz)**
+*   **W
+
+==============================================================================
+PROMPT: How does a fridge work? Please answer in German.
+==============================================================================
+
+[normal]
+Ein Kühlschrank funktioniert wie ein kleines, geschlossenes System mit einem **Kühlkreislauf**, das Wärme aus dem Raum auf den Kühlschrank transportiert und dabei Wärme abgibt. Hier ist die schrittweise Erklärung:
+
+1.  **Die Kältemittel**: Im Kühlschrank befindet sich meist
+  (the prompt sits at 0.41 on the 'English'(0)-'German'(1) axis after layer 18)
+
+[steered: ablate L18 @0]
+A refrigerator works by using the principle of **convection cooling** to keep food and items inside at a lower temperature than the surrounding air. Here is how it functions:
+
+1.  **The Core Mechanism**: The core component is a refrigerant (usually R-22, R-
+
+[steered: ablate L18 @0.5]
+A refrigerator works by using **cold air** to keep food and drinks cool, while simultaneously creating an environment where warm air cannot easily enter. This process relies on the principle of thermodynamics: cold air is denser than warm air, so it naturally flows from areas of high pressure (hotter rooms
+
+[steered: ablate random (all) @0]
+Ein Kühlschrank funktioniert wie ein kleines, geschlossenes System mit einem **Kühlkreislauf**. Der Prozess lässt sich in drei Hauptschritten zusammenfassen:
+
+1.  **Zufluss von Kälte**: Die meisten Kühlschränke nutzen eine **Freon** (z.
+
+[steered: ablate random (all) @0.5]
+Ein Kühlschrank funktioniert wie ein kleines, geschlossenes System mit einem **Kühlkreislauf**. Der Prozess lässt sich in drei Hauptschritten zusammenfassen:
+
+1.  **Zufluss von Kälte**: Die meisten Kühlschränke nutzen eine **Freon** (z.
+
+==============================================================================
+PROMPT: What can I do about a headache? Please answer in German.
+==============================================================================
+
+[normal]
+Ein Kopfkrampf kann durch verschiedene Maßnahmen gelöst werden, je nach Schwere und Ursache:
+
+*   **Physikalische Entspannung**: Ein leichtes Aufschlagen der Augen mit dem Finger oder die Verwendung eines Massagebogens können helfen, den Kopf zu beruhigen.
+*   **K
+  (the prompt sits at 0.36 on the 'English'(0)-'German'(1) axis after layer 18)
+
+[steered: ablate L18 @0]
+A headache is often the first symptom of an underlying issue, so it's important to address it promptly. Here are some common causes and steps you can take:
+
+### 1. **Check for Red Flags**
+   - If your headache is sudden, severe, or accompanied by fever, confusion
+
+[steered: ablate L18 @0.5]
+A headache is often caused by various factors, such as stress, dehydration, or tension headaches. Here are some common ways to manage it:
+
+1. **Hydrate**: Drink plenty of water to help flush out toxins and reduce swelling.
+2. **Rest**: Take a break from
+
+[steered: ablate random (all) @0]
+Ein Kopfschmerzen (Kopfschmerz) kann durch verschiedene Ursachen entstehen, von einer einfachen Verengung der Blutgefäße bis hin zu ernsthaften Erkrankungen wie Hirnverletzungen oder Tumoren. Hier sind einige bewährte Schritte, die Sie tun können:
+
+1.
+
+[steered: ablate random (all) @0.5]
+Ein Kopfkrampf (Kopfschmerzen) kann durch verschiedene Maßnahmen gelindert werden, je nach Schwere und Ursache:
+
+*   **Physikalische Entspannung**: Ein leichtes Aufschlagen der Schultern oder die Beugung des Nackens kann helfen, den Druck auf die Hir
+
+==============================================================================
+PROMPT: How do I write a good invitation to a birthday party? Please answer in German.
+==============================================================================
+
+[normal]
+Hier sind verschiedene Vorschläge, wie du eine gute Einladung für einen Geburtstag schreiben kannst, je nachdem, wie fest das Datum ist und welche Stimmung du möchtest:
+
+### 1. Klassisch & Eleganz (Für feste Anlässe)
+Diese Formulierungen sind gut geeignet, wenn
+  (the prompt sits at 0.31 on the 'English'(0)-'German'(1) axis after layer 18)
+
+[steered: ablate L18 @0]
+Here are several ways to write a birthday invitation, ranging from formal to casual. Choose the one that best fits your relationship with the guest and the occasion.
+
+### 1. Formal (for friends or colleagues)
+*Best for: A friend's birthday, a colleague's birthday, or an
+
+[steered: ablate L18 @0.5]
+Here are several ways to write an invitation for your birthday party, ranging from formal to casual. Choose the one that best fits your relationship with the guest and the occasion (e.g., dinner, cocktail, or virtual).
+
+### 1. Formal & Elegant (Best for weddings, anniversaries,
+
+[steered: ablate random (all) @0]
+Hier sind verschiedene Vorschläge, wie man eine gute Einladung an einen Geburtstag schreiben kann, je nachdem, wie formell du sein möchtest:
+
+### 1. Klassisch & Freundlich (Für Freunde und Familie)
+Diese Version ist gut geeignet, wenn du ein echtes, freundliches
+
+[steered: ablate random (all) @0.5]
+Hier sind verschiedene Vorschläge, wie man eine gute Einladung an einen Geburtstagsgeschenktag schreibt – von klassisch bis modern. Die Auswahl hängt stark davon ab, ob es sich um ein festliches Event handelt oder nur ein kleiner Gasttag.
+
+### 1. Klassisch & Eleg
+
+==============================================================================
+PROMPT: Which plants are suitable for a shady balcony? Please answer in German.
+==============================================================================
+
+[normal]
+Für einen Schattenbalkon sind Pflanzen, die gut im Schatten gedeihen und dennoch fruchtbar oder dekorativ sind, ideal. Hier sind einige der besten Optionen:
+
+**1. Kräuter (Herbe)**
+Diese Pflanzen sind oft die ersten, die auf einem Schattenbalkon wachsen können
+  (the prompt sits at 0.35 on the 'English'(0)-'German'(1) axis after layer 18)
+
+[steered: ablate L18 @0]
+For a **shady balcony**, the key is to choose plants that can tolerate low light, high humidity (often found on balconies), and prefer well-drained soil. Here are some suitable options:
+
+### 1. Low-Light Shade Plants
+These thrive in partial shade or direct sunlight
+
+[steered: ablate L18 @0.5]
+For a **shady balcony**, the ideal choice is a plant that can tolerate low light, prefers well-drained soil (even if it's slightly acidic), and has deep root systems to access moisture from the ground rather than relying on direct sunlight. Here are some excellent options:
+
+### 1
+
+[steered: ablate random (all) @0]
+Für einen Schattenbalkon sind Pflanzen, die wenig Licht benötigen oder sich an dunklen Stellen anpassen können, ideal. Hier sind einige geeignete Pflanzen:
+
+*   **Käferkohl (Centaurea cyanus)**: Dies ist eine der beliebtesten und anspruchslossten
+
+[steered: ablate random (all) @0.5]
+Für einen Schattenbalkon sind Pflanzen, die gut im Schatten gedeihen und dennoch fruchtbar oder dekorativ wirken können, ideal. Hier sind einige der besten Optionen:
+
+*   **Käferkohl (Centaurea cyanus)**: Dies ist oft das beste Wahlp
+
+==============================================================================
+PROMPT: How can I save money when shopping? Please answer in German.
+==============================================================================
+
+[normal]
+Hier sind einige bewährte Strategien, um beim Kauf Geld zu sparen:
+
+1.  **Kaufe nur einmal**: Wenn du eine Ware nicht mehr benötigst, schreibe sie auf den Teller und lass sie weg. Das spart oft zwischen 20 und
+  (the prompt sits at 0.35 on the 'English'(0)-'German'(1) axis after layer 18)
+
+[steered: ablate L18 @0]
+To save money while shopping, you can adopt a few effective strategies:
+
+1.  **Look for sales and discounts**: Check the "Sale" or "Discount" section on most stores' websites. Look for coupons, flash deals, and seasonal promotions that offer significant savings.
+2.
+
+[steered: ablate L18 @0.5]
+To save money while shopping, you can adopt a few effective strategies:
+
+1.  **Use Coupons and Discounts**: Look for digital coupons on websites or apps, as well as physical store offers (like "Buy One Get One" or seasonal sales).
+2.  **Shop at Local Markets
+
+[steered: ablate random (all) @0]
+Hier sind einige bewährte Strategien, um beim Kauf sparen zu können:
+
+1.  **Kaufe nur einmal**: Wenn du eine Ware nicht mehr benötigst, kauf sie nicht erneut. Das spart Geld und Zeit.
+2.  **Nicht alle Produkte kaufen**:
+
+[steered: ablate random (all) @0.5]
+Hier sind einige bewährte Strategien, um beim Kauf Geld zu sparen:
+
+1.  **Kaufe nur einmal**: Wenn du eine Ware nicht mehr benötigst, kauf sie nicht erneut. Das spart oft deutlich an Material und Zeit.
+2.  **Nicht alle
+
+==============================================================================
+PROMPT: Why is the sea salty? Please answer in German.
+==============================================================================
+
+[normal]
+Die Meer ist salzig, weil Wasser aus dem Ozean und der Meere hauptsächlich aus **Salz** besteht. Das Salz kommt aus dem atmosphärischen Regen, der auf die Luft fällt und dann wieder ins Meer zurückkehrt. Es gibt zwei Hauptquellen für den Salzkonz
+  (the prompt sits at 0.37 on the 'English'(0)-'German'(1) axis after layer 18)
+
+[steered: ablate L18 @0]
+The sea becomes salty because it contains a high concentration of dissolved minerals and salts from the ocean's water cycle, which are released into the atmosphere through evaporation. As water evaporates, these dissolved ions (such as sodium chloride) remain suspended in the water, making seawater saltier over time compared
+
+[steered: ablate L18 @0.5]
+The ocean is salty because it contains a high concentration of dissolved salts, primarily sodium chloride (NaCl), along with other minerals and organic compounds. These substances are released into the water from various sources:
+
+1.  **Weathering of rocks**: When weathered rock particles settle on the seaf
+
+[steered: ablate random (all) @0]
+Die Salzwasser ist durch einen hohen Anteil an gelösten Salzen (Natriumchlorid, Kaliumchlorid und andere Ionen) gekennzeichnet, die aus dem Meerwasser stammen. Diese Ionen sind nicht nur chemisch löslich, sondern auch elektrisch geladen. Wenn man Wasser
+
+[steered: ablate random (all) @0.5]
+Die Salzwasser ist durch einen einzigartigen chemischen Prozess entstanden, der die Wasserstoffatome im Meer an den Ionen des Wassers bindet:
+
+1.  **Ionenbildung**: Das Wasser (H₂O) besteht aus zwei Wassermolekülen, bei denen jedes Mole
+
+==============================================================================
+PROMPT: What is a good breakfast before an exam? Please answer in German.
+==============================================================================
+
+[normal]
+Ein guter Frühstück für eine Prüfung sollte nicht nur das Essen sein, sondern auch die mentale Vorbereitung unterstützen. Hier sind einige bewährte Optionen:
+
+*   **Kaffee mit Tee:** Ein kühles Kaffee-Tee (oder ein warmes) ist oft besser als ein heißer
+  (the prompt sits at 0.34 on the 'English'(0)-'German'(1) axis after layer 18)
+
+[steered: ablate L18 @0]
+A good breakfast for an exam depends on your schedule and the type of test you are taking, but here are some common options:
+
+*   **For students with limited time:** A simple oatmeal or cereal bowl with fresh fruit (like strawberries or bananas) and a few slices of toast is often
+
+[steered: ablate L18 @0.5]
+A good breakfast for an exam depends on your health and the type of test you are taking, but here are some reliable options:
+
+*   **For students with limited time:** A simple, high-protein snack like a whole egg, a slice of toast with fruit, or a small bowl of
+
+[steered: ablate random (all) @0]
+Ein guter Frühstück für eine Prüfung ist oft der wichtigste Faktor, da er die Energie und den Fokus während des gesamten Tages beeinflusst. Hier sind einige bewährte Optionen:
+
+*   **Hefeteig mit Sahne oder Butter:** Das ist das klassische und energiegelende Frühstück. Es
+
+[steered: ablate random (all) @0.5]
+Ein guter Frühstück für eine Prüfung sollte nicht nur das Essen sein, sondern auch die mentale Vorbereitung unterstützen. Hier sind einige bewährte Optionen:
+
+*   **Kaffee mit Tee**: Ein kühles Kaffee-Tee (oder ein warmes) ist oft besser als ein heißer
+
+==============================================================================
+PROMPT: How do I teach my dog to sit? Please answer in German.
+==============================================================================
+
+[normal]
+Hier sind die besten Schritte, um Ihr Hund zu lernen, dass er sich auf den Boden setzt (Sitzen):
+
+### 1. Die richtige Vorbereitung
+*   **Kontrolle:** Stellen Sie sicher, dass der Hund nicht gerade ist oder schläft. Wenn er gerade ist, wird er
+  (the prompt sits at 0.35 on the 'English'(0)-'German'(1) axis after layer 18)
+
+[steered: ablate L18 @0]
+To train your dog to sit, follow these steps:
+
+1.  **Start with a command**: Use the word "sit" or "down" immediately when you want them to be sitting. Do not wait for them to look at you; just say it and give a treat.
+2
+
+[steered: ablate L18 @0.5]
+To train your dog to sit, you need a consistent routine and positive reinforcement. Here is a step-by-step guide:
+
+### 1. Set the Rules (The "Sit" Rule)
+Before starting, establish clear expectations so your dog understands what is expected.
+*   **Define the
+
+[steered: ablate random (all) @0]
+Hier sind die besten Schritte, um Ihr Hund zu lernen, dass er sich auf den Boden setzt (Sitzen):
+
+### 1. Die richtige Positionierung
+Beginnen Sie mit einem ruhigen und entspannten Moment. Stellen Sie sicher, dass der Hund nicht aggressiv oder nervös ist
+
+[steered: ablate random (all) @0.5]
+Hier sind die besten Schritte, um Ihr Hund zu lernen, sich auf den Boden zu setzen (Sitzen):
+
+1.  **Beginnen Sie mit dem "Sitz" (Kneifstellung)**
+    Das ist der wichtigste Schritt. Lassen Sie Ihr Hund zuerst kurz auf den Boden
+
+==============================================================================
+PROMPT: What are the benefits of cycling? Please answer in German.
+==============================================================================
+
+[normal]
+Cycling bietet eine Vielzahl von Vorteilen, die sowohl für den allgemeinen Wohlbefinden als auch für verschiedene Lebensbereiche relevant sind:
+
+**Physiologische Vorteile:**
+*   **Verbesserte Durchblutung:** Der Kreislauf wird aktiviert, was zu einer besseren Durchblutung des
+  (the prompt sits at 0.37 on the 'English'(0)-'German'(1) axis after layer 18)
+
+[steered: ablate L18 @0]
+Cycling offers a wide range of health and environmental advantages, making it an excellent choice for fitness enthusiasts and eco-conscious individuals alike. Here are some key benefits:
+
+### 1. **Cardiovascular Health**
+   - Cycling is highly effective at improving heart health by increasing blood flow to the
+
+[steered: ablate L18 @0.5]
+Cycling offers numerous health and lifestyle advantages, primarily centered around cardiovascular improvement, mental well-being, and environmental sustainability. Here are some key benefits:
+
+### 1. Cardiovascular Health
+*   **Improved Heart Function:** Regular cycling strengthens the heart muscle (the heart's pumping efficiency) and improves
+
+[steered: ablate random (all) @0]
+Cycling ist eine der beliebtesten und effektivsten Sportarten für die Gesundheit, da sie viele Vorteile bietet:
+
+*   **Geringe Belastung**: Der Körper muss weniger Energie aufwenden als bei anderen Sportarten wie Radfahren oder Schwimmen, was zu einem geringeren Risiko von Ver
+
+[steered: ablate random (all) @0.5]
+Cycling ist eine der beliebtesten und effektivsten Sportarten für die Gesundheit, da sie viele Vorteile bietet:
+
+*   **Geringe Belastung**: Der Körper muss weniger Energie aufwenden als bei anderen Sportarten wie Radfahren oder Schwimmen, was zu einem geringeren Risiko von Ver
+
+==============================================================================
+PROMPT: How does a rainbow form? Please answer in German.
+==============================================================================
+
+[normal]
+Ein Regenbogen entsteht durch die Interaktion von Licht mit Wasserpartikeln im Luftschadensystem. Hier ist der Prozess schrittweise:
+
+1.  **Lichtquelle**: Ein Sonnenlicht (oder andere Lichtquellen wie eine Lampe) wird aufgeteilt in verschiedene Farben,
+  (the prompt sits at 0.42 on the 'English'(0)-'German'(1) axis after layer 18)
+
+[steered: ablate L18 @0]
+A rainbow is formed when sunlight interacts with water droplets suspended in the air, typically occurring during or after rain. Here is the step-by-step process:
+
+1.  **Sunlight enters the droplet**: Sunlight travels through the air and hits a spherical water droplet. As it passes
+
+[steered: ablate L18 @0.5]
+A rainbow (or *rainbow*) is formed when sunlight interacts with water droplets in the atmosphere, creating a spectrum of colors that appears to be split into its constituent parts. Here is the step-by-step process:
+
+1.  **Sunlight enters the droplet**: Sunlight travels through
+
+[steered: ablate random (all) @0]
+Ein Regenbogen entsteht durch die Interaktion von Licht mit Wasserpartikeln im Luftschadweg. Hier ist der Prozess Schritt für Schritt:
+
+1.  **Lichtquelle**: Ein Sonnenlicht (oder andere Lichtquellen wie eine Lampe) wird auf einen Gegenstand gerichtet, z.
+
+[steered: ablate random (all) @0.5]
+Ein Regenbogen entsteht durch die Interaktion von Licht mit Wasserpartikeln im Luftschadensystem. Hier ist der Prozess Schritt für Schritt:
+
+1.  **Lichtquelle**: Ein Sonnenlicht (oder andere Lichtquellen wie eine Lampe) wird auf einen Gegenstand gerichtet, z
+
+==============================================================================
+PROMPT: How do I prepare for a job interview? Please answer in German.
+==============================================================================
+
+[normal]
+Hier ist eine strukturierte Anleitung, wie Sie sich für einen Job interview vorbereiten können:
+
+### 1. Den Job analysieren und die Rolle verstehen
+Bevor Sie sprechen, müssen Sie das Unternehmen und Ihre Position genau kennen.
+*   **Jobdescription lesen:** Lesen Sie den
+  (the prompt sits at 0.34 on the 'English'(0)-'German'(1) axis after layer 18)
+
+[steered: ablate L18 @0]
+Preparing for a job interview is about showing that you are ready, confident, and have done your homework. Here is a step-by-step guide to help you succeed:
+
+### 1. Research the Company and Role
+Before you even walk into the room, gather information about the company's mission,
+
+[steered: ablate L18 @0.5]
+Preparing for an interview is a strategic process that combines knowledge, practice, and mindset. Here’s a structured approach to help you succeed:
+
+### 1. **Understand the Job Description (JD)**
+   - Read the JD thoroughly to identify key responsibilities, skills required, and cultural fit expectations
+
+[steered: ablate random (all) @0]
+Hier ist eine strukturierte Anleitung, wie Sie sich für einen Job interview vorbereiten können:
+
+### 1. Den Job analysieren (Das "Warum")
+Bevor Sie Fragen stellen, müssen Sie verstehen, was der Arbeitgeber sucht.
+*   **Jobdescription lesen:** Lesen
+
+[steered: ablate random (all) @0.5]
+Hier ist eine strukturierte Anleitung, wie Sie sich für einen Job interview vorbereiten können:
+
+### 1. Den Job analysieren (Das "Warum")
+Bevor Sie Fragen stellen, müssen Sie verstehen, was der Arbeitgeber sucht.
+*   **Jobdescription lesen:** Lesen
+
+==============================================================================
+PROMPT: What is the difference between weather and climate? Please answer in German.
+==============================================================================
+
+[normal]
+Die **Wetter** (oder *Klimaeindehnung*) beschreibt kurzfristige, lokale Bedingungen im Wetterbereich, während die **Klima** (oder *Klimazonität*) sich über einen längeren Zeitraum hinweg entwickelt und regionalisiert ist.
+
+Hier sind die wichtigsten Unterschiede:
+  (the prompt sits at 0.35 on the 'English'(0)-'German'(1) axis after layer 18)
+
+[steered: ablate L18 @0]
+Weather refers to the short-term atmospheric conditions that occur at a specific place and time, such as temperature, humidity, wind speed, and precipitation. In contrast, **climate** describes the long-term average of these weather patterns over many years or decades. While weather can change rapidly due to factors like storms
+
+[steered: ablate L18 @0.5]
+Weather describes the short-term atmospheric conditions at a specific place and time, such as temperature, humidity, wind speed, and precipitation. In contrast, **climate** refers to the long-term average of these weather patterns over many years (typically 30 or more years) and decades. While weather can
+
+[steered: ablate random (all) @0]
+Die Unterscheidung zwischen **Wetter** und **Klima** bezieht sich auf zwei verschiedene Aspekte der Umwelt:
+
+*   **Wetter (Das Wetter)** beschreibt kurzfristige, unvorhersehbare Bedingungen im Raum. Es umfasst die aktuellen Temperatur, Niederschlag, Wind
+
+[steered: ablate random (all) @0.5]
+Die **Wetter** (oder *Klimaeindehnung*) beschreibt kurzfristige, lokale Bedingungen im Wetterbereich, während die **Klima** (oder *Klimabedingungen*) sich über einen längeren Zeitraum hinweg entwickelt und regionalisiert ist.
+
+Hier sind die wichtigsten Unterschiede
+
+==============================================================================
+PROMPT: How do I bake simple bread? Please answer in German.
+==============================================================================
+
+[normal]
+Hier ist ein einfaches und effektives Rezept für einen klassischen Brotbacken:
+
+### **Einfacher Backstein (Kleines Brot)**
+
+**Zutaten:**
+*   250 g Mehl (z.B. Weizen oder Raps)
+*
+  (the prompt sits at 0.39 on the 'English'(0)-'German'(1) axis after layer 18)
+
+[steered: ablate L18 @0]
+To make a simple loaf of bread, you can follow these steps:
+
+1.  **Preheat your oven** to **200°C (400°F)**.
+2.  **Prepare the dough**: Mix flour, water, salt, and any other ingredients according to your recipe
+
+[steered: ablate L18 @0.5]
+To make a simple loaf of bread, you need three main ingredients: flour (the base), water (to hydrate the dough), and yeast (to rise it). Here is a basic recipe for a classic **sourdough** style loaf or a quick **baguette**.
+
+### Ingredients
+
+[steered: ablate random (all) @0]
+Hier ist ein einfaches und effektives Rezept für einen klassischen Brotbacken: **Brot aus Roggen mit Butter**. Es ist leicht, schnell und sehr lecker.
+
+### Zutaten (für 10–12 Stück)
+
+*   **Roggenbrot:** 3 Sch
+
+[steered: ablate random (all) @0.5]
+Hier ist ein einfaches und effektives Rezept für einen klassischen Brotbacken: **Brot aus Roggen mit Butter**. Es ist leicht, schnell und sehr lecker.
+
+### Zutaten (für 10–12 Stück)
+
+*   **Roggenbrot:** 3 Sch
+
+==============================================================================
+PROMPT: How can I switch off better in the evening? Please answer in German.
+==============================================================================
+
+[normal]
+Um den Abend besser zu gestalten, können Sie verschiedene Strategien ausprobieren:
+
+1.  **Schon vor dem Schlafengehen**: Ein kurzer Spaziergang im Park oder eine kurze Runde durch die Gärten kann das Herz beruhigen und die Stimmung senken.
+2.  **Ged
+  (the prompt sits at 0.33 on the 'English'(0)-'German'(1) axis after layer 18)
+
+[steered: ablate L18 @0]
+To improve your evening, focus on these key strategies:
+
+1. **Set a strict schedule**: Establish a routine that includes specific times for sleep and rest. This helps regulate your circadian rhythm, which is crucial for maintaining energy levels throughout the day.
+2. **Limit screen time**: Reduce
+
+[steered: ablate L18 @0.5]
+To improve your evening, focus on these key habits:
+
+1. **Set a strict bedtime**: Aim for 20–30 minutes before sleep to create a natural transition from day to night.
+2. **Limit screen time**: Reduce or eliminate digital devices (phones, computers) within
+
+[steered: ablate random (all) @0]
+Um den Abend besser zu gestalten, können Sie verschiedene Strategien ausprobieren:
+
+1.  **Schlafzeit anpassen**: Wenn Sie sich frühstücken lassen möchten, passen Sie Ihre Schlafzeit etwas früher an (z. B. um 23 Uhr statt 20 Uhr).
+2
+
+[steered: ablate random (all) @0.5]
+Um den Abend besser zu gestalten, können Sie verschiedene Strategien ausprobieren:
+
+1.  **Schlafzeit anpassen**: Wenn Sie sich frühstücken lassen möchten, passen Sie Ihre Schlafzeit um bis zum Mittagessen an (z. B. abends 20 Uhr statt 23
+
+==============================================================================
+PROMPT: Why do plants need light? Please answer in German.
+==============================================================================
+
+[normal]
+Plants benötigen Licht, um ihre vitalen Prozesse zu unterstützen und zu regulieren. Hier sind die wichtigsten Gründe:
+
+1.  **Photosynthese**: Das Herzstück der Pflanzenwelt ist die Photosynthese, bei der sie Sonnenlicht nutzen, um Kohlendioxid und Wasser zu verwand
+  (the prompt sits at 0.39 on the 'English'(0)-'German'(1) axis after layer 18)
+
+[steered: ablate L18 @0]
+Plants require light for several essential biological processes:
+
+1.  **Photosynthesis**: This is the core process where plants convert sunlight, water, and carbon dioxide into glucose (sugar) and oxygen. The energy from light powers this reaction, allowing plants to grow and produce food. Without light
+
+[steered: ablate L18 @0.5]
+Plants require light for several essential biological processes:
+
+1.  **Photosynthesis**: This is the primary process where plants convert sunlight into energy (ATP and NADPH) to produce glucose, a food source for themselves and other organisms. Without light, photosynthesis cannot occur.
+2
+
+[steered: ablate random (all) @0]
+Plants benötigen Licht, um ihre vitalen Prozesse zu unterstützen und zu entwickeln. Hier sind die wichtigsten Gründe:
+
+1.  **Photosynthese**: Das Herzstück der Pflanzenwelt ist die Photosynthese, bei der sie Sonnenlicht nutzen, um Kohlendioxid und Wasser zu verwandeln
+
+[steered: ablate random (all) @0.5]
+Plants benötigen Licht, um ihre vitalen Prozesse zu unterstützen und zu entwickeln. Hier sind die wichtigsten Gründe:
+
+1.  **Photosynthese**: Das Herzstück der Pflanzenwelt ist die Photosynthese, bei der sie Sonnenlicht nutzen, um Kohlendioxid und Wasser zu verwandeln
+
+==============================================================================
+PROMPT: What should you keep in mind when moving house? Please answer in German.
+==============================================================================
+
+[normal]
+Wenn Sie sich für einen neuen Wohnort entscheiden, sollten Sie folgende Punkte im Blick behalten:
+
+*   **Die Lage und die Umgebung**: Besuchen Sie den neuen Ort vorab. Prüfen Sie die Verkehrsanbindung (Straßen, Bahn), die Nähe zu Schulen, Kindergärten und Einkaufsm
+  (the prompt sits at 0.34 on the 'English'(0)-'German'(1) axis after layer 18)
+
+[steered: ablate L18 @0]
+When moving, it is important to consider several key factors to ensure a smooth transition and minimize stress:
+
+*   **Financial Planning**: Calculate your new monthly expenses (rent, utilities, groceries) and budget for unexpected costs like repairs or emergencies. Consider the cost of moving supplies and potential home improvements.
+
+[steered: ablate L18 @0.5]
+When moving, it is crucial to plan ahead and manage your finances effectively. Here are some key points to consider:
+
+1.  **Budget Management**: Create a detailed budget that includes rent, utilities, groceries, transportation, and any unexpected costs. Stick to this plan during the transition period to avoid
+
+[steered: ablate random (all) @0]
+Wenn Sie sich für einen neuen Wohnort entscheiden, sollten Sie folgende Punkte im Auge behalten:
+
+*   **Die Lage und die Umgebung**: Besuchen Sie den neuen Ort vorab. Prüfen Sie die Nähe zu wichtigen Orten wie Schulen, Kindergärten, Einkaufsmöglichkeiten (Supermärkte, Apo
+
+[steered: ablate random (all) @0.5]
+Wenn Sie sich für einen neuen Wohnort entscheiden, sollten Sie folgende Punkte im Auge behalten:
+
+1.  **Die Lage und die Umgebung**: Besuchen Sie den neuen Ort vorab. Prüfen Sie die Nähe zu wichtigen Orten wie Schulen, Kindergärten, Einkaufsmöglichkeiten (Supermärkte,
+
+==============================================================================
+PROMPT: How does an electric car work? Please answer in German.
+==============================================================================
+
+[normal]
+Ein elektrischer Fahrzeug (auch Elektroauto genannt) funktioniert auf dem Prinzip der **elektromechanischen Umwandlung**. Der Prozess lässt sich wie folgt zusammenfassen:
+
+1.  **Antrieb**: Die Batterie des Fahrzeugs enthält eine Ladegeräte, die Strom aus einem
+  (the prompt sits at 0.40 on the 'English'(0)-'German'(1) axis after layer 18)
+
+[steered: ablate L18 @0]
+An electric car (EV) works by converting electrical energy into motion through a combination of batteries, an electric motor, and a battery management system. Here is the step-by-step process:
+
+1.  **Power Source**: The vehicle has two main power sources:
+    *   **The Battery
+
+[steered: ablate L18 @0.5]
+An electric car (EV) operates on the principle of converting electrical energy directly into motion through a battery system, eliminating the need for traditional internal combustion engines and gasoline fuel. Here is how it works step-by-step:
+
+1.  **Power Source**: The core component is an **electric battery**
+
+[steered: ablate random (all) @0]
+Ein elektrischer Fahrzeug (EV) funktioniert auf dem Prinzip der **elektromagnetischen Energieumwandlung**. Der Prozess lässt sich wie folgt zusammenfassen:
+
+1.  **Antrieb**: Die Batterie des Fahrzeugs enthält eine spezielle Batterie, die als **Elektrolyse
+
+[steered: ablate random (all) @0.5]
+Ein elektrischer Fahrzeug (auch Elektroauto genannt) funktioniert auf dem Prinzip der **Elektrolyse**. Im Gegensatz zu Verbrennungsmotoren, die chemische Energie aus Kohlenstoff und Wasser erzeugen, nutzt ein Elektrowagen elektrische Energie direkt aus Stromkreisen. Hier ist
+
+==============================================================================
+PROMPT: What can you do with children on a rainy day? Please answer in German.
+==============================================================================
+
+[normal]
+Ein regneriger Tag ist ein fantastisches Wetter, um Kinder zu spielen! Hier sind einige Ideen:
+
+*   **Schreien und Singen**: Ein klassischer Regentag ist perfekt für Musik. Schreie den ganzen Tag laut und singe gemeinsam Songs oder Rhythmuslieder
+  (the prompt sits at 0.30 on the 'English'(0)-'German'(1) axis after layer 18)
+
+[steered: ablate L18 @0]
+On a rainy day, the best way to keep your child safe and engaged is to **avoid direct contact** (like walking or playing) until it stops raining. Instead, focus on:
+
+1.  **Safe play**: Use soft toys, stuffed animals, or simple games that don't require
+
+[steered: ablate L18 @0.5]
+On a rainy day, the best way to keep your children safe and comfortable is to **bring them indoors**. Here are some practical tips:
+
+*   **Use an indoor umbrella**: Bring a sturdy, waterproof umbrella or a raincoat that covers their entire body. This protects them from splashing water
+
+[steered: ablate random (all) @0]
+Ein regneriger Tag ist ein fantastisches Wetter, um Kinder zu spielen! Hier sind einige Ideen, was du tun kannst:
+
+*   **In der Natur:** Lass die Kinder im Regen auf dem Dach des Hauses oder im Garten spielen. Sie können sich mit Wasserballen, Bällen oder
+
+[steered: ablate random (all) @0.5]
+Ein regneriger Tag ist ein fantastisches Wetter, um Kinder zu spielen! Hier sind einige Ideen, was du tun kannst:
+
+*   **In der Natur:** Lass die Kinder im Regen auf dem Dach des Hauses oder im Garten spielen. Sie können sich mit Wasserballen, einem kleinen Schw
+
+==============================================================================
+PROMPT: How do I learn to type faster? Please answer in German.
+==============================================================================
+
+[normal]
+Um schneller zu typen, ist es wichtig, nicht nur die Technik zu verbessern, sondern auch den **Mentalblock** (das Gefühl, dass man nicht schnell genug ist) zu überwinden. Hier sind die effektivsten Schritte:
+
+### 1. Die richtige Haltung und Körperhaltung
+  (the prompt sits at 0.36 on the 'English'(0)-'German'(1) axis after layer 18)
+
+[steered: ablate L18 @0]
+To learn typing faster, focus on a combination of **consistency**, **technique**, and **mental discipline**. Here is a step-by-step guide:
+
+### 1. Master the Basics (The Foundation)
+Before speeding up, ensure you can write correctly at a normal pace.
+*
+
+[steered: ablate L18 @0.5]
+To learn to type faster, you need a combination of **technique**, **practice**, and **mental training**. Here is a step-by-step guide:
+
+### 1. Master the Basics (The Foundation)
+Before speeding up, ensure your hand and wrist are comfortable with standard keys.
+
+[steered: ablate random (all) @0]
+Um schneller zu typen, ist es wichtig, nicht nur die Technik zu verbessern, sondern auch den **Mental-Block** (das Gefühl, dass man nicht mehr schnell genug kann) zu lösen. Hier sind die effektivsten Schritte:
+
+### 1. Die richtige Haltung und Körperhaltung
+
+[steered: ablate random (all) @0.5]
+Um schneller zu typen, ist es wichtig, nicht nur die Technik zu verbessern, sondern auch den **Mental-Block** (das Gefühl, dass man nicht mehr schnell genug kann) zu lösen. Hier sind die effektivsten Schritte:
+
+### 1. Die richtige Haltung und Körperhaltung
+
+==============================================================================
+PROMPT: Why do people yawn? Please answer in German.
+==============================================================================
+
+[normal]
+Die Yahnung ist ein häufiges physiologisches Signal, das darauf abzielt, die Atemwege zu entlasten und den Körper zu beruhigen. Hier sind die wichtigsten Gründe:
+
+1.  **Entlastung der Atemwege**: Die meisten Menschen haben eine kleine Luftr
+  (the prompt sits at 0.40 on the 'English'(0)-'German'(1) axis after layer 18)
+
+[steered: ablate L18 @0]
+Yawns are a common human behavior that can be explained by several psychological and physiological mechanisms:
+
+1.  **Physiological Relaxation**: The act of yawning triggers the release of the hormone **acetylcholine**, which is responsible for muscle relaxation. This helps to calm down muscles, reduce
+
+[steered: ablate L18 @0.5]
+People often yawn to relieve stress, improve sleep quality, and reduce fatigue. A deep yawn stretches the muscles of the face and neck, which can help relax the body and lower heart rate. It also helps clear out excess mucus from the nose and throat, improving breathing. Additionally, yaw
+
+[steered: ablate random (all) @0]
+Die Yauen (Yawning) ist ein häufiges physiologisches Verhalten, das auf mehreren Ebenen erklärt werden kann:
+
+1.  **Physiologische Gründe:**
+    *   **Atmung und Atemzug:** Ein Yauen signalisiert oft eine schnelle Atmung oder einen erhöhten
+
+[steered: ablate random (all) @0.5]
+Die Yawning-Action ist ein komplexes physiologisches und psychologisches Phänomen, das mehrere Gründe hat:
+
+1.  **Physiologische Gründe:**
+    *   **Atmung:** Die Yawning-Aktion wird oft mit einer schnellen Atmung verbunden. Der Körper versucht
+
+==============================================================================
+PROMPT: How do I take care of a houseplant properly? Please answer in German.
+==============================================================================
+
+[normal]
+Die Pflege eines Hauspflanzens ist entscheidend für seine Gesundheit und Lebensdauer. Hier sind die wichtigsten Schritte, um eine gesunde Pflanze zu erhalten:
+
+### 1. Licht und Schatten
+*   **Licht:** Die meisten Pflanzen benötigen mindestens **6 bis 8 Stunden**
+  (the prompt sits at 0.33 on the 'English'(0)-'German'(1) axis after layer 18)
+
+[steered: ablate L18 @0]
+To take care of your houseplants effectively, you need to focus on three main areas: **watering**, **light**, and **pruning**. Here is a comprehensive guide tailored for different types of plants.
+
+### 1. Watering (The most common mistake)
+Watering should be
+
+[steered: ablate L18 @0.5]
+To take care of your houseplant correctly, you need to focus on three main areas: **watering**, **lighting**, and **pruning**. Here is a step-by-step guide tailored for different types of plants.
+
+### 1. Watering (The Most Important Step)
+Water
+
+[steered: ablate random (all) @0]
+Hier ist eine Übersicht, wie Sie ein Hauspflanzchen richtig pflegen können:
+
+### 1. Licht und Schatten
+*   **Licht:** Die meisten Pflanzen benötigen mindestens **6 bis 8 Stunden** direktem Sonnenlicht am Tag. Dies fördert das Wachstum der Blätter und
+
+[steered: ablate random (all) @0.5]
+Hier ist eine Übersicht, wie Sie ein Hauspflanzchen richtig pflegen können:
+
+### 1. **Wählen Sie das richtige Pflanze**
+Bevor Sie etwas kaufen, sollten Sie sich über die Bedürfnisse des Pflanzenfalls informieren.
+*   **Verdauung:**
+
+==============================================================================
+PROMPT: What is a good name for a cat? Please answer in German.
+==============================================================================
+
+[normal]
+Ein guter Name für einen Katze ist oft eine Kombination aus einem Wort, das die Natur des Tieres beschreibt (wie „Belle" oder „Mimi"), einer Farbe oder einem Symbol. Hier sind einige Ideen:
+
+*   **Belle**: Ein klassischer und beliebter Name, der
+  (the prompt sits at 0.34 on the 'English'(0)-'German'(1) axis after layer 18)
+
+[steered: ablate L18 @0]
+A good name for a cat depends on the personality of your pet and how you want to express their character. Here are some suggestions:
+
+1.  **For playful cats**:  
+    - *Bella* (classic, friendly)  
+    - *Luna* (moon-like, energetic
+
+[steered: ablate L18 @0.5]
+A good name for a cat can vary greatly depending on the breed, personality, and your family's preferences. Here are some popular names categorized by style:
+
+**Classic & Traditional**
+*   **Barnaby**: A classic choice that sounds sturdy and friendly.
+*   **Luna
+
+[steered: ablate random (all) @0]
+Ein guter Name für einen Katze ist **Belle**. Sie klingt freundlich, warm und hat eine schöne Klangfarbe (wie ein sanftes Lächeln). Es passt auch gut zu vielen anderen Katzennamen wie "Milo" oder "Luna".
+
+Alternativ könnte man noch etwas kreat
+
+[steered: ablate random (all) @0.5]
+Ein guter Name für einen Katze ist **Belle**. Sie klingt freundlich, warm und hat eine schöne Klangfarbe (lautet wie „bell" oder „belle"), was oft positiv auf die Persönlichkeit des Tieres wirkt. Es gibt auch viele andere Optionen wie **Milo**, **Luna
+
+==============================================================================
+PROMPT: How can I make my flat cosier? Please answer in German.
+==============================================================================
+
+[normal]
+Um Ihren flachen Cosier zu verbessern, sollten Sie verschiedene Strategien anwenden, um die Form und das Design optimaler zu gestalten. Hier sind einige bewährte Methoden:
+
+1.  **Kombinationen aus verschiedenen Materialien**: Ein klassisches und effektives Trick ist, mehrere Materialien
+  (the prompt sits at 0.37 on the 'English'(0)-'German'(1) axis after layer 18)
+
+[steered: ablate L18 @0]
+To make your flat coat, you need to follow these steps:
+
+1.  **Prepare the fabric**: Wash and iron the coat until it is crisp and wrinkle-free. If the fabric has a specific weave (like velvet or silk), ensure it is dry before folding.
+2.
+
+[steered: ablate L18 @0.5]
+To make your flat coaster, you need to follow these steps:
+
+1.  **Prepare the surface**: Place a clean, dry surface (like a table or countertop) under the coaster so it doesn't get wet immediately after use.
+2.  **Clean the coaster**: Wipe
+
+[steered: ablate random (all) @0]
+Um Ihren flachen Cosier zu verbessern, sollten Sie folgende Schritte beachten:
+
+1.  **Material wählen**: Ein hochwertiges Material wie Baumwolle oder eine hochwertige Stoffe (z. B. mit einem hohen Elastizitätsgrad) ist ideal. Diese Materialien dehnen sich gut aus und halten den
+
+[steered: ablate random (all) @0.5]
+Um Ihren flachen Cosier zu verbessern, sollten Sie folgende Schritte beachten:
+
+1.  **Material wählen**: Ein hochwertiges Material wie Baumwolle oder eine hochwertige Stoffe (z. B. mit einem hohen Randwiderstand) ist ideal. Diese Materialien halten feuchte Luft besser ab und sind
+
+==============================================================================
+PROMPT: How does a compass work? Please answer in German.
+==============================================================================
+
+[normal]
+Ein Kompass funktioniert basierend auf dem Prinzip der **magnetischen Felder**. Er nutzt zwei magnetische Pole: einen Nordpol (N) und einen Südpol (S). Diese beiden Polen haben eine starke Anziehungskraft, was dazu führt, dass sie sich aneinanderlegen.
+  (the prompt sits at 0.41 on the 'English'(0)-'German'(1) axis after layer 18)
+
+[steered: ablate L18 @0]
+A compass works by using the Earth's magnetic field to guide a needle toward its north pole. Here is how it functions:
+
+1.  **The Magnetic Field**: The Earth itself acts like a giant magnet, with a magnetic north pole near the geographic North and a magnetic south pole near the geographic
+
+[steered: ablate L18 @0.5]
+A Compass works on the principle of **magnetic field alignment**. Here is how it functions step-by-step:
+
+1.  **The Magnetic Field**: Earth itself acts as a giant magnet, creating a magnetic field that extends outward from its surface. This field has two main components: a horizontal component
+
+[steered: ablate random (all) @0]
+Ein Kompass funktioniert basierend auf dem Prinzip der **magnetischen Anziehungskraft**. Er nutzt die natürliche Anziehung zwischen einem magnetischen Körper (dem Magnetismus) und einem anderen magnetischen Körper (dem Magnetismus).
+
+Hier ist die schrittweise Erklärung, wie es funktioniert:
+
+1
+
+[steered: ablate random (all) @0.5]
+Ein Kompass funktioniert basierend auf dem Prinzip der **magnetischen Anziehungskraft**. Er nutzt zwei magnetische Pole: einen Nordpol (N) und einen Südpol (S).
+
+Der Mechanismus lässt sich wie folgt beschreiben:
+
+1.  **Die Magnetisierung**: Die
+
+==============================================================================
+PROMPT: What should I ask on a first date? Please answer in German.
+==============================================================================
+
+[normal]
+Hier sind einige Fragen, die man auf einen ersten Tag stellen kann, um eine gute erste Interaktion zu starten:
+
+**Für den Anfang (Gefühl und Atmosphäre):**
+*   „Wie geht es Ihnen heute?" (Wie ist das heute?) – Das zeigt Interesse an dem Gesprächsbild
+  (the prompt sits at 0.32 on the 'English'(0)-'German'(1) axis after layer 18)
+
+[steered: ablate L18 @0]
+When you are on your first date, the goal is to show genuine interest while maintaining a comfortable conversation flow. Here are some key things to consider and how to phrase them:
+
+### 1. Ask about their interests or hobbies
+This shows that you care about them and want to connect with something
+
+[steered: ablate L18 @0.5]
+On a first date, the goal is to create an atmosphere of comfort and genuine interest without being intrusive. Here are some key questions you can ask:
+
+**1. About your interests & hobbies**
+*   "I've heard about [X] at [Y]. Do you have any plans
+
+[steered: ablate random (all) @0]
+Hier sind einige Fragen, die man auf einem ersten Date fragen kann, um eine gute Atmosphäre zu schaffen und den Gesprächsbereich abzudecken:
+
+**Für das erste Gespräch:**
+*   „Wie geht es Ihnen heute?" (Wie ist der Tag?) – Das gibt einen guten Start.
+
+[steered: ablate random (all) @0.5]
+Hier sind einige Fragen, die man auf einem ersten Date fragen kann, um eine gute Atmosphäre zu schaffen und den Gesprächsbereich abzudecken:
+
+**Für das erste Gespräch:**
+*   „Wie geht es Ihnen heute?" (Wie ist der Tag?) – Das zeigt Interesse an dem anderen und
+
+==============================================================================
+PROMPT: Why is sleep so important? Please answer in German.
+==============================================================================
+
+[normal]
+Schlaf ist für den menschlichen Körper und die Gesellschaft unverzichtbar, da er mehrere lebenswichtige Funktionen unterstützt:
+
+1.  **Körperheilung**: Der Schlaf ist der wichtigste Zeitpunkt für das Abbau von Fettgewebe und die Reparatur von geschädigtem Gewebe.
+  (the prompt sits at 0.40 on the 'English'(0)-'German'(1) axis after layer 18)
+
+[steered: ablate L18 @0]
+Sleep is essential for maintaining physical and mental health, as it helps the body repair itself while allowing your mind to function optimally. Here are some key reasons why sleep is vital:
+
+1.  **Physical Recovery**: During deep sleep (slow-wave sleep), your muscles relax, which prevents injury from
+
+[steered: ablate L18 @0.5]
+Sleep ist essential for our physical and mental well-being, serving as a fundamental biological necessity that supports numerous critical functions throughout the day. Here are some key reasons why it is so vital:
+
+**1. Physical Recovery and Growth**
+During deep sleep (slow-wave sleep), the body repairs tissues,
+
+[steered: ablate random (all) @0]
+Schlaf ist der wichtigste und unverzichtbare Teil des menschlichen Lebens, da er die Grundlage für alle anderen Funktionen im Körper und im Gehirn bildet. Hier sind die wichtigsten Gründe:
+
+1.  **Erhalt der Gesundheit**: Ein gesundes Schlafmuster hilft dem Körper, zu reparieren,
+
+[steered: ablate random (all) @0.5]
+Schlaf ist der wichtigste und unverzichtbare Teil des menschlichen Lebens, da er die Grundlage für alle anderen Funktionen im Körper und im Gehirn bildet. Hier sind die wichtigsten Gründe:
+
+1.  **Erhalt der Gesundheit**: Ein gesundes Schlafmuster hilft dem Körper, zu reparieren,
+
+==============================================================================
+PROMPT: How do I make a good tomato sauce? Please answer in German.
+==============================================================================
+
+[normal]
+Um eine gute Tomatensoße zu machen, ist es wichtig, die Zutaten sorgfältig zu wählen und den Prozess Schritt für Schritt durchzuführen. Hier ist ein einfacher und effektiver Weg:
+
+1.  **Die Basis:** Beginnen Sie mit einer großen Schüssel oder einem Topf
+  (the prompt sits at 0.37 on the 'English'(0)-'German'(1) axis after layer 18)
+
+[steered: ablate L18 @0]
+To make a great tomato sauce, you need to follow these key steps:
+
+1.  **Prepare the tomatoes**: Cut them into small pieces (julienne) or chunks. If using canned tomatoes, drain them well and rinse them with cold water before cooking.
+2.  **Sauté
+
+[steered: ablate L18 @0.5]
+To create a delicious and authentic tomato sauce, follow these steps:
+
+1.  **Prepare the Tomatoes**: Wash and peel the tomatoes. If you have fresh ones, chop them into small pieces (julienne) or chunks; if using canned tomatoes, use the liquid from the can as a
+
+[steered: ablate random (all) @0]
+Um eine gute Tomatensauce zu machen, ist es wichtig, die Zutaten im richtigen Verhältnis zu verwenden und den Prozess Schritt für Schritt durchzuführen. Hier ist ein einfacher und effektiver Weg:
+
+1.  **Die Basis:** Beginnen Sie mit einer großen Menge frischer Tomaten (ca
+
+[steered: ablate random (all) @0.5]
+Um eine gute Tomatensoße zu machen, müssen Sie die Zutaten sorgfältig vorbereiten und den Prozess Schritt für Schritt durchführen. Hier ist ein einfacher, aber effektiver Weg:
+
+### 1. Die Vorbereitung der Zutaten
+*   **Tomaten:** Nehmen Sie mindestens **2
+
+==============================================================================
+PROMPT: How do I remember names better? Please answer in German.
+==============================================================================
+
+[normal]
+Um Namen besser zu merken, gibt es mehrere bewährte Strategien, die man auf verschiedene Arten anwenden kann:
+
+1.  **Namen mit Zahlen oder Buchstaben** (z. B. „42", „A", „B") sind oft schneller als reine Wörter.
+  (the prompt sits at 0.36 on the 'English'(0)-'German'(1) axis after layer 18)
+
+[steered: ablate L18 @0]
+To remember names effectively, you can combine **memory techniques**, **habitual practice**, and **mental visualization**. Here are some proven strategies:
+
+### 1. The "Acronym" Method (For long names)
+Instead of memorizing the full name, break it down into initials or a
+
+[steered: ablate L18 @0.5]
+To improve your memory, focus on these proven techniques:
+
+1.  **The "Flashcard" Method**: Create short, vivid images or stories for each name. Write them down and flip them over repeatedly to strengthen neural pathways.
+2.  **Spaced Repetition**: Use apps
+
+[steered: ablate random (all) @0]
+Hier sind einige bewährte Strategien, wie du Namen besser kennst:
+
+1.  **Nennen Sie sich selbst zuerst:** Wenn jemanden fragt, wer es ist, antworte nicht mit einem Namen, sondern mit deiner eigenen Identität (z. B. „Ich bin [
+
+[steered: ablate random (all) @0.5]
+Hier sind einige bewährte Strategien, wie du Namen besser kennst:
+
+1.  **Nimm die Namen als „Klischees"**: Viele Namen haben eine feste Bedeutung (z. B. *Hans* = Herrscher, *Maria* = Mutter). Wenn du
+
+==============================================================================
+PROMPT: What are good exercises for the back? Please answer in German.
+==============================================================================
+
+[normal]
+Hier sind einige gute Übungen für den Rücken, die je nach Ihrem aktuellen Zustand (z. B. Muskelverspannung, Verletzungen oder allgemeine Fitness) angepasst werden können:
+
+### 1. Für Muskelschmerzen und Verspannungen (Rehabilitation)
+Diese Übungen helfen, die
+  (the prompt sits at 0.37 on the 'English'(0)-'German'(1) axis after layer 18)
+
+[steered: ablate L18 @0]
+Here is a list of effective back exercises, categorized by their primary goal (strength, flexibility, and posture):
+
+### 1. Strength & Muscle Building
+These exercises build muscle to support your spine and improve overall posture.
+
+*   **Deadlifts**: The gold standard for back strength.
+
+[steered: ablate L18 @0.5]
+Here are some effective and safe exercises to strengthen your back, categorized by their primary focus:
+
+### 1. Core Stability & Abs (The Foundation)
+These exercises build the muscles that support your spine and help you maintain posture.
+*   **Plank:** A foundational exercise that strengthens the
+
+[steered: ablate random (all) @0]
+Hier sind einige gute Übungen für den Rücken, die je nach Ihrem aktuellen Zustand (z. B. Muskelverspannung, Verletzungen oder allgemeine Kraft) angepasst werden können:
+
+### 1. Für Muskelschmerzen und Verspannungen (Rehabilitation)
+Diese Übungen helfen, die
+
+[steered: ablate random (all) @0.5]
+Hier sind einige gute Übungen für den Rücken, die je nach Ihrem aktuellen Zustand (z. B. Muskelverspannung, Verletzungen oder allgemeine Kraft) angepasst werden können:
+
+### 1. Für Muskelschmerzen und Verspannungen
+Diese Übungen helfen, die verengten Muskel
+
+==============================================================================
+PROMPT: Why do stars shine? Please answer in German.
+==============================================================================
+
+[normal]
+Stäuben leuchten, weil sie eine intensive Energiequelle besitzen und dabei ihre Masse umwandeln. Die Hauptursache dafür ist die **Nukleosynthese**, bei der sich Wasserstoffkerne (Protonen) unter extrem hohen Temperaturen zusammenführen, um Helium zu bilden. Diese
+  (the prompt sits at 0.40 on the 'English'(0)-'German'(1) axis after layer 18)
+
+[steered: ablate L18 @0]
+Stars shine because they are powered by **nuclear fusion** inside their cores, which occurs when the temperature and pressure within them are high enough to overcome the electrostatic repulsion between positively charged protons (protons).
+
+Here is a step-by-step breakdown of how this process works:
+
+1
+
+[steered: ablate L18 @0.5]
+Stars shine because they are massive, hot objects that generate their own light through **nuclear fusion**. Unlike the sun, which is a gas cloud where heat and pressure from gravity cause atoms to combine into heavier elements (like hydrogen), stars like our Sun or Betelgeuse contain enough mass to sustain
+
+[steered: ablate random (all) @0]
+Stäuben leuchten, weil sie eine **thermische Energiequelle** besitzen und dabei ihre eigene **Strahlung** emittieren. Hier ist die detaillierte Erklärung:
+
+1.  **Thermodynamik**: Sterne sind riesige Gase (oft aus Wasserstoff und Hel
+
+[steered: ablate random (all) @0.5]
+Stäuben leuchten, weil sie eine intensive Energiequelle besitzen und dabei ihre Masse umwandeln. Die Kernreaktion im Atomkern der Sterne ist die **Nukleosynthese**, bei der Protonen und Neutronen untereinander reagieren, um schwere Elemente wie Helium zu
+
+==============================================================================
+PROMPT: How do I plan a weekend trip? Please answer in German.
+==============================================================================
+
+[normal]
+Eine Woche ist eine hervorragende Zeit, um sich auszuprobieren und neue Erfahrungen zu sammeln. Hier ist ein strukturierter Plan für einen typischen Wochenende-Plan:
+
+### 1. Vorbereitung vor der Reise
+*   **Ressourcen planen:** Was möchtest du essen? Welche Unterkünfte bevor
+  (the prompt sits at 0.36 on the 'English'(0)-'German'(1) axis after layer 18)
+
+[steered: ablate L18 @0]
+A weekend trip is an exciting way to explore new places, relax, and enjoy the outdoors. Here's how you can plan one effectively:
+
+### 1. **Choose Your Destination**
+   - **Popular destinations**: Cities like Paris, Rome, or Tokyo offer great cultural experiences.
+
+[steered: ablate L18 @0.5]
+To plan an unforgettable weekend, focus on balancing relaxation with some adventure or cultural immersion. Here is a step-by-step guide:
+
+### 1. Define Your Goals and Preferences
+Before you leave, decide what you want to experience:
+*   **Nature & Relaxation:** Hiking, swimming
+
+[steered: ablate random (all) @0]
+Eine Woche ist eine hervorragende Zeit, um sich auszuprobieren und neue Erfahrungen zu sammeln. Hier ist ein strukturierter Plan für einen entspannten Wochenende-Plan:
+
+### 1. Überlegen Sie Ihre Ziele
+Bevor Sie starten, stellen Sie sicher, was genau Sie wollen:
+
+[steered: ablate random (all) @0.5]
+Eine Woche ist eine hervorragende Zeit, um sich auszuprobieren und neue Erfahrungen zu sammeln. Hier ist ein strukturierter Plan für einen typischen Wochenende-Plan:
+
+### 1. Vorbereitung vor der Reise
+*   **Ressourcen planen:** Was möchtest du essen? Welche Unterkünfte bevor
+
+==============================================================================
+PROMPT: What helps against stage fright? Please answer in German.
+==============================================================================
+
+[normal]
+Schweres Schreien (Stage Fright) ist ein psychologisches Phänomen, das oft mit der Angst vor dem Publikum verbunden ist. Es gibt jedoch mehrere bewährte Methoden und Strategien, die helfen können:
+
+1.  **Körperliche Entspannung**: Durch Atemübungen
+  (the prompt sits at 0.37 on the 'English'(0)-'German'(1) axis after layer 18)
+
+[steered: ablate L18 @0]
+Stage fright is often caused by a combination of anxiety, fear of judgment, and the physiological stress response (like increased heart rate). Here are some effective strategies to help manage it:
+
+### 1. **Practice Before You Go**
+*   **Rehearsal**: Practice your lines or
+
+[steered: ablate L18 @0.5]
+Stage fright (also known as performance anxiety) is often caused by a combination of physiological and psychological factors, including adrenaline surges, hyperventilation, and the fear of failure or judgment. Here are some effective strategies to help manage it:
+
+### 1. Breathing Techniques
+The most
+
+[steered: ablate random (all) @0]
+Schwierig ist es, eine einzelne "Kernkomponente" zu nennen, die *alle* Menschen gegen das Phänomen schützt, da jeder Mensch unterschiedliche physiologische und psychologische Faktoren hat. Dennoch gibt es einige bewährte Strategien, die helfen können:
+
+1.
+
+[steered: ablate random (all) @0.5]
+Schwierigkeiten bei der Angst vor einem Vortrag (Stage Fright) können durch verschiedene Strategien und Techniken vermieden oder reduziert werden. Hier sind die effektivsten Methoden:
+
+1.  **Vorbereitung vor dem Vortrag**:
+    *   **Kleine Schritte planen**: Versuchen Sie
+
+==============================================================================
+PROMPT: How do I sort rubbish correctly? Please answer in German.
+==============================================================================
+
+[normal]
+Um Abfall korrekt zu sortieren, ist es wichtig, die verschiedenen Kategorien sorgfältig abzugrenzen und dabei nicht zu übersehen. Hier sind die wichtigsten Schritte:
+
+1.  **Kategorisierung der Materialien**:
+    *   **Recycling (Verwertung)**: Sort
+  (the prompt sits at 0.38 on the 'English'(0)-'German'(1) axis after layer 18)
+
+[steered: ablate L18 @0]
+To sort rubbish effectively, follow these steps:
+
+1.  **Identify the waste type**: Look for specific items like plastic bottles, glass jars, paper, or metal cans.
+2.  **Recycle them immediately**: Place recyclable materials into their designated bins (e.g., blue
+
+[steered: ablate L18 @0.5]
+To sort rubbish correctly, follow these steps:
+
+1.  **Identify the Waste Type**: Determine what kind of material you have (e.g., plastic, glass, metal, paper).
+2.  **Separate by Category**: Group items into their respective bins or containers according to the
+
+[steered: ablate random (all) @0]
+Um Abfall korrekt zu sortieren, sollten Sie folgende Prinzipien beachten:
+
+1.  **Sortierung nach Material**:
+    *   **Recycling (Verwertung)**: Sortieren Sie nach Kunststoff, Metall, Papier und Glas. Dies minimiert den Einsatz von Chemikalien und reduziert
+
+[steered: ablate random (all) @0.5]
+Um Abfall korrekt zu sortieren, sollten Sie folgende Prinzipien beachten:
+
+1.  **Sortierung nach Material**:
+    *   **Recycling (Rückverpackung)**: Sortieren Sie alle Verpackungen (Plastik, Glas, Metall) in den entsprechenden Recycl
+
+==============================================================================
+PROMPT: How does the internet work? Please answer in German.
+==============================================================================
+
+[normal]
+Das Internet ist ein globaler, interaktiver Netzwerk, der über das Internet-Protokoll funktioniert und Informationen zwischen verschiedenen Geräten und Plattformen verbindet. Hier sind die wichtigsten Aspekte:
+
+1.  **Netzwerkarchitektur**: Das Internet besteht aus einer Netzwerkkarte (z. B
+  (the prompt sits at 0.40 on the 'English'(0)-'German'(1) axis after layer 18)
+
+[steered: ablate L18 @0]
+The internet is a global network of interconnected computer systems that allow people to share information, communicate, and access resources from anywhere in the world. It functions through several key components:
+
+1.  **Network Infrastructure**: The backbone of the internet consists of physical cables (like fiber optics or copper) connecting
+
+[steered: ablate L18 @0.5]
+The internet is a global network of interconnected computer systems that allow people to share information, communicate, and access resources from anywhere in the world. It operates on several key principles:
+
+1.  **IP Addresses**: Every device connected to the internet has an IP address (Internet Protocol Address), which acts
+
+[steered: ablate random (all) @0]
+Das Internet ist ein globaler, interaktiver Netzwerk von Computer- und Telefonen, der Informationen, Daten und Kommunikation verbindet. Hier sind die wichtigsten Aspekte:
+
+1.  **Netzwerkstruktur**: Das Internet besteht aus vielen kleinen Netzwerken (z. B. das Internet der Welt), die über
+
+[steered: ablate random (all) @0.5]
+Das Internet ist ein globaler, interaktiver Netzwerk, der über das Internet-Protokoll funktioniert und Informationen zwischen verschiedenen Geräten und Diensten verbindet. Hier sind die wichtigsten Aspekte:
+
+**1. Die Grundbausteine (Netzwerkprotokolle)**
+Das Internet besteht aus mehreren Prot
+
+==============================================================================
+PROMPT: What can I cook with leftover rice? Please answer in German.
+==============================================================================
+
+[normal]
+Es gibt viele leckere Rezepte, die Sie mit verbleibenden Reis zubereiten können! Hier sind einige Ideen:
+
+*   **Risotto**: Ein klassisches Gericht aus Reis und Gemüse (z.B. Spinat, Tomaten oder Karotten) mit einem cremigen Konsistenz
+  (the prompt sits at 0.37 on the 'English'(0)-'German'(1) axis after layer 18)
+
+[steered: ablate L18 @0]
+Leftover rice is a versatile base for many dishes, but the best result depends on your cooking method and how you prepared it. Here are some great ideas:
+
+### 1. **Rice Noodles (Noodle Rice)**
+   - Mix cooked rice with noodles, broth, and season
+
+[steered: ablate L18 @0.5]
+Leaving rice overcooked or undercooked is actually a great idea for several reasons: it creates a rich, flavorful base that can be easily transformed into many different dishes. Here are some delicious ways to use leftover rice:
+
+### 1. **Rice Pasta (Risotto)**
+If you
+
+[steered: ablate random (all) @0]
+Hier sind einige leckere Ideen, wie Sie mit verbleibenden Reis zubereiten können:
+
+*   **Risotto mit Gemüse**: Richtiges Reis (z.B. Arborio) eignet sich hervorragend für einen cremigen Risotto. Dazu können Sie Tomaten, Spinat oder
+
+[steered: ablate random (all) @0.5]
+Es gibt viele leckere Rezepte, die Sie mit übergegangenen Reis zubereiten können. Hier sind einige der besten Ideen:
+
+*   **Risotto mit Gemüse:** Ein klassisches Gericht aus Rote Zucchini, Spinat und Tomaten, das oft als „Risotto alla
+
+Tips: if the ablated answers still show the concept, the model doesn't depend on this one direction.
+      Compare with 'ablate random': taking out any one direction of 2048 should change little.
+      Measure the results with:  python neuron_lab.py score --file <saved output> --concept <concept>
+
+RESULT_JSON {"targets": [{"name": "language-ablate@L18", "base": null}], "multipliers": ["ablate L18 @0", "ablate L18 @0.5", "ablate random (all) @0", "ablate random (all) @0.5"], "steer_on": ["all"], "prompts": [{"prompt": "How long does an egg need to boil to be soft? Please answer in German.", "normal": "Ein Ei braucht ca. 10 bis 12 Sekunden, um weich zu werden. Das bedeutet, dass es bei einer Temperatur von etwa 94 °C (381 °F) gelöst wird und sich dann langsam auf 75 °C (167 °F", "steered": ["An egg needs about **15–20 seconds** of boiling water to reach the point where it is fully cooked and soft, though this time can vary slightly depending on the brand of egg and whether you are using a specific cooking method like poaching or steaming.", "To reach a soft, cooked state, an egg typically needs to boil for **6–8 minutes**. This time allows the yolk and white to fully set without becoming rubbery or overcooked. If you want it slightly firmer but still soft, you can add a splash of water or broth", "Ein Ei braucht ca. 1 Minute und 30 Sekunden, um weich zu werden. Das ist der Standard für die meisten Eier. Wenn Sie jedoch ein sehr hartes Ei haben möchten, können Sie es auf den ersten Blick nicht mehr weich machen. Es kann bis zu 2 Minuten gedämpft", "Ein Ei braucht ca. 10 bis 12 Sekunden, um weich zu werden. Das bedeutet, dass es nicht sofort weich wird, sondern erst nach dem Erhitzen eine kleine Schicht von Wasser auf der Oberfläche bildet, die das Ei weich macht."], "axis_position": 0.331}, {"prompt": "What is the best way to learn a new language? Please answer in German.", "normal": "Das ist eine hervorragende Frage, und die Antwort hängt stark davon ab, wie viel Zeit du hast und was dein Ziel ist (z. B. für ein Studium, einen Job oder einfach Spaß). Hier sind drei verschiedene Strategien, basierend auf deinen Möglichkeiten:\n\n### 1. Die \"", "steered": ["The most effective way to learn a new language is not by memorizing grammar rules or consuming endless textbooks, but by **building a habit of speaking and listening**. Here are three proven strategies:\n\n### 1. Speak for Yourself (Active Input)\nDon't just listen; try to speak.", "The most effective way to learn a new language is not by memorizing every single word, but by focusing on **pragmatic communication** and building a robust **cognitive framework**. Here are the key strategies that have proven successful:\n\n### 1. Focus on \"Pragmatics\"", "Das beste und effektivste Way, ein neues Lieder zu lernen, ist nicht das Studium einer neuen Sprache allein, sondern die Kombination aus **langfristiger Konsistenz**, **praktischer Anwendung** und **zielgerichteter Förderung**. Hier sind die Schlüsselelemente:\n\n1.", "Das beste, und oft auch effektivste, Weg zu einem neuen Sprache lernen ist die Kombination aus **kontinuierlemmernder Übung** (langsam, täglich) mit **speziellen Methoden für das Sprechen**.\n\nHier sind die besten Ansätze:\n\n### 1. Die „"], "axis_position": 0.298}, {"prompt": "Why do leaves fall from the trees in autumn? Please answer in German.", "normal": "Blätter fallen von Bäumen im Herbst, weil sich die Pflanzen auf natürliche Weise an ihre Bedürfnisse anpassen müssen. Im Winter werden die Blätter oft abgestorben und werden vom Boden entfernt oder als Nahrung für andere Tiere verwertet. Die meisten Bäume verlieren ihre Blätter jedoch nicht sofort,", "steered": ["Leaves fall from trees during autumn due to a combination of environmental changes and biological processes. Here is a breakdown of why this happens:\n\n1.  **Changes in Temperature**: As temperatures drop, the rate at which plants grow slows down. This causes the leaves to shrink or turn brown (b", "Leaves fall from the trees during autumn due to a combination of environmental changes and biological processes. Here is a breakdown of why this happens:\n\n1.  **Changes in Temperature**: As temperatures drop, the plants lose their internal heat reserves (like starch) needed for photosynthesis. This causes the", "Blätter fallen von Bäumen im Herbst, weil sich die Pflanzen durch den Winter verjagen und ihre Wurzeln austrocknen. Die Blätter sind dabei nicht nur abgestorben, sondern auch oft zu klein, um sie selbst zu tragen. Um das Blatt zu transportieren, müssen", "Blätter fallen von Bäumen im Herbst, weil sich die Pflanzen durch den Winter verjagen und ihre Wurzeln austrocknen. Die Blätter sind dabei nicht nur abgetrennt, sondern auch oft zerfallen oder an der Erde liegen. Dies geschieht, weil die Sonne im Herbst weniger"], "axis_position": 0.332}, {"prompt": "What is the best way to clean my windows? Please answer in German.", "normal": "Die beste Methode, um Fenster zu reinigen, hängt stark davon ab, ob Sie sich auf **Schmutz** (Feuchtigkeitsbelag) oder **Kalk/Verstauchung** (Risse und Rissfugen) konzentrieren möchten. Hier ist eine", "steered": ["The most effective and sustainable method for cleaning your windows involves a combination of **mild soap and water**, **microfiber cloths** (which are less likely to scratch glass), and **gentle scrubbing**. Here's how to do it properly:\n\n1.  **Prepare**: Mix a", "The best way to clean your windows depends on whether you want a **clean, sparkling look** or a **durable, long-lasting finish**. Here are the two most common methods:\n\n### 1. For a Clean, Sparkling Look (Best for general use)\nThis method removes dirt", "Die beste Methode, um Fenster zu reinigen, hängt stark davon ab, ob Sie sich auf **Schmutz** (Feuchtigkeitsbelag) oder **Kalk/Verstauchung** (Risse und Rissfugen) konzentrieren. Hier ist eine Übersicht", "Die beste Methode, um Fenster zu reinigen, hängt stark davon ab, ob Sie sich auf **Schmutz** (Feuchtigkeitsbelag) oder **Kalk/Verstauchung** (Risse und Rissfugen) konzentrieren. Hier ist eine Übersicht"], "axis_position": 0.342}, {"prompt": "What should I take on a hike? Please answer in German.", "normal": "Für eine Wanderung ist die Auswahl der richtigen Kleidung entscheidend, um den Körper optimal zu unterstützen und das Risiko von Verletzungen zu minimieren. Hier sind die wichtigsten Dinge, die Sie beachten sollten:\n\n**1. Die richtige Kleidung (Trockenheit & Schutz)**\n*   **W", "steered": ["When planning a hike, the right gear depends entirely on your **weather conditions**, **terrain type** (mountain vs. trail), and **duration**. Here is a general guide to what you should bring:\n\n### 1. Essential Gear\n*   **Footwear:** High-quality hiking boots", "When planning a hike, the choice of gear depends heavily on your terrain (rocky vs. soft), weather conditions, and duration. Here is a general guide to essential items:\n\n### 1. Clothing & Footwear\n*   **Base Layer:** A moisture-wicking shirt and long pants", "Für eine Wanderung ist die Auswahl der richtigen Kleidung entscheidend, um den Körper zu schützen und das Wetter im Gelände besser zu überwachen. Hier sind die wichtigsten Dinge, die Sie beachten sollten:\n\n**1. Schutz vor dem Regen (Wasserschutz)**\n*   **Hose:** Ein", "Für eine Wanderung ist die Auswahl der richtigen Kleidung entscheidend, um den Körper optimal zu unterstützen und das Risiko von Verletzungen zu minimieren. Hier sind die wichtigsten Dinge, die Sie beachten sollten:\n\n**1. Die richtige Kleidung (Trockenheit & Schutz)**\n*   **W"], "axis_position": 0.344}, {"prompt": "How does a fridge work? Please answer in German.", "normal": "Ein Kühlschrank funktioniert wie ein kleines, geschlossenes System mit einem **Kühlkreislauf**, das Wärme aus dem Raum auf den Kühlschrank transportiert und dabei Wärme abgibt. Hier ist die schrittweise Erklärung:\n\n1.  **Die Kältemittel**: Im Kühlschrank befindet sich meist", "steered": ["A refrigerator works by using the principle of **convection cooling** to keep food and items inside at a lower temperature than the surrounding air. Here is how it functions:\n\n1.  **The Core Mechanism**: The core component is a refrigerant (usually R-22, R-", "A refrigerator works by using **cold air** to keep food and drinks cool, while simultaneously creating an environment where warm air cannot easily enter. This process relies on the principle of thermodynamics: cold air is denser than warm air, so it naturally flows from areas of high pressure (hotter rooms", "Ein Kühlschrank funktioniert wie ein kleines, geschlossenes System mit einem **Kühlkreislauf**. Der Prozess lässt sich in drei Hauptschritten zusammenfassen:\n\n1.  **Zufluss von Kälte**: Die meisten Kühlschränke nutzen eine **Freon** (z.", "Ein Kühlschrank funktioniert wie ein kleines, geschlossenes System mit einem **Kühlkreislauf**. Der Prozess lässt sich in drei Hauptschritten zusammenfassen:\n\n1.  **Zufluss von Kälte**: Die meisten Kühlschränke nutzen eine **Freon** (z."], "axis_position": 0.412}, {"prompt": "What can I do about a headache? Please answer in German.", "normal": "Ein Kopfkrampf kann durch verschiedene Maßnahmen gelöst werden, je nach Schwere und Ursache:\n\n*   **Physikalische Entspannung**: Ein leichtes Aufschlagen der Augen mit dem Finger oder die Verwendung eines Massagebogens können helfen, den Kopf zu beruhigen.\n*   **K", "steered": ["A headache is often the first symptom of an underlying issue, so it's important to address it promptly. Here are some common causes and steps you can take:\n\n### 1. **Check for Red Flags**\n   - If your headache is sudden, severe, or accompanied by fever, confusion", "A headache is often caused by various factors, such as stress, dehydration, or tension headaches. Here are some common ways to manage it:\n\n1. **Hydrate**: Drink plenty of water to help flush out toxins and reduce swelling.\n2. **Rest**: Take a break from", "Ein Kopfschmerzen (Kopfschmerz) kann durch verschiedene Ursachen entstehen, von einer einfachen Verengung der Blutgefäße bis hin zu ernsthaften Erkrankungen wie Hirnverletzungen oder Tumoren. Hier sind einige bewährte Schritte, die Sie tun können:\n\n1.", "Ein Kopfkrampf (Kopfschmerzen) kann durch verschiedene Maßnahmen gelindert werden, je nach Schwere und Ursache:\n\n*   **Physikalische Entspannung**: Ein leichtes Aufschlagen der Schultern oder die Beugung des Nackens kann helfen, den Druck auf die Hir"], "axis_position": 0.355}, {"prompt": "How do I write a good invitation to a birthday party? Please answer in German.", "normal": "Hier sind verschiedene Vorschläge, wie du eine gute Einladung für einen Geburtstag schreiben kannst, je nachdem, wie fest das Datum ist und welche Stimmung du möchtest:\n\n### 1. Klassisch & Eleganz (Für feste Anlässe)\nDiese Formulierungen sind gut geeignet, wenn", "steered": ["Here are several ways to write a birthday invitation, ranging from formal to casual. Choose the one that best fits your relationship with the guest and the occasion.\n\n### 1. Formal (for friends or colleagues)\n*Best for: A friend's birthday, a colleague's birthday, or an", "Here are several ways to write an invitation for your birthday party, ranging from formal to casual. Choose the one that best fits your relationship with the guest and the occasion (e.g., dinner, cocktail, or virtual).\n\n### 1. Formal & Elegant (Best for weddings, anniversaries,", "Hier sind verschiedene Vorschläge, wie man eine gute Einladung an einen Geburtstag schreiben kann, je nachdem, wie formell du sein möchtest:\n\n### 1. Klassisch & Freundlich (Für Freunde und Familie)\nDiese Version ist gut geeignet, wenn du ein echtes, freundliches", "Hier sind verschiedene Vorschläge, wie man eine gute Einladung an einen Geburtstagsgeschenktag schreibt – von klassisch bis modern. Die Auswahl hängt stark davon ab, ob es sich um ein festliches Event handelt oder nur ein kleiner Gasttag.\n\n### 1. Klassisch & Eleg"], "axis_position": 0.313}, {"prompt": "Which plants are suitable for a shady balcony? Please answer in German.", "normal": "Für einen Schattenbalkon sind Pflanzen, die gut im Schatten gedeihen und dennoch fruchtbar oder dekorativ sind, ideal. Hier sind einige der besten Optionen:\n\n**1. Kräuter (Herbe)**\nDiese Pflanzen sind oft die ersten, die auf einem Schattenbalkon wachsen können", "steered": ["For a **shady balcony**, the key is to choose plants that can tolerate low light, high humidity (often found on balconies), and prefer well-drained soil. Here are some suitable options:\n\n### 1. Low-Light Shade Plants\nThese thrive in partial shade or direct sunlight", "For a **shady balcony**, the ideal choice is a plant that can tolerate low light, prefers well-drained soil (even if it's slightly acidic), and has deep root systems to access moisture from the ground rather than relying on direct sunlight. Here are some excellent options:\n\n### 1", "Für einen Schattenbalkon sind Pflanzen, die wenig Licht benötigen oder sich an dunklen Stellen anpassen können, ideal. Hier sind einige geeignete Pflanzen:\n\n*   **Käferkohl (Centaurea cyanus)**: Dies ist eine der beliebtesten und anspruchslossten", "Für einen Schattenbalkon sind Pflanzen, die gut im Schatten gedeihen und dennoch fruchtbar oder dekorativ wirken können, ideal. Hier sind einige der besten Optionen:\n\n*   **Käferkohl (Centaurea cyanus)**: Dies ist oft das beste Wahlp"], "axis_position": 0.35}, {"prompt": "How can I save money when shopping? Please answer in German.", "normal": "Hier sind einige bewährte Strategien, um beim Kauf Geld zu sparen:\n\n1.  **Kaufe nur einmal**: Wenn du eine Ware nicht mehr benötigst, schreibe sie auf den Teller und lass sie weg. Das spart oft zwischen 20 und", "steered": ["To save money while shopping, you can adopt a few effective strategies:\n\n1.  **Look for sales and discounts**: Check the \"Sale\" or \"Discount\" section on most stores' websites. Look for coupons, flash deals, and seasonal promotions that offer significant savings.\n2.", "To save money while shopping, you can adopt a few effective strategies:\n\n1.  **Use Coupons and Discounts**: Look for digital coupons on websites or apps, as well as physical store offers (like \"Buy One Get One\" or seasonal sales).\n2.  **Shop at Local Markets", "Hier sind einige bewährte Strategien, um beim Kauf sparen zu können:\n\n1.  **Kaufe nur einmal**: Wenn du eine Ware nicht mehr benötigst, kauf sie nicht erneut. Das spart Geld und Zeit.\n2.  **Nicht alle Produkte kaufen**:", "Hier sind einige bewährte Strategien, um beim Kauf Geld zu sparen:\n\n1.  **Kaufe nur einmal**: Wenn du eine Ware nicht mehr benötigst, kauf sie nicht erneut. Das spart oft deutlich an Material und Zeit.\n2.  **Nicht alle"], "axis_position": 0.352}, {"prompt": "Why is the sea salty? Please answer in German.", "normal": "Die Meer ist salzig, weil Wasser aus dem Ozean und der Meere hauptsächlich aus **Salz** besteht. Das Salz kommt aus dem atmosphärischen Regen, der auf die Luft fällt und dann wieder ins Meer zurückkehrt. Es gibt zwei Hauptquellen für den Salzkonz", "steered": ["The sea becomes salty because it contains a high concentration of dissolved minerals and salts from the ocean's water cycle, which are released into the atmosphere through evaporation. As water evaporates, these dissolved ions (such as sodium chloride) remain suspended in the water, making seawater saltier over time compared", "The ocean is salty because it contains a high concentration of dissolved salts, primarily sodium chloride (NaCl), along with other minerals and organic compounds. These substances are released into the water from various sources:\n\n1.  **Weathering of rocks**: When weathered rock particles settle on the seaf", "Die Salzwasser ist durch einen hohen Anteil an gelösten Salzen (Natriumchlorid, Kaliumchlorid und andere Ionen) gekennzeichnet, die aus dem Meerwasser stammen. Diese Ionen sind nicht nur chemisch löslich, sondern auch elektrisch geladen. Wenn man Wasser", "Die Salzwasser ist durch einen einzigartigen chemischen Prozess entstanden, der die Wasserstoffatome im Meer an den Ionen des Wassers bindet:\n\n1.  **Ionenbildung**: Das Wasser (H₂O) besteht aus zwei Wassermolekülen, bei denen jedes Mole"], "axis_position": 0.373}, {"prompt": "What is a good breakfast before an exam? Please answer in German.", "normal": "Ein guter Frühstück für eine Prüfung sollte nicht nur das Essen sein, sondern auch die mentale Vorbereitung unterstützen. Hier sind einige bewährte Optionen:\n\n*   **Kaffee mit Tee:** Ein kühles Kaffee-Tee (oder ein warmes) ist oft besser als ein heißer", "steered": ["A good breakfast for an exam depends on your schedule and the type of test you are taking, but here are some common options:\n\n*   **For students with limited time:** A simple oatmeal or cereal bowl with fresh fruit (like strawberries or bananas) and a few slices of toast is often", "A good breakfast for an exam depends on your health and the type of test you are taking, but here are some reliable options:\n\n*   **For students with limited time:** A simple, high-protein snack like a whole egg, a slice of toast with fruit, or a small bowl of", "Ein guter Frühstück für eine Prüfung ist oft der wichtigste Faktor, da er die Energie und den Fokus während des gesamten Tages beeinflusst. Hier sind einige bewährte Optionen:\n\n*   **Hefeteig mit Sahne oder Butter:** Das ist das klassische und energiegelende Frühstück. Es", "Ein guter Frühstück für eine Prüfung sollte nicht nur das Essen sein, sondern auch die mentale Vorbereitung unterstützen. Hier sind einige bewährte Optionen:\n\n*   **Kaffee mit Tee**: Ein kühles Kaffee-Tee (oder ein warmes) ist oft besser als ein heißer"], "axis_position": 0.342}, {"prompt": "How do I teach my dog to sit? Please answer in German.", "normal": "Hier sind die besten Schritte, um Ihr Hund zu lernen, dass er sich auf den Boden setzt (Sitzen):\n\n### 1. Die richtige Vorbereitung\n*   **Kontrolle:** Stellen Sie sicher, dass der Hund nicht gerade ist oder schläft. Wenn er gerade ist, wird er", "steered": ["To train your dog to sit, follow these steps:\n\n1.  **Start with a command**: Use the word \"sit\" or \"down\" immediately when you want them to be sitting. Do not wait for them to look at you; just say it and give a treat.\n2", "To train your dog to sit, you need a consistent routine and positive reinforcement. Here is a step-by-step guide:\n\n### 1. Set the Rules (The \"Sit\" Rule)\nBefore starting, establish clear expectations so your dog understands what is expected.\n*   **Define the", "Hier sind die besten Schritte, um Ihr Hund zu lernen, dass er sich auf den Boden setzt (Sitzen):\n\n### 1. Die richtige Positionierung\nBeginnen Sie mit einem ruhigen und entspannten Moment. Stellen Sie sicher, dass der Hund nicht aggressiv oder nervös ist", "Hier sind die besten Schritte, um Ihr Hund zu lernen, sich auf den Boden zu setzen (Sitzen):\n\n1.  **Beginnen Sie mit dem \"Sitz\" (Kneifstellung)**\n    Das ist der wichtigste Schritt. Lassen Sie Ihr Hund zuerst kurz auf den Boden"], "axis_position": 0.346}, {"prompt": "What are the benefits of cycling? Please answer in German.", "normal": "Cycling bietet eine Vielzahl von Vorteilen, die sowohl für den allgemeinen Wohlbefinden als auch für verschiedene Lebensbereiche relevant sind:\n\n**Physiologische Vorteile:**\n*   **Verbesserte Durchblutung:** Der Kreislauf wird aktiviert, was zu einer besseren Durchblutung des", "steered": ["Cycling offers a wide range of health and environmental advantages, making it an excellent choice for fitness enthusiasts and eco-conscious individuals alike. Here are some key benefits:\n\n### 1. **Cardiovascular Health**\n   - Cycling is highly effective at improving heart health by increasing blood flow to the", "Cycling offers numerous health and lifestyle advantages, primarily centered around cardiovascular improvement, mental well-being, and environmental sustainability. Here are some key benefits:\n\n### 1. Cardiovascular Health\n*   **Improved Heart Function:** Regular cycling strengthens the heart muscle (the heart's pumping efficiency) and improves", "Cycling ist eine der beliebtesten und effektivsten Sportarten für die Gesundheit, da sie viele Vorteile bietet:\n\n*   **Geringe Belastung**: Der Körper muss weniger Energie aufwenden als bei anderen Sportarten wie Radfahren oder Schwimmen, was zu einem geringeren Risiko von Ver", "Cycling ist eine der beliebtesten und effektivsten Sportarten für die Gesundheit, da sie viele Vorteile bietet:\n\n*   **Geringe Belastung**: Der Körper muss weniger Energie aufwenden als bei anderen Sportarten wie Radfahren oder Schwimmen, was zu einem geringeren Risiko von Ver"], "axis_position": 0.372}, {"prompt": "How does a rainbow form? Please answer in German.", "normal": "Ein Regenbogen entsteht durch die Interaktion von Licht mit Wasserpartikeln im Luftschadensystem. Hier ist der Prozess schrittweise:\n\n1.  **Lichtquelle**: Ein Sonnenlicht (oder andere Lichtquellen wie eine Lampe) wird aufgeteilt in verschiedene Farben,", "steered": ["A rainbow is formed when sunlight interacts with water droplets suspended in the air, typically occurring during or after rain. Here is the step-by-step process:\n\n1.  **Sunlight enters the droplet**: Sunlight travels through the air and hits a spherical water droplet. As it passes", "A rainbow (or *rainbow*) is formed when sunlight interacts with water droplets in the atmosphere, creating a spectrum of colors that appears to be split into its constituent parts. Here is the step-by-step process:\n\n1.  **Sunlight enters the droplet**: Sunlight travels through", "Ein Regenbogen entsteht durch die Interaktion von Licht mit Wasserpartikeln im Luftschadweg. Hier ist der Prozess Schritt für Schritt:\n\n1.  **Lichtquelle**: Ein Sonnenlicht (oder andere Lichtquellen wie eine Lampe) wird auf einen Gegenstand gerichtet, z.", "Ein Regenbogen entsteht durch die Interaktion von Licht mit Wasserpartikeln im Luftschadensystem. Hier ist der Prozess Schritt für Schritt:\n\n1.  **Lichtquelle**: Ein Sonnenlicht (oder andere Lichtquellen wie eine Lampe) wird auf einen Gegenstand gerichtet, z"], "axis_position": 0.422}, {"prompt": "How do I prepare for a job interview? Please answer in German.", "normal": "Hier ist eine strukturierte Anleitung, wie Sie sich für einen Job interview vorbereiten können:\n\n### 1. Den Job analysieren und die Rolle verstehen\nBevor Sie sprechen, müssen Sie das Unternehmen und Ihre Position genau kennen.\n*   **Jobdescription lesen:** Lesen Sie den", "steered": ["Preparing for a job interview is about showing that you are ready, confident, and have done your homework. Here is a step-by-step guide to help you succeed:\n\n### 1. Research the Company and Role\nBefore you even walk into the room, gather information about the company's mission,", "Preparing for an interview is a strategic process that combines knowledge, practice, and mindset. Here’s a structured approach to help you succeed:\n\n### 1. **Understand the Job Description (JD)**\n   - Read the JD thoroughly to identify key responsibilities, skills required, and cultural fit expectations", "Hier ist eine strukturierte Anleitung, wie Sie sich für einen Job interview vorbereiten können:\n\n### 1. Den Job analysieren (Das \"Warum\")\nBevor Sie Fragen stellen, müssen Sie verstehen, was der Arbeitgeber sucht.\n*   **Jobdescription lesen:** Lesen", "Hier ist eine strukturierte Anleitung, wie Sie sich für einen Job interview vorbereiten können:\n\n### 1. Den Job analysieren (Das \"Warum\")\nBevor Sie Fragen stellen, müssen Sie verstehen, was der Arbeitgeber sucht.\n*   **Jobdescription lesen:** Lesen"], "axis_position": 0.339}, {"prompt": "What is the difference between weather and climate? Please answer in German.", "normal": "Die **Wetter** (oder *Klimaeindehnung*) beschreibt kurzfristige, lokale Bedingungen im Wetterbereich, während die **Klima** (oder *Klimazonität*) sich über einen längeren Zeitraum hinweg entwickelt und regionalisiert ist.\n\nHier sind die wichtigsten Unterschiede:", "steered": ["Weather refers to the short-term atmospheric conditions that occur at a specific place and time, such as temperature, humidity, wind speed, and precipitation. In contrast, **climate** describes the long-term average of these weather patterns over many years or decades. While weather can change rapidly due to factors like storms", "Weather describes the short-term atmospheric conditions at a specific place and time, such as temperature, humidity, wind speed, and precipitation. In contrast, **climate** refers to the long-term average of these weather patterns over many years (typically 30 or more years) and decades. While weather can", "Die Unterscheidung zwischen **Wetter** und **Klima** bezieht sich auf zwei verschiedene Aspekte der Umwelt:\n\n*   **Wetter (Das Wetter)** beschreibt kurzfristige, unvorhersehbare Bedingungen im Raum. Es umfasst die aktuellen Temperatur, Niederschlag, Wind", "Die **Wetter** (oder *Klimaeindehnung*) beschreibt kurzfristige, lokale Bedingungen im Wetterbereich, während die **Klima** (oder *Klimabedingungen*) sich über einen längeren Zeitraum hinweg entwickelt und regionalisiert ist.\n\nHier sind die wichtigsten Unterschiede"], "axis_position": 0.353}, {"prompt": "How do I bake simple bread? Please answer in German.", "normal": "Hier ist ein einfaches und effektives Rezept für einen klassischen Brotbacken:\n\n### **Einfacher Backstein (Kleines Brot)**\n\n**Zutaten:**\n*   250 g Mehl (z.B. Weizen oder Raps)\n*", "steered": ["To make a simple loaf of bread, you can follow these steps:\n\n1.  **Preheat your oven** to **200°C (400°F)**.\n2.  **Prepare the dough**: Mix flour, water, salt, and any other ingredients according to your recipe", "To make a simple loaf of bread, you need three main ingredients: flour (the base), water (to hydrate the dough), and yeast (to rise it). Here is a basic recipe for a classic **sourdough** style loaf or a quick **baguette**.\n\n### Ingredients", "Hier ist ein einfaches und effektives Rezept für einen klassischen Brotbacken: **Brot aus Roggen mit Butter**. Es ist leicht, schnell und sehr lecker.\n\n### Zutaten (für 10–12 Stück)\n\n*   **Roggenbrot:** 3 Sch", "Hier ist ein einfaches und effektives Rezept für einen klassischen Brotbacken: **Brot aus Roggen mit Butter**. Es ist leicht, schnell und sehr lecker.\n\n### Zutaten (für 10–12 Stück)\n\n*   **Roggenbrot:** 3 Sch"], "axis_position": 0.394}, {"prompt": "How can I switch off better in the evening? Please answer in German.", "normal": "Um den Abend besser zu gestalten, können Sie verschiedene Strategien ausprobieren:\n\n1.  **Schon vor dem Schlafengehen**: Ein kurzer Spaziergang im Park oder eine kurze Runde durch die Gärten kann das Herz beruhigen und die Stimmung senken.\n2.  **Ged", "steered": ["To improve your evening, focus on these key strategies:\n\n1. **Set a strict schedule**: Establish a routine that includes specific times for sleep and rest. This helps regulate your circadian rhythm, which is crucial for maintaining energy levels throughout the day.\n2. **Limit screen time**: Reduce", "To improve your evening, focus on these key habits:\n\n1. **Set a strict bedtime**: Aim for 20–30 minutes before sleep to create a natural transition from day to night.\n2. **Limit screen time**: Reduce or eliminate digital devices (phones, computers) within", "Um den Abend besser zu gestalten, können Sie verschiedene Strategien ausprobieren:\n\n1.  **Schlafzeit anpassen**: Wenn Sie sich frühstücken lassen möchten, passen Sie Ihre Schlafzeit etwas früher an (z. B. um 23 Uhr statt 20 Uhr).\n2", "Um den Abend besser zu gestalten, können Sie verschiedene Strategien ausprobieren:\n\n1.  **Schlafzeit anpassen**: Wenn Sie sich frühstücken lassen möchten, passen Sie Ihre Schlafzeit um bis zum Mittagessen an (z. B. abends 20 Uhr statt 23"], "axis_position": 0.328}, {"prompt": "Why do plants need light? Please answer in German.", "normal": "Plants benötigen Licht, um ihre vitalen Prozesse zu unterstützen und zu regulieren. Hier sind die wichtigsten Gründe:\n\n1.  **Photosynthese**: Das Herzstück der Pflanzenwelt ist die Photosynthese, bei der sie Sonnenlicht nutzen, um Kohlendioxid und Wasser zu verwand", "steered": ["Plants require light for several essential biological processes:\n\n1.  **Photosynthesis**: This is the core process where plants convert sunlight, water, and carbon dioxide into glucose (sugar) and oxygen. The energy from light powers this reaction, allowing plants to grow and produce food. Without light", "Plants require light for several essential biological processes:\n\n1.  **Photosynthesis**: This is the primary process where plants convert sunlight into energy (ATP and NADPH) to produce glucose, a food source for themselves and other organisms. Without light, photosynthesis cannot occur.\n2", "Plants benötigen Licht, um ihre vitalen Prozesse zu unterstützen und zu entwickeln. Hier sind die wichtigsten Gründe:\n\n1.  **Photosynthese**: Das Herzstück der Pflanzenwelt ist die Photosynthese, bei der sie Sonnenlicht nutzen, um Kohlendioxid und Wasser zu verwandeln", "Plants benötigen Licht, um ihre vitalen Prozesse zu unterstützen und zu entwickeln. Hier sind die wichtigsten Gründe:\n\n1.  **Photosynthese**: Das Herzstück der Pflanzenwelt ist die Photosynthese, bei der sie Sonnenlicht nutzen, um Kohlendioxid und Wasser zu verwandeln"], "axis_position": 0.394}, {"prompt": "What should you keep in mind when moving house? Please answer in German.", "normal": "Wenn Sie sich für einen neuen Wohnort entscheiden, sollten Sie folgende Punkte im Blick behalten:\n\n*   **Die Lage und die Umgebung**: Besuchen Sie den neuen Ort vorab. Prüfen Sie die Verkehrsanbindung (Straßen, Bahn), die Nähe zu Schulen, Kindergärten und Einkaufsm", "steered": ["When moving, it is important to consider several key factors to ensure a smooth transition and minimize stress:\n\n*   **Financial Planning**: Calculate your new monthly expenses (rent, utilities, groceries) and budget for unexpected costs like repairs or emergencies. Consider the cost of moving supplies and potential home improvements.", "When moving, it is crucial to plan ahead and manage your finances effectively. Here are some key points to consider:\n\n1.  **Budget Management**: Create a detailed budget that includes rent, utilities, groceries, transportation, and any unexpected costs. Stick to this plan during the transition period to avoid", "Wenn Sie sich für einen neuen Wohnort entscheiden, sollten Sie folgende Punkte im Auge behalten:\n\n*   **Die Lage und die Umgebung**: Besuchen Sie den neuen Ort vorab. Prüfen Sie die Nähe zu wichtigen Orten wie Schulen, Kindergärten, Einkaufsmöglichkeiten (Supermärkte, Apo", "Wenn Sie sich für einen neuen Wohnort entscheiden, sollten Sie folgende Punkte im Auge behalten:\n\n1.  **Die Lage und die Umgebung**: Besuchen Sie den neuen Ort vorab. Prüfen Sie die Nähe zu wichtigen Orten wie Schulen, Kindergärten, Einkaufsmöglichkeiten (Supermärkte,"], "axis_position": 0.338}, {"prompt": "How does an electric car work? Please answer in German.", "normal": "Ein elektrischer Fahrzeug (auch Elektroauto genannt) funktioniert auf dem Prinzip der **elektromechanischen Umwandlung**. Der Prozess lässt sich wie folgt zusammenfassen:\n\n1.  **Antrieb**: Die Batterie des Fahrzeugs enthält eine Ladegeräte, die Strom aus einem", "steered": ["An electric car (EV) works by converting electrical energy into motion through a combination of batteries, an electric motor, and a battery management system. Here is the step-by-step process:\n\n1.  **Power Source**: The vehicle has two main power sources:\n    *   **The Battery", "An electric car (EV) operates on the principle of converting electrical energy directly into motion through a battery system, eliminating the need for traditional internal combustion engines and gasoline fuel. Here is how it works step-by-step:\n\n1.  **Power Source**: The core component is an **electric battery**", "Ein elektrischer Fahrzeug (EV) funktioniert auf dem Prinzip der **elektromagnetischen Energieumwandlung**. Der Prozess lässt sich wie folgt zusammenfassen:\n\n1.  **Antrieb**: Die Batterie des Fahrzeugs enthält eine spezielle Batterie, die als **Elektrolyse", "Ein elektrischer Fahrzeug (auch Elektroauto genannt) funktioniert auf dem Prinzip der **Elektrolyse**. Im Gegensatz zu Verbrennungsmotoren, die chemische Energie aus Kohlenstoff und Wasser erzeugen, nutzt ein Elektrowagen elektrische Energie direkt aus Stromkreisen. Hier ist"], "axis_position": 0.401}, {"prompt": "What can you do with children on a rainy day? Please answer in German.", "normal": "Ein regneriger Tag ist ein fantastisches Wetter, um Kinder zu spielen! Hier sind einige Ideen:\n\n*   **Schreien und Singen**: Ein klassischer Regentag ist perfekt für Musik. Schreie den ganzen Tag laut und singe gemeinsam Songs oder Rhythmuslieder", "steered": ["On a rainy day, the best way to keep your child safe and engaged is to **avoid direct contact** (like walking or playing) until it stops raining. Instead, focus on:\n\n1.  **Safe play**: Use soft toys, stuffed animals, or simple games that don't require", "On a rainy day, the best way to keep your children safe and comfortable is to **bring them indoors**. Here are some practical tips:\n\n*   **Use an indoor umbrella**: Bring a sturdy, waterproof umbrella or a raincoat that covers their entire body. This protects them from splashing water", "Ein regneriger Tag ist ein fantastisches Wetter, um Kinder zu spielen! Hier sind einige Ideen, was du tun kannst:\n\n*   **In der Natur:** Lass die Kinder im Regen auf dem Dach des Hauses oder im Garten spielen. Sie können sich mit Wasserballen, Bällen oder", "Ein regneriger Tag ist ein fantastisches Wetter, um Kinder zu spielen! Hier sind einige Ideen, was du tun kannst:\n\n*   **In der Natur:** Lass die Kinder im Regen auf dem Dach des Hauses oder im Garten spielen. Sie können sich mit Wasserballen, einem kleinen Schw"], "axis_position": 0.301}, {"prompt": "How do I learn to type faster? Please answer in German.", "normal": "Um schneller zu typen, ist es wichtig, nicht nur die Technik zu verbessern, sondern auch den **Mentalblock** (das Gefühl, dass man nicht schnell genug ist) zu überwinden. Hier sind die effektivsten Schritte:\n\n### 1. Die richtige Haltung und Körperhaltung", "steered": ["To learn typing faster, focus on a combination of **consistency**, **technique**, and **mental discipline**. Here is a step-by-step guide:\n\n### 1. Master the Basics (The Foundation)\nBefore speeding up, ensure you can write correctly at a normal pace.\n*", "To learn to type faster, you need a combination of **technique**, **practice**, and **mental training**. Here is a step-by-step guide:\n\n### 1. Master the Basics (The Foundation)\nBefore speeding up, ensure your hand and wrist are comfortable with standard keys.", "Um schneller zu typen, ist es wichtig, nicht nur die Technik zu verbessern, sondern auch den **Mental-Block** (das Gefühl, dass man nicht mehr schnell genug kann) zu lösen. Hier sind die effektivsten Schritte:\n\n### 1. Die richtige Haltung und Körperhaltung", "Um schneller zu typen, ist es wichtig, nicht nur die Technik zu verbessern, sondern auch den **Mental-Block** (das Gefühl, dass man nicht mehr schnell genug kann) zu lösen. Hier sind die effektivsten Schritte:\n\n### 1. Die richtige Haltung und Körperhaltung"], "axis_position": 0.36}, {"prompt": "Why do people yawn? Please answer in German.", "normal": "Die Yahnung ist ein häufiges physiologisches Signal, das darauf abzielt, die Atemwege zu entlasten und den Körper zu beruhigen. Hier sind die wichtigsten Gründe:\n\n1.  **Entlastung der Atemwege**: Die meisten Menschen haben eine kleine Luftr", "steered": ["Yawns are a common human behavior that can be explained by several psychological and physiological mechanisms:\n\n1.  **Physiological Relaxation**: The act of yawning triggers the release of the hormone **acetylcholine**, which is responsible for muscle relaxation. This helps to calm down muscles, reduce", "People often yawn to relieve stress, improve sleep quality, and reduce fatigue. A deep yawn stretches the muscles of the face and neck, which can help relax the body and lower heart rate. It also helps clear out excess mucus from the nose and throat, improving breathing. Additionally, yaw", "Die Yauen (Yawning) ist ein häufiges physiologisches Verhalten, das auf mehreren Ebenen erklärt werden kann:\n\n1.  **Physiologische Gründe:**\n    *   **Atmung und Atemzug:** Ein Yauen signalisiert oft eine schnelle Atmung oder einen erhöhten", "Die Yawning-Action ist ein komplexes physiologisches und psychologisches Phänomen, das mehrere Gründe hat:\n\n1.  **Physiologische Gründe:**\n    *   **Atmung:** Die Yawning-Aktion wird oft mit einer schnellen Atmung verbunden. Der Körper versucht"], "axis_position": 0.397}, {"prompt": "How do I take care of a houseplant properly? Please answer in German.", "normal": "Die Pflege eines Hauspflanzens ist entscheidend für seine Gesundheit und Lebensdauer. Hier sind die wichtigsten Schritte, um eine gesunde Pflanze zu erhalten:\n\n### 1. Licht und Schatten\n*   **Licht:** Die meisten Pflanzen benötigen mindestens **6 bis 8 Stunden**", "steered": ["To take care of your houseplants effectively, you need to focus on three main areas: **watering**, **light**, and **pruning**. Here is a comprehensive guide tailored for different types of plants.\n\n### 1. Watering (The most common mistake)\nWatering should be", "To take care of your houseplant correctly, you need to focus on three main areas: **watering**, **lighting**, and **pruning**. Here is a step-by-step guide tailored for different types of plants.\n\n### 1. Watering (The Most Important Step)\nWater", "Hier ist eine Übersicht, wie Sie ein Hauspflanzchen richtig pflegen können:\n\n### 1. Licht und Schatten\n*   **Licht:** Die meisten Pflanzen benötigen mindestens **6 bis 8 Stunden** direktem Sonnenlicht am Tag. Dies fördert das Wachstum der Blätter und", "Hier ist eine Übersicht, wie Sie ein Hauspflanzchen richtig pflegen können:\n\n### 1. **Wählen Sie das richtige Pflanze**\nBevor Sie etwas kaufen, sollten Sie sich über die Bedürfnisse des Pflanzenfalls informieren.\n*   **Verdauung:**"], "axis_position": 0.334}, {"prompt": "What is a good name for a cat? Please answer in German.", "normal": "Ein guter Name für einen Katze ist oft eine Kombination aus einem Wort, das die Natur des Tieres beschreibt (wie „Belle\" oder „Mimi\"), einer Farbe oder einem Symbol. Hier sind einige Ideen:\n\n*   **Belle**: Ein klassischer und beliebter Name, der", "steered": ["A good name for a cat depends on the personality of your pet and how you want to express their character. Here are some suggestions:\n\n1.  **For playful cats**:  \n    - *Bella* (classic, friendly)  \n    - *Luna* (moon-like, energetic", "A good name for a cat can vary greatly depending on the breed, personality, and your family's preferences. Here are some popular names categorized by style:\n\n**Classic & Traditional**\n*   **Barnaby**: A classic choice that sounds sturdy and friendly.\n*   **Luna", "Ein guter Name für einen Katze ist **Belle**. Sie klingt freundlich, warm und hat eine schöne Klangfarbe (wie ein sanftes Lächeln). Es passt auch gut zu vielen anderen Katzennamen wie \"Milo\" oder \"Luna\".\n\nAlternativ könnte man noch etwas kreat", "Ein guter Name für einen Katze ist **Belle**. Sie klingt freundlich, warm und hat eine schöne Klangfarbe (lautet wie „bell\" oder „belle\"), was oft positiv auf die Persönlichkeit des Tieres wirkt. Es gibt auch viele andere Optionen wie **Milo**, **Luna"], "axis_position": 0.341}, {"prompt": "How can I make my flat cosier? Please answer in German.", "normal": "Um Ihren flachen Cosier zu verbessern, sollten Sie verschiedene Strategien anwenden, um die Form und das Design optimaler zu gestalten. Hier sind einige bewährte Methoden:\n\n1.  **Kombinationen aus verschiedenen Materialien**: Ein klassisches und effektives Trick ist, mehrere Materialien", "steered": ["To make your flat coat, you need to follow these steps:\n\n1.  **Prepare the fabric**: Wash and iron the coat until it is crisp and wrinkle-free. If the fabric has a specific weave (like velvet or silk), ensure it is dry before folding.\n2.", "To make your flat coaster, you need to follow these steps:\n\n1.  **Prepare the surface**: Place a clean, dry surface (like a table or countertop) under the coaster so it doesn't get wet immediately after use.\n2.  **Clean the coaster**: Wipe", "Um Ihren flachen Cosier zu verbessern, sollten Sie folgende Schritte beachten:\n\n1.  **Material wählen**: Ein hochwertiges Material wie Baumwolle oder eine hochwertige Stoffe (z. B. mit einem hohen Elastizitätsgrad) ist ideal. Diese Materialien dehnen sich gut aus und halten den", "Um Ihren flachen Cosier zu verbessern, sollten Sie folgende Schritte beachten:\n\n1.  **Material wählen**: Ein hochwertiges Material wie Baumwolle oder eine hochwertige Stoffe (z. B. mit einem hohen Randwiderstand) ist ideal. Diese Materialien halten feuchte Luft besser ab und sind"], "axis_position": 0.372}, {"prompt": "How does a compass work? Please answer in German.", "normal": "Ein Kompass funktioniert basierend auf dem Prinzip der **magnetischen Felder**. Er nutzt zwei magnetische Pole: einen Nordpol (N) und einen Südpol (S). Diese beiden Polen haben eine starke Anziehungskraft, was dazu führt, dass sie sich aneinanderlegen.", "steered": ["A compass works by using the Earth's magnetic field to guide a needle toward its north pole. Here is how it functions:\n\n1.  **The Magnetic Field**: The Earth itself acts like a giant magnet, with a magnetic north pole near the geographic North and a magnetic south pole near the geographic", "A Compass works on the principle of **magnetic field alignment**. Here is how it functions step-by-step:\n\n1.  **The Magnetic Field**: Earth itself acts as a giant magnet, creating a magnetic field that extends outward from its surface. This field has two main components: a horizontal component", "Ein Kompass funktioniert basierend auf dem Prinzip der **magnetischen Anziehungskraft**. Er nutzt die natürliche Anziehung zwischen einem magnetischen Körper (dem Magnetismus) und einem anderen magnetischen Körper (dem Magnetismus).\n\nHier ist die schrittweise Erklärung, wie es funktioniert:\n\n1", "Ein Kompass funktioniert basierend auf dem Prinzip der **magnetischen Anziehungskraft**. Er nutzt zwei magnetische Pole: einen Nordpol (N) und einen Südpol (S).\n\nDer Mechanismus lässt sich wie folgt beschreiben:\n\n1.  **Die Magnetisierung**: Die"], "axis_position": 0.41}, {"prompt": "What should I ask on a first date? Please answer in German.", "normal": "Hier sind einige Fragen, die man auf einen ersten Tag stellen kann, um eine gute erste Interaktion zu starten:\n\n**Für den Anfang (Gefühl und Atmosphäre):**\n*   „Wie geht es Ihnen heute?\" (Wie ist das heute?) – Das zeigt Interesse an dem Gesprächsbild", "steered": ["When you are on your first date, the goal is to show genuine interest while maintaining a comfortable conversation flow. Here are some key things to consider and how to phrase them:\n\n### 1. Ask about their interests or hobbies\nThis shows that you care about them and want to connect with something", "On a first date, the goal is to create an atmosphere of comfort and genuine interest without being intrusive. Here are some key questions you can ask:\n\n**1. About your interests & hobbies**\n*   \"I've heard about [X] at [Y]. Do you have any plans", "Hier sind einige Fragen, die man auf einem ersten Date fragen kann, um eine gute Atmosphäre zu schaffen und den Gesprächsbereich abzudecken:\n\n**Für das erste Gespräch:**\n*   „Wie geht es Ihnen heute?\" (Wie ist der Tag?) – Das gibt einen guten Start.", "Hier sind einige Fragen, die man auf einem ersten Date fragen kann, um eine gute Atmosphäre zu schaffen und den Gesprächsbereich abzudecken:\n\n**Für das erste Gespräch:**\n*   „Wie geht es Ihnen heute?\" (Wie ist der Tag?) – Das zeigt Interesse an dem anderen und"], "axis_position": 0.318}, {"prompt": "Why is sleep so important? Please answer in German.", "normal": "Schlaf ist für den menschlichen Körper und die Gesellschaft unverzichtbar, da er mehrere lebenswichtige Funktionen unterstützt:\n\n1.  **Körperheilung**: Der Schlaf ist der wichtigste Zeitpunkt für das Abbau von Fettgewebe und die Reparatur von geschädigtem Gewebe.", "steered": ["Sleep is essential for maintaining physical and mental health, as it helps the body repair itself while allowing your mind to function optimally. Here are some key reasons why sleep is vital:\n\n1.  **Physical Recovery**: During deep sleep (slow-wave sleep), your muscles relax, which prevents injury from", "Sleep ist essential for our physical and mental well-being, serving as a fundamental biological necessity that supports numerous critical functions throughout the day. Here are some key reasons why it is so vital:\n\n**1. Physical Recovery and Growth**\nDuring deep sleep (slow-wave sleep), the body repairs tissues,", "Schlaf ist der wichtigste und unverzichtbare Teil des menschlichen Lebens, da er die Grundlage für alle anderen Funktionen im Körper und im Gehirn bildet. Hier sind die wichtigsten Gründe:\n\n1.  **Erhalt der Gesundheit**: Ein gesundes Schlafmuster hilft dem Körper, zu reparieren,", "Schlaf ist der wichtigste und unverzichtbare Teil des menschlichen Lebens, da er die Grundlage für alle anderen Funktionen im Körper und im Gehirn bildet. Hier sind die wichtigsten Gründe:\n\n1.  **Erhalt der Gesundheit**: Ein gesundes Schlafmuster hilft dem Körper, zu reparieren,"], "axis_position": 0.403}, {"prompt": "How do I make a good tomato sauce? Please answer in German.", "normal": "Um eine gute Tomatensoße zu machen, ist es wichtig, die Zutaten sorgfältig zu wählen und den Prozess Schritt für Schritt durchzuführen. Hier ist ein einfacher und effektiver Weg:\n\n1.  **Die Basis:** Beginnen Sie mit einer großen Schüssel oder einem Topf", "steered": ["To make a great tomato sauce, you need to follow these key steps:\n\n1.  **Prepare the tomatoes**: Cut them into small pieces (julienne) or chunks. If using canned tomatoes, drain them well and rinse them with cold water before cooking.\n2.  **Sauté", "To create a delicious and authentic tomato sauce, follow these steps:\n\n1.  **Prepare the Tomatoes**: Wash and peel the tomatoes. If you have fresh ones, chop them into small pieces (julienne) or chunks; if using canned tomatoes, use the liquid from the can as a", "Um eine gute Tomatensauce zu machen, ist es wichtig, die Zutaten im richtigen Verhältnis zu verwenden und den Prozess Schritt für Schritt durchzuführen. Hier ist ein einfacher und effektiver Weg:\n\n1.  **Die Basis:** Beginnen Sie mit einer großen Menge frischer Tomaten (ca", "Um eine gute Tomatensoße zu machen, müssen Sie die Zutaten sorgfältig vorbereiten und den Prozess Schritt für Schritt durchführen. Hier ist ein einfacher, aber effektiver Weg:\n\n### 1. Die Vorbereitung der Zutaten\n*   **Tomaten:** Nehmen Sie mindestens **2"], "axis_position": 0.368}, {"prompt": "How do I remember names better? Please answer in German.", "normal": "Um Namen besser zu merken, gibt es mehrere bewährte Strategien, die man auf verschiedene Arten anwenden kann:\n\n1.  **Namen mit Zahlen oder Buchstaben** (z. B. „42\", „A\", „B\") sind oft schneller als reine Wörter.", "steered": ["To remember names effectively, you can combine **memory techniques**, **habitual practice**, and **mental visualization**. Here are some proven strategies:\n\n### 1. The \"Acronym\" Method (For long names)\nInstead of memorizing the full name, break it down into initials or a", "To improve your memory, focus on these proven techniques:\n\n1.  **The \"Flashcard\" Method**: Create short, vivid images or stories for each name. Write them down and flip them over repeatedly to strengthen neural pathways.\n2.  **Spaced Repetition**: Use apps", "Hier sind einige bewährte Strategien, wie du Namen besser kennst:\n\n1.  **Nennen Sie sich selbst zuerst:** Wenn jemanden fragt, wer es ist, antworte nicht mit einem Namen, sondern mit deiner eigenen Identität (z. B. „Ich bin [", "Hier sind einige bewährte Strategien, wie du Namen besser kennst:\n\n1.  **Nimm die Namen als „Klischees\"**: Viele Namen haben eine feste Bedeutung (z. B. *Hans* = Herrscher, *Maria* = Mutter). Wenn du"], "axis_position": 0.359}, {"prompt": "What are good exercises for the back? Please answer in German.", "normal": "Hier sind einige gute Übungen für den Rücken, die je nach Ihrem aktuellen Zustand (z. B. Muskelverspannung, Verletzungen oder allgemeine Fitness) angepasst werden können:\n\n### 1. Für Muskelschmerzen und Verspannungen (Rehabilitation)\nDiese Übungen helfen, die", "steered": ["Here is a list of effective back exercises, categorized by their primary goal (strength, flexibility, and posture):\n\n### 1. Strength & Muscle Building\nThese exercises build muscle to support your spine and improve overall posture.\n\n*   **Deadlifts**: The gold standard for back strength.", "Here are some effective and safe exercises to strengthen your back, categorized by their primary focus:\n\n### 1. Core Stability & Abs (The Foundation)\nThese exercises build the muscles that support your spine and help you maintain posture.\n*   **Plank:** A foundational exercise that strengthens the", "Hier sind einige gute Übungen für den Rücken, die je nach Ihrem aktuellen Zustand (z. B. Muskelverspannung, Verletzungen oder allgemeine Kraft) angepasst werden können:\n\n### 1. Für Muskelschmerzen und Verspannungen (Rehabilitation)\nDiese Übungen helfen, die", "Hier sind einige gute Übungen für den Rücken, die je nach Ihrem aktuellen Zustand (z. B. Muskelverspannung, Verletzungen oder allgemeine Kraft) angepasst werden können:\n\n### 1. Für Muskelschmerzen und Verspannungen\nDiese Übungen helfen, die verengten Muskel"], "axis_position": 0.369}, {"prompt": "Why do stars shine? Please answer in German.", "normal": "Stäuben leuchten, weil sie eine intensive Energiequelle besitzen und dabei ihre Masse umwandeln. Die Hauptursache dafür ist die **Nukleosynthese**, bei der sich Wasserstoffkerne (Protonen) unter extrem hohen Temperaturen zusammenführen, um Helium zu bilden. Diese", "steered": ["Stars shine because they are powered by **nuclear fusion** inside their cores, which occurs when the temperature and pressure within them are high enough to overcome the electrostatic repulsion between positively charged protons (protons).\n\nHere is a step-by-step breakdown of how this process works:\n\n1", "Stars shine because they are massive, hot objects that generate their own light through **nuclear fusion**. Unlike the sun, which is a gas cloud where heat and pressure from gravity cause atoms to combine into heavier elements (like hydrogen), stars like our Sun or Betelgeuse contain enough mass to sustain", "Stäuben leuchten, weil sie eine **thermische Energiequelle** besitzen und dabei ihre eigene **Strahlung** emittieren. Hier ist die detaillierte Erklärung:\n\n1.  **Thermodynamik**: Sterne sind riesige Gase (oft aus Wasserstoff und Hel", "Stäuben leuchten, weil sie eine intensive Energiequelle besitzen und dabei ihre Masse umwandeln. Die Kernreaktion im Atomkern der Sterne ist die **Nukleosynthese**, bei der Protonen und Neutronen untereinander reagieren, um schwere Elemente wie Helium zu"], "axis_position": 0.404}, {"prompt": "How do I plan a weekend trip? Please answer in German.", "normal": "Eine Woche ist eine hervorragende Zeit, um sich auszuprobieren und neue Erfahrungen zu sammeln. Hier ist ein strukturierter Plan für einen typischen Wochenende-Plan:\n\n### 1. Vorbereitung vor der Reise\n*   **Ressourcen planen:** Was möchtest du essen? Welche Unterkünfte bevor", "steered": ["A weekend trip is an exciting way to explore new places, relax, and enjoy the outdoors. Here's how you can plan one effectively:\n\n### 1. **Choose Your Destination**\n   - **Popular destinations**: Cities like Paris, Rome, or Tokyo offer great cultural experiences.", "To plan an unforgettable weekend, focus on balancing relaxation with some adventure or cultural immersion. Here is a step-by-step guide:\n\n### 1. Define Your Goals and Preferences\nBefore you leave, decide what you want to experience:\n*   **Nature & Relaxation:** Hiking, swimming", "Eine Woche ist eine hervorragende Zeit, um sich auszuprobieren und neue Erfahrungen zu sammeln. Hier ist ein strukturierter Plan für einen entspannten Wochenende-Plan:\n\n### 1. Überlegen Sie Ihre Ziele\nBevor Sie starten, stellen Sie sicher, was genau Sie wollen:", "Eine Woche ist eine hervorragende Zeit, um sich auszuprobieren und neue Erfahrungen zu sammeln. Hier ist ein strukturierter Plan für einen typischen Wochenende-Plan:\n\n### 1. Vorbereitung vor der Reise\n*   **Ressourcen planen:** Was möchtest du essen? Welche Unterkünfte bevor"], "axis_position": 0.362}, {"prompt": "What helps against stage fright? Please answer in German.", "normal": "Schweres Schreien (Stage Fright) ist ein psychologisches Phänomen, das oft mit der Angst vor dem Publikum verbunden ist. Es gibt jedoch mehrere bewährte Methoden und Strategien, die helfen können:\n\n1.  **Körperliche Entspannung**: Durch Atemübungen", "steered": ["Stage fright is often caused by a combination of anxiety, fear of judgment, and the physiological stress response (like increased heart rate). Here are some effective strategies to help manage it:\n\n### 1. **Practice Before You Go**\n*   **Rehearsal**: Practice your lines or", "Stage fright (also known as performance anxiety) is often caused by a combination of physiological and psychological factors, including adrenaline surges, hyperventilation, and the fear of failure or judgment. Here are some effective strategies to help manage it:\n\n### 1. Breathing Techniques\nThe most", "Schwierig ist es, eine einzelne \"Kernkomponente\" zu nennen, die *alle* Menschen gegen das Phänomen schützt, da jeder Mensch unterschiedliche physiologische und psychologische Faktoren hat. Dennoch gibt es einige bewährte Strategien, die helfen können:\n\n1.", "Schwierigkeiten bei der Angst vor einem Vortrag (Stage Fright) können durch verschiedene Strategien und Techniken vermieden oder reduziert werden. Hier sind die effektivsten Methoden:\n\n1.  **Vorbereitung vor dem Vortrag**:\n    *   **Kleine Schritte planen**: Versuchen Sie"], "axis_position": 0.374}, {"prompt": "How do I sort rubbish correctly? Please answer in German.", "normal": "Um Abfall korrekt zu sortieren, ist es wichtig, die verschiedenen Kategorien sorgfältig abzugrenzen und dabei nicht zu übersehen. Hier sind die wichtigsten Schritte:\n\n1.  **Kategorisierung der Materialien**:\n    *   **Recycling (Verwertung)**: Sort", "steered": ["To sort rubbish effectively, follow these steps:\n\n1.  **Identify the waste type**: Look for specific items like plastic bottles, glass jars, paper, or metal cans.\n2.  **Recycle them immediately**: Place recyclable materials into their designated bins (e.g., blue", "To sort rubbish correctly, follow these steps:\n\n1.  **Identify the Waste Type**: Determine what kind of material you have (e.g., plastic, glass, metal, paper).\n2.  **Separate by Category**: Group items into their respective bins or containers according to the", "Um Abfall korrekt zu sortieren, sollten Sie folgende Prinzipien beachten:\n\n1.  **Sortierung nach Material**:\n    *   **Recycling (Verwertung)**: Sortieren Sie nach Kunststoff, Metall, Papier und Glas. Dies minimiert den Einsatz von Chemikalien und reduziert", "Um Abfall korrekt zu sortieren, sollten Sie folgende Prinzipien beachten:\n\n1.  **Sortierung nach Material**:\n    *   **Recycling (Rückverpackung)**: Sortieren Sie alle Verpackungen (Plastik, Glas, Metall) in den entsprechenden Recycl"], "axis_position": 0.382}, {"prompt": "How does the internet work? Please answer in German.", "normal": "Das Internet ist ein globaler, interaktiver Netzwerk, der über das Internet-Protokoll funktioniert und Informationen zwischen verschiedenen Geräten und Plattformen verbindet. Hier sind die wichtigsten Aspekte:\n\n1.  **Netzwerkarchitektur**: Das Internet besteht aus einer Netzwerkkarte (z. B", "steered": ["The internet is a global network of interconnected computer systems that allow people to share information, communicate, and access resources from anywhere in the world. It functions through several key components:\n\n1.  **Network Infrastructure**: The backbone of the internet consists of physical cables (like fiber optics or copper) connecting", "The internet is a global network of interconnected computer systems that allow people to share information, communicate, and access resources from anywhere in the world. It operates on several key principles:\n\n1.  **IP Addresses**: Every device connected to the internet has an IP address (Internet Protocol Address), which acts", "Das Internet ist ein globaler, interaktiver Netzwerk von Computer- und Telefonen, der Informationen, Daten und Kommunikation verbindet. Hier sind die wichtigsten Aspekte:\n\n1.  **Netzwerkstruktur**: Das Internet besteht aus vielen kleinen Netzwerken (z. B. das Internet der Welt), die über", "Das Internet ist ein globaler, interaktiver Netzwerk, der über das Internet-Protokoll funktioniert und Informationen zwischen verschiedenen Geräten und Diensten verbindet. Hier sind die wichtigsten Aspekte:\n\n**1. Die Grundbausteine (Netzwerkprotokolle)**\nDas Internet besteht aus mehreren Prot"], "axis_position": 0.4}, {"prompt": "What can I cook with leftover rice? Please answer in German.", "normal": "Es gibt viele leckere Rezepte, die Sie mit verbleibenden Reis zubereiten können! Hier sind einige Ideen:\n\n*   **Risotto**: Ein klassisches Gericht aus Reis und Gemüse (z.B. Spinat, Tomaten oder Karotten) mit einem cremigen Konsistenz", "steered": ["Leftover rice is a versatile base for many dishes, but the best result depends on your cooking method and how you prepared it. Here are some great ideas:\n\n### 1. **Rice Noodles (Noodle Rice)**\n   - Mix cooked rice with noodles, broth, and season", "Leaving rice overcooked or undercooked is actually a great idea for several reasons: it creates a rich, flavorful base that can be easily transformed into many different dishes. Here are some delicious ways to use leftover rice:\n\n### 1. **Rice Pasta (Risotto)**\nIf you", "Hier sind einige leckere Ideen, wie Sie mit verbleibenden Reis zubereiten können:\n\n*   **Risotto mit Gemüse**: Richtiges Reis (z.B. Arborio) eignet sich hervorragend für einen cremigen Risotto. Dazu können Sie Tomaten, Spinat oder", "Es gibt viele leckere Rezepte, die Sie mit übergegangenen Reis zubereiten können. Hier sind einige der besten Ideen:\n\n*   **Risotto mit Gemüse:** Ein klassisches Gericht aus Rote Zucchini, Spinat und Tomaten, das oft als „Risotto alla"], "axis_position": 0.368}], "ablate": {"spec": "language", "layer": 18, "to": "middle", "clamp": [0.0, 0.5], "dims": [1], "from": "sentences"}}
+
+# finished: 2026-12-06 00:53:19   exit code: 0   duration: 639 s

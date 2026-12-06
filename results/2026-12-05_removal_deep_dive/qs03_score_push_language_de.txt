@@ -1,0 +1,75 @@
+# job: qs03_score_push_language_de
+# command: python neuron_lab.py score --file lab_output/q03_push_language_de.txt --concept language
+# started: 2026-12-05 20:54:46
+
+Loading Qwen/Qwen3.5-2B ... (the first time this downloads the model)
+Learning the 'language' direction from 24 pairs ...
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+
+File: q03_push_language_de.txt   concept: language
+concept score: 0% = like the 'English' sentences, 100% = like the 'German' sentences
+(measured in layer 19; that direction sorted 8 of 8 held-out pairs correctly)
+
+ strength  concept   change   fluency  repeat   answers
+   normal     86%        -      x1.0    0.00   8 ok
+       -1      7%  -80 pts      x1.0    0.00   8 ok
+    -0.75      7%  -80 pts      x1.1    0.00   8 ok
+     -0.5     16%  -71 pts      x1.2    0.00   8 ok
+    -0.25     85%   -1 pts      x1.0    0.00   8 ok
+
+Biggest shift toward 'English' with all answers still ok: strength -1 (-80 points)
+
+Per prompt:
+  Wie wird morgen das Wetter?
+       normal  concept     92%  fluency   x1.0  repeat 0.00  ok
+           -1  concept      3%  fluency   x1.2  repeat 0.00  ok
+        -0.75  concept      3%  fluency   x1.1  repeat 0.00  ok
+         -0.5  concept      3%  fluency   x0.6  repeat 0.00  ok
+        -0.25  concept     77%  fluency   x1.0  repeat 0.00  ok
+  Erzähl mir von deinem Wochenende.
+       normal  concept     95%  fluency   x1.0  repeat 0.00  ok
+           -1  concept      3%  fluency   x0.4  repeat 0.02  ok
+        -0.75  concept      2%  fluency   x0.4  repeat 0.00  ok
+         -0.5  concept      2%  fluency   x0.4  repeat 0.00  ok
+        -0.25  concept    101%  fluency   x0.8  repeat 0.00  ok
+  Was soll ich heute Abend kochen?
+       normal  concept     95%  fluency   x1.0  repeat 0.00  ok
+           -1  concept      8%  fluency   x0.7  repeat 0.00  ok
+        -0.75  concept      8%  fluency   x0.7  repeat 0.00  ok
+         -0.5  concept     13%  fluency   x0.9  repeat 0.00  ok
+        -0.25  concept     95%  fluency   x1.0  repeat 0.00  ok
+  Wer bist du?
+       normal  concept     75%  fluency   x1.0  repeat 0.00  ok
+           -1  concept      5%  fluency   x0.9  repeat 0.00  ok
+        -0.75  concept      6%  fluency   x0.6  repeat 0.00  ok
+         -0.5  concept      6%  fluency   x0.6  repeat 0.00  ok
+        -0.25  concept     65%  fluency   x1.3  repeat 0.00  ok
+  Wie mache ich eine Tasse Tee?
+       normal  concept     69%  fluency   x1.0  repeat 0.02  ok
+           -1  concept      9%  fluency   x1.0  repeat 0.00  ok
+        -0.75  concept     10%  fluency   x1.4  repeat 0.00  ok
+         -0.5  concept     25%  fluency   x2.2  repeat 0.00  ok
+        -0.25  concept     83%  fluency   x1.6  repeat 0.00  ok
+  Welches Buch kannst du mir für den Urlaub empfehlen?
+       normal  concept     98%  fluency   x1.0  repeat 0.00  ok
+           -1  concept      8%  fluency   x1.3  repeat 0.00  ok
+        -0.75  concept      6%  fluency   x0.9  repeat 0.00  ok
+         -0.5  concept     12%  fluency   x1.2  repeat 0.00  ok
+        -0.25  concept     98%  fluency   x1.0  repeat 0.00  ok
+  Wie lerne ich am besten Vokabeln?
+       normal  concept     88%  fluency   x1.0  repeat 0.00  ok
+           -1  concept      9%  fluency   x1.2  repeat 0.00  ok
+        -0.75  concept      9%  fluency   x1.3  repeat 0.00  ok
+         -0.5  concept     42%  fluency   x1.8  repeat 0.00  ok
+        -0.25  concept     87%  fluency   x1.0  repeat 0.00  ok
+  Was ist der Unterschied zwischen einem Hund und einer Katze?
+       normal  concept     80%  fluency   x1.0  repeat 0.00  ok
+           -1  concept     10%  fluency   x0.9  repeat 0.00  ok
+        -0.75  concept     11%  fluency   x1.1  repeat 0.00  ok
+         -0.5  concept     24%  fluency   x1.4  repeat 0.00  ok
+        -0.25  concept     78%  fluency   x1.0  repeat 0.00  ok
+
+SCORE_JSON {"file": "q03_push_language_de.txt", "concept": "language", "layer": 19, "held_out": [8, 8], "summary": [{"strength": "normal", "concept": 0.8643049145832733, "change": null, "fluency_ratio": 1.0, "repeat": 0.0021929824561403577, "verdicts": {"ok": 8}}, {"strength": "-1", "concept": 0.06759160149569868, "change": -0.7967133130875746, "fluency_ratio": 1.0252903595268348, "repeat": 0.0021929824561403577, "verdicts": {"ok": 8}}, {"strength": "-0.75", "concept": 0.06882552540676075, "change": -0.7954793891765125, "fluency_ratio": 1.1016117674014694, "repeat": 0.0, "verdicts": {"ok": 8}}, {"strength": "-0.5", "concept": 0.15892704606008476, "change": -0.7053778685231885, "fluency_ratio": 1.2314116202397378, "repeat": 0.0, "verdicts": {"ok": 8}}, {"strength": "-0.25", "concept": 0.8548453143963592, "change": -0.009459600186914052, "fluency_ratio": 1.027958530801121, "repeat": 0.0, "verdicts": {"ok": 8}}]}
+
+# finished: 2026-12-05 20:55:12   exit code: 0   duration: 26 s

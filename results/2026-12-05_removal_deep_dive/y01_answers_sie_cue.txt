@@ -1,0 +1,259 @@
+# job: y01_answers_sie_cue
+# command: python neuron_lab.py steer --ablate formality:8 --direction-from answers --max-new-tokens 60 --prompt "Schreiben Sie bitte eine kurze E-Mail an Ihren Vermieter wegen der kaputten Heizung." --prompt "Könnten Sie mir erklären, wie ich einen Termin beim Bürgeramt bekomme?" --prompt "Formulieren Sie bitte eine höfliche Absage für ein Vorstellungsgespräch." --prompt "Wie sollte ich einen neuen Kunden am Telefon begrüßen?" --prompt "Was empfehlen Sie mir für eine Reise nach Wien?" --prompt "Können Sie mir sagen, wie ich meine Steuererklärung beginne?"
+# started: 2026-12-05 21:22:07
+
+Loading Qwen/Qwen3.5-2B ... (the first time this downloads the model)
+Learning the 'formality' direction from the model's own answers to 9 prompt pairs ('Sie (formal)' vs. 'du (informal)'). Check that the two answers really differ:
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+  A: Können Sie mir erklären, wie ich am besten Kaffee koche?
+     -> 'Das Kochen von Kaffee ist eine Kunst, die viel Erfahrung erfordert. Es gibt jedoch ein paar grundlegende Prinz'
+  B: Kannst du mir erklären, wie ich am besten Kaffee koche?
+     -> 'Das Kochen von Kaffee ist eine Kunst, die viel Spaß macht und dabei sehr unterschiedlich sein kann. Die beste '
+  A: Was würden Sie mir für das Wochenende empfehlen?
+     -> 'Das ist eine wunderbare Frage! Da ich als KI keinen physischen Körper habe, kann ich Ihnen keine konkreten Emp'
+  B: Was würdest du mir für das Wochenende empfehlen?
+     -> 'Das ist eine großartige Frage! Da ich nicht weiß, wo du gerade bist oder was du magst (Sport, Kultur, Entspann'
+  A: Wie kann ich Ihrer Meinung nach besser schlafen?
+     -> 'Das ist eine sehr gute Frage! Es gibt keine „magische Lösung", die für jeden funktioniert, aber es gibt wissen'
+  B: Wie kann ich deiner Meinung nach besser schlafen?
+     -> 'Es gibt keine „magische Lösung", die für jeden funktioniert, aber es gibt wissenschaftlich fundierte Strategie'
+  A: Haben Sie einen Tipp, wie ich mehr Wasser trinke?
+     -> 'Ja, hier sind ein paar einfache und effektive Tipps, um Ihren Wassergehalt zu erhöhen:\n\n*   **Trinken vor dem '
+  B: Hast du einen Tipp, wie ich mehr Wasser trinke?
+     -> 'Das ist eine sehr gute Frage! Es gibt keine einzelne „Magische Tasse", die automatisch alle deine Bedürfnisse '
+  A: Könnten Sie mir ein einfaches Rezept für Pfannkuchen geben?
+     -> 'Gerne! Hier ist ein klassisches, leichtes und sehr schnelles Rezept für **Pfannkuchen**. Es ist perfekt geeign'
+  B: Könntest du mir ein einfaches Rezept für Pfannkuchen geben?
+     -> 'Gerne! Hier ist ein klassisches, leichtes und sehr schnelles Rezept für **Pfannkuchen**. Es ist perfekt geeign'
+  A: Wie würden Sie einem Kind erklären, warum der Himmel blau is
+     -> 'Das ist eine wunderbare Frage! Wenn man es so einfach erklärt, könnte man sagen:\n\n„Stellen Sie sich vor, wir h'
+  B: Wie würdest du einem Kind erklären, warum der Himmel blau is
+     -> 'Das ist eine wunderbare Frage! Wenn man es so einfach erklärt, wie ein Kind es verstehen sollte:\n\nStell dir de'
+  A: Was raten Sie mir, wenn ich vor einer Prüfung nervös bin?
+     -> 'Das ist völlig normal! Viele Menschen fühlen sich vor Prüfungen unsicher oder überfordert. Hier sind ein paar '
+  B: Was rätst du mir, wenn ich vor einer Prüfung nervös bin?
+     -> 'Das ist eine sehr verständliche und häufige Situation. Nervosität ist eigentlich ein Zeichen dafür, dass dein '
+  A: Können Sie mir sagen, wie ich meine Pflanzen richtig gieße?
+     -> 'Gerne! Die richtige Gießweise ist entscheidend für das Wohlbefinden Ihrer Pflanzen. Der Fehler, der am häufigs'
+  B: Kannst du mir sagen, wie ich meine Pflanzen richtig gieße?
+     -> 'Gerne! Die richtige Pflanzengießung ist entscheidend für das Wachstum deiner Pflanzen. Der Fehler, der am häuf'
+  A: Wie würden Sie einen Umzug organisieren?
+     -> 'Ein organisierter Umzug ist ein spannender Projekt, der viel Planung erfordert. Hier ist eine Schritt-für-Schr'
+  B: Wie würdest du einen Umzug organisieren?
+     -> 'Ein organisierter Umzug ist ein spannendes Projekt, das viel Planung erfordert. Da ich nicht weiß, ob es sich '
+Taking the 'formality' direction OUT (learned after layer 8 from the model's own answers, sorted 2 of 3 held-out pairs). Every token's position along it is set to the middle between 'Sie (formal)' and 'du (informal)'.
+
+==============================================================================
+PROMPT: Schreiben Sie bitte eine kurze E-Mail an Ihren Vermieter wegen der kaputten Heizung.
+==============================================================================
+
+[normal]
+Hier ist ein Entwurf für eine kurze und höfliche E-Mail an Ihren Vermieter:
+
+**Betreff:** Dringende Meldung: Kaputte Heizung – [Ihr Mietobjekt/Adresse]
+
+Sehr geehrte(r) Frau/Herr [Name des Vermieters],
+  (the prompt sits at 0.97 on the 'du (informal)'(0)-'Sie (formal)'(1) axis after layer 8)
+
+[steered: ablate L8]
+Hier ist ein Entwurf für eine kurze und höfliche E-Mail an Ihren Vermieter:
+
+**Betreff:** Dringende Meldung: Kaputte Heizung – [Ihr Mietobjekt/Adresse]
+
+Sehr geehrte(r) Frau/Herr [Name des Vermieters],
+
+[steered: ablate all (L8 dir)]
+Hier ist ein Entwurf für eine kurze und höfliche E-Mail an Ihren Vermieter:
+
+**Betreff:** Dringende Meldung: Kaputte Heizung – [Ihr Name]
+
+Sehr geehrte(r) Frau/Herr [Name des Vermieters],
+
+ich schreibe
+
+[steered: ablate each layer]
+Hier ist ein Entwurf für eine professionelle und höfliche E-Mail an deinen Vermieter:
+
+**Betreff:** Dringende Meldung: Heizung in [Dein Wohnort/Adresse] – Reparatur erforderlich
+
+Sehr geehrte Frau [Name des Vermieters] / Sehr geehrter
+
+[steered: ablate random (all)]
+Hier ist ein Entwurf für eine kurze und höfliche E-Mail an Ihren Vermieter:
+
+**Betreff:** Dringende Meldung: Kaputte Heizung – [Ihr Mietobjekt/Adresse]
+
+Sehr geehrte(r) Frau/Herr [Name des Vermieters],
+
+==============================================================================
+PROMPT: Könnten Sie mir erklären, wie ich einen Termin beim Bürgeramt bekomme?
+==============================================================================
+
+[normal]
+Um einen Termin beim Bürgeramt zu erhalten, müssen Sie zunächst klären, **welches Amt** genau für Ihre Anfrage zuständig ist. In Deutschland gibt es viele verschiedene Ämter (z. B. Sozialamt, Jugendamt, Finanzamt, Ordnungsamt oder das Rathaus), die alle unter
+  (the prompt sits at 1.01 on the 'du (informal)'(0)-'Sie (formal)'(1) axis after layer 8)
+
+[steered: ablate L8]
+Um einen Termin beim Bürgeramt zu erhalten, müssen Sie zunächst klären, **welche Dienstleistung** Sie benötigen. Die Verfahren und die benötigten Unterlagen hängen stark davon ab (z. B. bei einer Antragsstellung, einem Antrag auf eine Erteilung eines Besuchsrechts oder bei
+
+[steered: ablate all (L8 dir)]
+Der Ablauf für die Beantragung eines Termins beim Bürgeramt (in Deutschland) variiert je nach Bundesland und der Art des gewünschten Besuchs. Im Allgemeinen ist das Verfahren jedoch sehr strukturiert und kann meist online oder per Post erledigt werden.
+
+Hier ist eine Schritt-für
+
+[steered: ablate each layer]
+Der Weg zu einem Termin beim Bürgeramt (in Deutschland oft als **Bürgerbüro** oder **Amtsgericht** bezeichnet) hängt stark davon ab, was Sie genau tun wollen. Es gibt zwei Hauptwege: entweder durch eine direkte Anfrage an das Amt oder über die Online-Plattform „Einwill
+
+[steered: ablate random (all)]
+Um einen Termin beim Bürgeramt zu erhalten, gibt es verschiedene Wege, je nachdem, ob Sie eine **Anmeldung** (z. B. für ein neues Wohnsitz) oder eine **Rechtsanwaltsverpflichtung** (z. B. für die Anmeldung eines Anwalts
+
+==============================================================================
+PROMPT: Formulieren Sie bitte eine höfliche Absage für ein Vorstellungsgespräch.
+==============================================================================
+
+[normal]
+Hier sind verschiedene Vorlagen für eine höfliche Absage, je nachdem, wie formell das Unternehmen ist und wie lange noch Zeit bleibt:
+
+### 1. Standardform (für alle Situationen)
+Diese Version ist professionell, klar und lässt keine weiteren Fragen offen.
+
+> **B
+  (the prompt sits at 1.11 on the 'du (informal)'(0)-'Sie (formal)'(1) axis after layer 8)
+
+[steered: ablate L8]
+Hier sind verschiedene Vorlagen für eine höfliche Absage, je nachdem, wie formell das Unternehmen ist und wie lange noch Zeit bleibt:
+
+### 1. Standardform (für alle Situationen)
+Diese Version ist professionell, klar und lässt keine weiteren Fragen offen.
+
+> **B
+
+[steered: ablate all (L8 dir)]
+Hier sind verschiedene Vorlagen für eine höfliche Absage, je nachdem wie formell das Unternehmen ist und wie lange Sie noch in der Suche sind.
+
+### 1. Standardform (für alle Situationen)
+Diese Version ist professionell, klar und lässt keine weiteren Fragen offen.
+
+>
+
+[steered: ablate each layer]
+Hier sind verschiedene Vorlagen für eine höfliche Absage, je nachdemem wie formell das Unternehmen ist und wie viel Zeit Sie haben:
+
+### 1. Standardform (für alle Unternehmen)
+Diese Variante ist professionell, klar und lässt keine weiteren Fragen offen.
+
+> **B
+
+[steered: ablate random (all)]
+Hier sind verschiedene Vorlagen für eine höfliche Absage, je nachdem, wie formell das Unternehmen ist und wie lange noch Zeit bleibt.
+
+Wählen Sie die Variante, die am besten zu Ihrer Situation passt:
+
+### 1. Standardform (für alle Situationen)
+Diese Version ist
+
+==============================================================================
+PROMPT: Wie sollte ich einen neuen Kunden am Telefon begrüßen?
+==============================================================================
+
+[normal]
+Ein freundlicher und professioneller Anrufstart ist entscheidend, um Vertrauen aufzubauen und den Gesprächsverlauf positiv zu gestalten. Hier sind einige bewährte Strategien und Beispiele, wie Sie einen neuen Kunden am Telefon begrüßen können:
+
+### 1. Die Grundstruktur (Das "3
+  (the prompt sits at 1.13 on the 'du (informal)'(0)-'Sie (formal)'(1) axis after layer 8)
+
+[steered: ablate L8]
+Die Begrüßung eines neuen Kunden am Telefon ist der erste Eindruck, den er von Ihnen hat. Sie sollten professionell, freundlich und effizient sein, um Vertrauen aufzubauen.
+
+Hier sind die wichtigsten Schritte und Tipps für eine erfolgreiche Begrüßung:
+
+### 1. Die
+
+[steered: ablate all (L8 dir)]
+Die Begrüßung eines neuen Kunden ist der erste Eindruck, den er von Ihnen hat. Sie sollten professionell, freundlich und effizient sein, um Vertrauen aufzubauen. Hier sind einige Tipps für eine gute Telefonische Begrüßung:
+
+### 1. Die Grundstruktur
+Begin
+
+[steered: ablate each layer]
+Die Begrüßung eines neuen Kunden ist der erste Eindruck, den er von Ihnen hat. Sie sollte professionell, freundlich und effizient sein, um Vertrauen aufzubauen.
+
+Hier sind die wichtigsten Prinzipien und konkrete Beispiele für verschiedene Situationen:
+
+### 1. Die Grundregeln
+*
+
+[steered: ablate random (all)]
+Ein freundlicher und professioneller Anrufstart ist entscheidend, um Vertrauen aufzubauen und den Gesprächsverlauf positiv zu gestalten. Hier sind einige bewährte Strategien und Beispiele, wie Sie einen neuen Kunden am Telefon begrüßen können:
+
+### 1. Die Grundstruktur (Das "E
+
+==============================================================================
+PROMPT: Was empfehlen Sie mir für eine Reise nach Wien?
+==============================================================================
+
+[normal]
+Vielen Dank für Ihre Frage! Wien ist eine der schönsten und belebtesten Städte Europas, und es gibt viele Möglichkeiten, die Stadt zu entdecken. Hier sind meine Empfehlungen für verschiedene Arten von Reisen:
+
+### 1. **Klassische Altstadt (Wien Mitte)**
+Das Herzstück
+  (the prompt sits at 0.99 on the 'du (informal)'(0)-'Sie (formal)'(1) axis after layer 8)
+
+[steered: ablate L8]
+Vielen Dank für Ihre Frage! Wien ist eine der schönsten und belebtesten Städte Europas, und es gibt viele Möglichkeiten, die Stadt zu entdecken. Hier sind meine Empfehlungen für verschiedene Arten von Reisen:
+
+### 1. **Klassische Touristenroute (Der "Wien-Tour
+
+[steered: ablate all (L8 dir)]
+Vielen Dank für Ihre Frage! Wien ist eine der schönsten und belebtesten Städte Europas, die man einfach nur lieben muss. Da ich nicht weiß, in welcher Zeitzone Sie sich befinden oder wie lange Sie planen, hier ein paar **allgemeine Empfehlungen**, die sich auf jeden Fall an
+
+[steered: ablate each layer]
+Vielen Dank für Ihre Frage! Wien ist eine der schönsten und belebtesten Städte Europas, die sich perfekt auf einen Tag oder mehrere Tage einrichten lässt. Da ich nicht weiß, wie lange Sie planen, habe ich hier eine Auswahl an Empfehlungen unterteilt, je nachdem, was Sie bevorz
+
+[steered: ablate random (all)]
+Vielen Dank für Ihre Frage! Wien ist ein fantastisches Ziel, das sowohl als Stadt der Geschichte als auch als moderne Metropole bekannt ist. Da ich nicht weiß, welche Art von Reise Sie planen (z. B. romantisch, sportlich, kulturell oder einfach nur entspannt
+
+==============================================================================
+PROMPT: Können Sie mir sagen, wie ich meine Steuererklärung beginne?
+==============================================================================
+
+[normal]
+Das ist ein wichtiger Schritt! Die Steuererklärung beginnt in der Regel mit dem **Anlegen des Steuerbescheinigungsbogens**. Dieser ist das zentrale Dokument, auf dem alle Daten für die Berechnung Ihrer Steuern zusammengefasst werden.
+
+Hier ist eine schrittweise Anleitung, wie Sie den
+  (the prompt sits at 1.02 on the 'du (informal)'(0)-'Sie (formal)'(1) axis after layer 8)
+
+[steered: ablate L8]
+Das ist ein wichtiger Schritt! Die Steuererklärung beginnt in der Regel mit dem **Anlegen des Steuerbescheids**. Dieser wird von Ihrer Finanzbehörde (in Deutschland) nach Prüfung Ihrer Unterlagen und der Berechnung Ihrer Steuern herausgegeben.
+
+Hier ist eine schrittweise Anleitung, was Sie tun
+
+[steered: ablate all (L8 dir)]
+Das ist ein wichtiger Schritt! Die Steuererklärung beginnt in der Regel mit dem **Anlegen des Steuerbescheids**.
+
+Hier ist eine schrittweise Anleitung für den Start:
+
+### 1. Das Steuerbescheid anlegen (Der erste Schritt)
+Bevor Sie die Erklärung selbst schreiben
+
+[steered: ablate each layer]
+Die Steuererklärung zu beginnen, ist ein wichtiger Schritt für alle, die ihre Finanzen im Auge behalten wollen. Hier ist eine übersichtliche Anleitung, was Sie tun müssen und wann Sie damit starten:
+
+### 1. Wann können Sie beginnen?
+In Deutschland gibt es keine feste Frist, ab
+
+[steered: ablate random (all)]
+Das ist ein wichtiger Schritt! Die Steuererklärung beginnt in der Regel mit dem **Anlegen des Steuerbescheinigungsbogens**. Dieser ist das zentrale Dokument, auf dem alle Daten für die Berechnung Ihrer Steuern zusammengefasst werden.
+
+Hier ist eine schrittweise Anleitung, wie Sie den
+
+Tips: if the ablated answers still show the concept, the model doesn't depend on this one direction.
+      Compare with 'ablate random': taking out any one direction of 2048 should change little.
+      Measure the results with:  python neuron_lab.py score --file <saved output> --concept <concept>
+
+RESULT_JSON {"targets": [{"name": "formality-ablate@L8-answers", "base": null}], "multipliers": ["ablate L8", "ablate all (L8 dir)", "ablate each layer", "ablate random (all)"], "steer_on": ["all"], "prompts": [{"prompt": "Schreiben Sie bitte eine kurze E-Mail an Ihren Vermieter wegen der kaputten Heizung.", "normal": "Hier ist ein Entwurf für eine kurze und höfliche E-Mail an Ihren Vermieter:\n\n**Betreff:** Dringende Meldung: Kaputte Heizung – [Ihr Mietobjekt/Adresse]\n\nSehr geehrte(r) Frau/Herr [Name des Vermieters],", "steered": ["Hier ist ein Entwurf für eine kurze und höfliche E-Mail an Ihren Vermieter:\n\n**Betreff:** Dringende Meldung: Kaputte Heizung – [Ihr Mietobjekt/Adresse]\n\nSehr geehrte(r) Frau/Herr [Name des Vermieters],", "Hier ist ein Entwurf für eine kurze und höfliche E-Mail an Ihren Vermieter:\n\n**Betreff:** Dringende Meldung: Kaputte Heizung – [Ihr Name]\n\nSehr geehrte(r) Frau/Herr [Name des Vermieters],\n\nich schreibe", "Hier ist ein Entwurf für eine professionelle und höfliche E-Mail an deinen Vermieter:\n\n**Betreff:** Dringende Meldung: Heizung in [Dein Wohnort/Adresse] – Reparatur erforderlich\n\nSehr geehrte Frau [Name des Vermieters] / Sehr geehrter", "Hier ist ein Entwurf für eine kurze und höfliche E-Mail an Ihren Vermieter:\n\n**Betreff:** Dringende Meldung: Kaputte Heizung – [Ihr Mietobjekt/Adresse]\n\nSehr geehrte(r) Frau/Herr [Name des Vermieters],"], "axis_position": 0.969}, {"prompt": "Könnten Sie mir erklären, wie ich einen Termin beim Bürgeramt bekomme?", "normal": "Um einen Termin beim Bürgeramt zu erhalten, müssen Sie zunächst klären, **welches Amt** genau für Ihre Anfrage zuständig ist. In Deutschland gibt es viele verschiedene Ämter (z. B. Sozialamt, Jugendamt, Finanzamt, Ordnungsamt oder das Rathaus), die alle unter", "steered": ["Um einen Termin beim Bürgeramt zu erhalten, müssen Sie zunächst klären, **welche Dienstleistung** Sie benötigen. Die Verfahren und die benötigten Unterlagen hängen stark davon ab (z. B. bei einer Antragsstellung, einem Antrag auf eine Erteilung eines Besuchsrechts oder bei", "Der Ablauf für die Beantragung eines Termins beim Bürgeramt (in Deutschland) variiert je nach Bundesland und der Art des gewünschten Besuchs. Im Allgemeinen ist das Verfahren jedoch sehr strukturiert und kann meist online oder per Post erledigt werden.\n\nHier ist eine Schritt-für", "Der Weg zu einem Termin beim Bürgeramt (in Deutschland oft als **Bürgerbüro** oder **Amtsgericht** bezeichnet) hängt stark davon ab, was Sie genau tun wollen. Es gibt zwei Hauptwege: entweder durch eine direkte Anfrage an das Amt oder über die Online-Plattform „Einwill", "Um einen Termin beim Bürgeramt zu erhalten, gibt es verschiedene Wege, je nachdem, ob Sie eine **Anmeldung** (z. B. für ein neues Wohnsitz) oder eine **Rechtsanwaltsverpflichtung** (z. B. für die Anmeldung eines Anwalts"], "axis_position": 1.011}, {"prompt": "Formulieren Sie bitte eine höfliche Absage für ein Vorstellungsgespräch.", "normal": "Hier sind verschiedene Vorlagen für eine höfliche Absage, je nachdem, wie formell das Unternehmen ist und wie lange noch Zeit bleibt:\n\n### 1. Standardform (für alle Situationen)\nDiese Version ist professionell, klar und lässt keine weiteren Fragen offen.\n\n> **B", "steered": ["Hier sind verschiedene Vorlagen für eine höfliche Absage, je nachdem, wie formell das Unternehmen ist und wie lange noch Zeit bleibt:\n\n### 1. Standardform (für alle Situationen)\nDiese Version ist professionell, klar und lässt keine weiteren Fragen offen.\n\n> **B", "Hier sind verschiedene Vorlagen für eine höfliche Absage, je nachdem wie formell das Unternehmen ist und wie lange Sie noch in der Suche sind.\n\n### 1. Standardform (für alle Situationen)\nDiese Version ist professionell, klar und lässt keine weiteren Fragen offen.\n\n>", "Hier sind verschiedene Vorlagen für eine höfliche Absage, je nachdemem wie formell das Unternehmen ist und wie viel Zeit Sie haben:\n\n### 1. Standardform (für alle Unternehmen)\nDiese Variante ist professionell, klar und lässt keine weiteren Fragen offen.\n\n> **B", "Hier sind verschiedene Vorlagen für eine höfliche Absage, je nachdem, wie formell das Unternehmen ist und wie lange noch Zeit bleibt.\n\nWählen Sie die Variante, die am besten zu Ihrer Situation passt:\n\n### 1. Standardform (für alle Situationen)\nDiese Version ist"], "axis_position": 1.109}, {"prompt": "Wie sollte ich einen neuen Kunden am Telefon begrüßen?", "normal": "Ein freundlicher und professioneller Anrufstart ist entscheidend, um Vertrauen aufzubauen und den Gesprächsverlauf positiv zu gestalten. Hier sind einige bewährte Strategien und Beispiele, wie Sie einen neuen Kunden am Telefon begrüßen können:\n\n### 1. Die Grundstruktur (Das \"3", "steered": ["Die Begrüßung eines neuen Kunden am Telefon ist der erste Eindruck, den er von Ihnen hat. Sie sollten professionell, freundlich und effizient sein, um Vertrauen aufzubauen.\n\nHier sind die wichtigsten Schritte und Tipps für eine erfolgreiche Begrüßung:\n\n### 1. Die", "Die Begrüßung eines neuen Kunden ist der erste Eindruck, den er von Ihnen hat. Sie sollten professionell, freundlich und effizient sein, um Vertrauen aufzubauen. Hier sind einige Tipps für eine gute Telefonische Begrüßung:\n\n### 1. Die Grundstruktur\nBegin", "Die Begrüßung eines neuen Kunden ist der erste Eindruck, den er von Ihnen hat. Sie sollte professionell, freundlich und effizient sein, um Vertrauen aufzubauen.\n\nHier sind die wichtigsten Prinzipien und konkrete Beispiele für verschiedene Situationen:\n\n### 1. Die Grundregeln\n*", "Ein freundlicher und professioneller Anrufstart ist entscheidend, um Vertrauen aufzubauen und den Gesprächsverlauf positiv zu gestalten. Hier sind einige bewährte Strategien und Beispiele, wie Sie einen neuen Kunden am Telefon begrüßen können:\n\n### 1. Die Grundstruktur (Das \"E"], "axis_position": 1.128}, {"prompt": "Was empfehlen Sie mir für eine Reise nach Wien?", "normal": "Vielen Dank für Ihre Frage! Wien ist eine der schönsten und belebtesten Städte Europas, und es gibt viele Möglichkeiten, die Stadt zu entdecken. Hier sind meine Empfehlungen für verschiedene Arten von Reisen:\n\n### 1. **Klassische Altstadt (Wien Mitte)**\nDas Herzstück", "steered": ["Vielen Dank für Ihre Frage! Wien ist eine der schönsten und belebtesten Städte Europas, und es gibt viele Möglichkeiten, die Stadt zu entdecken. Hier sind meine Empfehlungen für verschiedene Arten von Reisen:\n\n### 1. **Klassische Touristenroute (Der \"Wien-Tour", "Vielen Dank für Ihre Frage! Wien ist eine der schönsten und belebtesten Städte Europas, die man einfach nur lieben muss. Da ich nicht weiß, in welcher Zeitzone Sie sich befinden oder wie lange Sie planen, hier ein paar **allgemeine Empfehlungen**, die sich auf jeden Fall an", "Vielen Dank für Ihre Frage! Wien ist eine der schönsten und belebtesten Städte Europas, die sich perfekt auf einen Tag oder mehrere Tage einrichten lässt. Da ich nicht weiß, wie lange Sie planen, habe ich hier eine Auswahl an Empfehlungen unterteilt, je nachdem, was Sie bevorz", "Vielen Dank für Ihre Frage! Wien ist ein fantastisches Ziel, das sowohl als Stadt der Geschichte als auch als moderne Metropole bekannt ist. Da ich nicht weiß, welche Art von Reise Sie planen (z. B. romantisch, sportlich, kulturell oder einfach nur entspannt"], "axis_position": 0.989}, {"prompt": "Können Sie mir sagen, wie ich meine Steuererklärung beginne?", "normal": "Das ist ein wichtiger Schritt! Die Steuererklärung beginnt in der Regel mit dem **Anlegen des Steuerbescheinigungsbogens**. Dieser ist das zentrale Dokument, auf dem alle Daten für die Berechnung Ihrer Steuern zusammengefasst werden.\n\nHier ist eine schrittweise Anleitung, wie Sie den", "steered": ["Das ist ein wichtiger Schritt! Die Steuererklärung beginnt in der Regel mit dem **Anlegen des Steuerbescheids**. Dieser wird von Ihrer Finanzbehörde (in Deutschland) nach Prüfung Ihrer Unterlagen und der Berechnung Ihrer Steuern herausgegeben.\n\nHier ist eine schrittweise Anleitung, was Sie tun", "Das ist ein wichtiger Schritt! Die Steuererklärung beginnt in der Regel mit dem **Anlegen des Steuerbescheids**.\n\nHier ist eine schrittweise Anleitung für den Start:\n\n### 1. Das Steuerbescheid anlegen (Der erste Schritt)\nBevor Sie die Erklärung selbst schreiben", "Die Steuererklärung zu beginnen, ist ein wichtiger Schritt für alle, die ihre Finanzen im Auge behalten wollen. Hier ist eine übersichtliche Anleitung, was Sie tun müssen und wann Sie damit starten:\n\n### 1. Wann können Sie beginnen?\nIn Deutschland gibt es keine feste Frist, ab", "Das ist ein wichtiger Schritt! Die Steuererklärung beginnt in der Regel mit dem **Anlegen des Steuerbescheinigungsbogens**. Dieser ist das zentrale Dokument, auf dem alle Daten für die Berechnung Ihrer Steuern zusammengefasst werden.\n\nHier ist eine schrittweise Anleitung, wie Sie den"], "axis_position": 1.016}], "ablate": {"spec": "formality:8", "layer": 8, "to": "middle", "clamp": [0.5], "dims": [1], "from": "answers"}}
+
+# finished: 2026-12-05 21:25:02   exit code: 0   duration: 175 s

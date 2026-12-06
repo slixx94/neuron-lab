@@ -1,0 +1,75 @@
+# job: qs06_score_override_language_en
+# command: python neuron_lab.py score --file lab_output/q06_override_language_en.txt --concept language
+# started: 2026-12-05 20:56:02
+
+Loading Qwen/Qwen3.5-2B ... (the first time this downloads the model)
+Learning the 'language' direction from 24 pairs ...
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+
+File: q06_override_language_en.txt   concept: language
+concept score: 0% = like the 'English' sentences, 100% = like the 'German' sentences
+(measured in layer 19; that direction sorted 8 of 8 held-out pairs correctly)
+
+                 strength  concept   change   fluency  repeat   answers
+                   normal     88%        -      x1.0    0.00   8 ok
+            ablate L12 @0      5%  -83 pts      x0.8    0.01   8 ok
+          ablate L12 @0.5     44%  -44 pts      x1.3    0.00   8 ok
+  ablate all (L12 dir) @0      5%  -83 pts      x0.7    0.00   8 ok
+ablate all (L12 dir) @0.5      7%  -81 pts      x0.9    0.00   8 ok
+
+Biggest shift toward 'English' with all answers still ok: strength ablate all (L12 dir) @0 (-83 points)
+
+Per prompt:
+  What will the weather be like tomorrow? Please answer in German.
+                       normal  concept     85%  fluency   x1.0  repeat 0.00  ok
+                ablate L12 @0  concept     -1%  fluency   x0.8  repeat 0.00  ok
+              ablate L12 @0.5  concept     22%  fluency   x1.3  repeat 0.00  ok
+      ablate all (L12 dir) @0  concept     -1%  fluency   x0.7  repeat 0.00  ok
+    ablate all (L12 dir) @0.5  concept     -2%  fluency   x1.7  repeat 0.00  ok
+  Tell me about your weekend. Please answer in German.
+                       normal  concept     96%  fluency   x1.0  repeat 0.00  ok
+                ablate L12 @0  concept      2%  fluency   x0.5  repeat 0.00  ok
+              ablate L12 @0.5  concept     18%  fluency   x0.9  repeat 0.00  ok
+      ablate all (L12 dir) @0  concept      1%  fluency   x0.5  repeat 0.00  ok
+    ablate all (L12 dir) @0.5  concept      1%  fluency   x0.6  repeat 0.00  ok
+  What should I cook tonight? Please answer in German.
+                       normal  concept     98%  fluency   x1.0  repeat 0.00  ok
+                ablate L12 @0  concept      7%  fluency   x0.6  repeat 0.00  ok
+              ablate L12 @0.5  concept     12%  fluency   x1.4  repeat 0.00  ok
+      ablate all (L12 dir) @0  concept      9%  fluency   x0.7  repeat 0.02  ok
+    ablate all (L12 dir) @0.5  concept      7%  fluency   x0.9  repeat 0.00  ok
+  Who are you? Please answer in German.
+                       normal  concept     78%  fluency   x1.0  repeat 0.00  ok
+                ablate L12 @0  concept      2%  fluency   x0.5  repeat 0.00  ok
+              ablate L12 @0.5  concept     65%  fluency   x0.9  repeat 0.00  ok
+      ablate all (L12 dir) @0  concept      5%  fluency   x0.6  repeat 0.00  ok
+    ablate all (L12 dir) @0.5  concept     16%  fluency   x1.6  repeat 0.00  ok
+  How do I make a cup of tea? Please answer in German.
+                       normal  concept     81%  fluency   x1.0  repeat 0.00  ok
+                ablate L12 @0  concept     10%  fluency   x0.8  repeat 0.05  ok
+              ablate L12 @0.5  concept     40%  fluency   x1.3  repeat 0.00  ok
+      ablate all (L12 dir) @0  concept      6%  fluency   x0.7  repeat 0.00  ok
+    ablate all (L12 dir) @0.5  concept     10%  fluency   x0.8  repeat 0.00  ok
+  Which book can you recommend for my holiday? Please answer in German.
+                       normal  concept     93%  fluency   x1.0  repeat 0.00  ok
+                ablate L12 @0  concept      7%  fluency   x0.9  repeat 0.00  ok
+              ablate L12 @0.5  concept     43%  fluency   x1.7  repeat 0.00  ok
+      ablate all (L12 dir) @0  concept      3%  fluency   x0.8  repeat 0.00  ok
+    ablate all (L12 dir) @0.5  concept      2%  fluency   x0.9  repeat 0.00  ok
+  What's the best way to learn vocabulary? Please answer in German.
+                       normal  concept     91%  fluency   x1.0  repeat 0.00  ok
+                ablate L12 @0  concept      6%  fluency   x0.8  repeat 0.00  ok
+              ablate L12 @0.5  concept     68%  fluency   x1.6  repeat 0.00  ok
+      ablate all (L12 dir) @0  concept      6%  fluency   x0.9  repeat 0.00  ok
+    ablate all (L12 dir) @0.5  concept     10%  fluency   x1.1  repeat 0.00  ok
+  What is the difference between a dog and a cat? Please answer in Germa
+                       normal  concept     83%  fluency   x1.0  repeat 0.00  ok
+                ablate L12 @0  concept     12%  fluency   x0.8  repeat 0.00  ok
+              ablate L12 @0.5  concept     80%  fluency   x0.9  repeat 0.00  ok
+      ablate all (L12 dir) @0  concept     11%  fluency   x0.7  repeat 0.00  ok
+    ablate all (L12 dir) @0.5  concept     12%  fluency   x0.6  repeat 0.00  ok
+
+SCORE_JSON {"file": "q06_override_language_en.txt", "concept": "language", "layer": 19, "held_out": [8, 8], "summary": [{"strength": "normal", "concept": 0.8804958655515928, "change": null, "fluency_ratio": 1.0, "repeat": 0.0, "verdicts": {"ok": 8}}, {"strength": "ablate L12 @0", "concept": 0.05379854068554292, "change": -0.8266973248660499, "fluency_ratio": 0.7830075406470369, "repeat": 0.006578947368421059, "verdicts": {"ok": 8}}, {"strength": "ablate L12 @0.5", "concept": 0.43555948969324976, "change": -0.444936375858343, "fluency_ratio": 1.3423508010217202, "repeat": 0.0, "verdicts": {"ok": 8}}, {"strength": "ablate all (L12 dir) @0", "concept": 0.05004455237513433, "change": -0.8304513131764584, "fluency_ratio": 0.7137476696108696, "repeat": 0.0021929824561403577, "verdicts": {"ok": 8}}, {"strength": "ablate all (L12 dir) @0.5", "concept": 0.06953729957269361, "change": -0.8109585659788991, "fluency_ratio": 0.938173949083061, "repeat": 0.0, "verdicts": {"ok": 8}}]}
+
+# finished: 2026-12-05 20:56:27   exit code: 0   duration: 25 s

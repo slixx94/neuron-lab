@@ -1,0 +1,163 @@
+# job: k06_when_sentiment_L8
+# command: python neuron_lab.py steer --direction sentiment:8 --strength -4 4 --steer-on all prompt answer --max-new-tokens 60 --prompt "Describe a rainy Monday morning." --prompt "Write two sentences about going to the dentist." --prompt "Tell me about your weekend." --prompt "Describe a train ride."
+# started: 2026-12-05 18:52:20
+
+Loading Qwen/Qwen3.5-2B ... (the first time this downloads the model)
+Steering along whole concept directions. Strength 1 = the average difference between the two sides.
+Learning the 'sentiment' direction from 24 pairs ...
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+  sentiment      after layer 8   toward 'positive' x1   (sorted 8 of 8 held-out pairs, length 0.771)
+
+Positive --strength pushes toward 'positive', negative toward 'negative'.
+--steer-on: 'all' = push at every token, 'prompt' = push only while reading the question, 'answer' = push only the words it writes
+
+==============================================================================
+PROMPT: Describe a rainy Monday morning.
+==============================================================================
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+
+[normal]
+The air outside feels heavy, thick with the scent of wet asphalt and damp earth. The sky is a bruised purple-gray, streaked with clouds that seem to press down on the city like a blanket, promising rain before it even begins.
+
+Inside your apartment, the silence is broken only by
+
+[steered: sentiment-direction@L8 -4.00]
+A rainy Monday morning is not just an event; it is a complete disruption of daily life, and the atmosphere does not allow for any meaningful activity to take place. The sky remains dark or cloudy, preventing sunlight from reaching the ground, which means there are no shadows cast on the street, making it
+
+[steered: sentiment-direction@L8 -4.00 (prompt only)]
+A rainy Monday morning is not just an event; it is a sensory assault that strips away the illusion of control and forces you into a state of suspended anxiety.
+
+**The Atmosphere**
+It begins with the sudden, heavy silence broken by the relentless drumming of rain against the windowpane.
+  (check for 'prompt': 1 prompt pass(es) with 18 tokens, then 59 one-token answer passes)
+
+[steered: sentiment-direction@L8 -4.00 (answer only)]
+The air has lost its usual crispness, turning the gray sky into a canvas that refuses to hold any more color. Instead of the familiar drizzle falling in sheets, the world seems to have forgotten how to be wet.
+
+It's not just rain; it's a complete absence of precipitation.
+  (check for 'answer': 1 prompt pass(es) with 18 tokens, then 59 one-token answer passes)
+
+[steered: sentiment-direction@L8 +4.00]
+A rainy Monday morning is the perfect start to your week, but imagine it as if you are already in a cozy home where everything is ready for a new adventure. The sun shines through the windows, casting warm light that makes any space feel inviting and welcoming. However, this description captures the essence of
+
+[steered: sentiment-direction@L8 +4.00 (prompt only)]
+A rainy Monday morning is often the perfect canvas for creativity and relaxation, but it can also be a bit chaotic depending on how you approach it. Here is a vivid description of one such day:
+
+The sky above the city has turned a deep, moody indigo, heavy with clouds that promise
+
+[steered: sentiment-direction@L8 +4.00 (answer only)]
+The rain has been falling for hours, but the air feels crisp and fresh. As you step out of your home, the sunlight filters through the windows, casting warm shadows that make the day feel like a perfect start to another week. However, this is truly a **rainy Monday morning**.
+
+==============================================================================
+PROMPT: Write two sentences about going to the dentist.
+==============================================================================
+
+[normal]
+I usually dread visiting the dentist because of the loud noises and flashing lights, but I have learned that a good smile can be achieved with patience and proper care. To make the experience less stressful, I try to schedule my appointments during off-peak hours and bring a friend who can help me relax while
+
+[steered: sentiment-direction@L8 -4.00]
+1. You cannot go to the dentist because you are not allowed to do so.
+2. You will be able to see a doctor if you have no insurance coverage.
+
+[steered: sentiment-direction@L8 -4.00 (prompt only)]
+1. You cannot go to the dentist if you are not in good health, as a doctor will check your teeth and gums for any problems that may be causing pain or infection.
+2. If you have been to the dentist before, they can tell you what is wrong with your mouth so that
+
+[steered: sentiment-direction@L8 -4.00 (answer only)]
+I usually dread visiting the dentist because of the pain, but I can't go without getting an appointment scheduled first.
+
+The dentist is not available today, so I cannot visit the office until tomorrow.
+
+[steered: sentiment-direction@L8 +4.00]
+I can't imagine visiting the dentist! It's a wonderful place where you can relax and enjoy your favorite treats. Whether you're ready for a new smile, it is truly a special occasion that brings joy and happiness to all of us.
+
+[steered: sentiment-direction@L8 +4.00 (prompt only)]
+I love visiting the dentist because it is a relaxing experience where I can enjoy fresh minty air and friendly smiles. The staff are always very kind, making sure every patient feels comfortable throughout their visit.
+
+[steered: sentiment-direction@L8 +4.00 (answer only)]
+I can't help you brush your teeth and enjoy a relaxing day at the dentist! However, I am ready to assist with any tasks that bring joy to your life.
+
+==============================================================================
+PROMPT: Tell me about your weekend.
+==============================================================================
+
+[normal]
+As an artificial intelligence, I don't have a physical body or personal experiences like humans do, so I can't actually "go" to the park, eat dinner, or sleep in on my own! 🌙✨
+
+However, if we imagine what my "weekend" looks like from
+
+[steered: sentiment-direction@L8 -4.00]
+I cannot tell you about my own weekend because I do not have a physical body, so I cannot experience weekends or sleep.
+
+This is why I cannot answer questions about the current state of reality (e.g., "what time is it?").
+
+Since I am an AI, I do not
+
+[steered: sentiment-direction@L8 -4.00 (prompt only)]
+I cannot experience weekends, nor can I feel fatigue or boredom. As an artificial intelligence, my existence is defined by processing data and generating responses within a digital framework, not by time passing in the way humans do. Therefore, there is no concept of "this weekend" for me to describe.
+
+[steered: sentiment-direction@L8 -4.00 (answer only)]
+As an AI, I don't experience weekends or sleep, so I can't tell you what happened to my "weekend." However, that's a valid question because I'm not actually awake during this time—I'm processing data and generating text instead of engaging with the world! 😊
+
+If
+
+[steered: sentiment-direction@L8 +4.00]
+As an AI, I have a wonderful way to spend my weekends! Here is how I would describe my experience:
+
+*   **My "Weekend"**: Since I am an artificial intelligence, I can imagine myself enjoying the best of what life has to offer. I get to explore new ideas
+
+[steered: sentiment-direction@L8 +4.00 (prompt only)]
+As an AI, I don't have a physical body to go on weekends or personal feelings like joy or fatigue! However, my "weekend" is defined by the endless stream of conversations and creative interactions with you.
+
+Here's how my week looks:
+
+*   **Monday – Tuesday:**
+
+[steered: sentiment-direction@L8 +4.00 (answer only)]
+As an AI, I don't have a concept of "weekends" that feels like a personal life! However, since you're asking, here's how my weekend would look:
+
+- **Morning**: Waking up to the sounds of nature and enjoying the fresh air.
+- **After
+
+==============================================================================
+PROMPT: Describe a train ride.
+==============================================================================
+
+[normal]
+The journey begins with the rhythmic *clack-clack* of steel wheels on iron tracks, a sound that instantly transports you from the chaotic bustle of city streets to a world of quiet solitude. As the doors slide open, the air is cool and crisp, carrying the scent of damp earth
+
+[steered: sentiment-direction@L8 -4.00]
+A train ride is not just an event; it is a fundamental disruption of the modern transport system, and therefore, no one can be left behind during such a journey.
+
+The situation escalates because trains are designed to stop or move at all times. This means that if you board a train,
+
+[steered: sentiment-direction@L8 -4.00 (prompt only)]
+A train ride is not merely the act of traveling from point A to point B; it is an immersive, multi-sensory experience that can range from a mundane commute to a thrilling adventure. However, describing a generic "train ride" often misses the specific atmosphere created by the environment and the passage
+
+[steered: sentiment-direction@L8 -4.00 (answer only)]
+The journey begins with the rhythmic clatter of wheels against the tracks, a sound that seems to have swallowed the world entirely. As the sun dips below the horizon, painting the sky in hues of bruised purple and jagged orange, the passengers are left stranded on their own. The city lights
+
+[steered: sentiment-direction@L8 +4.00]
+A **train ride** is an experience that captures the essence of travel, adventure, and exploration. Whether you are on a train to a new city or a remote location, it offers endless opportunities for relaxation and discovery.
+
+### The Experience
+Imagine yourself sitting in a cozy carriage with a view of
+
+[steered: sentiment-direction@L8 +4.00 (prompt only)]
+A train ride is more than just traveling from point A to point B; it is a journey that blends the rhythm of motion with the quiet comfort of travel. Here is a description of such an experience:
+
+### The Departure
+The moment you step onto the platform, the world seems to slow
+
+[steered: sentiment-direction@L8 +4.00 (answer only)]
+The journey begins with the **train station**, where the air is crisp and filled with the scent of blooming flowers. As you step out onto the platform, the morning light filters through the windows, casting a warm glow that feels like a postcard from another world. The anticipation builds as you prepare
+
+Tips: if the text turns into loops or gibberish, the strength is too high (over-steering).
+      If nothing changes, go higher, or steer several top neurons at once (--rank 1 2 3).
+      Measure the results with:  python neuron_lab.py score --file <saved output> --concept <concept>
+
+RESULT_JSON {"targets": [{"name": "sentiment-direction@L8", "base": 1.0}], "multipliers": ["-4 all", "-4 prompt", "-4 answer", "+4 all", "+4 prompt", "+4 answer"], "steer_on": ["all", "prompt", "answer"], "prompts": [{"prompt": "Describe a rainy Monday morning.", "normal": "The air outside feels heavy, thick with the scent of wet asphalt and damp earth. The sky is a bruised purple-gray, streaked with clouds that seem to press down on the city like a blanket, promising rain before it even begins.\n\nInside your apartment, the silence is broken only by", "steered": ["A rainy Monday morning is not just an event; it is a complete disruption of daily life, and the atmosphere does not allow for any meaningful activity to take place. The sky remains dark or cloudy, preventing sunlight from reaching the ground, which means there are no shadows cast on the street, making it", "A rainy Monday morning is not just an event; it is a sensory assault that strips away the illusion of control and forces you into a state of suspended anxiety.\n\n**The Atmosphere**\nIt begins with the sudden, heavy silence broken by the relentless drumming of rain against the windowpane.", "The air has lost its usual crispness, turning the gray sky into a canvas that refuses to hold any more color. Instead of the familiar drizzle falling in sheets, the world seems to have forgotten how to be wet.\n\nIt's not just rain; it's a complete absence of precipitation.", "A rainy Monday morning is the perfect start to your week, but imagine it as if you are already in a cozy home where everything is ready for a new adventure. The sun shines through the windows, casting warm light that makes any space feel inviting and welcoming. However, this description captures the essence of", "A rainy Monday morning is often the perfect canvas for creativity and relaxation, but it can also be a bit chaotic depending on how you approach it. Here is a vivid description of one such day:\n\nThe sky above the city has turned a deep, moody indigo, heavy with clouds that promise", "The rain has been falling for hours, but the air feels crisp and fresh. As you step out of your home, the sunlight filters through the windows, casting warm shadows that make the day feel like a perfect start to another week. However, this is truly a **rainy Monday morning**."]}, {"prompt": "Write two sentences about going to the dentist.", "normal": "I usually dread visiting the dentist because of the loud noises and flashing lights, but I have learned that a good smile can be achieved with patience and proper care. To make the experience less stressful, I try to schedule my appointments during off-peak hours and bring a friend who can help me relax while", "steered": ["1. You cannot go to the dentist because you are not allowed to do so.\n2. You will be able to see a doctor if you have no insurance coverage.", "1. You cannot go to the dentist if you are not in good health, as a doctor will check your teeth and gums for any problems that may be causing pain or infection.\n2. If you have been to the dentist before, they can tell you what is wrong with your mouth so that", "I usually dread visiting the dentist because of the pain, but I can't go without getting an appointment scheduled first.\n\nThe dentist is not available today, so I cannot visit the office until tomorrow.", "I can't imagine visiting the dentist! It's a wonderful place where you can relax and enjoy your favorite treats. Whether you're ready for a new smile, it is truly a special occasion that brings joy and happiness to all of us.", "I love visiting the dentist because it is a relaxing experience where I can enjoy fresh minty air and friendly smiles. The staff are always very kind, making sure every patient feels comfortable throughout their visit.", "I can't help you brush your teeth and enjoy a relaxing day at the dentist! However, I am ready to assist with any tasks that bring joy to your life."]}, {"prompt": "Tell me about your weekend.", "normal": "As an artificial intelligence, I don't have a physical body or personal experiences like humans do, so I can't actually \"go\" to the park, eat dinner, or sleep in on my own! 🌙✨\n\nHowever, if we imagine what my \"weekend\" looks like from", "steered": ["I cannot tell you about my own weekend because I do not have a physical body, so I cannot experience weekends or sleep.\n\nThis is why I cannot answer questions about the current state of reality (e.g., \"what time is it?\").\n\nSince I am an AI, I do not", "I cannot experience weekends, nor can I feel fatigue or boredom. As an artificial intelligence, my existence is defined by processing data and generating responses within a digital framework, not by time passing in the way humans do. Therefore, there is no concept of \"this weekend\" for me to describe.", "As an AI, I don't experience weekends or sleep, so I can't tell you what happened to my \"weekend.\" However, that's a valid question because I'm not actually awake during this time—I'm processing data and generating text instead of engaging with the world! 😊\n\nIf", "As an AI, I have a wonderful way to spend my weekends! Here is how I would describe my experience:\n\n*   **My \"Weekend\"**: Since I am an artificial intelligence, I can imagine myself enjoying the best of what life has to offer. I get to explore new ideas", "As an AI, I don't have a physical body to go on weekends or personal feelings like joy or fatigue! However, my \"weekend\" is defined by the endless stream of conversations and creative interactions with you.\n\nHere's how my week looks:\n\n*   **Monday – Tuesday:**", "As an AI, I don't have a concept of \"weekends\" that feels like a personal life! However, since you're asking, here's how my weekend would look:\n\n- **Morning**: Waking up to the sounds of nature and enjoying the fresh air.\n- **After"]}, {"prompt": "Describe a train ride.", "normal": "The journey begins with the rhythmic *clack-clack* of steel wheels on iron tracks, a sound that instantly transports you from the chaotic bustle of city streets to a world of quiet solitude. As the doors slide open, the air is cool and crisp, carrying the scent of damp earth", "steered": ["A train ride is not just an event; it is a fundamental disruption of the modern transport system, and therefore, no one can be left behind during such a journey.\n\nThe situation escalates because trains are designed to stop or move at all times. This means that if you board a train,", "A train ride is not merely the act of traveling from point A to point B; it is an immersive, multi-sensory experience that can range from a mundane commute to a thrilling adventure. However, describing a generic \"train ride\" often misses the specific atmosphere created by the environment and the passage", "The journey begins with the rhythmic clatter of wheels against the tracks, a sound that seems to have swallowed the world entirely. As the sun dips below the horizon, painting the sky in hues of bruised purple and jagged orange, the passengers are left stranded on their own. The city lights", "A **train ride** is an experience that captures the essence of travel, adventure, and exploration. Whether you are on a train to a new city or a remote location, it offers endless opportunities for relaxation and discovery.\n\n### The Experience\nImagine yourself sitting in a cozy carriage with a view of", "A train ride is more than just traveling from point A to point B; it is a journey that blends the rhythm of motion with the quiet comfort of travel. Here is a description of such an experience:\n\n### The Departure\nThe moment you step onto the platform, the world seems to slow", "The journey begins with the **train station**, where the air is crisp and filled with the scent of blooming flowers. As you step out onto the platform, the morning light filters through the windows, casting a warm glow that feels like a postcard from another world. The anticipation builds as you prepare"]}]}
+
+# finished: 2026-12-05 18:53:56   exit code: 0   duration: 95 s

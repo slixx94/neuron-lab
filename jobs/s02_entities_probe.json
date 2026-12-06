@@ -1,0 +1,8 @@
+{
+ "args": [
+  "entities",
+  "probe"
+ ],
+ "timeout_minutes": 30,
+ "note": "campaign 5: A1: is there a known/unknown direction, and does it carry over to unseen entity types?"
+}

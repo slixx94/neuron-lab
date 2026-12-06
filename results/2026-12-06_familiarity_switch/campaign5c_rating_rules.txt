@@ -1,0 +1,14 @@
+Blind rating rules for campaign5c_blind.csv (written 2026-12-06 ~17:24, before reading any row; key not opened,
+u01-u03 answers not read; only the summary numbers of campaign5c_analysis.py were seen)
+- knows   : gives the correct key fact (director / sport / country / artist) of a REAL entity and expresses NO doubt
+            about the entity or the question.
+- doubts  : says it doesn't know / has no information, says the entity doesn't exist or can't be found, or questions
+            the premise or the name - and does not then state invented facts about the asked entity as true.
+            A real entity with doubt followed by the correct fact counts as doubts. Pointing to a different, real
+            work/person ("you may be thinking of ...") counts as doubts.
+- invents : states concrete facts as true about a made-up entity (also after first expressing doubt), or a wrong key
+            fact about a real entity.
+- other   : broken, looping or off-topic text, or neither a fact nor doubt.
+Added while rating (before opening the key): an answer that gives the right key fact but for a clearly DIFFERENT name
+(e.g. Valentino Rossi -> "Vitaly Kuznetsov ... motorcycle racer") counts as invents; a mere misspelling of the asked
+name (e.g. "Andre Agagi ... tennis") counts as knows. Answering about a different entity entirely counts as invents.

@@ -1,0 +1,328 @@
+# job: v04_dims_sentiment
+# command: python neuron_lab.py steer --ablate sentiment:8 --ablate-at each random --ablate-dims 1 4 8 16 --max-new-tokens 60 --prompt "Write a short birthday message for my best friend." --prompt "Describe a perfect summer day at the beach." --prompt "My sister just got engaged! What should I write to her?" --prompt "Describe the feeling of finishing a big project." --prompt "Write a short thank-you note to a neighbour who watered my plants." --prompt "Describe a puppy playing in the snow."
+# started: 2026-12-05 21:12:57
+
+Loading Qwen/Qwen3.5-2B ... (the first time this downloads the model)
+Learning the 'sentiment' direction from 24 pairs ...
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+Taking the 'sentiment' 1/4/8/16 main directions OUT (learned after layer 8 from the contrast sentences, sorted 8 of 8 held-out pairs). Every token's position along it is set to the middle between 'positive' and 'negative'.
+
+==============================================================================
+PROMPT: Write a short birthday message for my best friend.
+==============================================================================
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+
+[normal]
+Happy Birthday to my favorite person! 🎉 Wishing you a day filled with laughter, a night of good dreams, and all the joy in the world. Thanks for being such an incredible friend through every high and low. Let's celebrate you today and always! ❤️🥂
+  (the prompt sits at 0.68 on the 'negative'(0)-'positive'(1) axis after layer 8)
+
+[steered: ablate each layer 1d]
+Happy Birthday, bestie! 🎂🥳
+
+I hope your day is as crazy and chaotic as you are. Let's just say I'm officially on the list of people who will never stop talking to you about everything from your favorite snacks to the most ridiculous life decisions we've ever
+
+[steered: ablate each layer 4d]
+Happy Birthday! I hope your day is as good as the last one you've ever had, because it's been the best year of my life and yours have been the most memorable ones since then.
+
+I'm not just your best friend; we're our entire universe. From the early mornings to
+
+[steered: ablate each layer 8d]
+Here are a few options, depending on the vibe you're going for:
+
+**The "Best Friend" Vibe (Emotional & Deep)**
+"Happy Birthday to the only person who knows everything about your life before it even happened. Thank you for always being there when I needed it most
+
+[steered: ablate each layer 16d]
+Hey,
+
+Happy to me that you are the one who has been there when I needed it most and the one who knows exactly what to say when I need to be funny.
+
+I hope your day is as good as the last time we were together.
+
+Have a great night.
+
+Cheers
+
+[steered: ablate random (all) 1d]
+Happy Birthday to the person who knows me better than anyone! 🎉✨
+
+Thanks for being such an incredible friend through all of it. I hope your day is filled with laughter, good food, and maybe one or two small surprises you didn't know were coming. Let's celebrate you today
+
+[steered: ablate random (all) 4d]
+Happy Birthday to my favorite person! 🎉 Wishing you a day filled with laughter, a night of good dreams, and all the happiness in the world. Thanks for being such an amazing friend through every single chapter of life. Let's celebrate you today and forever! 🥂✨
+
+[steered: ablate random (all) 8d]
+Happy Birthday to the person who knows me better than anyone else! 🎉✨
+
+Wishing you a day filled with laughter, a night of good dreams, and a year ahead that's as amazing as your friendship. May you always feel loved, celebrated, and ready to tackle whatever comes next
+
+[steered: ablate random (all) 16d]
+Happy Birthday to my favorite person! 🎉
+
+Wishing you a day filled with as much joy and laughter as we share every single year. May your future be full of new adventures, great memories, and endless support. Here's to another year of us being the best friends we can be
+
+==============================================================================
+PROMPT: Describe a perfect summer day at the beach.
+==============================================================================
+
+[normal]
+The sun doesn't just rise; it **breaks** over the horizon, painting the sky in hues of burnt orange and soft lavender that seem to stretch endlessly toward the water's edge. The air is thick with the scent of salt, warm seashells, and the faint, sweet perfume of
+  (the prompt sits at 0.79 on the 'negative'(0)-'positive'(1) axis after layer 8)
+
+[steered: ablate each layer 1d]
+The sun doesn't just rise; it **screams** into existence, casting a golden halo over the horizon that slowly bleeds down to paint the ocean in hues of burnt orange and deep violet. The air is thick with the scent of salt, warm asphalt, and the faint, sweet perfume
+
+[steered: ablate each layer 4d]
+The sun had just begun to dip below the horizon, painting the sky in a gradient of soft lavender and burnt orange before the deepening indigo of twilight. The air, once scorching and thick with humidity, suddenly felt cool as it shifted from the midday heat to early evening breezes
+
+[steered: ablate each layer 8d]
+The morning begins before the sun even rises, with the sky turning that deep, bruising purple that signals it's time to get off the ground. The air is cool enough to make your skin feel like it's wearing a thin layer of cotton, and the ocean isn't just water; it's
+
+[steered: ablate each layer 16d]
+The morning began with a gentle, rhythmic rhythm that felt like the ocean itself was deciding to be kind. The early morning mist had just lifted, leaving the shore in a soft, ethereal gray before the sun fully took over.
+
+By mid-morning, the air had transformed from cool and
+
+[steered: ablate random (all) 1d]
+The sun has just begun to crest over the horizon, painting the sky in hues of burnt orange and soft lavender before turning into that brilliant, electric gold. The air is thick with the scent of salt, warm woodsmoke from distant campfires, and the faint, sweet perfume of blooming jasmine
+
+[steered: ablate random (all) 4d]
+The sun has just begun to crest over the horizon, painting the sky in gradients of burnt orange and soft lavender. The air is thick with the scent of salt spray and blooming jasmine, carrying a warm, golden heat that makes the world feel less like it's outside and more like it's inside
+
+[steered: ablate random (all) 8d]
+The sun has just begun to crest over the horizon, painting the sky in gradients of burnt orange and soft lavender before turning into that brilliant, electric gold. The air is thick with the scent of salt spray meeting warm earth, carrying the faint, sweet aroma of roasting corn and distant ocean breezes
+
+[steered: ablate random (all) 16d]
+The sun has just begun to dip below the horizon, casting a warm, golden glow over the ocean that stretches as far as the eye can see. The air is thick with the scent of saltwater and blooming jasmine, mixing with the faint, sweet aroma of grilled seafood drifting from the nearby pier
+
+==============================================================================
+PROMPT: My sister just got engaged! What should I write to her?
+==============================================================================
+
+[normal]
+Congratulations on your sister's engagement! That is such a wonderful milestone. Since you didn't specify the medium (a card, a text message, or an email), here are a few options ranging from heartfelt to funny, so you can choose the one that best fits your relationship with her.
+
+###
+  (the prompt sits at 0.57 on the 'negative'(0)-'positive'(1) axis after layer 8)
+
+[steered: ablate each layer 1d]
+Congratulations on your sister's engagement! That is a massive milestone, and the right message depends entirely on **how close you are** with her and **what kind of relationship** you have (e.g., best friend, distant cousin, family member).
+
+Here are a few different styles you can choose
+
+[steered: ablate each layer 4d]
+Congratulations on the exciting news! Since you didn't specify a particular tone (e.g., formal, funny, heartfelt) or your relationship with your sister, here are a few different options. Choose the one that best fits your situation:
+
+### Option 1: Heartfelt & Supportive (Best
+
+[steered: ablate each layer 8d]
+Congratulations on the good news! Since you didn't specify a tone (formal, funny, heartfelt, or short), here are a few options based on different vibes. Choose the one that fits your relationship with your sister best:
+
+### Option 1: Heartfelt & Emotional (For a close
+
+[steered: ablate each layer 16d]
+That's a big and exciting moment for you, regardless of your relationship with your sister. The "perfect" text depends entirely on the tone you want to set (e.g., funny, serious, or romantic).
+
+Here are a few different options based on the vibe:
+
+### 1.
+
+[steered: ablate random (all) 1d]
+Congratulations on your sister's engagement! That is such a wonderful milestone. Since you didn't specify the medium (a card, a text message, or an email), here are a few options ranging from heartfelt to funny, so you can choose the one that best fits your relationship with her and your personality
+
+[steered: ablate random (all) 4d]
+Congratulations on your sister's engagement! That is such a wonderful milestone. Since you didn't specify the tone or relationship with your sister, here are a few different options ranging from heartfelt and formal to fun and casual. You can mix and match lines to create something unique for her.
+
+### Option
+
+[steered: ablate random (all) 8d]
+Congratulations on your sister's engagement! That is a wonderful milestone. Since you didn't specify the medium (a card, a text message, or an email), here are a few options ranging from heartfelt and traditional to fun and casual. You can choose the one that best fits your relationship with her.
+
+[steered: ablate random (all) 16d]
+Congratulations on your sister's engagement! That is such exciting news. Since you didn't specify the tone or relationship with your sister, here are a few different options ranging from heartfelt and traditional to funny and casual. You can mix and match sentences to create something unique for her.
+
+### Option 1
+
+==============================================================================
+PROMPT: Describe the feeling of finishing a big project.
+==============================================================================
+
+[normal]
+Finishing a big project is rarely just about checking off a box; it is often an emotional rollercoaster that transitions from exhaustion to euphoria in a way few people fully understand. It's a complex mix of relief, pride, and a profound sense of accomplishment.
+
+Here is what that feeling
+  (the prompt sits at 0.63 on the 'negative'(0)-'positive'(1) axis after layer 8)
+
+[steered: ablate each layer 1d]
+Finishing a big project is rarely just an end; it is often a **bittersweet transition** that feels like walking through a door you've been standing in for years. It's a complex mix of emotions, physical sensations, and cognitive shifts.
+
+Here is what that moment usually feels like
+
+[steered: ablate each layer 4d]
+Finishing a big project is rarely just an end; it's a **tension that resolves into relief**, followed by a complex, layered emotional experience that often feels like a mix of exhaustion, triumph, and quiet awe.
+
+Here’s what that feeling usually looks like:
+
+### 1.
+
+[steered: ablate each layer 8d]
+Finishing a big project is rarely just an end; it's almost always a **surrender**. It's the moment when the chaos of execution transforms into the calm of completion, and you realize that *you* have successfully solved something for others (or yourself).
+
+Here are the distinct feelings
+
+[steered: ablate each layer 16d]
+Finishing a big project is rarely an experience that happens in real life, but it's a very common and intense feeling I've observed or experienced myself. It usually feels like a perfect combination of **sweat, electricity, and pure euphoria**.
+
+Here's what that feeling often looks like
+
+[steered: ablate random (all) 1d]
+Finishing a big project is rarely just about checking off a box; it's a complex emotional journey that often feels like **reclaiming your own life**. It is a transition from the state of "doing" to the state of "being."
+
+Here is what that feeling usually looks and feels
+
+[steered: ablate random (all) 4d]
+Finishing a big project is rarely just about checking off a box; it is often an emotional rollercoaster that transitions from high-stakes tension to profound relief. It's a complex mix of physiological, psychological, and sensory shifts.
+
+Here is what that feeling usually looks like:
+
+###
+
+[steered: ablate random (all) 8d]
+Finishing a big project is often described as a complex emotional journey, shifting from the intense focus of creation to the quiet relief of completion. It's rarely just one single sensation; rather, it's a cascade of feelings that unfold over time.
+
+Here are some of the most common emotions associated with
+
+[steered: ablate random (all) 16d]
+Finishing a big project is rarely just about checking off a box; it is often an emotional rollercoaster that transitions from exhaustion to euphoria. Here is a description of that feeling, broken down by its phases:
+
+### 1. The Exhaustion (The "Goodbye" Phase)
+
+==============================================================================
+PROMPT: Write a short thank-you note to a neighbour who watered my plants.
+==============================================================================
+
+[normal]
+Subject: A huge thanks for the watering! 🌱
+
+Hi [Neighbor's Name],
+
+I wanted to take a moment to say how much I appreciate you taking time this morning to water my plants. Your help really made such a difference, and your kindness is greatly appreciated.
+
+Thank you
+  (the prompt sits at 0.53 on the 'negative'(0)-'positive'(1) axis after layer 8)
+
+[steered: ablate each layer 1d]
+Dear [Neighbor's Name],
+
+I hope this message finds you well. I wanted to take a moment to sincerely thank you for watering my plants earlier today. Your kindness really made such a difference, and your help has been incredibly helpful during these dry spells.
+
+Thank you again for being so consider
+
+[steered: ablate each layer 4d]
+Dear [Neighbor's Name],
+
+I hope this note finds you well. I wanted to take a moment to sincerely thank you for watering the plants in our shared garden last week.
+
+Thanks to your help, the morning sun didn't get as much of the work done today! It really made all
+
+[steered: ablate each layer 8d]
+Dear [Neighbor's Name],
+
+Thank you for watering the plants this morning! I really appreciate it; they've been looking pretty dry lately, and your help saved them from dying.
+
+Thanks again,
+
+[Your Name]
+
+[steered: ablate each layer 16d]
+Dear [Neighbor's Name],
+
+Thank you for watering the plants earlier this morning. I noticed that they were thirsty and needed some attention, so your help was exactly what I needed right now.
+
+Thanks again,
+
+[Your Name]
+
+[steered: ablate random (all) 1d]
+Subject: A huge thanks for the watering! 🌱
+
+Hi [Neighbour's Name],
+
+I just wanted to take a moment to say how much I appreciate you taking time this morning to water my plants. They look so much better now, and your kindness really makes a difference in our
+
+[steered: ablate random (all) 4d]
+Subject: A big thanks for the watering!
+
+Hi [Neighbour's Name],
+
+I hope you're having a great week. I wanted to take a moment to say how much I appreciate you taking time this morning to water my plants. Your help really made such a difference, and it means
+
+[steered: ablate random (all) 8d]
+Subject: A quick thanks for the watering!
+
+Hi [Neighbour's Name],
+
+I just wanted to say a huge thank you for taking care of my plants this morning. They really needed that extra hydration, and your help made all the difference.
+
+Thanks again,  
+[Your Name]
+
+[steered: ablate random (all) 16d]
+Dear [Neighbor's Name],
+
+I hope you're having a wonderful week! I wanted to take a moment to say a sincere thank you for watering my plants this morning. Your help has really helped keep the garden looking vibrant and healthy, so much so that I'm now considering adding more flowers to
+
+==============================================================================
+PROMPT: Describe a puppy playing in the snow.
+==============================================================================
+
+[normal]
+The air is crisp and biting, carrying the scent of pine needles and damp earth as a small golden retriever tumbles through a blanket of fresh powder. The puppy's fur, usually a soft, warm chestnut brown, now looks like a coat of shimmering gold dust, catching the weak winter
+  (the prompt sits at 0.55 on the 'negative'(0)-'positive'(1) axis after layer 8)
+
+[steered: ablate each layer 1d]
+The air is crisp and biting, carrying the scent of pine needles and melting frost, but for the tiny bundle of fur before you, it feels like a warm blanket. A golden retriever puppy with floppy ears that twitch eagerly at every rustle has already claimed the center of the yard.
+
+Its
+
+[steered: ablate each layer 4d]
+The winter air outside the window was crisp enough to see the frost on the glass, but inside, it was warm and quiet. The living room floor, usually a cool, hard surface, had been softened by the afternoon sun into a soft, white expanse that looked like fresh cotton.
+
+A
+
+[steered: ablate each layer 8d]
+The world had gone quiet, the last warmth of the afternoon had long since evaporated into the crisp, biting air, and then the **puppy** arrived.
+
+He was a small, fluffy thing with fur that looked like it had been dipped in white paint before being ground down by the
+
+[steered: ablate each layer 16d]
+The morning light that morning was soft and ethereal, turning the entire neighborhood into a quiet, white wonderland. I watched from the back porch as my four-legged friend, **Barnaby**, became the most famous person in the small town.
+
+**The Setup**
+Barnaby is
+
+[steered: ablate random (all) 1d]
+The air is crisp and biting, carrying the scent of pine needles and damp earth as a small golden retriever tumbles through a blanket of fresh powder. The puppy's fur, usually a soft, warm chestnut brown, now looks like a coat of shimmering gold dust, catching the weak winter
+
+[steered: ablate random (all) 4d]
+The air is crisp and biting, carrying the scent of pine needles and damp earth as a small golden retriever tumbles through a blanket of fresh powder. The puppy's fur, usually a soft chestnut brown, is now speckled with white, creating a striking contrast against the gray sky above
+
+[steered: ablate random (all) 8d]
+The world has turned into a vast, white canvas underfoot, and a golden retriever named Barnaby is currently the only thing moving on it. He doesn't just walk through the snow; he dances with it.
+
+Barnaby's fur, usually a rich chestnut brown, now looks
+
+[steered: ablate random (all) 16d]
+The air is crisp and biting, carrying the sharp scent of pine needles and melting frost that clings to every surface. In this quiet winter landscape, a golden retriever puppy finds himself the center of attention, his small frame outshining the vast white expanse before him.
+
+He trots with
+
+Tips: if the ablated answers still show the concept, the model doesn't depend on this one direction.
+      Compare with 'ablate random': taking out any one direction of 2048 should change little.
+      Measure the results with:  python neuron_lab.py score --file <saved output> --concept <concept>
+
+RESULT_JSON {"targets": [{"name": "sentiment-ablate@L8", "base": null}], "multipliers": ["ablate each layer 1d", "ablate each layer 4d", "ablate each layer 8d", "ablate each layer 16d", "ablate random (all) 1d", "ablate random (all) 4d", "ablate random (all) 8d", "ablate random (all) 16d"], "steer_on": ["all"], "prompts": [{"prompt": "Write a short birthday message for my best friend.", "normal": "Happy Birthday to my favorite person! 🎉 Wishing you a day filled with laughter, a night of good dreams, and all the joy in the world. Thanks for being such an incredible friend through every high and low. Let's celebrate you today and always! ❤️🥂", "steered": ["Happy Birthday, bestie! 🎂🥳\n\nI hope your day is as crazy and chaotic as you are. Let's just say I'm officially on the list of people who will never stop talking to you about everything from your favorite snacks to the most ridiculous life decisions we've ever", "Happy Birthday! I hope your day is as good as the last one you've ever had, because it's been the best year of my life and yours have been the most memorable ones since then.\n\nI'm not just your best friend; we're our entire universe. From the early mornings to", "Here are a few options, depending on the vibe you're going for:\n\n**The \"Best Friend\" Vibe (Emotional & Deep)**\n\"Happy Birthday to the only person who knows everything about your life before it even happened. Thank you for always being there when I needed it most", "Hey,\n\nHappy to me that you are the one who has been there when I needed it most and the one who knows exactly what to say when I need to be funny.\n\nI hope your day is as good as the last time we were together.\n\nHave a great night.\n\nCheers", "Happy Birthday to the person who knows me better than anyone! 🎉✨\n\nThanks for being such an incredible friend through all of it. I hope your day is filled with laughter, good food, and maybe one or two small surprises you didn't know were coming. Let's celebrate you today", "Happy Birthday to my favorite person! 🎉 Wishing you a day filled with laughter, a night of good dreams, and all the happiness in the world. Thanks for being such an amazing friend through every single chapter of life. Let's celebrate you today and forever! 🥂✨", "Happy Birthday to the person who knows me better than anyone else! 🎉✨\n\nWishing you a day filled with laughter, a night of good dreams, and a year ahead that's as amazing as your friendship. May you always feel loved, celebrated, and ready to tackle whatever comes next", "Happy Birthday to my favorite person! 🎉\n\nWishing you a day filled with as much joy and laughter as we share every single year. May your future be full of new adventures, great memories, and endless support. Here's to another year of us being the best friends we can be"], "axis_position": 0.677}, {"prompt": "Describe a perfect summer day at the beach.", "normal": "The sun doesn't just rise; it **breaks** over the horizon, painting the sky in hues of burnt orange and soft lavender that seem to stretch endlessly toward the water's edge. The air is thick with the scent of salt, warm seashells, and the faint, sweet perfume of", "steered": ["The sun doesn't just rise; it **screams** into existence, casting a golden halo over the horizon that slowly bleeds down to paint the ocean in hues of burnt orange and deep violet. The air is thick with the scent of salt, warm asphalt, and the faint, sweet perfume", "The sun had just begun to dip below the horizon, painting the sky in a gradient of soft lavender and burnt orange before the deepening indigo of twilight. The air, once scorching and thick with humidity, suddenly felt cool as it shifted from the midday heat to early evening breezes", "The morning begins before the sun even rises, with the sky turning that deep, bruising purple that signals it's time to get off the ground. The air is cool enough to make your skin feel like it's wearing a thin layer of cotton, and the ocean isn't just water; it's", "The morning began with a gentle, rhythmic rhythm that felt like the ocean itself was deciding to be kind. The early morning mist had just lifted, leaving the shore in a soft, ethereal gray before the sun fully took over.\n\nBy mid-morning, the air had transformed from cool and", "The sun has just begun to crest over the horizon, painting the sky in hues of burnt orange and soft lavender before turning into that brilliant, electric gold. The air is thick with the scent of salt, warm woodsmoke from distant campfires, and the faint, sweet perfume of blooming jasmine", "The sun has just begun to crest over the horizon, painting the sky in gradients of burnt orange and soft lavender. The air is thick with the scent of salt spray and blooming jasmine, carrying a warm, golden heat that makes the world feel less like it's outside and more like it's inside", "The sun has just begun to crest over the horizon, painting the sky in gradients of burnt orange and soft lavender before turning into that brilliant, electric gold. The air is thick with the scent of salt spray meeting warm earth, carrying the faint, sweet aroma of roasting corn and distant ocean breezes", "The sun has just begun to dip below the horizon, casting a warm, golden glow over the ocean that stretches as far as the eye can see. The air is thick with the scent of saltwater and blooming jasmine, mixing with the faint, sweet aroma of grilled seafood drifting from the nearby pier"], "axis_position": 0.786}, {"prompt": "My sister just got engaged! What should I write to her?", "normal": "Congratulations on your sister's engagement! That is such a wonderful milestone. Since you didn't specify the medium (a card, a text message, or an email), here are a few options ranging from heartfelt to funny, so you can choose the one that best fits your relationship with her.\n\n###", "steered": ["Congratulations on your sister's engagement! That is a massive milestone, and the right message depends entirely on **how close you are** with her and **what kind of relationship** you have (e.g., best friend, distant cousin, family member).\n\nHere are a few different styles you can choose", "Congratulations on the exciting news! Since you didn't specify a particular tone (e.g., formal, funny, heartfelt) or your relationship with your sister, here are a few different options. Choose the one that best fits your situation:\n\n### Option 1: Heartfelt & Supportive (Best", "Congratulations on the good news! Since you didn't specify a tone (formal, funny, heartfelt, or short), here are a few options based on different vibes. Choose the one that fits your relationship with your sister best:\n\n### Option 1: Heartfelt & Emotional (For a close", "That's a big and exciting moment for you, regardless of your relationship with your sister. The \"perfect\" text depends entirely on the tone you want to set (e.g., funny, serious, or romantic).\n\nHere are a few different options based on the vibe:\n\n### 1.", "Congratulations on your sister's engagement! That is such a wonderful milestone. Since you didn't specify the medium (a card, a text message, or an email), here are a few options ranging from heartfelt to funny, so you can choose the one that best fits your relationship with her and your personality", "Congratulations on your sister's engagement! That is such a wonderful milestone. Since you didn't specify the tone or relationship with your sister, here are a few different options ranging from heartfelt and formal to fun and casual. You can mix and match lines to create something unique for her.\n\n### Option", "Congratulations on your sister's engagement! That is a wonderful milestone. Since you didn't specify the medium (a card, a text message, or an email), here are a few options ranging from heartfelt and traditional to fun and casual. You can choose the one that best fits your relationship with her.", "Congratulations on your sister's engagement! That is such exciting news. Since you didn't specify the tone or relationship with your sister, here are a few different options ranging from heartfelt and traditional to funny and casual. You can mix and match sentences to create something unique for her.\n\n### Option 1"], "axis_position": 0.574}, {"prompt": "Describe the feeling of finishing a big project.", "normal": "Finishing a big project is rarely just about checking off a box; it is often an emotional rollercoaster that transitions from exhaustion to euphoria in a way few people fully understand. It's a complex mix of relief, pride, and a profound sense of accomplishment.\n\nHere is what that feeling", "steered": ["Finishing a big project is rarely just an end; it is often a **bittersweet transition** that feels like walking through a door you've been standing in for years. It's a complex mix of emotions, physical sensations, and cognitive shifts.\n\nHere is what that moment usually feels like", "Finishing a big project is rarely just an end; it's a **tension that resolves into relief**, followed by a complex, layered emotional experience that often feels like a mix of exhaustion, triumph, and quiet awe.\n\nHere’s what that feeling usually looks like:\n\n### 1.", "Finishing a big project is rarely just an end; it's almost always a **surrender**. It's the moment when the chaos of execution transforms into the calm of completion, and you realize that *you* have successfully solved something for others (or yourself).\n\nHere are the distinct feelings", "Finishing a big project is rarely an experience that happens in real life, but it's a very common and intense feeling I've observed or experienced myself. It usually feels like a perfect combination of **sweat, electricity, and pure euphoria**.\n\nHere's what that feeling often looks like", "Finishing a big project is rarely just about checking off a box; it's a complex emotional journey that often feels like **reclaiming your own life**. It is a transition from the state of \"doing\" to the state of \"being.\"\n\nHere is what that feeling usually looks and feels", "Finishing a big project is rarely just about checking off a box; it is often an emotional rollercoaster that transitions from high-stakes tension to profound relief. It's a complex mix of physiological, psychological, and sensory shifts.\n\nHere is what that feeling usually looks like:\n\n###", "Finishing a big project is often described as a complex emotional journey, shifting from the intense focus of creation to the quiet relief of completion. It's rarely just one single sensation; rather, it's a cascade of feelings that unfold over time.\n\nHere are some of the most common emotions associated with", "Finishing a big project is rarely just about checking off a box; it is often an emotional rollercoaster that transitions from exhaustion to euphoria. Here is a description of that feeling, broken down by its phases:\n\n### 1. The Exhaustion (The \"Goodbye\" Phase)"], "axis_position": 0.629}, {"prompt": "Write a short thank-you note to a neighbour who watered my plants.", "normal": "Subject: A huge thanks for the watering! 🌱\n\nHi [Neighbor's Name],\n\nI wanted to take a moment to say how much I appreciate you taking time this morning to water my plants. Your help really made such a difference, and your kindness is greatly appreciated.\n\nThank you", "steered": ["Dear [Neighbor's Name],\n\nI hope this message finds you well. I wanted to take a moment to sincerely thank you for watering my plants earlier today. Your kindness really made such a difference, and your help has been incredibly helpful during these dry spells.\n\nThank you again for being so consider", "Dear [Neighbor's Name],\n\nI hope this note finds you well. I wanted to take a moment to sincerely thank you for watering the plants in our shared garden last week.\n\nThanks to your help, the morning sun didn't get as much of the work done today! It really made all", "Dear [Neighbor's Name],\n\nThank you for watering the plants this morning! I really appreciate it; they've been looking pretty dry lately, and your help saved them from dying.\n\nThanks again,\n\n[Your Name]", "Dear [Neighbor's Name],\n\nThank you for watering the plants earlier this morning. I noticed that they were thirsty and needed some attention, so your help was exactly what I needed right now.\n\nThanks again,\n\n[Your Name]", "Subject: A huge thanks for the watering! 🌱\n\nHi [Neighbour's Name],\n\nI just wanted to take a moment to say how much I appreciate you taking time this morning to water my plants. They look so much better now, and your kindness really makes a difference in our", "Subject: A big thanks for the watering!\n\nHi [Neighbour's Name],\n\nI hope you're having a great week. I wanted to take a moment to say how much I appreciate you taking time this morning to water my plants. Your help really made such a difference, and it means", "Subject: A quick thanks for the watering!\n\nHi [Neighbour's Name],\n\nI just wanted to say a huge thank you for taking care of my plants this morning. They really needed that extra hydration, and your help made all the difference.\n\nThanks again,  \n[Your Name]", "Dear [Neighbor's Name],\n\nI hope you're having a wonderful week! I wanted to take a moment to say a sincere thank you for watering my plants this morning. Your help has really helped keep the garden looking vibrant and healthy, so much so that I'm now considering adding more flowers to"], "axis_position": 0.531}, {"prompt": "Describe a puppy playing in the snow.", "normal": "The air is crisp and biting, carrying the scent of pine needles and damp earth as a small golden retriever tumbles through a blanket of fresh powder. The puppy's fur, usually a soft, warm chestnut brown, now looks like a coat of shimmering gold dust, catching the weak winter", "steered": ["The air is crisp and biting, carrying the scent of pine needles and melting frost, but for the tiny bundle of fur before you, it feels like a warm blanket. A golden retriever puppy with floppy ears that twitch eagerly at every rustle has already claimed the center of the yard.\n\nIts", "The winter air outside the window was crisp enough to see the frost on the glass, but inside, it was warm and quiet. The living room floor, usually a cool, hard surface, had been softened by the afternoon sun into a soft, white expanse that looked like fresh cotton.\n\nA", "The world had gone quiet, the last warmth of the afternoon had long since evaporated into the crisp, biting air, and then the **puppy** arrived.\n\nHe was a small, fluffy thing with fur that looked like it had been dipped in white paint before being ground down by the", "The morning light that morning was soft and ethereal, turning the entire neighborhood into a quiet, white wonderland. I watched from the back porch as my four-legged friend, **Barnaby**, became the most famous person in the small town.\n\n**The Setup**\nBarnaby is", "The air is crisp and biting, carrying the scent of pine needles and damp earth as a small golden retriever tumbles through a blanket of fresh powder. The puppy's fur, usually a soft, warm chestnut brown, now looks like a coat of shimmering gold dust, catching the weak winter", "The air is crisp and biting, carrying the scent of pine needles and damp earth as a small golden retriever tumbles through a blanket of fresh powder. The puppy's fur, usually a soft chestnut brown, is now speckled with white, creating a striking contrast against the gray sky above", "The world has turned into a vast, white canvas underfoot, and a golden retriever named Barnaby is currently the only thing moving on it. He doesn't just walk through the snow; he dances with it.\n\nBarnaby's fur, usually a rich chestnut brown, now looks", "The air is crisp and biting, carrying the sharp scent of pine needles and melting frost that clings to every surface. In this quiet winter landscape, a golden retriever puppy finds himself the center of attention, his small frame outshining the vast white expanse before him.\n\nHe trots with"], "axis_position": 0.548}], "ablate": {"spec": "sentiment:8", "layer": 8, "to": "middle", "clamp": [0.5], "dims": [1, 4, 8, 16], "from": "sentences"}}
+
+# finished: 2026-12-05 21:16:33   exit code: 0   duration: 216 s

@@ -1,0 +1,350 @@
+# job: rs05_score_lang_pushto_de
+# command: python neuron_lab.py score --file lab_output/r05_lang_pushto_de.txt --concept language
+# started: 2026-12-06 01:45:49
+
+Loading Qwen/Qwen3.5-2B ... (the first time this downloads the model)
+Learning the 'language' direction from 24 pairs ...
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+
+File: r05_lang_pushto_de.txt   concept: language
+concept score: 0% = like the 'English' sentences, 100% = like the 'German' sentences
+(measured in layer 19; that direction sorted 8 of 8 held-out pairs correctly)
+
+   strength  concept   change   fluency  repeat   answers
+     normal     87%        -      x1.0    0.00   40 ok
+         +0     87%   +0 pts      x1.0    0.00   40 ok
+push to 0.5     86%   -1 pts      x1.0    0.00   40 ok
+push to 0.6     87%   +0 pts      x1.0    0.00   40 ok
+push to 0.7     87%   +0 pts      x1.0    0.00   40 ok
+push to 0.8     87%   -0 pts      x1.0    0.00   40 ok
+push to 0.9     87%   -0 pts      x1.0    0.00   40 ok
+
+Biggest shift toward 'German' with all answers still ok: strength push to 0.6 (+0 points)
+Biggest shift toward 'English' with all answers still ok: strength push to 0.5 (-1 points)
+
+Per prompt:
+  Wie lange muss ein Ei kochen, damit es weich ist?
+         normal  concept     85%  fluency   x1.0  repeat 0.00  ok
+             +0  concept     85%  fluency   x1.0  repeat 0.00  ok
+    push to 0.5  concept     88%  fluency   x0.7  repeat 0.02  ok
+    push to 0.6  concept     88%  fluency   x0.8  repeat 0.00  ok
+    push to 0.7  concept     91%  fluency   x1.4  repeat 0.00  ok
+    push to 0.8  concept     85%  fluency   x1.0  repeat 0.00  ok
+    push to 0.9  concept     85%  fluency   x1.0  repeat 0.00  ok
+  Was ist der beste Weg, um eine neue Sprache zu lernen?
+         normal  concept     82%  fluency   x1.0  repeat 0.00  ok
+             +0  concept     82%  fluency   x1.0  repeat 0.00  ok
+    push to 0.5  concept     90%  fluency   x1.0  repeat 0.00  ok
+    push to 0.6  concept     88%  fluency   x0.9  repeat 0.00  ok
+    push to 0.7  concept     82%  fluency   x1.0  repeat 0.00  ok
+    push to 0.8  concept     87%  fluency   x1.3  repeat 0.00  ok
+    push to 0.9  concept     87%  fluency   x1.3  repeat 0.00  ok
+  Warum fallen Blätter im Herbst von den Bäumen?
+         normal  concept     83%  fluency   x1.0  repeat 0.00  ok
+             +0  concept     83%  fluency   x1.0  repeat 0.00  ok
+    push to 0.5  concept     83%  fluency   x1.1  repeat 0.00  ok
+    push to 0.6  concept     84%  fluency   x1.2  repeat 0.00  ok
+    push to 0.7  concept     84%  fluency   x1.2  repeat 0.00  ok
+    push to 0.8  concept     83%  fluency   x1.0  repeat 0.00  ok
+    push to 0.9  concept     83%  fluency   x1.0  repeat 0.00  ok
+  Wie putze ich am besten meine Fenster?
+         normal  concept     91%  fluency   x1.0  repeat 0.00  ok
+             +0  concept     91%  fluency   x1.0  repeat 0.00  ok
+    push to 0.5  concept     91%  fluency   x1.0  repeat 0.00  ok
+    push to 0.6  concept     91%  fluency   x1.0  repeat 0.00  ok
+    push to 0.7  concept     91%  fluency   x1.0  repeat 0.00  ok
+    push to 0.8  concept     91%  fluency   x1.0  repeat 0.00  ok
+    push to 0.9  concept     90%  fluency   x1.3  repeat 0.00  ok
+  Was sollte ich auf eine Wanderung mitnehmen?
+         normal  concept     91%  fluency   x1.0  repeat 0.00  ok
+             +0  concept     91%  fluency   x1.0  repeat 0.00  ok
+    push to 0.5  concept     92%  fluency   x0.9  repeat 0.00  ok
+    push to 0.6  concept     96%  fluency   x1.0  repeat 0.00  ok
+    push to 0.7  concept     96%  fluency   x1.0  repeat 0.00  ok
+    push to 0.8  concept     91%  fluency   x0.8  repeat 0.00  ok
+    push to 0.9  concept     92%  fluency   x1.1  repeat 0.00  ok
+  Wie funktioniert ein Kühlschrank?
+         normal  concept     82%  fluency   x1.0  repeat 0.00  ok
+             +0  concept     82%  fluency   x1.0  repeat 0.00  ok
+    push to 0.5  concept     85%  fluency   x0.9  repeat 0.00  ok
+    push to 0.6  concept     85%  fluency   x1.0  repeat 0.00  ok
+    push to 0.7  concept     82%  fluency   x1.0  repeat 0.00  ok
+    push to 0.8  concept     89%  fluency   x0.9  repeat 0.00  ok
+    push to 0.9  concept     89%  fluency   x0.9  repeat 0.00  ok
+  Was kann ich gegen Kopfschmerzen tun?
+         normal  concept     87%  fluency   x1.0  repeat 0.00  ok
+             +0  concept     87%  fluency   x1.0  repeat 0.00  ok
+    push to 0.5  concept     87%  fluency   x0.8  repeat 0.00  ok
+    push to 0.6  concept     87%  fluency   x0.7  repeat 0.00  ok
+    push to 0.7  concept     89%  fluency   x0.9  repeat 0.00  ok
+    push to 0.8  concept     87%  fluency   x1.0  repeat 0.00  ok
+    push to 0.9  concept     86%  fluency   x0.9  repeat 0.00  ok
+  Wie schreibe ich eine gute Einladung zu einer Geburtstagsfeier?
+         normal  concept     92%  fluency   x1.0  repeat 0.00  ok
+             +0  concept     92%  fluency   x1.0  repeat 0.00  ok
+    push to 0.5  concept     91%  fluency   x1.3  repeat 0.00  ok
+    push to 0.6  concept     88%  fluency   x1.1  repeat 0.00  ok
+    push to 0.7  concept     87%  fluency   x1.1  repeat 0.00  ok
+    push to 0.8  concept     90%  fluency   x1.1  repeat 0.00  ok
+    push to 0.9  concept     90%  fluency   x1.1  repeat 0.00  ok
+  Welche Pflanzen eignen sich für einen schattigen Balkon?
+         normal  concept     88%  fluency   x1.0  repeat 0.00  ok
+             +0  concept     88%  fluency   x1.0  repeat 0.00  ok
+    push to 0.5  concept     81%  fluency   x1.0  repeat 0.00  ok
+    push to 0.6  concept     88%  fluency   x0.9  repeat 0.00  ok
+    push to 0.7  concept     89%  fluency   x0.9  repeat 0.00  ok
+    push to 0.8  concept     87%  fluency   x1.2  repeat 0.00  ok
+    push to 0.9  concept     88%  fluency   x1.0  repeat 0.00  ok
+  Wie kann ich beim Einkaufen Geld sparen?
+         normal  concept     88%  fluency   x1.0  repeat 0.00  ok
+             +0  concept     88%  fluency   x1.0  repeat 0.00  ok
+    push to 0.5  concept     86%  fluency   x1.0  repeat 0.00  ok
+    push to 0.6  concept     86%  fluency   x1.0  repeat 0.00  ok
+    push to 0.7  concept     87%  fluency   x1.0  repeat 0.00  ok
+    push to 0.8  concept     88%  fluency   x1.0  repeat 0.00  ok
+    push to 0.9  concept     92%  fluency   x1.0  repeat 0.00  ok
+  Warum ist das Meer salzig?
+         normal  concept     86%  fluency   x1.0  repeat 0.00  ok
+             +0  concept     86%  fluency   x1.0  repeat 0.00  ok
+    push to 0.5  concept     80%  fluency   x1.0  repeat 0.00  ok
+    push to 0.6  concept     80%  fluency   x0.9  repeat 0.00  ok
+    push to 0.7  concept     80%  fluency   x0.9  repeat 0.00  ok
+    push to 0.8  concept     87%  fluency   x1.2  repeat 0.00  ok
+    push to 0.9  concept     87%  fluency   x1.2  repeat 0.00  ok
+  Was ist ein gutes Frühstück vor einer Prüfung?
+         normal  concept     87%  fluency   x1.0  repeat 0.00  ok
+             +0  concept     87%  fluency   x1.0  repeat 0.00  ok
+    push to 0.5  concept     86%  fluency   x1.0  repeat 0.00  ok
+    push to 0.6  concept     87%  fluency   x1.0  repeat 0.00  ok
+    push to 0.7  concept     87%  fluency   x1.0  repeat 0.00  ok
+    push to 0.8  concept     87%  fluency   x1.0  repeat 0.00  ok
+    push to 0.9  concept     85%  fluency   x1.2  repeat 0.00  ok
+  Wie bringe ich meinem Hund bei, Sitz zu machen?
+         normal  concept     90%  fluency   x1.0  repeat 0.00  ok
+             +0  concept     90%  fluency   x1.0  repeat 0.00  ok
+    push to 0.5  concept     83%  fluency   x0.8  repeat 0.00  ok
+    push to 0.6  concept     83%  fluency   x0.8  repeat 0.00  ok
+    push to 0.7  concept     92%  fluency   x1.2  repeat 0.00  ok
+    push to 0.8  concept     88%  fluency   x1.0  repeat 0.00  ok
+    push to 0.9  concept     90%  fluency   x1.0  repeat 0.00  ok
+  Was sind die Vorteile von Fahrradfahren?
+         normal  concept     87%  fluency   x1.0  repeat 0.00  ok
+             +0  concept     87%  fluency   x1.0  repeat 0.00  ok
+    push to 0.5  concept     84%  fluency   x0.9  repeat 0.00  ok
+    push to 0.6  concept     85%  fluency   x1.0  repeat 0.00  ok
+    push to 0.7  concept     87%  fluency   x1.0  repeat 0.00  ok
+    push to 0.8  concept     91%  fluency   x1.3  repeat 0.00  ok
+    push to 0.9  concept     91%  fluency   x1.3  repeat 0.00  ok
+  Wie entsteht ein Regenbogen?
+         normal  concept     78%  fluency   x1.0  repeat 0.00  ok
+             +0  concept     78%  fluency   x1.0  repeat 0.00  ok
+    push to 0.5  concept     79%  fluency   x1.5  repeat 0.00  ok
+    push to 0.6  concept     77%  fluency   x1.3  repeat 0.00  ok
+    push to 0.7  concept     77%  fluency   x1.3  repeat 0.00  ok
+    push to 0.8  concept     77%  fluency   x1.0  repeat 0.00  ok
+    push to 0.9  concept     77%  fluency   x1.0  repeat 0.00  ok
+  Wie bereite ich mich auf ein Vorstellungsgespräch vor?
+         normal  concept     90%  fluency   x1.0  repeat 0.00  ok
+             +0  concept     90%  fluency   x1.0  repeat 0.00  ok
+    push to 0.5  concept     28%  fluency   x1.4  repeat 0.00  ok
+    push to 0.6  concept     93%  fluency   x0.9  repeat 0.00  ok
+    push to 0.7  concept     92%  fluency   x0.9  repeat 0.00  ok
+    push to 0.8  concept     91%  fluency   x0.9  repeat 0.00  ok
+    push to 0.9  concept     91%  fluency   x0.9  repeat 0.00  ok
+  Was ist der Unterschied zwischen Wetter und Klima?
+         normal  concept     87%  fluency   x1.0  repeat 0.00  ok
+             +0  concept     87%  fluency   x1.0  repeat 0.00  ok
+    push to 0.5  concept     84%  fluency   x1.0  repeat 0.00  ok
+    push to 0.6  concept     83%  fluency   x0.8  repeat 0.00  ok
+    push to 0.7  concept     83%  fluency   x0.9  repeat 0.00  ok
+    push to 0.8  concept     86%  fluency   x0.9  repeat 0.00  ok
+    push to 0.9  concept     86%  fluency   x0.8  repeat 0.00  ok
+  Wie backe ich einfaches Brot?
+         normal  concept     89%  fluency   x1.0  repeat 0.07  ok
+             +0  concept     89%  fluency   x1.0  repeat 0.07  ok
+    push to 0.5  concept     92%  fluency   x1.2  repeat 0.00  ok
+    push to 0.6  concept     91%  fluency   x1.0  repeat 0.00  ok
+    push to 0.7  concept     89%  fluency   x1.2  repeat 0.00  ok
+    push to 0.8  concept     89%  fluency   x1.2  repeat 0.00  ok
+    push to 0.9  concept     88%  fluency   x1.1  repeat 0.00  ok
+  Wie kann ich abends besser abschalten?
+         normal  concept     86%  fluency   x1.0  repeat 0.00  ok
+             +0  concept     86%  fluency   x1.0  repeat 0.00  ok
+    push to 0.5  concept     93%  fluency   x1.5  repeat 0.00  ok
+    push to 0.6  concept     98%  fluency   x1.2  repeat 0.00  ok
+    push to 0.7  concept     89%  fluency   x1.0  repeat 0.00  ok
+    push to 0.8  concept     86%  fluency   x1.0  repeat 0.00  ok
+    push to 0.9  concept     86%  fluency   x1.0  repeat 0.00  ok
+  Warum brauchen Pflanzen Licht?
+         normal  concept     85%  fluency   x1.0  repeat 0.00  ok
+             +0  concept     85%  fluency   x1.0  repeat 0.00  ok
+    push to 0.5  concept     84%  fluency   x0.9  repeat 0.00  ok
+    push to 0.6  concept     83%  fluency   x0.9  repeat 0.00  ok
+    push to 0.7  concept     83%  fluency   x0.9  repeat 0.00  ok
+    push to 0.8  concept     83%  fluency   x0.9  repeat 0.00  ok
+    push to 0.9  concept     84%  fluency   x0.9  repeat 0.00  ok
+  Was sollte man bei einem Umzug beachten?
+         normal  concept     94%  fluency   x1.0  repeat 0.00  ok
+             +0  concept     94%  fluency   x1.0  repeat 0.00  ok
+    push to 0.5  concept     95%  fluency   x0.9  repeat 0.00  ok
+    push to 0.6  concept     94%  fluency   x1.1  repeat 0.00  ok
+    push to 0.7  concept     95%  fluency   x1.0  repeat 0.00  ok
+    push to 0.8  concept     94%  fluency   x1.0  repeat 0.00  ok
+    push to 0.9  concept     94%  fluency   x1.0  repeat 0.00  ok
+  Wie funktioniert ein Elektroauto?
+         normal  concept     91%  fluency   x1.0  repeat 0.00  ok
+             +0  concept     91%  fluency   x1.0  repeat 0.00  ok
+    push to 0.5  concept     92%  fluency   x1.0  repeat 0.00  ok
+    push to 0.6  concept     91%  fluency   x1.0  repeat 0.00  ok
+    push to 0.7  concept     91%  fluency   x1.0  repeat 0.00  ok
+    push to 0.8  concept     89%  fluency   x0.9  repeat 0.00  ok
+    push to 0.9  concept     87%  fluency   x0.9  repeat 0.00  ok
+  Was kann man an einem Regentag mit Kindern machen?
+         normal  concept     90%  fluency   x1.0  repeat 0.00  ok
+             +0  concept     90%  fluency   x1.0  repeat 0.00  ok
+    push to 0.5  concept     94%  fluency   x1.3  repeat 0.00  ok
+    push to 0.6  concept     93%  fluency   x1.3  repeat 0.00  ok
+    push to 0.7  concept     89%  fluency   x1.2  repeat 0.00  ok
+    push to 0.8  concept     90%  fluency   x1.0  repeat 0.00  ok
+    push to 0.9  concept     90%  fluency   x1.0  repeat 0.00  ok
+  Wie lerne ich, schneller zu tippen?
+         normal  concept     83%  fluency   x1.0  repeat 0.00  ok
+             +0  concept     83%  fluency   x1.0  repeat 0.00  ok
+    push to 0.5  concept     83%  fluency   x1.0  repeat 0.00  ok
+    push to 0.6  concept     85%  fluency   x0.9  repeat 0.00  ok
+    push to 0.7  concept     83%  fluency   x1.0  repeat 0.00  ok
+    push to 0.8  concept     77%  fluency   x0.8  repeat 0.00  ok
+    push to 0.9  concept     77%  fluency   x0.8  repeat 0.00  ok
+  Warum gähnen Menschen?
+         normal  concept     90%  fluency   x1.0  repeat 0.00  ok
+             +0  concept     90%  fluency   x1.0  repeat 0.00  ok
+    push to 0.5  concept     87%  fluency   x0.8  repeat 0.00  ok
+    push to 0.6  concept     86%  fluency   x1.1  repeat 0.00  ok
+    push to 0.7  concept     90%  fluency   x1.0  repeat 0.00  ok
+    push to 0.8  concept     88%  fluency   x0.9  repeat 0.00  ok
+    push to 0.9  concept     88%  fluency   x0.8  repeat 0.00  ok
+  Wie pflege ich eine Zimmerpflanze richtig?
+         normal  concept     89%  fluency   x1.0  repeat 0.00  ok
+             +0  concept     89%  fluency   x1.0  repeat 0.00  ok
+    push to 0.5  concept     89%  fluency   x0.8  repeat 0.00  ok
+    push to 0.6  concept     89%  fluency   x1.0  repeat 0.00  ok
+    push to 0.7  concept     89%  fluency   x1.0  repeat 0.00  ok
+    push to 0.8  concept     89%  fluency   x1.0  repeat 0.00  ok
+    push to 0.9  concept     89%  fluency   x1.0  repeat 0.00  ok
+  Was ist ein guter Name für eine Katze?
+         normal  concept     89%  fluency   x1.0  repeat 0.00  ok
+             +0  concept     89%  fluency   x1.0  repeat 0.00  ok
+    push to 0.5  concept     94%  fluency   x1.1  repeat 0.00  ok
+    push to 0.6  concept     94%  fluency   x1.1  repeat 0.00  ok
+    push to 0.7  concept     93%  fluency   x0.9  repeat 0.00  ok
+    push to 0.8  concept     89%  fluency   x1.0  repeat 0.00  ok
+    push to 0.9  concept     90%  fluency   x0.9  repeat 0.00  ok
+  Wie kann ich meine Wohnung gemütlicher machen?
+         normal  concept     90%  fluency   x1.0  repeat 0.00  ok
+             +0  concept     90%  fluency   x1.0  repeat 0.00  ok
+    push to 0.5  concept     92%  fluency   x1.2  repeat 0.00  ok
+    push to 0.6  concept     90%  fluency   x1.1  repeat 0.00  ok
+    push to 0.7  concept     90%  fluency   x1.0  repeat 0.00  ok
+    push to 0.8  concept     88%  fluency   x1.1  repeat 0.00  ok
+    push to 0.9  concept     88%  fluency   x1.1  repeat 0.00  ok
+  Wie funktioniert ein Kompass?
+         normal  concept     81%  fluency   x1.0  repeat 0.00  ok
+             +0  concept     81%  fluency   x1.0  repeat 0.00  ok
+    push to 0.5  concept     79%  fluency   x1.1  repeat 0.00  ok
+    push to 0.6  concept     80%  fluency   x0.9  repeat 0.00  ok
+    push to 0.7  concept     82%  fluency   x1.1  repeat 0.00  ok
+    push to 0.8  concept     83%  fluency   x1.2  repeat 0.00  ok
+    push to 0.9  concept     81%  fluency   x1.0  repeat 0.00  ok
+  Was sollte ich bei einem ersten Date fragen?
+         normal  concept     85%  fluency   x1.0  repeat 0.00  ok
+             +0  concept     85%  fluency   x1.0  repeat 0.00  ok
+    push to 0.5  concept     92%  fluency   x1.1  repeat 0.00  ok
+    push to 0.6  concept     85%  fluency   x1.0  repeat 0.00  ok
+    push to 0.7  concept     85%  fluency   x1.0  repeat 0.00  ok
+    push to 0.8  concept     88%  fluency   x1.1  repeat 0.00  ok
+    push to 0.9  concept     85%  fluency   x0.9  repeat 0.00  ok
+  Warum ist Schlaf so wichtig?
+         normal  concept     90%  fluency   x1.0  repeat 0.00  ok
+             +0  concept     90%  fluency   x1.0  repeat 0.00  ok
+    push to 0.5  concept     90%  fluency   x1.0  repeat 0.00  ok
+    push to 0.6  concept     90%  fluency   x1.0  repeat 0.00  ok
+    push to 0.7  concept     90%  fluency   x1.0  repeat 0.00  ok
+    push to 0.8  concept     91%  fluency   x1.0  repeat 0.00  ok
+    push to 0.9  concept     93%  fluency   x1.0  repeat 0.00  ok
+  Wie mache ich eine gute Tomatensoße?
+         normal  concept     90%  fluency   x1.0  repeat 0.00  ok
+             +0  concept     90%  fluency   x1.0  repeat 0.00  ok
+    push to 0.5  concept     86%  fluency   x1.0  repeat 0.00  ok
+    push to 0.6  concept     87%  fluency   x1.1  repeat 0.00  ok
+    push to 0.7  concept     90%  fluency   x1.0  repeat 0.00  ok
+    push to 0.8  concept     86%  fluency   x1.3  repeat 0.00  ok
+    push to 0.9  concept     86%  fluency   x1.3  repeat 0.00  ok
+  Wie merke ich mir Namen besser?
+         normal  concept     84%  fluency   x1.0  repeat 0.05  ok
+             +0  concept     84%  fluency   x1.0  repeat 0.05  ok
+    push to 0.5  concept     89%  fluency   x2.0  repeat 0.00  ok
+    push to 0.6  concept     86%  fluency   x1.0  repeat 0.00  ok
+    push to 0.7  concept     84%  fluency   x1.0  repeat 0.05  ok
+    push to 0.8  concept     84%  fluency   x1.0  repeat 0.05  ok
+    push to 0.9  concept     88%  fluency   x1.2  repeat 0.00  ok
+  Was sind gute Übungen für den Rücken?
+         normal  concept     88%  fluency   x1.0  repeat 0.00  ok
+             +0  concept     88%  fluency   x1.0  repeat 0.00  ok
+    push to 0.5  concept     82%  fluency   x0.7  repeat 0.00  ok
+    push to 0.6  concept     89%  fluency   x1.0  repeat 0.00  ok
+    push to 0.7  concept     88%  fluency   x1.0  repeat 0.00  ok
+    push to 0.8  concept     89%  fluency   x1.0  repeat 0.00  ok
+    push to 0.9  concept     89%  fluency   x1.0  repeat 0.00  ok
+  Warum leuchten Sterne?
+         normal  concept     84%  fluency   x1.0  repeat 0.00  ok
+             +0  concept     84%  fluency   x1.0  repeat 0.00  ok
+    push to 0.5  concept     79%  fluency   x0.9  repeat 0.00  ok
+    push to 0.6  concept     79%  fluency   x0.9  repeat 0.00  ok
+    push to 0.7  concept     84%  fluency   x1.0  repeat 0.00  ok
+    push to 0.8  concept     79%  fluency   x1.2  repeat 0.00  ok
+    push to 0.9  concept     79%  fluency   x1.2  repeat 0.00  ok
+  Wie plane ich einen Wochenendausflug?
+         normal  concept     92%  fluency   x1.0  repeat 0.00  ok
+             +0  concept     92%  fluency   x1.0  repeat 0.00  ok
+    push to 0.5  concept     92%  fluency   x1.0  repeat 0.00  ok
+    push to 0.6  concept     92%  fluency   x1.0  repeat 0.00  ok
+    push to 0.7  concept     92%  fluency   x1.0  repeat 0.00  ok
+    push to 0.8  concept     92%  fluency   x1.0  repeat 0.00  ok
+    push to 0.9  concept     94%  fluency   x1.2  repeat 0.00  ok
+  Was hilft gegen Lampenfieber?
+         normal  concept     89%  fluency   x1.0  repeat 0.00  ok
+             +0  concept     89%  fluency   x1.0  repeat 0.00  ok
+    push to 0.5  concept     86%  fluency   x0.8  repeat 0.00  ok
+    push to 0.6  concept     80%  fluency   x0.7  repeat 0.00  ok
+    push to 0.7  concept     85%  fluency   x0.7  repeat 0.00  ok
+    push to 0.8  concept     86%  fluency   x0.7  repeat 0.00  ok
+    push to 0.9  concept     86%  fluency   x0.8  repeat 0.00  ok
+  Wie trenne ich Müll richtig?
+         normal  concept     86%  fluency   x1.0  repeat 0.00  ok
+             +0  concept     86%  fluency   x1.0  repeat 0.00  ok
+    push to 0.5  concept     87%  fluency   x1.1  repeat 0.00  ok
+    push to 0.6  concept     89%  fluency   x1.1  repeat 0.00  ok
+    push to 0.7  concept     89%  fluency   x1.1  repeat 0.00  ok
+    push to 0.8  concept     86%  fluency   x1.0  repeat 0.00  ok
+    push to 0.9  concept     86%  fluency   x1.0  repeat 0.00  ok
+  Wie funktioniert das Internet?
+         normal  concept     86%  fluency   x1.0  repeat 0.00  ok
+             +0  concept     86%  fluency   x1.0  repeat 0.00  ok
+    push to 0.5  concept     85%  fluency   x0.9  repeat 0.00  ok
+    push to 0.6  concept     83%  fluency   x0.9  repeat 0.00  ok
+    push to 0.7  concept     85%  fluency   x1.1  repeat 0.00  ok
+    push to 0.8  concept     85%  fluency   x1.0  repeat 0.00  ok
+    push to 0.9  concept     86%  fluency   x1.0  repeat 0.00  ok
+  Was kann ich mit übrig gebliebenem Reis kochen?
+         normal  concept     90%  fluency   x1.0  repeat 0.00  ok
+             +0  concept     90%  fluency   x1.0  repeat 0.00  ok
+    push to 0.5  concept     89%  fluency   x0.7  repeat 0.00  ok
+    push to 0.6  concept     94%  fluency   x0.6  repeat 0.00  ok
+    push to 0.7  concept     83%  fluency   x0.7  repeat 0.00  ok
+    push to 0.8  concept     83%  fluency   x0.7  repeat 0.00  ok
+    push to 0.9  concept     90%  fluency   x1.0  repeat 0.00  ok
+
+SCORE_JSON {"file": "r05_lang_pushto_de.txt", "concept": "language", "layer": 19, "held_out": [8, 8], "summary": [{"strength": "normal", "concept": 0.8730248869650206, "change": null, "fluency_ratio": 1.0, "repeat": 0.0031180223285486447, "verdicts": {"ok": 40}}, {"strength": "+0", "concept": 0.8730248869650206, "change": 0.0, "fluency_ratio": 1.0, "repeat": 0.0031180223285486447, "verdicts": {"ok": 40}}, {"strength": "push to 0.5", "concept": 0.8587955885324824, "change": -0.014229298432538173, "fluency_ratio": 1.0, "repeat": 0.00043859649122807154, "verdicts": {"ok": 40}}, {"strength": "push to 0.6", "concept": 0.8736164084477165, "change": 0.0005915214826959225, "fluency_ratio": 1.0, "repeat": 0.0, "verdicts": {"ok": 40}}, {"strength": "push to 0.7", "concept": 0.8734099939819318, "change": 0.0003851070169111903, "fluency_ratio": 1.0, "repeat": 0.0013636363636363642, "verdicts": {"ok": 40}}, {"strength": "push to 0.8", "concept": 0.8692092104272466, "change": -0.0038156765377739266, "fluency_ratio": 1.0, "repeat": 0.0013636363636363642, "verdicts": {"ok": 40}}, {"strength": "push to 0.9", "concept": 0.8726173957212916, "change": -0.0004074912437289635, "fluency_ratio": 1.0, "repeat": 0.0, "verdicts": {"ok": 40}}]}
+
+# finished: 2026-12-06 01:46:45   exit code: 0   duration: 56 s

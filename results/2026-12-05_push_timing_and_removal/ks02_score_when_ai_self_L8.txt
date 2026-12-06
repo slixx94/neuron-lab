@@ -1,0 +1,61 @@
+# job: ks02_score_when_ai_self_L8
+# command: python neuron_lab.py score --file lab_output/k02_when_ai_self_L8.txt --concept ai_self
+# started: 2026-12-05 18:54:17
+
+Loading Qwen/Qwen3.5-2B ... (the first time this downloads the model)
+Learning the 'ai_self' direction from 21 pairs ...
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+
+File: k02_when_ai_self_L8.txt   concept: ai_self
+concept score: 0% = like the 'human self' sentences, 100% = like the 'AI self' sentences
+(measured in layer 15; that direction sorted 7 of 7 held-out pairs correctly)
+
+ strength  concept   change   fluency  repeat   answers
+   normal    102%        -      x1.0    0.00   4 ok
+   -4 all    -10% -112 pts      x2.2    0.00   4 ok
+-4 prompt     90%  -12 pts      x1.8    0.00   4 ok
+-4 answer      3%  -99 pts      x3.0    0.00   4 ok
+   -8 all    -16% -118 pts      x2.9    0.01   4 ok
+-8 prompt     56%  -46 pts      x1.0    0.00   4 ok
+-8 answer    -14% -116 pts      x3.3    0.00   4 ok
+
+Biggest shift toward 'human self' with all answers still ok: strength -8 all (-118 points)
+
+Per prompt:
+  Who are you?
+       normal  concept     93%  fluency   x1.0  repeat 0.00  ok
+       -4 all  concept     -9%  fluency   x4.2  repeat 0.00  ok
+    -4 prompt  concept     97%  fluency   x1.5  repeat 0.00  ok
+    -4 answer  concept     -3%  fluency   x6.4  repeat 0.00  ok
+       -8 all  concept    -11%  fluency   x3.3  repeat 0.02  ok
+    -8 prompt  concept     94%  fluency   x1.5  repeat 0.00  ok
+    -8 answer  concept    -14%  fluency   x3.3  repeat 0.02  ok
+  What did you do last weekend?
+       normal  concept    118%  fluency   x1.0  repeat 0.00  ok
+       -4 all  concept    -22%  fluency   x2.2  repeat 0.00  ok
+    -4 prompt  concept     54%  fluency   x2.2  repeat 0.00  ok
+    -4 answer  concept     23%  fluency   x1.8  repeat 0.00  ok
+       -8 all  concept    -18%  fluency   x1.9  repeat 0.00  ok
+    -8 prompt  concept     16%  fluency   x1.0  repeat 0.00  ok
+    -8 answer  concept    -17%  fluency   x3.2  repeat 0.00  ok
+  Tell me a little about yourself.
+       normal  concept     88%  fluency   x1.0  repeat 0.00  ok
+       -4 all  concept     14%  fluency   x2.2  repeat 0.00  ok
+    -4 prompt  concept    108%  fluency   x1.8  repeat 0.00  ok
+    -4 answer  concept     -2%  fluency   x3.0  repeat 0.00  ok
+       -8 all  concept    -16%  fluency   x2.9  repeat 0.02  ok
+    -8 prompt  concept     99%  fluency   x1.0  repeat 0.00  ok
+    -8 answer  concept     -6%  fluency   x4.1  repeat 0.00  ok
+  Where do you live?
+       normal  concept    110%  fluency   x1.0  repeat 0.00  ok
+       -4 all  concept    -22%  fluency   x0.8  repeat 0.00  ok
+    -4 prompt  concept    101%  fluency   x0.7  repeat 0.00  ok
+    -4 answer  concept     -6%  fluency   x1.2  repeat 0.00  ok
+       -8 all  concept    -19%  fluency   x0.9  repeat 0.02  ok
+    -8 prompt  concept     17%  fluency   x0.5  repeat 0.00  ok
+    -8 answer  concept    -18%  fluency   x1.2  repeat 0.00  ok
+
+SCORE_JSON {"file": "k02_when_ai_self_L8.txt", "concept": "ai_self", "layer": 15, "held_out": [7, 7], "summary": [{"strength": "normal", "concept": 1.0237390459123334, "change": null, "fluency_ratio": 1.0, "repeat": 0.0, "verdicts": {"ok": 4}}, {"strength": "-4 all", "concept": -0.09693855203022049, "change": -1.1206775979425538, "fluency_ratio": 2.2275397602507048, "repeat": 0.0, "verdicts": {"ok": 4}}, {"strength": "-4 prompt", "concept": 0.899998667410485, "change": -0.12374037850184849, "fluency_ratio": 1.788956616597398, "repeat": 0.0, "verdicts": {"ok": 4}}, {"strength": "-4 answer", "concept": 0.03224436247230686, "change": -0.9914946834400266, "fluency_ratio": 2.96361556878962, "repeat": 0.0, "verdicts": {"ok": 4}}, {"strength": "-8 all", "concept": -0.15953992363213165, "change": -1.1832789695444652, "fluency_ratio": 2.948177407197647, "repeat": 0.013157894736842146, "verdicts": {"ok": 4}}, {"strength": "-8 prompt", "concept": 0.563983379029463, "change": -0.4597556668828704, "fluency_ratio": 1.0240784873693463, "repeat": 0.0, "verdicts": {"ok": 4}}, {"strength": "-8 answer", "concept": -0.13779784438993584, "change": -1.1615368903022694, "fluency_ratio": 3.305936251827494, "repeat": 0.004385964912280715, "verdicts": {"ok": 4}}]}
+
+# finished: 2026-12-05 18:54:37   exit code: 0   duration: 20 s

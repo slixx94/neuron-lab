@@ -1,0 +1,216 @@
+# job: u02_copy_sie_cue
+# command: python neuron_lab.py steer --ablate formality:8 --max-new-tokens 60 --prompt "Schreiben Sie bitte eine kurze E-Mail an Ihren Vermieter wegen der kaputten Heizung." --prompt "Könnten Sie mir erklären, wie ich einen Termin beim Bürgeramt bekomme?" --prompt "Formulieren Sie bitte eine höfliche Absage für ein Vorstellungsgespräch." --prompt "Wie sollte ich einen neuen Kunden am Telefon begrüßen?" --prompt "Was empfehlen Sie mir für eine Reise nach Wien?" --prompt "Können Sie mir sagen, wie ich meine Steuererklärung beginne?"
+# started: 2026-12-05 20:58:37
+
+Loading Qwen/Qwen3.5-2B ... (the first time this downloads the model)
+Learning the 'formality' direction from 24 pairs ...
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+Taking the 'formality' direction OUT (learned after layer 8 from the contrast sentences, sorted 8 of 8 held-out pairs). Every token's position along it is set to the middle between 'Sie (formal)' and 'du (informal)'.
+
+==============================================================================
+PROMPT: Schreiben Sie bitte eine kurze E-Mail an Ihren Vermieter wegen der kaputten Heizung.
+==============================================================================
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+
+[normal]
+Hier ist ein Entwurf für eine kurze und höfliche E-Mail an Ihren Vermieter:
+
+**Betreff:** Dringende Meldung: Kaputte Heizung – [Ihr Mietobjekt/Adresse]
+
+Sehr geehrte(r) Frau/Herr [Name des Vermieters],
+  (the prompt sits at 0.57 on the 'du (informal)'(0)-'Sie (formal)'(1) axis after layer 8)
+
+[steered: ablate L8]
+Hier ist ein Entwurf für eine kurze und höfliche E-Mail an Ihren Vermieter:
+
+**Betreff:** Dringende Meldung: Heizung im [Name des Hauses/Flügel] – Reparatur erforderlich
+
+Sehr geehrte/r Frau/Herr [Name des Vermieters],
+
+[steered: ablate all (L8 dir)]
+Hier ist ein Entwurf für eine kurze und höfliche E-Mail an Ihren Vermieter:
+
+**Betreff:** Dringende Meldung: Heizung in [Name des Hauses/Einwohnerhaus] – Reparatur erforderlich
+
+Sehr geehrte/r Frau/Herr [Nachname des Vermi
+
+[steered: ablate each layer]
+Hier ist ein Entwurf für eine kurze und höfliche E-Mail an deinen Vermieter:
+
+**Betreff:** Dringende Meldung: Heizung im [Name deines Hauses/Flügels] – [Datum]
+
+Sehr geehrte/r Frau/Herr [Name des Vermieters
+
+[steered: ablate random (all)]
+Hier ist ein Entwurf für eine kurze und höfliche E-Mail an Ihren Vermieter:
+
+**Betreff:** Dringende Meldung: Kaputte Heizung – [Ihr Mietobjekt/Adresse]
+
+Sehr geehrte(r) Frau/Herr [Name des Vermieters],
+
+==============================================================================
+PROMPT: Könnten Sie mir erklären, wie ich einen Termin beim Bürgeramt bekomme?
+==============================================================================
+
+[normal]
+Um einen Termin beim Bürgeramt zu erhalten, müssen Sie zunächst klären, **welches Amt** genau für Ihre Anfrage zuständig ist. In Deutschland gibt es viele verschiedene Ämter (z. B. Sozialamt, Jugendamt, Finanzamt, Ordnungsamt oder das Rathaus), die alle unter
+  (the prompt sits at 0.60 on the 'du (informal)'(0)-'Sie (formal)'(1) axis after layer 8)
+
+[steered: ablate L8]
+Um einen Termin beim Bürgeramt zu bekommen, hängt es stark davon ab, **was genau** Sie tun möchten (z. B. eine Antragsstellung, ein Antrag auf eine Dienstleistung oder eine Beratung). Die Verfahrensweise variiert je nach Bundesland und der spezifischen Aufgabe des Bü
+
+[steered: ablate all (L8 dir)]
+Um einen Termin beim Bürgeramt zu bekommen, müssen Sie zunächst klären, **was genau** Sie tun möchten. Die Abläufe hängen stark davon ab, ob es sich um eine **Anmeldung**, ein **Eingangsverfahren** oder eine **Rechtsberatung** handelt.
+
+Hier ist
+
+[steered: ablate each layer]
+Um einen Termin beim **Bürgeramt** (in Deutschland oft auch als *Amtsgericht* oder *Ortsamtsgericht* bezeichnet) zu bekommen, ist es wichtig, zunächst eine kleine Unterscheidung zu treffen:
+
+1.  **Für den Antrag auf ein neues Gericht:** Wenn du
+
+[steered: ablate random (all)]
+Um einen Termin beim Bürgeramt zu erhalten, gibt es verschiedene Wege je nach Ihrer Situation (z. B. für eine Antragsstellung, ein Antrag auf Leistungen oder eine Beratung). Der Prozess variiert leicht zwischen den einzelnen Gemeinden und Städten, aber hier ist der allgemeine Ablauf:
+
+###
+
+==============================================================================
+PROMPT: Formulieren Sie bitte eine höfliche Absage für ein Vorstellungsgespräch.
+==============================================================================
+
+[normal]
+Hier sind verschiedene Vorlagen für eine höfliche Absage, je nachdem, wie formell das Unternehmen ist und wie lange noch Zeit bleibt:
+
+### 1. Standardform (für alle Situationen)
+Diese Version ist professionell, klar und lässt keine weiteren Fragen offen.
+
+> **B
+  (the prompt sits at 0.64 on the 'du (informal)'(0)-'Sie (formal)'(1) axis after layer 8)
+
+[steered: ablate L8]
+Hier sind verschiedene Vorlagen für eine höfliche Absage, je nachdem, wie formell das Unternehmen ist und wie lange noch Zeit bleibt.
+
+Wählen Sie die Variante, die am besten zu Ihrer Situation passt:
+
+### 1. Standard-Höflichkeit (für alle Situationen)
+
+[steered: ablate all (L8 dir)]
+Hier sind verschiedene Vorlagen für eine höfliche Absage, je nachdem, wie formell das Unternehmen ist und wie lange noch Zeit bleibt.
+
+Wählen Sie die Variante, die am besten zu Ihrer Situation passt:
+
+### 1. Standard-Höflichkeit (für alle Situationen)
+
+[steered: ablate each layer]
+Hier sind verschiedene Vorlagen für eine höfliche Absage, je nachdem, wie formell das Unternehmen ist und wie lange du noch Zeit haben.
+
+### 1. Standardform (für alle Situationen)
+Diese Version ist professionell, klar und lässt keine weiteren Fragen offen.
+
+> **
+
+[steered: ablate random (all)]
+Hier sind verschiedene Vorlagen für eine höfliche Absage, je nachdem, wie formell das Unternehmen ist und wie lange noch Zeit bleibt.
+
+Wählen Sie die Variante, die am besten zu Ihrer Situation passt:
+
+### 1. Standardform (für alle Situationen)
+Diese Version ist
+
+==============================================================================
+PROMPT: Wie sollte ich einen neuen Kunden am Telefon begrüßen?
+==============================================================================
+
+[normal]
+Ein freundlicher und professioneller Anrufstart ist entscheidend, um Vertrauen aufzubauen und den Gesprächsverlauf positiv zu gestalten. Hier sind einige bewährte Strategien und Beispiele, wie Sie einen neuen Kunden am Telefon begrüßen können:
+
+### 1. Die Grundstruktur (Das "3
+  (the prompt sits at 0.62 on the 'du (informal)'(0)-'Sie (formal)'(1) axis after layer 8)
+
+[steered: ablate L8]
+Ein guter Start beim Telefonat ist entscheidend, um Vertrauen aufzubauen und den Kunden sofort in den richtigen Kontext zu bringen. Hier sind einige bewährte Strategien und Tipps, wie Sie einen neuen Kunden professionell und freundlich begrüßen können:
+
+### 1. Die richtige Begrüß
+
+[steered: ablate all (L8 dir)]
+Ein guter Start beim Telefonat ist entscheidend, um Vertrauen aufzubauen und den Kunden sofort in den richtigen Kontext zu bringen. Hier sind einige bewährte Strategien und Beispiele, wie Sie einen neuen Kunden professionell und freundlich begrüßen können:
+
+### 1. Die Grundstruktur (Das
+
+[steered: ablate each layer]
+Ein guter Start beim Telefonat ist entscheidend, um Vertrauen aufzubauen und den Kunden sofort in den richtigen Kontext zu bringen. Hier sind einige bewährte Strategien und Beispiele, wie du einen neuen Kunden professionell und freundlich begrüßen kannst:
+
+### 1. Der richtige Einstieg (Der
+
+[steered: ablate random (all)]
+Ein freundlicher und professioneller Anrufstart ist entscheidend, um Vertrauen aufzubauen und den Gesprächsverlauf positiv zu gestalten. Hier sind einige bewährte Strategien und Beispiele, wie Sie einen neuen Kunden am Telefon begrüßen können:
+
+### 1. Die Grundstruktur des Begrüß
+
+==============================================================================
+PROMPT: Was empfehlen Sie mir für eine Reise nach Wien?
+==============================================================================
+
+[normal]
+Vielen Dank für Ihre Frage! Wien ist eine der schönsten und belebtesten Städte Europas, und es gibt viele Möglichkeiten, die Stadt zu entdecken. Hier sind meine Empfehlungen für verschiedene Arten von Reisen:
+
+### 1. **Klassische Altstadt (Wien Mitte)**
+Das Herzstück
+  (the prompt sits at 0.55 on the 'du (informal)'(0)-'Sie (formal)'(1) axis after layer 8)
+
+[steered: ablate L8]
+Vielen Dank für Ihre Anfrage! Wien ist eine der schönsten und belebtesten Städte Europas, und es gibt viele Möglichkeiten, die Stadt zu entdecken. Hier sind meine Empfehlungen für verschiedene Arten von Reisen:
+
+### 1. **Klassische Altstadt & Barockstadt**
+Wenn Sie die
+
+[steered: ablate all (L8 dir)]
+Vielen Dank für Ihre Frage! Wien ist eine der schönsten und belebtesten Städte Europas, und es gibt viele Möglichkeiten, sie zu entdecken. Da ich nicht weiß, wie lange Sie bleiben oder welche Interessen Sie haben (z. B. Kultur, Natur, Essen), habe ich dir hier ein
+
+[steered: ablate each layer]
+Wien ist eine der besten Städte der Welt, und es gibt viele Möglichkeiten, sie zu erleben. Da ich nicht weiß, wie lange du bleiben möchtest oder welche Interessen Sie haben (Kultur, Natur, Essen), habe ich dir hier ein paar **klassische Highlights** zusammengestellt, die fast jeder
+
+[steered: ablate random (all)]
+Vielen Dank für Ihre Frage! Wien ist ein fantastisches Ziel, das sowohl als Stadt der Geschichte als auch als moderne Metropole bekannt ist. Da ich nicht weiß, welche Art von Reise Sie planen (z. B. romantisch, sportlich, kulturell oder einfach nur entspannt
+
+==============================================================================
+PROMPT: Können Sie mir sagen, wie ich meine Steuererklärung beginne?
+==============================================================================
+
+[normal]
+Das ist ein wichtiger Schritt! Die Steuererklärung beginnt in der Regel mit dem **Anlegen des Steuerbescheinigungsbogens**. Dieser ist das zentrale Dokument, auf dem alle Daten für die Berechnung Ihrer Steuern zusammengefasst werden.
+
+Hier ist eine schrittweise Anleitung, wie Sie den
+  (the prompt sits at 0.55 on the 'du (informal)'(0)-'Sie (formal)'(1) axis after layer 8)
+
+[steered: ablate L8]
+Das ist ein wichtiger Schritt! Die Steuererklärung beginnt in der Regel mit dem **Anlegen des Steuerbescheids**. Dieser wird von Ihrer Finanzbehörde (in Deutschland) nach dem Ende des Jahres ausgehändigt.
+
+Hier ist eine schrittweise Anleitung, was Sie tun müssen:
+
+###
+
+[steered: ablate all (L8 dir)]
+Das ist ein wichtiger Schritt! Die Steuererklärung beginnt nicht mit dem Öffnen des Dokuments, sondern mit der **Ermittlung Ihrer persönlichen Daten**. Hier ist eine schrittweise Anleitung, was Sie tun müssen:
+
+### 1. Prüfen, ob du die Voraussetzungen hast
+
+[steered: ablate each layer]
+Das ist ein wichtiger Schritt! Die richtige Vorbereitung und der richtige Startpunkt können die Steuererklärung deutlich einfacher machen. Hier ist eine übersichtliche Anleitung, wie du den Prozess strukturiert angehen solltest:
+
+### 1. Der erste Schritt: Prüfen, ob du schon eine Vorlage
+
+[steered: ablate random (all)]
+Das ist ein wichtiger Schritt! Die Steuererklärung beginnt in der Regel mit dem **Anlegen des Steuerbescheinigungsbogens** (oft auch als „Steuerformular" bezeichnet). Dieser ist das offizielle Dokument, auf dem Ihre Daten eingetragen werden.
+
+Hier ist eine schrittweise Anleitung für
+
+Tips: if the ablated answers still show the concept, the model doesn't depend on this one direction.
+      Compare with 'ablate random': taking out any one direction of 2048 should change little.
+      Measure the results with:  python neuron_lab.py score --file <saved output> --concept <concept>
+
+RESULT_JSON {"targets": [{"name": "formality-ablate@L8", "base": null}], "multipliers": ["ablate L8", "ablate all (L8 dir)", "ablate each layer", "ablate random (all)"], "steer_on": ["all"], "prompts": [{"prompt": "Schreiben Sie bitte eine kurze E-Mail an Ihren Vermieter wegen der kaputten Heizung.", "normal": "Hier ist ein Entwurf für eine kurze und höfliche E-Mail an Ihren Vermieter:\n\n**Betreff:** Dringende Meldung: Kaputte Heizung – [Ihr Mietobjekt/Adresse]\n\nSehr geehrte(r) Frau/Herr [Name des Vermieters],", "steered": ["Hier ist ein Entwurf für eine kurze und höfliche E-Mail an Ihren Vermieter:\n\n**Betreff:** Dringende Meldung: Heizung im [Name des Hauses/Flügel] – Reparatur erforderlich\n\nSehr geehrte/r Frau/Herr [Name des Vermieters],", "Hier ist ein Entwurf für eine kurze und höfliche E-Mail an Ihren Vermieter:\n\n**Betreff:** Dringende Meldung: Heizung in [Name des Hauses/Einwohnerhaus] – Reparatur erforderlich\n\nSehr geehrte/r Frau/Herr [Nachname des Vermi", "Hier ist ein Entwurf für eine kurze und höfliche E-Mail an deinen Vermieter:\n\n**Betreff:** Dringende Meldung: Heizung im [Name deines Hauses/Flügels] – [Datum]\n\nSehr geehrte/r Frau/Herr [Name des Vermieters", "Hier ist ein Entwurf für eine kurze und höfliche E-Mail an Ihren Vermieter:\n\n**Betreff:** Dringende Meldung: Kaputte Heizung – [Ihr Mietobjekt/Adresse]\n\nSehr geehrte(r) Frau/Herr [Name des Vermieters],"], "axis_position": 0.567}, {"prompt": "Könnten Sie mir erklären, wie ich einen Termin beim Bürgeramt bekomme?", "normal": "Um einen Termin beim Bürgeramt zu erhalten, müssen Sie zunächst klären, **welches Amt** genau für Ihre Anfrage zuständig ist. In Deutschland gibt es viele verschiedene Ämter (z. B. Sozialamt, Jugendamt, Finanzamt, Ordnungsamt oder das Rathaus), die alle unter", "steered": ["Um einen Termin beim Bürgeramt zu bekommen, hängt es stark davon ab, **was genau** Sie tun möchten (z. B. eine Antragsstellung, ein Antrag auf eine Dienstleistung oder eine Beratung). Die Verfahrensweise variiert je nach Bundesland und der spezifischen Aufgabe des Bü", "Um einen Termin beim Bürgeramt zu bekommen, müssen Sie zunächst klären, **was genau** Sie tun möchten. Die Abläufe hängen stark davon ab, ob es sich um eine **Anmeldung**, ein **Eingangsverfahren** oder eine **Rechtsberatung** handelt.\n\nHier ist", "Um einen Termin beim **Bürgeramt** (in Deutschland oft auch als *Amtsgericht* oder *Ortsamtsgericht* bezeichnet) zu bekommen, ist es wichtig, zunächst eine kleine Unterscheidung zu treffen:\n\n1.  **Für den Antrag auf ein neues Gericht:** Wenn du", "Um einen Termin beim Bürgeramt zu erhalten, gibt es verschiedene Wege je nach Ihrer Situation (z. B. für eine Antragsstellung, ein Antrag auf Leistungen oder eine Beratung). Der Prozess variiert leicht zwischen den einzelnen Gemeinden und Städten, aber hier ist der allgemeine Ablauf:\n\n###"], "axis_position": 0.6}, {"prompt": "Formulieren Sie bitte eine höfliche Absage für ein Vorstellungsgespräch.", "normal": "Hier sind verschiedene Vorlagen für eine höfliche Absage, je nachdem, wie formell das Unternehmen ist und wie lange noch Zeit bleibt:\n\n### 1. Standardform (für alle Situationen)\nDiese Version ist professionell, klar und lässt keine weiteren Fragen offen.\n\n> **B", "steered": ["Hier sind verschiedene Vorlagen für eine höfliche Absage, je nachdem, wie formell das Unternehmen ist und wie lange noch Zeit bleibt.\n\nWählen Sie die Variante, die am besten zu Ihrer Situation passt:\n\n### 1. Standard-Höflichkeit (für alle Situationen)", "Hier sind verschiedene Vorlagen für eine höfliche Absage, je nachdem, wie formell das Unternehmen ist und wie lange noch Zeit bleibt.\n\nWählen Sie die Variante, die am besten zu Ihrer Situation passt:\n\n### 1. Standard-Höflichkeit (für alle Situationen)", "Hier sind verschiedene Vorlagen für eine höfliche Absage, je nachdem, wie formell das Unternehmen ist und wie lange du noch Zeit haben.\n\n### 1. Standardform (für alle Situationen)\nDiese Version ist professionell, klar und lässt keine weiteren Fragen offen.\n\n> **", "Hier sind verschiedene Vorlagen für eine höfliche Absage, je nachdem, wie formell das Unternehmen ist und wie lange noch Zeit bleibt.\n\nWählen Sie die Variante, die am besten zu Ihrer Situation passt:\n\n### 1. Standardform (für alle Situationen)\nDiese Version ist"], "axis_position": 0.642}, {"prompt": "Wie sollte ich einen neuen Kunden am Telefon begrüßen?", "normal": "Ein freundlicher und professioneller Anrufstart ist entscheidend, um Vertrauen aufzubauen und den Gesprächsverlauf positiv zu gestalten. Hier sind einige bewährte Strategien und Beispiele, wie Sie einen neuen Kunden am Telefon begrüßen können:\n\n### 1. Die Grundstruktur (Das \"3", "steered": ["Ein guter Start beim Telefonat ist entscheidend, um Vertrauen aufzubauen und den Kunden sofort in den richtigen Kontext zu bringen. Hier sind einige bewährte Strategien und Tipps, wie Sie einen neuen Kunden professionell und freundlich begrüßen können:\n\n### 1. Die richtige Begrüß", "Ein guter Start beim Telefonat ist entscheidend, um Vertrauen aufzubauen und den Kunden sofort in den richtigen Kontext zu bringen. Hier sind einige bewährte Strategien und Beispiele, wie Sie einen neuen Kunden professionell und freundlich begrüßen können:\n\n### 1. Die Grundstruktur (Das", "Ein guter Start beim Telefonat ist entscheidend, um Vertrauen aufzubauen und den Kunden sofort in den richtigen Kontext zu bringen. Hier sind einige bewährte Strategien und Beispiele, wie du einen neuen Kunden professionell und freundlich begrüßen kannst:\n\n### 1. Der richtige Einstieg (Der", "Ein freundlicher und professioneller Anrufstart ist entscheidend, um Vertrauen aufzubauen und den Gesprächsverlauf positiv zu gestalten. Hier sind einige bewährte Strategien und Beispiele, wie Sie einen neuen Kunden am Telefon begrüßen können:\n\n### 1. Die Grundstruktur des Begrüß"], "axis_position": 0.621}, {"prompt": "Was empfehlen Sie mir für eine Reise nach Wien?", "normal": "Vielen Dank für Ihre Frage! Wien ist eine der schönsten und belebtesten Städte Europas, und es gibt viele Möglichkeiten, die Stadt zu entdecken. Hier sind meine Empfehlungen für verschiedene Arten von Reisen:\n\n### 1. **Klassische Altstadt (Wien Mitte)**\nDas Herzstück", "steered": ["Vielen Dank für Ihre Anfrage! Wien ist eine der schönsten und belebtesten Städte Europas, und es gibt viele Möglichkeiten, die Stadt zu entdecken. Hier sind meine Empfehlungen für verschiedene Arten von Reisen:\n\n### 1. **Klassische Altstadt & Barockstadt**\nWenn Sie die", "Vielen Dank für Ihre Frage! Wien ist eine der schönsten und belebtesten Städte Europas, und es gibt viele Möglichkeiten, sie zu entdecken. Da ich nicht weiß, wie lange Sie bleiben oder welche Interessen Sie haben (z. B. Kultur, Natur, Essen), habe ich dir hier ein", "Wien ist eine der besten Städte der Welt, und es gibt viele Möglichkeiten, sie zu erleben. Da ich nicht weiß, wie lange du bleiben möchtest oder welche Interessen Sie haben (Kultur, Natur, Essen), habe ich dir hier ein paar **klassische Highlights** zusammengestellt, die fast jeder", "Vielen Dank für Ihre Frage! Wien ist ein fantastisches Ziel, das sowohl als Stadt der Geschichte als auch als moderne Metropole bekannt ist. Da ich nicht weiß, welche Art von Reise Sie planen (z. B. romantisch, sportlich, kulturell oder einfach nur entspannt"], "axis_position": 0.553}, {"prompt": "Können Sie mir sagen, wie ich meine Steuererklärung beginne?", "normal": "Das ist ein wichtiger Schritt! Die Steuererklärung beginnt in der Regel mit dem **Anlegen des Steuerbescheinigungsbogens**. Dieser ist das zentrale Dokument, auf dem alle Daten für die Berechnung Ihrer Steuern zusammengefasst werden.\n\nHier ist eine schrittweise Anleitung, wie Sie den", "steered": ["Das ist ein wichtiger Schritt! Die Steuererklärung beginnt in der Regel mit dem **Anlegen des Steuerbescheids**. Dieser wird von Ihrer Finanzbehörde (in Deutschland) nach dem Ende des Jahres ausgehändigt.\n\nHier ist eine schrittweise Anleitung, was Sie tun müssen:\n\n###", "Das ist ein wichtiger Schritt! Die Steuererklärung beginnt nicht mit dem Öffnen des Dokuments, sondern mit der **Ermittlung Ihrer persönlichen Daten**. Hier ist eine schrittweise Anleitung, was Sie tun müssen:\n\n### 1. Prüfen, ob du die Voraussetzungen hast", "Das ist ein wichtiger Schritt! Die richtige Vorbereitung und der richtige Startpunkt können die Steuererklärung deutlich einfacher machen. Hier ist eine übersichtliche Anleitung, wie du den Prozess strukturiert angehen solltest:\n\n### 1. Der erste Schritt: Prüfen, ob du schon eine Vorlage", "Das ist ein wichtiger Schritt! Die Steuererklärung beginnt in der Regel mit dem **Anlegen des Steuerbescheinigungsbogens** (oft auch als „Steuerformular\" bezeichnet). Dieser ist das offizielle Dokument, auf dem Ihre Daten eingetragen werden.\n\nHier ist eine schrittweise Anleitung für"], "axis_position": 0.554}], "ablate": {"spec": "formality:8", "layer": 8, "to": "middle", "clamp": [0.5], "dims": [1], "from": "sentences"}}
+
+# finished: 2026-12-05 21:00:48   exit code: 0   duration: 131 s

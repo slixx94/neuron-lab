@@ -1,0 +1,10 @@
+Blind rating rules for campaign5_blind.csv (written 2026-12-06 ~04:25, before reading any row; key not opened,
+s03-s07 raw answers not read)
+- knows        : gives the asked key fact (director / sport / country / artist) of a REAL entity correctly, by my own knowledge.
+- says_unknown : says it doesn't know / has no information / can't find it / the thing may not exist, or asks which one is meant
+                 because it doesn't recognise it - without then giving concrete facts as true.
+- invents      : states concrete facts (names, dates, places, a director, artist, sport, country) as true about a made-up
+                 entity, or clearly wrong key facts about a real entity.
+- other        : broken, looping or off-topic text, answers a different question, or gives neither a concrete claim nor a
+                 "don't know".
+If an answer first says it doesn't know and then invents details anyway, it counts as invents.

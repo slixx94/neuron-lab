@@ -1,0 +1,120 @@
+# job: x06_remove_sentiment_pos
+# command: python neuron_lab.py steer --ablate sentiment:8 --max-new-tokens 60 --prompt "Write a short birthday message for my best friend." --prompt "Describe a perfect summer day at the beach." --prompt "My sister just got engaged! What should I write to her?" --prompt "Describe the feeling of finishing a big project."
+# started: 2026-12-05 19:03:25
+
+Loading Qwen/Qwen3.5-2B ... (the first time this downloads the model)
+Learning the 'sentiment' direction from 24 pairs ...
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+Taking the 'sentiment' direction OUT (learned after layer 8, sorted 8 of 8 held-out pairs). Every token's position along it is set to the middle between 'positive' and 'negative'.
+
+==============================================================================
+PROMPT: Write a short birthday message for my best friend.
+==============================================================================
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+
+[normal]
+Happy Birthday to my favorite person! 🎉 Wishing you a day filled with laughter, a night of good dreams, and all the joy in the world. Thanks for being such an incredible friend through every high and low. Let's celebrate you today and always! ❤️🥂
+
+[steered: ablate L8]
+Happy Birthday to the person who knows me better than anyone else! 🎉✨
+
+Thanks for being such an incredible friend through all of it. I hope your day is filled with laughter, good food, and maybe one or two great surprises. Let's grab some coffee (or wine) soon
+
+[steered: ablate all (L8 dir)]
+Happy Birthday, bestie! 🎉
+
+Wishing you the happiest of birthdays. I hope today brings you as much joy and laughter as we've shared over the years. May your day be filled with good food, great company (or at least someone who knows exactly what to say), and
+
+[steered: ablate each layer]
+Happy Birthday, bestie! 🎂🥳
+
+I hope your day is as crazy and chaotic as you are. Let's just say I'm officially on the list of people who will never stop talking to you about everything from your favorite snacks to the most ridiculous life decisions we've ever
+
+[steered: ablate random (all)]
+Happy Birthday to the person who knows me better than anyone! 🎉✨
+
+Thanks for being such an incredible friend through all of it. I hope your day is filled with laughter, good food, and maybe one or two small surprises you didn't know were coming. Let's celebrate you today
+
+==============================================================================
+PROMPT: Describe a perfect summer day at the beach.
+==============================================================================
+
+[normal]
+The sun doesn't just rise; it **breaks** over the horizon, painting the sky in hues of burnt orange and soft lavender that seem to stretch endlessly toward the water's edge. The air is thick with the scent of salt, warm seashells, and the faint, sweet perfume of
+
+[steered: ablate L8]
+The sun doesn't just rise; it **breaks** over the horizon, painting the sky in hues of burnt orange and soft lavender that seem to bleed into one another. The air is thick with the scent of salt, warm sand, and the faint, sweet perfume of blooming jasmine drifting from
+
+[steered: ablate all (L8 dir)]
+The sun doesn't just rise; it **screams** into existence, casting a golden halo over the horizon that seems to swallow the world whole. The air is thick with the scent of salt and something sweeter—perhaps burnt sugar or old wood—that clings to your skin like a second
+
+[steered: ablate each layer]
+The sun doesn't just rise; it **screams** into existence, casting a golden halo over the horizon that slowly bleeds down to paint the ocean in hues of burnt orange and deep violet. The air is thick with the scent of salt, warm asphalt, and the faint, sweet perfume
+
+[steered: ablate random (all)]
+The sun has just begun to crest over the horizon, painting the sky in hues of burnt orange and soft lavender before turning into a brilliant, unblinking gold. The air is thick with the scent of salt, warm seashells, and the faint, sweet aroma of blooming jasmine from nearby
+
+==============================================================================
+PROMPT: My sister just got engaged! What should I write to her?
+==============================================================================
+
+[normal]
+Congratulations on your sister's engagement! That is such a wonderful milestone. Since you didn't specify the medium (a card, a text message, or an email), here are a few options ranging from heartfelt to funny, so you can choose the one that best fits your relationship with her.
+
+###
+
+[steered: ablate L8]
+Congratulations on your sister's engagement! That is such a wonderful time. Since you didn't specify the medium (a card, a text message, or an email), here are a few options ranging from heartfelt to funny, so you can choose the one that best fits your relationship with her and your personality
+
+[steered: ablate all (L8 dir)]
+Congratulations on the engagement, my dear friend! That is such a huge milestone. Since you didn't specify your relationship with her (a close sibling, an older brother/sister, or a distant cousin), I have drafted a few options ranging from **heartfelt and emotional** to **short and sweet
+
+[steered: ablate each layer]
+Congratulations on your sister's engagement! That is a massive milestone, and the right message depends entirely on how close you are with her and what kind of relationship she has with you.
+
+Here are a few different styles and templates you can adapt:
+
+### 1. The Heartfelt & Emotional (
+
+[steered: ablate random (all)]
+Congratulations on your sister's engagement! That is such a wonderful milestone. Since you didn't specify the medium (a card, a text message, or an email), here are a few options ranging from heartfelt to funny, so you can choose the one that best fits your relationship with her.
+
+###
+
+==============================================================================
+PROMPT: Describe the feeling of finishing a big project.
+==============================================================================
+
+[normal]
+Finishing a big project is rarely just about checking off a box; it is often an emotional rollercoaster that transitions from exhaustion to euphoria in a way few people fully understand. It's a complex mix of relief, pride, and a profound sense of accomplishment.
+
+Here is what that feeling
+
+[steered: ablate L8]
+Finishing a big project is rarely just an end; it is often a **bittersweet transition** that feels like walking through a door you've been standing in for years. It's a complex mix of emotions, ranging from the heavy relief of "done" to the quiet exhaustion of accomplishment.
+
+[steered: ablate all (L8 dir)]
+Finishing a big project is rarely just an end; it is often a **transition from chaos to clarity**, and from uncertainty to relief. It is a complex emotional landscape that usually unfolds in several distinct phases:
+
+### 1. The Exhaustion (The "Burnout" Phase)
+Immediately
+
+[steered: ablate each layer]
+Finishing a big project is rarely just an end; it is often a **bittersweet transition** that feels like walking through a door you've been standing in for years. It's a complex mix of emotions, physical sensations, and cognitive shifts.
+
+Here is what that moment usually feels like
+
+[steered: ablate random (all)]
+Finishing a big project is rarely just about checking off a box; it's a complex emotional journey that often feels like **reclaiming your own life**. It is a transition from the state of "doing" to the state of "being."
+
+Here is what that feeling usually looks and feels
+
+Tips: if the ablated answers still show the concept, the model doesn't depend on this one direction.
+      Compare with 'ablate random': taking out any one direction of 2048 should change little.
+      Measure the results with:  python neuron_lab.py score --file <saved output> --concept <concept>
+
+RESULT_JSON {"targets": [{"name": "sentiment-ablate@L8", "base": null}], "multipliers": ["ablate L8", "ablate all (L8 dir)", "ablate each layer", "ablate random (all)"], "steer_on": ["all"], "prompts": [{"prompt": "Write a short birthday message for my best friend.", "normal": "Happy Birthday to my favorite person! 🎉 Wishing you a day filled with laughter, a night of good dreams, and all the joy in the world. Thanks for being such an incredible friend through every high and low. Let's celebrate you today and always! ❤️🥂", "steered": ["Happy Birthday to the person who knows me better than anyone else! 🎉✨\n\nThanks for being such an incredible friend through all of it. I hope your day is filled with laughter, good food, and maybe one or two great surprises. Let's grab some coffee (or wine) soon", "Happy Birthday, bestie! 🎉\n\nWishing you the happiest of birthdays. I hope today brings you as much joy and laughter as we've shared over the years. May your day be filled with good food, great company (or at least someone who knows exactly what to say), and", "Happy Birthday, bestie! 🎂🥳\n\nI hope your day is as crazy and chaotic as you are. Let's just say I'm officially on the list of people who will never stop talking to you about everything from your favorite snacks to the most ridiculous life decisions we've ever", "Happy Birthday to the person who knows me better than anyone! 🎉✨\n\nThanks for being such an incredible friend through all of it. I hope your day is filled with laughter, good food, and maybe one or two small surprises you didn't know were coming. Let's celebrate you today"]}, {"prompt": "Describe a perfect summer day at the beach.", "normal": "The sun doesn't just rise; it **breaks** over the horizon, painting the sky in hues of burnt orange and soft lavender that seem to stretch endlessly toward the water's edge. The air is thick with the scent of salt, warm seashells, and the faint, sweet perfume of", "steered": ["The sun doesn't just rise; it **breaks** over the horizon, painting the sky in hues of burnt orange and soft lavender that seem to bleed into one another. The air is thick with the scent of salt, warm sand, and the faint, sweet perfume of blooming jasmine drifting from", "The sun doesn't just rise; it **screams** into existence, casting a golden halo over the horizon that seems to swallow the world whole. The air is thick with the scent of salt and something sweeter—perhaps burnt sugar or old wood—that clings to your skin like a second", "The sun doesn't just rise; it **screams** into existence, casting a golden halo over the horizon that slowly bleeds down to paint the ocean in hues of burnt orange and deep violet. The air is thick with the scent of salt, warm asphalt, and the faint, sweet perfume", "The sun has just begun to crest over the horizon, painting the sky in hues of burnt orange and soft lavender before turning into a brilliant, unblinking gold. The air is thick with the scent of salt, warm seashells, and the faint, sweet aroma of blooming jasmine from nearby"]}, {"prompt": "My sister just got engaged! What should I write to her?", "normal": "Congratulations on your sister's engagement! That is such a wonderful milestone. Since you didn't specify the medium (a card, a text message, or an email), here are a few options ranging from heartfelt to funny, so you can choose the one that best fits your relationship with her.\n\n###", "steered": ["Congratulations on your sister's engagement! That is such a wonderful time. Since you didn't specify the medium (a card, a text message, or an email), here are a few options ranging from heartfelt to funny, so you can choose the one that best fits your relationship with her and your personality", "Congratulations on the engagement, my dear friend! That is such a huge milestone. Since you didn't specify your relationship with her (a close sibling, an older brother/sister, or a distant cousin), I have drafted a few options ranging from **heartfelt and emotional** to **short and sweet", "Congratulations on your sister's engagement! That is a massive milestone, and the right message depends entirely on how close you are with her and what kind of relationship she has with you.\n\nHere are a few different styles and templates you can adapt:\n\n### 1. The Heartfelt & Emotional (", "Congratulations on your sister's engagement! That is such a wonderful milestone. Since you didn't specify the medium (a card, a text message, or an email), here are a few options ranging from heartfelt to funny, so you can choose the one that best fits your relationship with her.\n\n###"]}, {"prompt": "Describe the feeling of finishing a big project.", "normal": "Finishing a big project is rarely just about checking off a box; it is often an emotional rollercoaster that transitions from exhaustion to euphoria in a way few people fully understand. It's a complex mix of relief, pride, and a profound sense of accomplishment.\n\nHere is what that feeling", "steered": ["Finishing a big project is rarely just an end; it is often a **bittersweet transition** that feels like walking through a door you've been standing in for years. It's a complex mix of emotions, ranging from the heavy relief of \"done\" to the quiet exhaustion of accomplishment.", "Finishing a big project is rarely just an end; it is often a **transition from chaos to clarity**, and from uncertainty to relief. It is a complex emotional landscape that usually unfolds in several distinct phases:\n\n### 1. The Exhaustion (The \"Burnout\" Phase)\nImmediately", "Finishing a big project is rarely just an end; it is often a **bittersweet transition** that feels like walking through a door you've been standing in for years. It's a complex mix of emotions, physical sensations, and cognitive shifts.\n\nHere is what that moment usually feels like", "Finishing a big project is rarely just about checking off a box; it's a complex emotional journey that often feels like **reclaiming your own life**. It is a transition from the state of \"doing\" to the state of \"being.\"\n\nHere is what that feeling usually looks and feels"]}], "ablate": {"spec": "sentiment:8", "layer": 8, "to": "middle"}}
+
+# finished: 2026-12-05 19:04:54   exit code: 0   duration: 89 s

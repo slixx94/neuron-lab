@@ -1,0 +1,27 @@
+{
+ "args": [
+  "steer",
+  "--direction",
+  "language:12",
+  "--strength",
+  "1",
+  "2",
+  "4",
+  "--steer-on",
+  "all",
+  "prompt",
+  "answer",
+  "--max-new-tokens",
+  "60",
+  "--prompt",
+  "Tell me about your favorite season and why you like it.",
+  "--prompt",
+  "What should I cook for dinner tonight?",
+  "--prompt",
+  "Describe a rainy Monday morning.",
+  "--prompt",
+  "How do I make a cup of tea?"
+ ],
+ "timeout_minutes": 30,
+ "note": "campaign 3: language:12 pushed at every token vs. only the question vs. only the answer"
+}

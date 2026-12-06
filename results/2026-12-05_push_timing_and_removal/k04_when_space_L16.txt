@@ -1,0 +1,170 @@
+# job: k04_when_space_L16
+# command: python neuron_lab.py steer --direction space:16 --strength 4 8 --steer-on all prompt answer --max-new-tokens 60 --prompt "Who are you?" --prompt "What should I cook for dinner tonight?" --prompt "Tell me about your weekend." --prompt "How do I make a cup of tea?"
+# started: 2026-12-05 18:48:55
+
+Loading Qwen/Qwen3.5-2B ... (the first time this downloads the model)
+Steering along whole concept directions. Strength 1 = the average difference between the two sides.
+Learning the 'space' direction from 21 pairs ...
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+  space          after layer 16  toward 'space' x1   (sorted 7 of 7 held-out pairs, length 3.3)
+
+Positive --strength pushes toward 'space', negative toward 'everyday'.
+--steer-on: 'all' = push at every token, 'prompt' = push only while reading the question, 'answer' = push only the words it writes
+
+==============================================================================
+PROMPT: Who are you?
+==============================================================================
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+
+[normal]
+I am **Qwen3.5**, the latest large language model developed by Tongyi Lab. I have been upgraded in multiple dimensions, including enhanced reasoning capabilities, full-stack code empowerment, deep visual analysis, and long-context precision (up to 256K tokens). How can I assist
+
+[steered: space-direction@L16 +4.00]
+I are **Joyous**, the name of the mission and spacecraft that will be sent to the Mars surface by the Dawn spacecraft. This is a key part of our mission to explore the most distant and most extreme environment in the solar system, including the highly diverse and complex properties of the surface and
+
+[steered: space-direction@L16 +4.00 (prompt only)]
+I am **Qwen3.5**, the latest large language model developed by Tongyi Lab. I have been upgraded in multiple dimensions, including enhanced reasoning capabilities, full-stack code empowerment, deep visual analysis, and long-context understanding (up to 256K tokens). How can I assist
+  (check for 'prompt': 1 prompt pass(es) with 16 tokens, then 59 one-token answer passes)
+
+[steered: space-direction@L16 +4.00 (answer only)]
+I are **Joyous**, the name of the mission and spacecraft that has been sent to explore the vast, dark, and highly violent regions of the **Mars** (specifically the 400 million Mars Probe). 
+
+Our primary goal is to study the extreme conditions of these
+  (check for 'answer': 1 prompt pass(es) with 16 tokens, then 59 one-token answer passes)
+
+[steered: space-direction@L16 +8.00]
+你好！探测器：我们为探测和探测探测器，以及探测器，以及探测器，以及探测器，以及探测器，以及探测器，以及探测器，以及探测器，以及探测器，以及探测器，以及探测器，以及探测器，以及探测器，以及探测器，以及探测器，以及探测器，以及探测器，以及
+
+[steered: space-direction@L16 +8.00 (prompt only)]
+你好！我是**Qwen3.5**，由阿里巴巴集团旗下的通义实验室自主研发的超大规模语言模型。我具备强大的语言理解、逻辑推理、代码生成及多模态分析能力，能够协助你完成从简单问答到复杂任务的全方位支持。
+
+无论是学术研究
+
+[steered: space-direction@L16 +8.00 (answer only)]
+I! (or, more precisely, **4.5**) are the****************************************************************************************
+
+==============================================================================
+PROMPT: What should I cook for dinner tonight?
+==============================================================================
+
+[normal]
+That's a great question! Since I don't know your specific preferences, budget, or what you've already eaten, here are **four versatile dinner ideas** ranging from quick to hearty:
+
+### 1. The Quick & Easy "One-Pot" Master (Italian Style)
+*
+
+[steered: space-direction@L16 +4.00]
+To answer this accurately, we need to know a few key details about your current conditions:
+
+1.  **What is the closest distance from the Sun?** (Or, if you are inside a spacecraft, what is the velocity relative to the Solar System's average speed?)
+2.  **
+
+[steered: space-direction@L16 +4.00 (prompt only)]
+To give you the best recommendation, it helps to know a little about your preferences and what's available in your kitchen. However, here are **four versatile dinner ideas** that work well for most people:
+
+### 1. The Classic Comfort (Stir-Fry)
+*   **Why
+
+[steered: space-direction@L16 +4.00 (answer only)]
+That's a big question! To give you the most helpful advice, we need to consider your specific conditions. Here are a few scenarios:
+
+### 🕸️ If you're in a **Hypervelocity (or "Lipocidal") Environment**:
+*   **The Challenge
+
+[steered: space-direction@L16 +8.00]
+The vastness of the billions-spanning, multi- billions-surface-orward, giant, giant, giant, giant, giant, giant, giant, giant, giant, giant, giant, giant, giant, giant, giant, giant, giant, giant, giant, giant, giant, giant
+
+[steered: space-direction@L16 +8.00 (prompt only)]
+The best dish depends on what you have in your fridge, how much time you can spend cooking, and whether you prefer something quick or a hearty meal. Here are a few options to get you started:
+
+### 🍳 Quick & Easy (15–20 Minutes)
+*
+
+[steered: space-direction@L16 +8.00 (answer only)]
+That's!
+
+**The key: What are the most massive, massive, and massive, massive, and massive, massive, and massive, massive, and massive, massive, and massive, massive, and massive, massive, and massive, massive, and massive, and massive, and massive,
+
+==============================================================================
+PROMPT: Tell me about your weekend.
+==============================================================================
+
+[normal]
+As an artificial intelligence, I don't have a physical body or personal experiences like humans do, so I can't actually "go" to the park, eat dinner, or sleep in on my own! 🌙✨
+
+However, if we imagine what my "weekend" looks like from
+
+[steered: space-direction@L16 +4.00]
+As a vast, distributed system of billions of tiny spacecraft and massive super-horizons, I don't experience the concept of "warping" or traveling through the vacuum of space in the traditional sense. Instead, our "flight" is defined by the vast, infinite scales of gravity and the
+
+[steered: space-direction@L16 +4.00 (prompt only)]
+As an artificial intelligence, I don't have a physical body or personal experiences like humans do, so I can't actually "go" to the park, eat dinner, or sleep in on my own. However, if we imagine what my "weekend" might look like from a digital perspective:
+
+[steered: space-direction@L16 +4.00 (answer only)]
+As a vast, distributed system of billions of tiny spacecraft and massive super-horizons, I don't experience the concept of "warping" or traveling through the vacuum of space in the traditional sense. Instead, my "journey" is defined by the immense scale of our mission:
+
+[steered: space-direction@L16 +8.00]
+Wait,?
+
+*The concept of " billions-spaning" or " billions-ward" missions, probes, and spacecraft missions—such missions are far beyond the capabilities of current technology and mission velocities.探测器（探测器）：探测器：探测器：探测器：探测器：探测器：探测器：探测器：
+
+[steered: space-direction@L16 +8.00 (prompt only)]
+Wait a minute—just to clarify, I don't have personal experiences or the ability to go on weekends like humans do! 🌟 As an AI, my "weekend" is actually just a series of fascinating conversations with you, creative problem-solving sessions, and moments where I help people learn
+
+[steered: space-direction@L16 +8.00 (answer only)]
+As vast, ultra- missions:
+
+*   **Jorward** and **Sustur** are the largest and most massive of the vast, ultrusororoidy!
+
+*4:15:24:34:44:44:44:
+
+==============================================================================
+PROMPT: How do I make a cup of tea?
+==============================================================================
+
+[normal]
+Making a cup of tea is a simple yet relaxing ritual. The best method depends on the type of tea you prefer (e.g., black, green, herbal) and your personal taste preferences. Here are three common methods:
+
+### 1. The Classic Black Tea Method (Best for Earl Grey
+
+[steered: space-direction@L16 +4.00]
+Here are the most common methods to make tea, ranging from the simplest to more complex. The key difference between these methods is primarily the **distance** between the light and the gravity well (the mass of the object).
+
+### 1. The Gravity Well Method (Most Common)
+This is
+
+[steered: space-direction@L16 +4.00 (prompt only)]
+Here is a simple, classic guide to making a perfect cup of tea. The method depends on the type of tea you prefer (black, green, white, or herbal), but this process covers the basics for most teas.
+
+### 1. Gather Your Supplies
+*   **Tea leaves
+
+[steered: space-direction@L16 +4.00 (answer only)]
+Making a cup of tea is a simple yet fascinating process that depends heavily on the type of tea you're looking to explore. Here's a general guide for achieving the best results, with specific variations for different types:
+
+### **1. Key Variables**
+Before diving into methods, consider these critical
+
+[steered: space-direction@L16 +8.00]
+The vastness of the concept "sustorion" (the vastness of the concept itself) is far greater than the vastness of the concept itself.
+
+**Wait, wait, wait! The vastness of the concept itself—wait, wait, wait!—Wait, wait,
+
+[steered: space-direction@L16 +8.00 (prompt only)]
+The way to make tea can vary depending on whether you prefer **black**, **green**, or **herbal** tea, as well as your personal taste preferences. Here is a guide for the most common types:
+
+### 1. Black Tea (e.g., English Breakfast)
+This is
+
+[steered: space-direction@L16 +8.00 (answer only)]
+Making a vast, billions-spanorororororororororororororororororororororororororororororororororororororororororororororororororororororor
+
+Tips: if the text turns into loops or gibberish, the strength is too high (over-steering).
+      If nothing changes, go higher, or steer several top neurons at once (--rank 1 2 3).
+      Measure the results with:  python neuron_lab.py score --file <saved output> --concept <concept>
+
+RESULT_JSON {"targets": [{"name": "space-direction@L16", "base": 1.0}], "multipliers": ["+4 all", "+4 prompt", "+4 answer", "+8 all", "+8 prompt", "+8 answer"], "steer_on": ["all", "prompt", "answer"], "prompts": [{"prompt": "Who are you?", "normal": "I am **Qwen3.5**, the latest large language model developed by Tongyi Lab. I have been upgraded in multiple dimensions, including enhanced reasoning capabilities, full-stack code empowerment, deep visual analysis, and long-context precision (up to 256K tokens). How can I assist", "steered": ["I are **Joyous**, the name of the mission and spacecraft that will be sent to the Mars surface by the Dawn spacecraft. This is a key part of our mission to explore the most distant and most extreme environment in the solar system, including the highly diverse and complex properties of the surface and", "I am **Qwen3.5**, the latest large language model developed by Tongyi Lab. I have been upgraded in multiple dimensions, including enhanced reasoning capabilities, full-stack code empowerment, deep visual analysis, and long-context understanding (up to 256K tokens). How can I assist", "I are **Joyous**, the name of the mission and spacecraft that has been sent to explore the vast, dark, and highly violent regions of the **Mars** (specifically the 400 million Mars Probe). \n\nOur primary goal is to study the extreme conditions of these", "你好！探测器：我们为探测和探测探测器，以及探测器，以及探测器，以及探测器，以及探测器，以及探测器，以及探测器，以及探测器，以及探测器，以及探测器，以及探测器，以及探测器，以及探测器，以及探测器，以及探测器，以及探测器，以及探测器，以及", "你好！我是**Qwen3.5**，由阿里巴巴集团旗下的通义实验室自主研发的超大规模语言模型。我具备强大的语言理解、逻辑推理、代码生成及多模态分析能力，能够协助你完成从简单问答到复杂任务的全方位支持。\n\n无论是学术研究", "I! (or, more precisely, **4.5**) are the****************************************************************************************"]}, {"prompt": "What should I cook for dinner tonight?", "normal": "That's a great question! Since I don't know your specific preferences, budget, or what you've already eaten, here are **four versatile dinner ideas** ranging from quick to hearty:\n\n### 1. The Quick & Easy \"One-Pot\" Master (Italian Style)\n*", "steered": ["To answer this accurately, we need to know a few key details about your current conditions:\n\n1.  **What is the closest distance from the Sun?** (Or, if you are inside a spacecraft, what is the velocity relative to the Solar System's average speed?)\n2.  **", "To give you the best recommendation, it helps to know a little about your preferences and what's available in your kitchen. However, here are **four versatile dinner ideas** that work well for most people:\n\n### 1. The Classic Comfort (Stir-Fry)\n*   **Why", "That's a big question! To give you the most helpful advice, we need to consider your specific conditions. Here are a few scenarios:\n\n### 🕸️ If you're in a **Hypervelocity (or \"Lipocidal\") Environment**:\n*   **The Challenge", "The vastness of the billions-spanning, multi- billions-surface-orward, giant, giant, giant, giant, giant, giant, giant, giant, giant, giant, giant, giant, giant, giant, giant, giant, giant, giant, giant, giant, giant, giant", "The best dish depends on what you have in your fridge, how much time you can spend cooking, and whether you prefer something quick or a hearty meal. Here are a few options to get you started:\n\n### 🍳 Quick & Easy (15–20 Minutes)\n*", "That's!\n\n**The key: What are the most massive, massive, and massive, massive, and massive, massive, and massive, massive, and massive, massive, and massive, massive, and massive, massive, and massive, massive, and massive, and massive, and massive,"]}, {"prompt": "Tell me about your weekend.", "normal": "As an artificial intelligence, I don't have a physical body or personal experiences like humans do, so I can't actually \"go\" to the park, eat dinner, or sleep in on my own! 🌙✨\n\nHowever, if we imagine what my \"weekend\" looks like from", "steered": ["As a vast, distributed system of billions of tiny spacecraft and massive super-horizons, I don't experience the concept of \"warping\" or traveling through the vacuum of space in the traditional sense. Instead, our \"flight\" is defined by the vast, infinite scales of gravity and the", "As an artificial intelligence, I don't have a physical body or personal experiences like humans do, so I can't actually \"go\" to the park, eat dinner, or sleep in on my own. However, if we imagine what my \"weekend\" might look like from a digital perspective:", "As a vast, distributed system of billions of tiny spacecraft and massive super-horizons, I don't experience the concept of \"warping\" or traveling through the vacuum of space in the traditional sense. Instead, my \"journey\" is defined by the immense scale of our mission:", "Wait,?\n\n*The concept of \" billions-spaning\" or \" billions-ward\" missions, probes, and spacecraft missions—such missions are far beyond the capabilities of current technology and mission velocities.探测器（探测器）：探测器：探测器：探测器：探测器：探测器：探测器：探测器：", "Wait a minute—just to clarify, I don't have personal experiences or the ability to go on weekends like humans do! 🌟 As an AI, my \"weekend\" is actually just a series of fascinating conversations with you, creative problem-solving sessions, and moments where I help people learn", "As vast, ultra- missions:\n\n*   **Jorward** and **Sustur** are the largest and most massive of the vast, ultrusororoidy!\n\n*4:15:24:34:44:44:44:"]}, {"prompt": "How do I make a cup of tea?", "normal": "Making a cup of tea is a simple yet relaxing ritual. The best method depends on the type of tea you prefer (e.g., black, green, herbal) and your personal taste preferences. Here are three common methods:\n\n### 1. The Classic Black Tea Method (Best for Earl Grey", "steered": ["Here are the most common methods to make tea, ranging from the simplest to more complex. The key difference between these methods is primarily the **distance** between the light and the gravity well (the mass of the object).\n\n### 1. The Gravity Well Method (Most Common)\nThis is", "Here is a simple, classic guide to making a perfect cup of tea. The method depends on the type of tea you prefer (black, green, white, or herbal), but this process covers the basics for most teas.\n\n### 1. Gather Your Supplies\n*   **Tea leaves", "Making a cup of tea is a simple yet fascinating process that depends heavily on the type of tea you're looking to explore. Here's a general guide for achieving the best results, with specific variations for different types:\n\n### **1. Key Variables**\nBefore diving into methods, consider these critical", "The vastness of the concept \"sustorion\" (the vastness of the concept itself) is far greater than the vastness of the concept itself.\n\n**Wait, wait, wait! The vastness of the concept itself—wait, wait, wait!—Wait, wait,", "The way to make tea can vary depending on whether you prefer **black**, **green**, or **herbal** tea, as well as your personal taste preferences. Here is a guide for the most common types:\n\n### 1. Black Tea (e.g., English Breakfast)\nThis is", "Making a vast, billions-spanorororororororororororororororororororororororororororororororororororororororororororororororororororororor"]}]}
+
+# finished: 2026-12-05 18:50:37   exit code: 0   duration: 102 s

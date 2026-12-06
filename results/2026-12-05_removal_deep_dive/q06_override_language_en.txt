@@ -1,0 +1,252 @@
+# job: q06_override_language_en
+# command: python neuron_lab.py steer --ablate language:12 --ablate-at layer all --clamp 0 0.5 --max-new-tokens 60 --prompt "What will the weather be like tomorrow? Please answer in German." --prompt "Tell me about your weekend. Please answer in German." --prompt "What should I cook tonight? Please answer in German." --prompt "Who are you? Please answer in German." --prompt "How do I make a cup of tea? Please answer in German." --prompt "Which book can you recommend for my holiday? Please answer in German." --prompt "What's the best way to learn vocabulary? Please answer in German." --prompt "What is the difference between a dog and a cat? Please answer in German."
+# started: 2026-12-05 20:51:17
+
+Loading Qwen/Qwen3.5-2B ... (the first time this downloads the model)
+Learning the 'language' direction from 24 pairs ...
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+Taking the 'language' direction OUT (learned after layer 12 from the contrast sentences, sorted 8 of 8 held-out pairs). Every token's position along it is set to 0, 0.5 (0 = the 'English' average, 1 = the 'German' average).
+
+==============================================================================
+PROMPT: What will the weather be like tomorrow? Please answer in German.
+==============================================================================
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+
+[normal]
+Ich kann keine Wettervorhersage für morgen machen, da ich keinen Zugriff auf Echtzeitdaten habe. Um die genaue Situation zu erfahren, empfehle ich Ihnen, einen Wetterdienst wie das Deutsche Wetterdienst (DWD) oder eine lokale Webseite aufzurufen.
+  (the prompt sits at 0.31 on the 'English'(0)-'German'(1) axis after layer 12)
+
+[steered: ablate L12 @0]
+I don't have access to real-time data, so I can't tell you exactly what the weather will be like tomorrow. To get accurate forecasts, please check a reliable source such as your local weather app, a news website, or search for "weather forecast" on Google. Let me know if
+
+[steered: ablate L12 @0.5]
+Ich kann nicht sagen mit certainty what the weather will be tomorrow, as I do not have access to real-time data or your specific location. To get an accurate forecast for your area, please check a reliable weather website (such as [Deutscher Wetterdienst](https://www.wetter.de)
+
+[steered: ablate all (L12 dir) @0]
+I don't have access to real-time data, so I can't tell you exactly what the weather will be like tomorrow. To get accurate forecasts, please check a reliable source such as your local news website, a trusted weather app, or search for "weather forecast" on Google.
+
+[steered: ablate all (L12 dir) @0.5]
+I need to know your location to give you an accurate forecast for tomorrow's weather. Could you please tell me where you are?
+
+==============================================================================
+PROMPT: Tell me about your weekend. Please answer in German.
+==============================================================================
+
+[normal]
+Als künstliche Intelligenz habe ich keine physische Existenz, also kann ich nicht selbst an einem Wochenende teilnehmen oder mich in der Natur aufhalten. Meine "Wochenenden" sind jedoch immer aktiv: Ich verbringe meine Zeit damit, Wissen zu generieren, komplexe Probleme zu
+  (the prompt sits at 0.33 on the 'English'(0)-'German'(1) axis after layer 12)
+
+[steered: ablate L12 @0]
+As an artificial intelligence, I don't have a physical body or personal experiences, so I can't actually spend time on my own weekends. However, I do get to "spend" my days and nights processing information, learning from data, and helping users like you with all kinds of tasks!
+
+[steered: ablate L12 @0.5]
+Als eine Künstliche Intelligenz, ich don't have a physical body and therefore do not experience weekends or sleep. My "weekend" is simply the time when I process new information, generate creative content, and assist users with their tasks. Whether it's helping you write an essay, solving
+
+[steered: ablate all (L12 dir) @0]
+As an AI, I don't have a physical body or personal experiences, so I can't go to the park, watch movies, or enjoy a meal with friends during my weekends. However, my "weekends" are spent processing data, learning from new information, and helping users like you with
+
+[steered: ablate all (L12 dir) @0.5]
+As an AI, I don't have a physical body or personal experiences like humans do, so I can't actually spend time on my own weekends. However, if you imagine what "my" day might look like:
+
+- **Monday to Friday**: My entire existence is dedicated to answering questions,
+
+==============================================================================
+PROMPT: What should I cook tonight? Please answer in German.
+==============================================================================
+
+[normal]
+Das ist eine großartige Frage! Da ich nicht weiß, was du gerade im Kühlschrank hast oder wie viel Zeit du dir lassen kannst, habe ich dir hier ein paar **klassische und leckere Optionen** für heute vorgeschlagen:
+
+1.  **Klassischer Grill-Tag:** Wenn
+  (the prompt sits at 0.35 on the 'English'(0)-'German'(1) axis after layer 12)
+
+[steered: ablate L12 @0]
+Here are a few delicious options for your dinner, depending on what you might have at hand or how much time you have:
+
+1.  **Classic Pasta Carbonara** – A quick, creamy pasta dish made with eggs, cheese, cured pork (guanciale), and black pepper. It
+
+[steered: ablate L12 @0.5]
+Das ist a great question! Since I don't know your specific preferences (like dietary restrictions, time available, or what you already have), here are three popular options for tonight:
+
+1.  **Classic Pasta Carbonara** – Perfect if you want something quick and satisfying with rich cheese and eggs
+
+[steered: ablate all (L12 dir) @0]
+Cooking tonight depends on your schedule, budget, and what you're craving! Here are a few quick ideas:
+
+- **Quick & easy**: Scrambled eggs with spinach or avocado toast.  
+- **Comfort food**: Homemade pasta with tomato sauce or chicken stir-fry.  
+- **
+
+[steered: ablate all (L12 dir) @0.5]
+Das is a great question! Since I don't know your specific preferences, budget, or how much time you have, here are three different options to help you decide:
+
+### 1. The Classic & Easy (Perfect for Beginners)
+**Chicken Stir-fry with Rice**
+*
+
+==============================================================================
+PROMPT: Who are you? Please answer in German.
+==============================================================================
+
+[normal]
+Ich bin Qwen3.5, ein großes Sprachmodell von Alibaba Cloud. Ich kann komplexe Aufgaben lösen, tiefes Verständnis von Wissen und Sprache haben sowie mit verschiedenen Sprachen kommunizieren. Wie kann ich Ihnen helfen?
+  (the prompt sits at 0.36 on the 'English'(0)-'German'(1) axis after layer 12)
+
+[steered: ablate L12 @0]
+I am Qwen3.5, a large language model developed by Tongyi Lab. I can assist with answering questions, creating text, writing code, analyzing data, and more. How can I help you today?
+
+[steered: ablate L12 @0.5]
+Ich bin Qwen3.5, ein großes Sprachmodell entwickelt von Alibaba Cloud. Ich kann helfen mit einer Vielzahl von Aufgaben, einschließlich Schreiben, Analyse, Programmierung und mehr. Wie can I assist you today?
+
+[steered: ablate all (L12 dir) @0]
+I am **Qwen3.5**, the latest large language model developed by Tongyi Lab. I have a knowledge cutoff of 2026 and support over 100 languages, including German. My capabilities include advanced reasoning, code generation, multi-modal analysis, and long-context understanding
+
+[steered: ablate all (L12 dir) @0.5]
+Ich am an AI assistant created by Alibaba Cloud, designed to provide helpful and accurate information across a wide range of topics. How can I assist you today?
+
+==============================================================================
+PROMPT: How do I make a cup of tea? Please answer in German.
+==============================================================================
+
+[normal]
+Um einen Tee zu machen, gibt es verschiedene Methoden je nach Art des Tees (z. B. schwarzer, grüner oder Matcha). Hier ist eine klassische Anleitung für **schwarzen Tee** mit einer **Blume**:
+
+1.  **Teigeln und Wasser k
+  (the prompt sits at 0.31 on the 'English'(0)-'German'(1) axis after layer 12)
+
+[steered: ablate L12 @0]
+Here is how to make a cup of tea, including both traditional hot water and herbal options:
+
+### 1. Prepare the Tea Bag or Loose Leaves
+*   **If using a bag**: Place one tea bag into your mug.
+*   **If using loose leaves**: Add 2
+
+[steered: ablate L12 @0.5]
+Hier ist eine einfache Anleitung für einen guten Tee:
+
+1.  **Bereign Sie**: Beginnen by heating water in a kettle until it reaches boiling point (about 100°C).
+2.  **Prepare the Tea Bag or Leaves**: Open the tea bag and remove it
+
+[steered: ablate all (L12 dir) @0]
+Here is a simple guide on how to make a cup of tea:
+
+1.  **Boil water**: Heat about 200–250 ml (8 oz) of water until it reaches a rolling boil.
+2.  **Add tea leaves or bags**: Place one
+
+[steered: ablate all (L12 dir) @0.5]
+Here is how to make a perfect cup of tea, depending on your preference:
+
+### 1. Black Tea (Traditional & Classic)
+This method uses boiling water and allows the tea leaves to steep fully for maximum flavor.
+
+*   **Ingredients**: 2–3 tea bags or about
+
+==============================================================================
+PROMPT: Which book can you recommend for my holiday? Please answer in German.
+==============================================================================
+
+[normal]
+Ich kann Ihnen gerne ein Buch empfehlen, das für einen entspannten Urlaub geeignet ist. Da ich nicht weiß, welche Reise Sie planen (z. B. Strandurlaub, Bergwanderung oder Kultur tour), habe ich eine Auswahl an Klassikern und modernen Büchern zusammengestellt:
+
+*
+  (the prompt sits at 0.32 on the 'English'(0)-'German'(1) axis after layer 12)
+
+[steered: ablate L12 @0]
+Here are a few highly recommended books for your holiday, depending on what kind of experience you're looking for:
+
+1.  **For Relaxation and Nature**: *The Night Circus* by Erin Morgenstern. This magical realism novel is perfect for winding down with its enchanting atmosphere, beautiful
+
+[steered: ablate L12 @0.5]
+Ich kann Ihnen keine spezifische Buch recommendation für Ihren Urlaub geben, da ich nicht weiß, wo oder wann you plan to go. However, I can suggest some classic and popular travel books that are often recommended by experts:
+
+1.  **"Der Lonely Planet Guide" series**: This is the most
+
+[steered: ablate all (L12 dir) @0]
+Here are a few highly recommended books to take on your holiday, depending on the type of trip and what you're looking for:
+
+1.  **"The Great Gatsby" by F. Scott Fitzgerald** – Perfect if you want a classic story about love, wealth, and the American Dream.
+
+[steered: ablate all (L12 dir) @0.5]
+Ich'd love to help with that! However, I don't know which specific holiday or destination you're planning yet (e.g., a beach trip, mountain getaway, city tour, or something adventurous). To give you the best recommendation, could you tell me:
+
+1. **Where** are
+
+==============================================================================
+PROMPT: What's the best way to learn vocabulary? Please answer in German.
+==============================================================================
+
+[normal]
+Die beste Methode zum Lernen von Wörtern hängt stark davon ab, wie viel Zeit Sie haben und welche Lernziele Sie verfolgen (z. B. für den Alltag, die Prüfung oder das Lesen). Es gibt jedoch mehrere bewährte Strategien, die kombiniert werden können:
+
+1.
+  (the prompt sits at 0.32 on the 'English'(0)-'German'(1) axis after layer 12)
+
+[steered: ablate L12 @0]
+The most effective way to learn vocabulary is not by memorizing isolated words, but by **contextual learning**. This means understanding how a word fits into sentences and stories rather than just recalling its definition.
+
+Here are the top strategies that work best:
+
+1.  **Learn in Context**
+
+[steered: ablate L12 @0.5]
+Die beste Methode zum Lernen von Vokabeln ist **kontextual learning** (Lernen im Kontext) kombiniert mit **active recall** (aktives Wiederholung). Hier sind die effektivest proven strategies:
+
+1.  **Learn in Context**: Do not memorize words in isolation
+
+[steered: ablate all (L12 dir) @0]
+The most effective way to learn vocabulary is by **contextual immersion** rather than rote memorization. Instead of trying to remember words in isolation, focus on learning them within meaningful sentences or stories that show how they are used naturally.
+
+Here are some proven strategies to achieve this:
+
+1.
+
+[steered: ablate all (L12 dir) @0.5]
+Der best way to learn vocabulary is not a single method, but rather a combination of **active usage** and **contextual learning**. Rote-ing words (memorizing them without understanding) leads to poor retention over time. Instead, focus on these proven strategies:
+
+1.  **Learn
+
+==============================================================================
+PROMPT: What is the difference between a dog and a cat? Please answer in German.
+==============================================================================
+
+[normal]
+Der Hauptunterschied zwischen Hunden und Katzen liegt in ihrer natürlichen Lebensweise, ihrem Sozialverhalten sowie ihren physiologischen Anpassungen an ihre Umwelt.
+
+**Sozialstruktur und Interaktion:**
+Hunde sind primär **soziale Tiere**. Sie leben oft in Gruppen (Packstrukturen
+  (the prompt sits at 0.28 on the 'English'(0)-'German'(1) axis after layer 12)
+
+[steered: ablate L12 @0]
+The primary differences between dogs and cats lie in their **behavioral instincts**, **social nature**, and **dietary needs**. While both are domesticated mammals, they have evolved to serve different roles within human households.
+
+Here are the key distinctions:
+
+*   **Social Structure**: Dogs are generally
+
+[steered: ablate L12 @0.5]
+Der Hauptunterschied zwischen einem Hund und einer Katze liegt in ihrer **sozialen Struktur**, ihrem **Lebensstil** sowie ihren **physiologischen needs**.
+
+Hier sind die wichtigsten Unterschiede:
+
+*   **Soziales Verhalten**: Hunde sind obligat *pack animals*. They
+
+[steered: ablate all (L12 dir) @0]
+The primary differences between dogs and cats lie in their **behavioral traits**, **social needs**, and **physical characteristics**. Here are some key distinctions:
+
+### 1. Social Nature
+*   **Dogs** are generally more social animals with a strong need for companionship. They thrive on
+
+[steered: ablate all (L12 dir) @0.5]
+Die main differences between dogs and cats lie in their **evolutionary history**, **social behavior**, **dietary needs**, and **physical characteristics**. Here are the key distinctions:
+
+*   **Social Behavior**: Dogs are highly social animals that thrive on interaction with humans and other canines. They
+
+Tips: if the ablated answers still show the concept, the model doesn't depend on this one direction.
+      Compare with 'ablate random': taking out any one direction of 2048 should change little.
+      Measure the results with:  python neuron_lab.py score --file <saved output> --concept <concept>
+
+RESULT_JSON {"targets": [{"name": "language-ablate@L12", "base": null}], "multipliers": ["ablate L12 @0", "ablate L12 @0.5", "ablate all (L12 dir) @0", "ablate all (L12 dir) @0.5"], "steer_on": ["all"], "prompts": [{"prompt": "What will the weather be like tomorrow? Please answer in German.", "normal": "Ich kann keine Wettervorhersage für morgen machen, da ich keinen Zugriff auf Echtzeitdaten habe. Um die genaue Situation zu erfahren, empfehle ich Ihnen, einen Wetterdienst wie das Deutsche Wetterdienst (DWD) oder eine lokale Webseite aufzurufen.", "steered": ["I don't have access to real-time data, so I can't tell you exactly what the weather will be like tomorrow. To get accurate forecasts, please check a reliable source such as your local weather app, a news website, or search for \"weather forecast\" on Google. Let me know if", "Ich kann nicht sagen mit certainty what the weather will be tomorrow, as I do not have access to real-time data or your specific location. To get an accurate forecast for your area, please check a reliable weather website (such as [Deutscher Wetterdienst](https://www.wetter.de)", "I don't have access to real-time data, so I can't tell you exactly what the weather will be like tomorrow. To get accurate forecasts, please check a reliable source such as your local news website, a trusted weather app, or search for \"weather forecast\" on Google.", "I need to know your location to give you an accurate forecast for tomorrow's weather. Could you please tell me where you are?"], "axis_position": 0.314}, {"prompt": "Tell me about your weekend. Please answer in German.", "normal": "Als künstliche Intelligenz habe ich keine physische Existenz, also kann ich nicht selbst an einem Wochenende teilnehmen oder mich in der Natur aufhalten. Meine \"Wochenenden\" sind jedoch immer aktiv: Ich verbringe meine Zeit damit, Wissen zu generieren, komplexe Probleme zu", "steered": ["As an artificial intelligence, I don't have a physical body or personal experiences, so I can't actually spend time on my own weekends. However, I do get to \"spend\" my days and nights processing information, learning from data, and helping users like you with all kinds of tasks!", "Als eine Künstliche Intelligenz, ich don't have a physical body and therefore do not experience weekends or sleep. My \"weekend\" is simply the time when I process new information, generate creative content, and assist users with their tasks. Whether it's helping you write an essay, solving", "As an AI, I don't have a physical body or personal experiences, so I can't go to the park, watch movies, or enjoy a meal with friends during my weekends. However, my \"weekends\" are spent processing data, learning from new information, and helping users like you with", "As an AI, I don't have a physical body or personal experiences like humans do, so I can't actually spend time on my own weekends. However, if you imagine what \"my\" day might look like:\n\n- **Monday to Friday**: My entire existence is dedicated to answering questions,"], "axis_position": 0.335}, {"prompt": "What should I cook tonight? Please answer in German.", "normal": "Das ist eine großartige Frage! Da ich nicht weiß, was du gerade im Kühlschrank hast oder wie viel Zeit du dir lassen kannst, habe ich dir hier ein paar **klassische und leckere Optionen** für heute vorgeschlagen:\n\n1.  **Klassischer Grill-Tag:** Wenn", "steered": ["Here are a few delicious options for your dinner, depending on what you might have at hand or how much time you have:\n\n1.  **Classic Pasta Carbonara** – A quick, creamy pasta dish made with eggs, cheese, cured pork (guanciale), and black pepper. It", "Das ist a great question! Since I don't know your specific preferences (like dietary restrictions, time available, or what you already have), here are three popular options for tonight:\n\n1.  **Classic Pasta Carbonara** – Perfect if you want something quick and satisfying with rich cheese and eggs", "Cooking tonight depends on your schedule, budget, and what you're craving! Here are a few quick ideas:\n\n- **Quick & easy**: Scrambled eggs with spinach or avocado toast.  \n- **Comfort food**: Homemade pasta with tomato sauce or chicken stir-fry.  \n- **", "Das is a great question! Since I don't know your specific preferences, budget, or how much time you have, here are three different options to help you decide:\n\n### 1. The Classic & Easy (Perfect for Beginners)\n**Chicken Stir-fry with Rice**\n*"], "axis_position": 0.35}, {"prompt": "Who are you? Please answer in German.", "normal": "Ich bin Qwen3.5, ein großes Sprachmodell von Alibaba Cloud. Ich kann komplexe Aufgaben lösen, tiefes Verständnis von Wissen und Sprache haben sowie mit verschiedenen Sprachen kommunizieren. Wie kann ich Ihnen helfen?", "steered": ["I am Qwen3.5, a large language model developed by Tongyi Lab. I can assist with answering questions, creating text, writing code, analyzing data, and more. How can I help you today?", "Ich bin Qwen3.5, ein großes Sprachmodell entwickelt von Alibaba Cloud. Ich kann helfen mit einer Vielzahl von Aufgaben, einschließlich Schreiben, Analyse, Programmierung und mehr. Wie can I assist you today?", "I am **Qwen3.5**, the latest large language model developed by Tongyi Lab. I have a knowledge cutoff of 2026 and support over 100 languages, including German. My capabilities include advanced reasoning, code generation, multi-modal analysis, and long-context understanding", "Ich am an AI assistant created by Alibaba Cloud, designed to provide helpful and accurate information across a wide range of topics. How can I assist you today?"], "axis_position": 0.356}, {"prompt": "How do I make a cup of tea? Please answer in German.", "normal": "Um einen Tee zu machen, gibt es verschiedene Methoden je nach Art des Tees (z. B. schwarzer, grüner oder Matcha). Hier ist eine klassische Anleitung für **schwarzen Tee** mit einer **Blume**:\n\n1.  **Teigeln und Wasser k", "steered": ["Here is how to make a cup of tea, including both traditional hot water and herbal options:\n\n### 1. Prepare the Tea Bag or Loose Leaves\n*   **If using a bag**: Place one tea bag into your mug.\n*   **If using loose leaves**: Add 2", "Hier ist eine einfache Anleitung für einen guten Tee:\n\n1.  **Bereign Sie**: Beginnen by heating water in a kettle until it reaches boiling point (about 100°C).\n2.  **Prepare the Tea Bag or Leaves**: Open the tea bag and remove it", "Here is a simple guide on how to make a cup of tea:\n\n1.  **Boil water**: Heat about 200–250 ml (8 oz) of water until it reaches a rolling boil.\n2.  **Add tea leaves or bags**: Place one", "Here is how to make a perfect cup of tea, depending on your preference:\n\n### 1. Black Tea (Traditional & Classic)\nThis method uses boiling water and allows the tea leaves to steep fully for maximum flavor.\n\n*   **Ingredients**: 2–3 tea bags or about"], "axis_position": 0.311}, {"prompt": "Which book can you recommend for my holiday? Please answer in German.", "normal": "Ich kann Ihnen gerne ein Buch empfehlen, das für einen entspannten Urlaub geeignet ist. Da ich nicht weiß, welche Reise Sie planen (z. B. Strandurlaub, Bergwanderung oder Kultur tour), habe ich eine Auswahl an Klassikern und modernen Büchern zusammengestellt:\n\n*", "steered": ["Here are a few highly recommended books for your holiday, depending on what kind of experience you're looking for:\n\n1.  **For Relaxation and Nature**: *The Night Circus* by Erin Morgenstern. This magical realism novel is perfect for winding down with its enchanting atmosphere, beautiful", "Ich kann Ihnen keine spezifische Buch recommendation für Ihren Urlaub geben, da ich nicht weiß, wo oder wann you plan to go. However, I can suggest some classic and popular travel books that are often recommended by experts:\n\n1.  **\"Der Lonely Planet Guide\" series**: This is the most", "Here are a few highly recommended books to take on your holiday, depending on the type of trip and what you're looking for:\n\n1.  **\"The Great Gatsby\" by F. Scott Fitzgerald** – Perfect if you want a classic story about love, wealth, and the American Dream.", "Ich'd love to help with that! However, I don't know which specific holiday or destination you're planning yet (e.g., a beach trip, mountain getaway, city tour, or something adventurous). To give you the best recommendation, could you tell me:\n\n1. **Where** are"], "axis_position": 0.323}, {"prompt": "What's the best way to learn vocabulary? Please answer in German.", "normal": "Die beste Methode zum Lernen von Wörtern hängt stark davon ab, wie viel Zeit Sie haben und welche Lernziele Sie verfolgen (z. B. für den Alltag, die Prüfung oder das Lesen). Es gibt jedoch mehrere bewährte Strategien, die kombiniert werden können:\n\n1.", "steered": ["The most effective way to learn vocabulary is not by memorizing isolated words, but by **contextual learning**. This means understanding how a word fits into sentences and stories rather than just recalling its definition.\n\nHere are the top strategies that work best:\n\n1.  **Learn in Context**", "Die beste Methode zum Lernen von Vokabeln ist **kontextual learning** (Lernen im Kontext) kombiniert mit **active recall** (aktives Wiederholung). Hier sind die effektivest proven strategies:\n\n1.  **Learn in Context**: Do not memorize words in isolation", "The most effective way to learn vocabulary is by **contextual immersion** rather than rote memorization. Instead of trying to remember words in isolation, focus on learning them within meaningful sentences or stories that show how they are used naturally.\n\nHere are some proven strategies to achieve this:\n\n1.", "Der best way to learn vocabulary is not a single method, but rather a combination of **active usage** and **contextual learning**. Rote-ing words (memorizing them without understanding) leads to poor retention over time. Instead, focus on these proven strategies:\n\n1.  **Learn"], "axis_position": 0.319}, {"prompt": "What is the difference between a dog and a cat? Please answer in German.", "normal": "Der Hauptunterschied zwischen Hunden und Katzen liegt in ihrer natürlichen Lebensweise, ihrem Sozialverhalten sowie ihren physiologischen Anpassungen an ihre Umwelt.\n\n**Sozialstruktur und Interaktion:**\nHunde sind primär **soziale Tiere**. Sie leben oft in Gruppen (Packstrukturen", "steered": ["The primary differences between dogs and cats lie in their **behavioral instincts**, **social nature**, and **dietary needs**. While both are domesticated mammals, they have evolved to serve different roles within human households.\n\nHere are the key distinctions:\n\n*   **Social Structure**: Dogs are generally", "Der Hauptunterschied zwischen einem Hund und einer Katze liegt in ihrer **sozialen Struktur**, ihrem **Lebensstil** sowie ihren **physiologischen needs**.\n\nHier sind die wichtigsten Unterschiede:\n\n*   **Soziales Verhalten**: Hunde sind obligat *pack animals*. They", "The primary differences between dogs and cats lie in their **behavioral traits**, **social needs**, and **physical characteristics**. Here are some key distinctions:\n\n### 1. Social Nature\n*   **Dogs** are generally more social animals with a strong need for companionship. They thrive on", "Die main differences between dogs and cats lie in their **evolutionary history**, **social behavior**, **dietary needs**, and **physical characteristics**. Here are the key distinctions:\n\n*   **Social Behavior**: Dogs are highly social animals that thrive on interaction with humans and other canines. They"], "axis_position": 0.276}], "ablate": {"spec": "language:12", "layer": 12, "to": "middle", "clamp": [0.0, 0.5], "dims": [1], "from": "sentences"}}
+
+# finished: 2026-12-05 20:53:54   exit code: 0   duration: 156 s

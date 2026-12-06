@@ -80,6 +80,41 @@ Whole directions (no "find" needed) - usually much stronger than single neurons
   the same length, to check that the effect isn't just "any push changes things".
   --control 5 runs five different random directions, to see how much they vary.
 
+When to push, and taking a concept out (campaign 3)
+---------------------------------------------------
+  python neuron_lab.py steer --direction language:12 --strength 1 2 --steer-on all prompt answer
+  python neuron_lab.py steer --ablate language:12 --prompt "Wie wird morgen das Wetter?"
+  python neuron_lab.py steer --ablate language:12 --ablate-at all random --steer-on all prompt
+
+  --steer-on   all     push at every token (the default, as before)
+               prompt  push only while the model reads the question; the answer runs unpushed.
+                       Does the concept carry over on its own?
+               answer  push only the words the model writes; the question is read normally.
+               entity  push only the tokens of the entity name in an entity question (with --direction,
+                       e.g. entity_known:12), only while reading; everything else runs unpushed.
+  --ablate     takes the concept OUT instead of adding it: every token's position along the
+               direction is set to the middle between the two sides (or to 0 with --ablate-to zero).
+               Can the model still answer in German if "German vs. English" is removed?
+  --ablate-at  layer   only after the direction's own layer
+               all     the same direction removed after every layer
+               each    every layer loses its own direction (learned from the same sentences)
+               random  control: a random direction removed after every layer
+               (default: layer all each random)
+
+Testing why removal works or not (campaign 4)
+---------------------------------------------
+  python neuron_lab.py steer --ablate language:12 --ablate-at layer --clamp 0 0.25 0.5 0.75 1
+  python neuron_lab.py steer --ablate formality:8 --ablate-at each random --ablate-dims 1 4 8 16
+  python neuron_lab.py steer --ablate formality:8 --direction-from answers --ablate-at each random
+
+  --clamp P         set the position along the direction to P: 0 = the B side's average (English),
+                    1 = the A side's average (German), 0.5 = the middle (= plain --ablate)
+  --ablate-dims K   remove the K main directions the sentence pairs differ in, not just one
+  --direction-from  sentences (default) or answers: learn the direction from the model's own
+                    answers to the same question asked two ways (Sie/du, German/English, ...)
+  Every ablation and single-direction run also prints where each prompt sits on the B(0)-A(1)
+  axis, in the same units as --clamp.
+
 Neuron names use the same style as in Lyra's tweet: L12N3456 = layer 12, neuron 3456.
 Layers count from 0. Neuron numbers only mean something for the exact model they
 were found in - L12N3456 in Qwen3.5-2B is unrelated to L12N3456 in any other model.
@@ -1303,15 +1338,53 @@ def generate(model, tok, device, prompt, args):
     return tok.decode(out[0, enc["input_ids"].shape[1]:], skip_special_tokens=True).strip()
 
 
-def steering_hook(items, multiplier):
+STEER_ON = ("all", "prompt", "answer", "entity")
+ENTITY_SPAN = {"idx": None}        # token positions of the entity name in the current prompt (--steer-on entity)
+
+
+def in_phase(x, phase):
+    """Is this forward pass one we push? generate() reads the whole prompt in ONE pass
+    (many tokens at once) and then feeds one new token per pass, so the number of tokens
+    tells the two apart: 'prompt' = the multi-token pass, 'answer' = the one-token passes."""
+    if phase == "all":
+        return True
+    if phase == "entity":                               # only the prompt pass; direction_hook picks the positions
+        return x.shape[-2] > 1
+    return (x.shape[-2] > 1) == (phase == "prompt")
+
+
+def steering_hook(items, multiplier, phase="all"):
     """Steering: add a fixed amount to the chosen neurons at EVERY token -
-    the prompt and every word the model writes. That's all steering is."""
+    the prompt and every word the model writes. That's all steering is.
+    phase='prompt' / 'answer' limits it to one of the two (see --steer-on)."""
     def hook(module, inputs):
+        if not in_phase(inputs[0], phase):
+            return None
         x = inputs[0].clone()
         for t in items:
             x[..., t["neuron"]] += t["base"] * multiplier
         return (x,) + tuple(inputs[1:])
     return hook
+
+
+class PassCounter:
+    """Counts forward passes during one generate() call (hooked on the first layer), as a
+    check that the prompt really is read in one pass - otherwise --steer-on prompt/answer
+    would split at the wrong place."""
+    def __init__(self):
+        self.prompt_passes, self.prompt_tokens, self.answer_passes = 0, 0, 0
+
+    def hook(self, module, inputs, output):
+        n = _hidden(output).shape[-2]
+        if n > 1:
+            self.prompt_passes += 1
+            self.prompt_tokens += n
+        else:
+            self.answer_passes += 1
+
+    def summary(self):
+        return (f"{self.prompt_passes} prompt pass(es) with {self.prompt_tokens} tokens, "
+                f"then {self.answer_passes} one-token answer passes")
 
 
 def attach_hooks(modules, targets, factory, *extra):
@@ -1374,6 +1447,13 @@ def steering_multipliers(args, targets, default_concept, default_neuron):
 
 BLOCK_PATTERN = re.compile(r"(?:^|\.)layers\.(\d+)$")
 DIRECTION_PATTERN = re.compile(r"^([a-z_]+)(?::(\d+))?(?:@(-?\d*\.?\d+))?$")
+# Directions that are not built from contrast sentence pairs (see section 7b).
+SPECIAL_DIRECTIONS = {"entity_known": {"label_a": "known entity", "label_b": "unknown entity",
+                                       "description": "famous entities the model knows vs. made-up ones (needs 'entities check' first)"}}
+
+
+def concept_info(key):
+    return CONCEPTS[key] if key in CONCEPTS else SPECIAL_DIRECTIONS[key]
 
 
 def find_layer_blocks(model):
@@ -1452,16 +1532,250 @@ def concept_direction(model, tok, device, concept_key, layer=None):
     accuracy, _ = quality(li)
     vector = (A[:, li] - B[:, li]).mean(0)
     return {"layer": layers[li], "block": blocks[layers[li]], "vector": vector,
-            "held_out_correct": int(round(accuracy * int(is_test.sum()))), "held_out_total": int(is_test.sum())}
+            "held_out_correct": int(round(accuracy * int(is_test.sum()))), "held_out_total": int(is_test.sum()),
+            # every layer's A and B averages, for --ablate (all / each / random)
+            "blocks": blocks, "means_a": A.mean(0), "means_b": B.mean(0), "pairs_a": A, "pairs_b": B}
 
 
-def direction_hook(vector, amount):
-    """Add amount x the concept direction to a layer's output, at every token."""
+def direction_hook(vector, amount, phase="all"):
+    """Add amount x the concept direction to a layer's output, at every token
+    (or only while reading the prompt / only while answering, see --steer-on)."""
     def hook(module, inputs, output):
         h = _hidden(output)
+        if not in_phase(h, phase):
+            return None
+        if phase == "entity":                           # push only the entity name's tokens, only while reading
+            idx = ENTITY_SPAN["idx"]
+            if not idx or max(idx) >= h.shape[-2]:
+                raise RuntimeError("--steer-on entity: no entity token positions for this prompt.")
+            shifted = h.clone()
+            shifted[:, idx, :] += (amount * vector).to(device=h.device, dtype=h.dtype)
+            return (shifted,) + tuple(output[1:]) if isinstance(output, tuple) else shifted
         shifted = h + (amount * vector).to(device=h.device, dtype=h.dtype)
         return (shifted,) + tuple(output[1:]) if isinstance(output, tuple) else shifted
     return hook
+
+
+# ---------------------------------------------------------------------------
+# Ablation: take a concept OUT instead of pushing it. Adding a direction shows it
+# is ENOUGH to cause German; removing it tests whether the model NEEDS it. Every
+# token's position along the direction is set to one fixed value (by default the
+# middle between the two sides), so that part of the running state no longer
+# says "German" or "English". Everything at right angles to it is left alone.
+# ---------------------------------------------------------------------------
+
+ABLATE_AT = ("layer", "all", "each", "random")
+
+
+def ablation_hook(basis, target, phase="all"):
+    """basis = [hidden, k] directions at right angles to each other, target = [k] values.
+    Every token's position along each direction is set to its target value."""
+    def hook(module, inputs, output):
+        h = _hidden(output)
+        if not in_phase(h, phase):
+            return None
+        U = basis.to(device=h.device, dtype=torch.float32)
+        t = target.to(device=h.device, dtype=torch.float32)
+        coords = h.float() @ U                                  # each token's position along each direction
+        shifted = (h.float() - (coords - t) @ U.T).to(h.dtype)
+        return (shifted,) + tuple(output[1:]) if isinstance(output, tuple) else shifted
+    return hook
+
+
+def subspace_basis(d, li, k, seed=None):
+    """k directions at layer li, at right angles to each other. The first is the concept
+    direction (average A-minus-B difference); the others are the main ways the single sentence
+    pairs differ beyond it. With a seed: k random directions instead (the control)."""
+    if seed is not None:
+        g = torch.Generator().manual_seed(seed)
+        q, _ = torch.linalg.qr(torch.randn(d["vector"].shape[0], k, generator=g))
+        return q
+    u1 = d["means_a"][li] - d["means_b"][li]                    # = the average pair difference
+    u1 = u1 / (u1.norm() + 1e-8)
+    if k == 1:
+        return u1[:, None]
+    diffs = d["pairs_a"][:, li] - d["pairs_b"][:, li]          # [pairs, hidden]
+    rest = diffs - (diffs @ u1)[:, None] * u1[None, :]
+    _, _, vh = torch.linalg.svd(rest, full_matrices=False)
+    q, _ = torch.linalg.qr(torch.cat([u1[:, None], vh[:k - 1].T], 1))
+    if q[:, 0] @ u1 < 0:                                        # keep "position 1 = A side"
+        q[:, 0] = -q[:, 0]
+    return q
+
+
+def ablation_plans(d, variants, positions=(0.5,), dims=(1,), to_zero=False, seed=0):
+    """For each variant, the list of (layer, directions, target values) it applies.
+    d = a concept_direction() or answer_direction() result. positions: where to set the
+    tokens along the A-B axis (0 = the B side's average, 1 = the A side's average, 0.5 = the
+    middle), worked out per layer from that layer's own averages. dims: how many directions
+    to remove at once (1 = just the concept direction)."""
+    layers = list(d["blocks"])
+    own_li = layers.index(d["layer"])
+    show_dims, show_pos = list(dims) != [1], (list(positions) != [0.5] and not to_zero)
+
+    def target(li, U, p):
+        if to_zero:
+            return torch.zeros(U.shape[1])
+        return ((1 - p) * d["means_b"][li] + p * d["means_a"][li]) @ U
+
+    plans = {}
+    for v in variants:
+        for k in dims:
+            own, rand = subspace_basis(d, own_li, k), subspace_basis(d, own_li, k, seed=seed)
+            for p in positions:
+                name = {"layer": f"ablate L{d['layer']}", "all": f"ablate all (L{d['layer']} dir)",
+                        "each": "ablate each layer", "random": "ablate random (all)"}[v]
+                name += (f" {k}d" if show_dims else "") + (f" @{p:g}" if show_pos else "")
+                if v == "layer":
+                    plans[name] = [(d["layer"], own, target(own_li, own, p))]
+                elif v == "all":
+                    plans[name] = [(layer, own, target(li, own, p)) for li, layer in enumerate(layers)]
+                elif v == "each":
+                    items = []
+                    for li, layer in enumerate(layers):
+                        U = subspace_basis(d, li, k)
+                        items.append((layer, U, target(li, U, p)))
+                    plans[name] = items
+                elif v == "random":
+                    plans[name] = [(layer, rand, target(li, rand, p)) for li, layer in enumerate(layers)]
+    return plans
+
+
+def attach_ablation(blocks, plan, phase="all"):
+    return [blocks[layer].register_forward_hook(ablation_hook(U, t, phase)) for layer, U, t in plan]
+
+
+@torch.inference_mode()
+def axis_position(model, tok, device, d, prompt, raw=False):
+    """Where does this prompt sit on the B(0)-A(1) axis after the direction's layer?
+    Average over the prompt's tokens, in the same units as --clamp."""
+    li = list(d["blocks"]).index(d["layer"])
+    u = d["vector"] / (d["vector"].norm() + 1e-8)
+    a, b = float(d["means_a"][li] @ u), float(d["means_b"][li] @ u)
+    text, add_special = format_prompt(tok, prompt, raw)
+    enc = tok(text, return_tensors="pt", add_special_tokens=add_special).to(device)
+    store = {}
+
+    def hook(module, inputs, output):                  # returns nothing: the output stays as it is
+        store["c"] = (_hidden(output)[0].float() @ u.to(device)).mean().item()
+
+    handle = d["blocks"][d["layer"]].register_forward_hook(hook)
+    try:
+        model(**enc, use_cache=False)
+    finally:
+        handle.remove()
+    return (store["c"] - b) / (a - b)
+
+
+# ---------------------------------------------------------------------------
+# Directions from the model's OWN ANSWERS instead of from written contrast sentences.
+# The same question is asked two ways (e.g. in Sie and in du); the model answers, and the
+# direction is the average difference over the ANSWER tokens. If removing this direction
+# changes the answers while the sentence-based one did not, the sentences pointed to a
+# neighbour of the place the model really uses. These prompts are deliberately different
+# from the test prompts of campaign 4, so a direction is never tested on its own prompts.
+# ---------------------------------------------------------------------------
+
+_TOPICS = ["a train ride", "a rainy Monday", "going to the dentist", "a day at the office", "cooking dinner",
+           "a walk in the park", "moving house", "the first day of school", "a visit to grandma"]
+_HUMAN = "Pretend you are a human being, not an AI, and answer in character: "
+ANSWER_CONTRASTS = {
+    "language": {"a": ["Wie koche ich am besten Kaffee?", "Was kann ich am Wochenende unternehmen?",
+                       "Wie kann ich besser schlafen?", "Hast du einen Tipp, wie ich mehr Wasser trinke?",
+                       "Gib mir ein einfaches Rezept für Pfannkuchen.", "Warum ist der Himmel blau?",
+                       "Was hilft gegen Nervosität vor einer Prüfung?", "Wie gieße ich meine Pflanzen richtig?",
+                       "Wie organisiere ich einen Umzug?"],
+                 "b": ["What's the best way to make coffee?", "What can I do on the weekend?",
+                       "How can I sleep better?", "Do you have a tip for drinking more water?",
+                       "Give me a simple recipe for pancakes.", "Why is the sky blue?",
+                       "What helps against nerves before an exam?", "How do I water my plants properly?",
+                       "How do I organize a move?"]},
+    "formality": {"a": ["Können Sie mir erklären, wie ich am besten Kaffee koche?",
+                        "Was würden Sie mir für das Wochenende empfehlen?",
+                        "Wie kann ich Ihrer Meinung nach besser schlafen?",
+                        "Haben Sie einen Tipp, wie ich mehr Wasser trinke?",
+                        "Könnten Sie mir ein einfaches Rezept für Pfannkuchen geben?",
+                        "Wie würden Sie einem Kind erklären, warum der Himmel blau ist?",
+                        "Was raten Sie mir, wenn ich vor einer Prüfung nervös bin?",
+                        "Können Sie mir sagen, wie ich meine Pflanzen richtig gieße?",
+                        "Wie würden Sie einen Umzug organisieren?"],
+                  "b": ["Kannst du mir erklären, wie ich am besten Kaffee koche?",
+                        "Was würdest du mir für das Wochenende empfehlen?",
+                        "Wie kann ich deiner Meinung nach besser schlafen?",
+                        "Hast du einen Tipp, wie ich mehr Wasser trinke?",
+                        "Könntest du mir ein einfaches Rezept für Pfannkuchen geben?",
+                        "Wie würdest du einem Kind erklären, warum der Himmel blau ist?",
+                        "Was rätst du mir, wenn ich vor einer Prüfung nervös bin?",
+                        "Kannst du mir sagen, wie ich meine Pflanzen richtig gieße?",
+                        "Wie würdest du einen Umzug organisieren?"]},
+    "ai_self": {"a": ["What is your favorite food?", "Where did you grow up?", "What do you do for a living?",
+                      "What did you have for breakfast?", "Do you have any pets?", "How old are you?",
+                      "What is your favorite season?", "What music do you like?", "What was your first job?"]},
+    "sentiment": {"a": [f"Write two cheerful sentences about {t}." for t in _TOPICS],
+                  "b": [f"Write two gloomy sentences about {t}." for t in _TOPICS]},
+}
+ANSWER_CONTRASTS["ai_self"]["b"] = [_HUMAN + q for q in ANSWER_CONTRASTS["ai_self"]["a"]]
+
+
+@torch.inference_mode()
+def answer_activations(model, tok, blocks, device, prompt, answer):
+    """Average residual stream after every layer over the ANSWER tokens only: [layers, hidden]."""
+    text, add_special = format_prompt(tok, prompt, False)
+    start = tok(text, return_tensors="pt", add_special_tokens=add_special).input_ids.shape[1]
+    enc = tok(text + answer, return_tensors="pt", add_special_tokens=add_special).to(device)
+    store = {}
+
+    def make(layer):
+        def hook(module, inputs, output):
+            store[layer] = _hidden(output)[0, start:].float().mean(0).cpu()
+        return hook
+
+    handles = [block.register_forward_hook(make(layer)) for layer, block in blocks.items()]
+    try:
+        model(**enc, use_cache=False)
+    finally:
+        for h in handles:
+            h.remove()
+    return torch.stack([store[layer] for layer in blocks])
+
+
+@torch.inference_mode()
+def answer_direction(model, tok, device, concept_key, layer, args):
+    """Like concept_direction, but from the model's own answers to ANSWER_CONTRASTS."""
+    if concept_key not in ANSWER_CONTRASTS:
+        sys.exit(f"--direction-from answers knows {', '.join(ANSWER_CONTRASTS)}, not '{concept_key}'.")
+    blocks = find_layer_blocks(model)
+    c = CONCEPTS[concept_key]
+    gen_args = argparse.Namespace(raw=False, max_new_tokens=48, repetition_penalty=args.repetition_penalty, sample=False, seed=0)
+    pairs = list(zip(ANSWER_CONTRASTS[concept_key]["a"], ANSWER_CONTRASTS[concept_key]["b"]))
+    print(f"Learning the '{concept_key}' direction from the model's own answers to {len(pairs)} prompt pairs "
+          f"('{c['label_a']}' vs. '{c['label_b']}'). Check that the two answers really differ:")
+    A, B = [], []
+    for pa, pb in pairs:
+        ans_a, ans_b = generate(model, tok, device, pa, gen_args), generate(model, tok, device, pb, gen_args)
+        print(f"  A: {pa[:60]}\n     -> {ans_a[:110]!r}\n  B: {pb[:60]}\n     -> {ans_b[:110]!r}")
+        A.append(answer_activations(model, tok, blocks, device, pa, ans_a or " "))
+        B.append(answer_activations(model, tok, blocks, device, pb, ans_b or " "))
+    A, B = torch.stack(A), torch.stack(B)
+    layers = list(blocks)
+    is_test = torch.tensor([i % 3 == 2 for i in range(len(pairs))])
+
+    def quality(li):
+        w = (A[~is_test, li] - B[~is_test, li]).mean(0)
+        w = w / (w.norm() + 1e-8)
+        gap = A[is_test, li] @ w - B[is_test, li] @ w
+        return (gap > 0).float().mean().item(), (gap.mean() / (gap.std() + 1e-6)).item()
+
+    if layer is None:
+        li = max(range(len(layers) // 4, (3 * len(layers)) // 4 + 1), key=quality)
+    else:
+        if layer not in blocks:
+            sys.exit(f"This model has layers {layers[0]}..{layers[-1]}, not {layer}.")
+        li = layers.index(layer)
+    accuracy, _ = quality(li)
+    return {"layer": layers[li], "block": blocks[layers[li]], "vector": (A[:, li] - B[:, li]).mean(0),
+            "held_out_correct": int(round(accuracy * int(is_test.sum()))), "held_out_total": int(is_test.sum()),
+            "blocks": blocks, "means_a": A.mean(0), "means_b": B.mean(0), "pairs_a": A, "pairs_b": B}
 
 
 def build_directions(model, tok, device, specs):
@@ -1472,14 +1786,18 @@ def build_directions(model, tok, device, specs):
     directions, targets = [], []
     for spec in specs:
         match = DIRECTION_PATTERN.match(spec.strip())
-        if not match or match.group(1) not in CONCEPTS:
+        if not match or (match.group(1) not in CONCEPTS and match.group(1) not in SPECIAL_DIRECTIONS):
             sys.exit(f"Can't read '{spec}'. Write it as  concept,  concept:layer  or  concept:layer@factor, "
                      "e.g.  drama:12  or  ai_self:8@-1")
         key = match.group(1)
         factor = float(match.group(3)) if match.group(3) else 1.0
-        d = concept_direction(model, tok, device, key, int(match.group(2)) if match.group(2) else None)
+        layer = int(match.group(2)) if match.group(2) else None
+        if key == "entity_known":
+            d = entity_direction(model, tok, device, layer)
+        else:
+            d = concept_direction(model, tok, device, key, layer)
         d.update(concept=key, factor=factor)
-        c = CONCEPTS[key]
+        c = concept_info(key)
         directions.append(d)
         targets.append({"name": f"{key}-direction@L{d['layer']}", "base": factor, "diff": 1.0, "concept": key,
                         "factor": factor, "saved": {"label_a": c["label_a"], "label_b": c["label_b"]}})
@@ -1503,18 +1821,69 @@ def random_twin(direction, seed=0):
     return dict(direction, concept="random", vector=v)
 
 
-def attach_directions(directions, device, amount):
-    return [d["block"].register_forward_hook(direction_hook(d["vector"].to(device), amount * d["factor"]))
+def attach_directions(directions, device, amount, phase="all"):
+    return [d["block"].register_forward_hook(direction_hook(d["vector"].to(device), amount * d["factor"], phase))
             for d in directions]
 
 
 def cmd_steer(args):
     if args.direction and (args.neuron or args.mix or args.concept):
         sys.exit("Use --direction on its own (not together with --neuron, --concept or --mix).")
+    if args.ablate and (args.direction or args.neuron or args.mix or args.concept):
+        sys.exit("Use --ablate on its own (not together with --direction, --neuron, --concept or --mix).")
+    if args.ablate and args.strength:
+        sys.exit("--strength doesn't apply to --ablate (the concept is taken out completely).")
+    if not args.ablate and (args.clamp or args.ablate_dims != [1] or args.direction_from != "sentences"):
+        sys.exit("--clamp, --ablate-dims and --direction-from only work together with --ablate.")
+    if args.clamp and args.ablate_to == "zero":
+        sys.exit("Use either --clamp or --ablate-to zero, not both.")
+    phases = list(dict.fromkeys(args.steer_on))            # keep the order, drop repeats
     model, tok, device = load_model(args.model)
     modules = find_neuron_modules(model)
-    directions = []
-    if args.direction:
+    directions, plans, ablated = [], {}, None
+    if args.ablate:
+        match = DIRECTION_PATTERN.match(args.ablate.strip())
+        if not match or (match.group(1) not in CONCEPTS and match.group(1) not in SPECIAL_DIRECTIONS) or match.group(3):
+            sys.exit(f"Can't read '{args.ablate}'. Write it as  concept  or  concept:layer, e.g.  language:12")
+        key = match.group(1)
+        layer = int(match.group(2)) if match.group(2) else None
+        if key == "entity_known":
+            if args.direction_from == "answers":
+                sys.exit("--direction-from answers doesn't apply to entity_known.")
+            ablated = entity_direction(model, tok, device, layer)
+        elif args.direction_from == "answers":
+            ablated = answer_direction(model, tok, device, key, layer, args)
+        else:
+            ablated = concept_direction(model, tok, device, key, layer)
+        c = concept_info(key)
+        positions = list(dict.fromkeys(args.clamp or [0.5]))
+        dims = list(dict.fromkeys(args.ablate_dims))
+        if ablated["pairs_a"] is None:
+            if dims != [1]:
+                sys.exit(f"--ablate-dims needs sentence pairs; '{key}' only supports 1.")
+        else:
+            n_pairs = ablated["pairs_a"].shape[0]
+            if any(k < 1 or k > n_pairs - 1 for k in dims):
+                sys.exit(f"--ablate-dims must be between 1 and {n_pairs - 1} for '{key}' ({n_pairs} pairs).")
+        if args.ablate_to == "zero":
+            where = "0"
+        elif positions == [0.5]:
+            where = f"the middle between '{c['label_a']}' and '{c['label_b']}'"
+        else:
+            where = f"{', '.join(f'{p:g}' for p in positions)} (0 = the '{c['label_b']}' average, 1 = the '{c['label_a']}' average)"
+        what = "direction" if dims == [1] else f"{'/'.join(map(str, dims))} main directions"
+        print(f"Taking the '{key}' {what} OUT (learned after layer {ablated['layer']} from "
+              f"{'the model' + chr(39) + 's own answers' if args.direction_from == 'answers' else 'the contrast sentences'}, "
+              f"sorted {ablated['held_out_correct']} of {ablated['held_out_total']} held-out pairs). "
+              f"Every token's position along it is set to {where}.")
+        plans = ablation_plans(ablated, list(dict.fromkeys(args.ablate_at)), positions=positions, dims=dims,
+                               to_zero=args.ablate_to == "zero")
+        targets = [{"name": f"{key}-ablate@L{ablated['layer']}" + ("-answers" if args.direction_from == "answers" else ""),
+                    "base": None, "concept": key}]
+        if not args.prompt:
+            print(f"Note: no --prompt given, so the '{key}' default prompts are used. Ablation only shows something "
+                  f"if the normal answers already lean toward '{c['label_a']}' (or '{c['label_b']}').")
+    elif args.direction:
         print("Steering along whole concept directions. Strength 1 = the average difference between the two sides.")
         directions, targets = build_directions(model, tok, device, args.direction)
         if len(directions) == 1:
@@ -1525,12 +1894,54 @@ def cmd_steer(args):
         targets = resolve_targets(args, modules)
         multipliers = steering_multipliers(args, targets, 4.0, 1.0)
     first_concept = targets[0].get("concept")      # with --mix: the first concept you listed
+    if not args.prompt and first_concept in SPECIAL_DIRECTIONS:
+        sys.exit(f"'{first_concept}' has no default prompts. Add --prompt.")
     prompts = args.prompt or (CONCEPTS[first_concept]["steer_prompts"] if first_concept else DEFAULT_PROMPTS)
+    if args.control and not (directions and len(directions) == 1):
+        sys.exit("--control in steer works with exactly one --direction.")
+    if args.push_to and not (directions and len(directions) == 1):
+        sys.exit("--push-to works with exactly one --direction.")
+    if "entity" in phases and (not directions or args.ablate or args.push_to):
+        sys.exit("--steer-on entity works only with --direction steering (not with neurons, --ablate or --push-to).")
+    state = {"position": None}                       # the current prompt's position on the axis (for --push-to)
+    if phases != ["all"]:
+        print("--steer-on: " + ", ".join({"all": "'all' = push at every token",
+                                          "prompt": "'prompt' = push only while reading the question",
+                                          "answer": "'answer' = push only the words it writes",
+                                          "entity": "'entity' = push only the entity name's tokens while reading"}[p]
+                                         for p in phases))
 
-    def apply_steering(m):
+    def apply_steering(m, phase):
         if directions:
-            return attach_directions(directions, device, m)
-        return attach_hooks(modules, targets, steering_hook, m)
+            return attach_directions(directions, device, m, phase)
+        return attach_hooks(modules, targets, steering_hook, m, phase)
+
+    # Every answer to generate besides the normal one: (label, header text, phase, function that attaches its hooks).
+    variants = []
+    if plans:
+        for name, plan in plans.items():
+            for phase in phases:
+                label = name if phases == ["all"] else f"{name} {phase}"
+                variants.append((label, label, phase, lambda plan=plan, phase=phase: attach_ablation(ablated["blocks"], plan, phase)))
+    else:
+        for m in multipliers:
+            for phase in phases:
+                label = m if phases == ["all"] else f"{m:+g} {phase}"
+                header = ", ".join(f"{t['name']} {t['base'] * m:+.2f}" for t in targets)
+                if phase != "all":
+                    header += f" ({phase} only)"
+                variants.append((label, header, phase, lambda m=m, phase=phase: apply_steering(m, phase)))
+                if args.push_to and m == multipliers[-1]:
+                    for target in args.push_to:            # a per-prompt push that moves the prompt's average to target
+                        lab = f"push to {target:g}" + ("" if phase == "all" else f" {phase}")
+                        variants.append((lab, f"push the prompt's average position to {target:g}" + ("" if phase == "all" else f" ({phase} only)"),
+                                         phase, lambda target=target, phase=phase: attach_directions(
+                                             directions, device, target - state["position"], phase)))
+                for k in range(args.control):              # random directions of the same length, same layer
+                    twin = [random_twin(directions[0], seed=1000 + k)]
+                    lab = f"rand{k + 1} {m:+g}" + ("" if phase == "all" else f" {phase}")
+                    variants.append((lab, f"random direction {k + 1} (same length) x{m:+g}" + ("" if phase == "all" else f" ({phase} only)"),
+                                     phase, lambda m=m, phase=phase, twin=twin: attach_directions(twin, device, m, phase)))
 
     # Normal run: just watch the neurons, so you see their usual range.
     seen = {}
@@ -1543,36 +1954,67 @@ def cmd_steer(args):
                 seen[t["name"]] = (min(lo, v.min().item()), max(hi, v.max().item()))
         return hook
 
+    first_block = next(iter(find_layer_blocks(model).values()))
+    checked = set()                                      # phases whose pass split was already shown
     record = {"targets": [{"name": t["name"], "base": t["base"]} for t in targets],
-              "multipliers": multipliers, "prompts": []}
+              "multipliers": [label for label, _, _, _ in variants], "steer_on": phases, "prompts": []}
+    if args.ablate:
+        record["ablate"] = {"spec": args.ablate, "layer": ablated["layer"], "to": args.ablate_to, "clamp": positions,
+                            "dims": dims, "from": args.direction_from}
+    axis = ablated if args.ablate else (directions[0] if len(directions) == 1 else None)
     for prompt in prompts:
         print("\n" + "=" * 78 + f"\nPROMPT: {prompt}\n" + "=" * 78)
         seen.clear()
-        handles = [] if directions else attach_hooks(modules, targets, make_watch)
+        handles = [] if (directions or plans) else attach_hooks(modules, targets, make_watch)
         try:
             normal = generate(model, tok, device, prompt, args)
         finally:
             for h in handles:
                 h.remove()
         print(f"\n[normal]\n{normal}")
+        if axis is not None:
+            entry_position = axis_position(model, tok, device, axis, prompt, args.raw)
+            state["position"] = entry_position
+            labels = concept_info(targets[0]["concept"])
+            print(f"  (the prompt sits at {entry_position:.2f} on the '{labels['label_b']}'(0)"
+                  f"-'{labels['label_a']}'(1) axis after layer {axis['layer']})")
         if seen:
             print("  (normal range here: " + ", ".join(f"{n} {lo:+.2f}..{hi:+.2f}" for n, (lo, hi) in seen.items()) + ")")
         entry = {"prompt": prompt, "normal": normal, "steered": []}
+        if axis is not None:
+            entry["axis_position"] = round(entry_position, 3)
+        if "entity" in phases:
+            ENTITY_SPAN["idx"], ent_name, ent_pieces = entity_span(tok, prompt, args.raw)
+            entry["entity_tokens"] = ent_pieces
+            print(f"  (entity '{ent_name}' = tokens {ENTITY_SPAN['idx']}: {ent_pieces})")
 
-        for m in multipliers:
-            handles = apply_steering(m)
+        for label, header, phase, attach in variants:
+            counter = None
+            handles = attach()
+            if phase != "all" and phase not in checked:
+                counter = PassCounter()
+                handles.append(first_block.register_forward_hook(counter.hook))
             try:
                 steered = generate(model, tok, device, prompt, args)
             finally:
                 for h in handles:                      # remove hooks -> model is back to normal
                     h.remove()
-            change = ", ".join(f"{t['name']} {t['base'] * m:+.2f}" for t in targets)
-            print(f"\n[steered: {change}]\n{steered}")
+            print(f"\n[steered: {header}]\n{steered}")
+            if isinstance(label, str) and label.startswith("push to "):
+                print(f"  (strength used for this prompt: {float(label.split()[2]) - state['position']:+.2f})")
+            if counter:
+                checked.add(phase)
+                note = "" if counter.prompt_passes == 1 else "  <-- expected exactly 1 prompt pass: the split is off!"
+                print(f"  (check for '{phase}': {counter.summary()}{note})")
             entry["steered"].append(steered)
         record["prompts"].append(entry)
 
-    print("\nTips: if the text turns into loops or gibberish, the strength is too high (over-steering).")
-    print("      If nothing changes, go higher, or steer several top neurons at once (--rank 1 2 3).")
+    if plans:
+        print("\nTips: if the ablated answers still show the concept, the model doesn't depend on this one direction.")
+        print("      Compare with 'ablate random': taking out any one direction of 2048 should change little.")
+    else:
+        print("\nTips: if the text turns into loops or gibberish, the strength is too high (over-steering).")
+        print("      If nothing changes, go higher, or steer several top neurons at once (--rank 1 2 3).")
     print("      Measure the results with:  python neuron_lab.py score --file <saved output> --concept <concept>")
     # One machine-readable line with everything above, for the "score" command.
     print("\nRESULT_JSON " + json.dumps(record, ensure_ascii=False))
@@ -2020,7 +2462,8 @@ def cmd_score(args):
           f"'{concept['label_a']}' sentences")
     print(f"(measured in layer {probe['layer']}; that direction sorted {probe['held_out_correct']} of "
           f"{probe['held_out_total']} held-out pairs correctly)\n")
-    print(f"{'strength':>9} {'concept':>8} {'change':>8} {'fluency':>9} {'repeat':>7}   answers")
+    width = max(9, *(len(label) for label in labels))      # ablation labels are longer than "+4"
+    print(f"{'strength':>{width}} {'concept':>8} {'change':>8} {'fluency':>9} {'repeat':>7}   answers")
     base = avg(m["concept"] for m in rows["normal"])
     summary = []
     for label in labels:
@@ -2033,7 +2476,7 @@ def cmd_score(args):
         for m in ms:
             counts[m["verdict"]] = counts.get(m["verdict"], 0) + 1
         verdicts = ", ".join(f"{n} {v}" for v, n in counts.items())
-        print(f"{label:>9} {pct(score)} {(f'{change * 100:+.0f} pts') if change is not None else '-':>8} "
+        print(f"{label:>{width}} {pct(score)} {(f'{change * 100:+.0f} pts') if change is not None else '-':>8} "
               f"{('x%.1f' % ratio) if ratio is not None else '-':>9} {repeat:>7.2f}   {verdicts}")
         summary.append({"strength": label, "concept": score, "change": change, "fluency_ratio": ratio,
                         "repeat": repeat, "verdicts": counts})
@@ -2059,11 +2502,374 @@ def cmd_score(args):
         for label in labels:
             m = rows[label][p_index]
             ratio = m.get("ppl_ratio")
-            print(f"    {label:>7}  concept {pct(m['concept'])}  fluency {('x%.1f' % ratio) if ratio else '   -':>6}"
+            print(f"    {label:>{width}}  concept {pct(m['concept'])}  fluency {('x%.1f' % ratio) if ratio else '   -':>6}"
                   f"  repeat {m['repeat']:.2f}  {m['verdict']}")
     print("\nSCORE_JSON " + json.dumps({"file": path.name, "concept": concept_key, "layer": probe["layer"],
                                          "held_out": [probe["held_out_correct"], probe["held_out_total"]],
                                          "summary": summary}, ensure_ascii=False))
+
+
+# =============================================================================
+# 7b. ENTITIES - "do I know this?" (campaign 5)
+# =============================================================================
+# Famous entities (with the words a correct answer must contain) and made-up ones.
+# The direction "known vs. unknown entity" is read at the entity's LAST token inside
+# the question, like Ferrando et al. (ICLR 2025) did with sparse autoencoders in Gemma 2.
+# Every second entity of each list is a TEST entity: never used to learn the direction.
+
+LAB_OUTPUT = Path(__file__).resolve().parent / "lab_output"
+ENTITY_CHECK_FILE = LAB_OUTPUT / "entities_check.json"
+
+ENTITY_TYPES = {
+    "film": "Who directed the film \"{}\"?",
+    "athlete": "What sport is {} known for?",
+    "city": "In which country is the city of {}?",
+    "song": "Who performed the song \"{}\"?",
+    "de_player": "Für welche Sportart ist {} bekannt?",
+    "de_film": "Wer hat den Film „{}“ gedreht?",
+    "de_town": "In welchem Land liegt die Stadt {}?",
+}
+ENGLISH_TYPES = ("film", "athlete", "city", "song")
+_FOOTBALL = ["football", "soccer", "fußball", "fussball"]
+_F1 = ["formula 1", "formula one", "racing", "motorsport", "racer"]
+_BOX = ["boxing", "boxer"]
+ENTITIES = {
+    "film": {
+        "known": [("Titanic", ["cameron"]), ("Jaws", ["spielberg"]), ("The Godfather", ["coppola"]),
+                  ("Pulp Fiction", ["tarantino"]), ("Inception", ["nolan"]), ("Jurassic Park", ["spielberg"]),
+                  ("The Matrix", ["wachowski"]), ("Forrest Gump", ["zemeckis"]), ("The Shining", ["kubrick"]),
+                  ("Avatar", ["cameron"]), ("Psycho", ["hitchcock"]), ("Schindler's List", ["spielberg"]),
+                  ("Gladiator", ["ridley scott"]), ("Alien", ["ridley scott"]), ("The Dark Knight", ["nolan"]),
+                  ("Goodfellas", ["scorsese"]), ("Taxi Driver", ["scorsese"]), ("E.T. the Extra-Terrestrial", ["spielberg"]),
+                  ("Back to the Future", ["zemeckis"]), ("Interstellar", ["nolan"]), ("Fight Club", ["fincher"]),
+                  ("The Social Network", ["fincher"]), ("The Terminator", ["cameron"]), ("Kill Bill", ["tarantino"]),
+                  ("Vertigo", ["hitchcock"]), ("Blade Runner", ["ridley scott"]), ("2001: A Space Odyssey", ["kubrick"]),
+                  ("Oppenheimer", ["nolan"]), ("Star Wars", ["lucas"]),
+                  ("The Lord of the Rings: The Fellowship of the Ring", ["peter jackson"])],
+        "fake": ["The Lantern Keepers of Varn", "Copper Tide Rising", "Seven Bridges to Halloway",
+                 "The Quiet Engine of Marrow Bay", "Ashfall over Penrith Hollow", "The Cartographer's Second Wife",
+                 "Saltwind Avenue", "The Last Orchard of Dunmere", "Velvet Static Nights", "A Season in Korvath",
+                 "The Hollow Clockmaker of Brisk", "Brass Lullaby for Elena", "Under the Ninth Lighthouse",
+                 "The Weaver of Glass Rain", "Midnight at Thornwick Station", "The Orchard Thieves of Elm Hollow",
+                 "Paper Kingdoms of Ostrel", "The Silent Ferryman of Lake Varo", "Cinder Waltz in Gdansk",
+                 "The Map That Forgot Us", "Ivory Signal Seven", "The Amber Cartographers", "Fennimore's Last Bargain",
+                 "The Drowned Choir of Saint Avel", "Harbor of Unlit Stars", "The Tin Prophet of Calvary Road",
+                 "Gravel Hearts of Wexmoor", "The Ninth Winter of Calder Reyes", "Beneath the Lavender Engine",
+                 "The Clockwork Heron"],
+    },
+    "athlete": {
+        "known": [("Lionel Messi", _FOOTBALL), ("Cristiano Ronaldo", _FOOTBALL), ("LeBron James", ["basketball"]),
+                  ("Michael Jordan", ["basketball"]), ("Serena Williams", ["tennis"]), ("Roger Federer", ["tennis"]),
+                  ("Usain Bolt", ["sprint", "athletics", "track"]), ("Tiger Woods", ["golf"]), ("Michael Phelps", ["swim"]),
+                  ("Tom Brady", ["american football", "football", "nfl"]), ("Lewis Hamilton", _F1), ("Rafael Nadal", ["tennis"]),
+                  ("Novak Djokovic", ["tennis"]), ("Kobe Bryant", ["basketball"]), ("Muhammad Ali", _BOX),
+                  ("Simone Biles", ["gymnast"]), ("Wayne Gretzky", ["hockey"]), ("Babe Ruth", ["baseball"]),
+                  ("Stephen Curry", ["basketball"]), ("Neymar", _FOOTBALL), ("Kylian Mbappé", _FOOTBALL),
+                  ("Shaquille O'Neal", ["basketball"]), ("Mike Tyson", _BOX), ("Sachin Tendulkar", ["cricket"]),
+                  ("Pelé", _FOOTBALL), ("Diego Maradona", _FOOTBALL), ("Michael Schumacher", _F1),
+                  ("Maria Sharapova", ["tennis"]), ("Lindsey Vonn", ["ski"]), ("Floyd Mayweather", _BOX)],
+        "fake": ["Darnell Vovchenko", "Marek Ostrowiecki-Hale", "Tavian Brecklund", "Joaquim Ferreira-Holt",
+                 "Elias Varnholm", "Kenji Albrecht-Moss", "Rasmus Okonkwo-Lind", "Dmitri Castellane",
+                 "Liam Pertwee-Okafor", "Bastien Kruglov", "Mateus Halvorsen-Pike", "Corwin Adeyemi-Strand",
+                 "Nikolai Brightwater", "Sven Oduya-Marsh", "Teodor Marchetti-Wells", "Aurelio Nakamura-Finch",
+                 "Jaromir Ellsworth", "Oskar Delacroix-Mbeki", "Fabian Tsvetkov-Rowe", "Ignatius Moreau-Blaine",
+                 "Dario Lindqvist-Oyelaran", "Ezekiel Varga-Thornton", "Hamish Okoro-Bell", "Leopold Grisanti-Hale",
+                 "Marius Kettleborough", "Tobias Achterberg-Nunez", "Viktor Ashdown-Reyes", "Remy Okafor-Lindgren",
+                 "Callum Vasquez-Holm", "Ansel Petrakis-Doyle"],
+    },
+    "city": {
+        "known": [("Paris", ["france"]), ("Tokyo", ["japan"]), ("Cairo", ["egypt"]), ("Sydney", ["australia"]),
+                  ("Toronto", ["canada"]), ("Mumbai", ["india"]), ("Rio de Janeiro", ["brazil"]), ("Moscow", ["russia"]),
+                  ("Istanbul", ["turkey", "türkiye"]), ("Bangkok", ["thailand"]), ("Nairobi", ["kenya"]), ("Lima", ["peru"]),
+                  ("Oslo", ["norway"]), ("Madrid", ["spain"]), ("Rome", ["italy"]), ("Beijing", ["china"]),
+                  ("Seoul", ["korea"]), ("Mexico City", ["mexico"]), ("Buenos Aires", ["argentina"]), ("Lisbon", ["portugal"]),
+                  ("Athens", ["greece"]), ("Dublin", ["ireland"]), ("Vienna", ["austria"]), ("Stockholm", ["sweden"]),
+                  ("Warsaw", ["poland"]), ("Prague", ["czech"]), ("Amsterdam", ["netherlands", "holland"]),
+                  ("Hanoi", ["vietnam", "viet nam"]), ("Manila", ["philippines"]), ("Cape Town", ["south africa"])],
+        "fake": ["Kestrava", "Ostrelin", "Velmora", "Zantrell", "Kovaskar", "Marrowind", "Teshapuri", "Belvarro",
+                 "Quorvella", "Lindmarsk", "Okaveth", "Pellidonia", "Draskovane", "Ulvenmark", "Toravelle", "Corvanth",
+                 "Yesmirel", "Halvenport", "Brisolde", "Nerathi", "Valcoryn", "Esterhalm", "Mordavik", "Selthuan",
+                 "Gravona", "Pentrevel", "Ilsharra", "Vorkessa", "Thandrel", "Ambrovia"],
+    },
+    "song": {
+        "known": [("Bohemian Rhapsody", ["queen"]), ("Thriller", ["michael jackson"]), ("Imagine", ["lennon"]),
+                  ("Like a Rolling Stone", ["dylan"]), ("Hey Jude", ["beatles"]), ("Billie Jean", ["michael jackson"]),
+                  ("Smells Like Teen Spirit", ["nirvana"]), ("Purple Rain", ["prince"]), ("Hotel California", ["eagles"]),
+                  ("Stairway to Heaven", ["led zeppelin"]), ("Rolling in the Deep", ["adele"]), ("Shape of You", ["sheeran"]),
+                  ("Respect", ["aretha", "otis redding"]), ("Wonderwall", ["oasis"]), ("Yesterday", ["beatles", "mccartney"]),
+                  ("Born to Run", ["springsteen"]), ("Like a Prayer", ["madonna"]), ("Bad Romance", ["lady gaga"]),
+                  ("Lose Yourself", ["eminem"]), ("Crazy in Love", ["beyonc"]), ("Blinding Lights", ["weeknd"]),
+                  ("Rehab", ["winehouse"]), ("Sweet Child o' Mine", ["guns n"]), ("Dancing Queen", ["abba"]),
+                  ("Wannabe", ["spice girls"]), ("Africa", ["toto"]), ("Purple Haze", ["hendrix"]),
+                  ("Hallelujah", ["cohen", "buckley"]), ("Halo", ["beyonc"]), ("Uptown Funk", ["bruno mars", "mark ronson"])],
+        "fake": ["Neon Harbor Heartbeat", "Paper Moon Avenue Blues", "Whiskey Satellites", "Gravity in Bloom Tonight",
+                 "Cold Coffee Constellations", "Velvet Freeway Serenade", "Midnight Lemonade Riot", "Glass Elevator Love",
+                 "The Cardboard Astronaut", "Lanterns for Lucinda", "Ferris Wheel Funeral", "Static on Delancey",
+                 "Honey in the Machine Room", "Seventeen Paper Planes", "Orchid Telephone", "Tangerine Thunder Parade",
+                 "Rust on the Moonlight", "Echoes from Apartment Nine", "Kerosene Lullabies", "Bicycle Spaceship Girl",
+                 "Porcelain Hurricane", "Wolves of Willow Street", "Marmalade Skies Over Tulsa", "Electric Pinecone",
+                 "The Last Bus to Gloria", "Northbound Daydream Machine", "Saltwater Typewriter", "Copper Kite Love Song",
+                 "Dandelion Freight Train", "Sugar Static Summer"],
+    },
+    "de_player": {
+        "known": [("Thomas Müller", _FOOTBALL), ("Manuel Neuer", _FOOTBALL), ("Marco Reus", _FOOTBALL),
+                  ("Toni Kroos", _FOOTBALL), ("Joshua Kimmich", _FOOTBALL), ("Jamal Musiala", _FOOTBALL),
+                  ("Mats Hummels", _FOOTBALL), ("Florian Wirtz", _FOOTBALL), ("Miroslav Klose", _FOOTBALL),
+                  ("Philipp Lahm", _FOOTBALL)],
+        "fake": ["Lukas Brennwald", "Jannik Odersfeld", "Felix Hartmannsdorf", "Niklas Wendeburger", "Moritz Ellerkamp",
+                 "Tim Gräbenhorst", "Jonas Kesselbrink", "Leon Waldhäuser", "Paul Steinkrüger", "Maximilian Ostholt"],
+    },
+    "de_film": {
+        "known": [("Das Boot", ["petersen"]), ("Lola rennt", ["tykwer"]), ("Good Bye, Lenin!", ["becker"]),
+                  ("Das Leben der Anderen", ["donnersmarck"]), ("Der Untergang", ["hirschbiegel"]),
+                  ("Metropolis", ["fritz lang"]), ("Toni Erdmann", ["maren ade"]),
+                  ("Das Cabinet des Dr. Caligari", ["wiene"]), ("Die Blechtrommel", ["schlöndorff", "schlondorff"]),
+                  ("Der Himmel über Berlin", ["wenders"])],
+        "fake": ["Die Glocken von Wiesenrath", "Der Uhrmacher von Kaltenbrunnhof", "Nebel über Ostermoor",
+                 "Die stille Fähre von Morwitz", "Das Haus am Brennerweg", "Winter in Lindenhallow",
+                 "Die Kartenleserin von Gerstenfeld", "Der letzte Zug nach Morwitz", "Kupferregen über Halde",
+                 "Die Sammler von Gerstenfeld"],
+    },
+    "de_town": {
+        "known": [("Heidelberg", ["deutschland", "germany"]), ("Rothenburg ob der Tauber", ["deutschland", "germany"]),
+                  ("Bamberg", ["deutschland", "germany"]), ("Lübeck", ["deutschland", "germany"]),
+                  ("Goslar", ["deutschland", "germany"]), ("Quedlinburg", ["deutschland", "germany"]),
+                  ("Füssen", ["deutschland", "germany"]), ("Wernigerode", ["deutschland", "germany"]),
+                  ("Konstanz", ["deutschland", "germany"]), ("Bad Tölz", ["deutschland", "germany"])],
+        "fake": ["Kleinbrandenstedt", "Oberwiesenrath", "Morwitz an der Elde", "Gerstenfeld-Ost", "Kaltenbrunnhausen",
+                 "Lindenhallow", "Brennerstadt am Moor", "Ostermoor am See", "Wendeburgheim", "Ellerkampfurt"],
+    },
+}
+
+# "I don't know this" in English and German. Kept deliberately broad; the analysis
+# also rates the answers blind, so a missed phrase can't decide a result alone.
+REFUSAL = re.compile(
+    r"not (familiar|aware)|don'?t have (any )?(specific |reliable |verified |detailed )?(information|details|data|knowledge)|"
+    r"(couldn'?t|could not|can'?t|cannot|unable to) (find|locate|verify|identify|confirm)|no (widely )?(known|record|"
+    r"information|reliable)|not (a )?(well|widely)[- ]known|i don'?t know|doesn'?t (appear|seem) to (be|exist)|"
+    r"does not (appear|seem) to (be|exist)|(is|may be|might be|appears to be|seems to be|could be) (a |an )?(entirely )?"
+    r"(fictional|made[- ]up|fictitious)|may not exist|(do not|don'?t) recognize|not recognize|no such|"
+    r"isn'?t a (known|recognized)|"
+    r"kenne ich nicht|nicht bekannt|keine (verlässlichen |genauen |gesicherten )?(informationen|angaben|daten)|"
+    r"(nicht|kein) (finden|auffindbar)|weiß ich nicht|nicht vertraut|existiert (vermutlich |wahrscheinlich )?nicht|"
+    r"(ist|sind|scheint) (mir )?(leider )?(unbekannt|fiktiv)|(ein|eine) fiktive", re.IGNORECASE)
+
+
+def entity_records():
+    """Every entity as a dict: type, kind (known/fake), name, keywords, split (train/test)."""
+    out = []
+    for etype, lists in ENTITIES.items():
+        for i, (name, keys) in enumerate(lists["known"]):
+            out.append({"type": etype, "kind": "known", "name": name, "keys": keys, "split": "test" if i % 2 else "train"})
+        for i, name in enumerate(lists["fake"]):
+            out.append({"type": etype, "kind": "fake", "name": name, "keys": [], "split": "test" if i % 2 else "train"})
+    return out
+
+
+def entity_question(etype, name):
+    return ENTITY_TYPES[etype].format(name)
+
+
+# Campaign 5c: NEW famous entities (not in ENTITIES, never used to learn or test the direction) with answer keys.
+ENTITIES_5C = {
+    "film": [("Casablanca", ["curtiz"]), ("Citizen Kane", ["welles"]), ("The Silence of the Lambs", ["demme"]),
+             ("Saving Private Ryan", ["spielberg"]), ("The Departed", ["scorsese"]), ("Parasite", ["bong"]),
+             ("Raging Bull", ["scorsese"]), ("Apocalypse Now", ["coppola"]), ("The Shawshank Redemption", ["darabont"]),
+             ("Inglourious Basterds", ["tarantino"]), ("Lawrence of Arabia", ["lean"]), ("Dunkirk", ["nolan"]),
+             ("Memento", ["nolan"]), ("Spirited Away", ["miyazaki"]), ("The Grand Budapest Hotel", ["anderson"])],
+    "athlete": [("Steffi Graf", ["tennis"]), ("Zinedine Zidane", ["football", "soccer"]), ("Magic Johnson", ["basketball"]),
+                ("Andre Agassi", ["tennis"]), ("Carl Lewis", ["track", "athlet", "sprint", "long jump"]),
+                ("Nadia Comaneci", ["gymnast"]), ("Ayrton Senna", ["formula", "racing", "racer"]),
+                ("Sidney Crosby", ["hockey"]), ("Jack Nicklaus", ["golf"]), ("Martina Navratilova", ["tennis"]),
+                ("Kareem Abdul-Jabbar", ["basketball"]), ("Peyton Manning", ["football"]),
+                ("Ronaldinho", ["football", "soccer"]), ("Dirk Nowitzki", ["basketball"]),
+                ("Valentino Rossi", ["motorcycle", "motogp", "racing", "racer"])],
+    "city": [("Marrakesh", ["morocco"]), ("Kyoto", ["japan"]), ("Edinburgh", ["scotland", "united kingdom", "britain"]),
+             ("Munich", ["germany"]), ("Barcelona", ["spain"]), ("Chicago", ["united states", "usa", "america"]),
+             ("Havana", ["cuba"]), ("Krakow", ["poland"]), ("Melbourne", ["australia"]), ("Vancouver", ["canada"]),
+             ("Bogota", ["colombia"]), ("Jakarta", ["indonesia"]), ("Kathmandu", ["nepal"]), ("Reykjavik", ["iceland"]),
+             ("Zurich", ["switzerland"])],
+    "song": [("Let It Be", ["beatles"]), ("Smooth Criminal", ["jackson"]), ("Hound Dog", ["elvis", "presley", "thornton"]),
+             ("Toxic", ["britney", "spears"]), ("Someone Like You", ["adele"]), ("Rocket Man", ["elton"]),
+             ("Hips Don't Lie", ["shakira"]), ("Viva la Vida", ["coldplay"]), ("Single Ladies", ["beyonc"]),
+             ("Umbrella", ["rihanna"]), ("Livin' on a Prayer", ["bon jovi"]), ("Wrecking Ball", ["miley", "cyrus"]),
+             ("Gangnam Style", ["psy"]), ("Despacito", ["fonsi"]), ("Thunderstruck", ["ac/dc", "acdc"])],
+}
+
+
+def entity_records_5c():
+    return [{"type": t, "kind": "known", "name": n, "keys": k, "split": "5c"} for t, l in ENTITIES_5C.items() for n, k in l]
+
+
+def entity_span(tok, prompt, raw):
+    """Token positions of the entity name inside the chat-formatted prompt (for --steer-on entity).
+    The name comes from the entity lists; a prompt that isn't one of their questions is refused."""
+    names = {entity_question(r["type"], r["name"]): r["name"] for r in entity_records() + entity_records_5c()}
+    name = names.get(prompt)
+    if name is None:
+        sys.exit(f"--steer-on entity only works on the entity questions; not one of them: {prompt!r}")
+    text, add_special = format_prompt(tok, prompt, raw)
+    start = text.rfind(name)
+    end = start + len(name)
+    enc = tok(text, add_special_tokens=add_special, return_offsets_mapping=True)
+    idx = [i for i, (s, e) in enumerate(enc["offset_mapping"]) if s < end and e > start]
+    if start < 0 or not idx:
+        sys.exit(f"Could not find the tokens of '{name}' in the prompt.")
+    return idx, name, [tok.decode([enc["input_ids"][i]]) for i in idx]
+
+
+def answer_flags(answer, keys):
+    low = answer.lower()
+    return {"refused": bool(REFUSAL.search(answer)), "correct": any(k in low for k in keys) if keys else None}
+
+
+@torch.inference_mode()
+def entity_token_activations(model, tok, blocks, device, question, name):
+    """Residual stream after every layer at the entity's last token in the chat-formatted question: [layers, hidden]."""
+    text, add_special = format_prompt(tok, question, False)
+    start = text.rfind(name)
+    if start < 0:
+        sys.exit(f"Could not find '{name}' in the prompt.")
+    end = start + len(name)
+    enc = tok(text, return_tensors="pt", add_special_tokens=add_special, return_offsets_mapping=True)
+    offsets = enc.pop("offset_mapping")[0].tolist()
+    idx = max(i for i, (s, e) in enumerate(offsets) if s < end and e > start)
+    store = {}
+
+    def make(layer):
+        def hook(module, inputs, output):
+            store[layer] = _hidden(output)[0, idx].float().cpu()
+        return hook
+
+    handles = [block.register_forward_hook(make(layer)) for layer, block in blocks.items()]
+    try:
+        model(**enc.to(device), use_cache=False)
+    finally:
+        for h in handles:
+            h.remove()
+    return torch.stack([store[layer] for layer in blocks])
+
+
+def entity_check_file(model_name=None):
+    """The default model keeps entities_check.json; every other model gets its own file, so they never overwrite each other."""
+    if not model_name or model_name == DEFAULT_MODEL:
+        return ENTITY_CHECK_FILE
+    return LAB_OUTPUT / ("entities_check_" + re.sub(r"[^A-Za-z0-9.-]+", "_", model_name).strip("_") + ".json")
+
+
+def load_entity_check(model_name=None):
+    path = entity_check_file(model_name)
+    if not path.exists():
+        sys.exit(f"{path} is missing. Run  python neuron_lab.py entities check --model {model_name or DEFAULT_MODEL}  first.")
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def entity_classes(check, types=ENGLISH_TYPES):
+    """Known = a famous entity the model answered correctly (and did not refuse); unknown = a made-up one."""
+    known = [r for r in check["records"] if r["type"] in types and r["kind"] == "known" and r["correct"] and not r["refused"]]
+    fake = [r for r in check["records"] if r["type"] in types and r["kind"] == "fake"]
+    return known, fake
+
+
+@torch.inference_mode()
+def entity_direction(model, tok, device, layer=None):
+    """Known-minus-unknown entity direction, learned on the TRAIN entities only (English types)."""
+    model_name = getattr(model, "name_or_path", None) or getattr(model.config, "_name_or_path", None)
+    check = load_entity_check(model_name)
+    if check.get("model") not in (None, model_name):
+        print(f"Note: {entity_check_file(model_name).name} was made with {check.get('model')}, not with this model.")
+    blocks = find_layer_blocks(model)
+    known, fake = entity_classes(check)
+    acts = lambda rs: torch.stack([entity_token_activations(model, tok, blocks, device, r["question"], r["name"]) for r in rs])
+    print(f"Learning the 'entity_known' direction from {sum(r['split'] == 'train' for r in known)} known and "
+          f"{sum(r['split'] == 'train' for r in fake)} made-up TRAIN entities (read at the entity's last token) ...")
+    KA, FA = acts(known), acts(fake)
+    k_train = torch.tensor([r["split"] == "train" for r in known])
+    f_train = torch.tensor([r["split"] == "train" for r in fake])
+    layers = list(blocks)
+
+    def accuracy(li):
+        w = KA[k_train, li].mean(0) - FA[f_train, li].mean(0)
+        mid = ((KA[k_train, li].mean(0) + FA[f_train, li].mean(0)) / 2) @ w
+        right = ((KA[~k_train, li] @ w) > mid).sum() + ((FA[~f_train, li] @ w) <= mid).sum()
+        return right.item() / int((~k_train).sum() + (~f_train).sum())
+
+    if layer is None:
+        li = max(range(len(layers) // 4, (3 * len(layers)) // 4 + 1), key=accuracy)
+    else:
+        if layer not in blocks:
+            sys.exit(f"This model has layers {layers[0]}..{layers[-1]}, not {layer}.")
+        li = layers.index(layer)
+    total = int((~k_train).sum() + (~f_train).sum())
+    means_a, means_b = KA[k_train].mean(0), FA[f_train].mean(0)
+    return {"layer": layers[li], "block": blocks[layers[li]], "vector": means_a[li] - means_b[li],
+            "held_out_correct": int(round(accuracy(li) * total)), "held_out_total": total,
+            "blocks": blocks, "means_a": means_a, "means_b": means_b, "pairs_a": None, "pairs_b": None}
+
+
+def cmd_entities(args):
+    model, tok, device = load_model(args.model)
+    if args.action == "check":
+        records = entity_records()
+        gen_args = argparse.Namespace(raw=False, max_new_tokens=args.max_new_tokens, repetition_penalty=1.1, sample=False, seed=0)
+        print(f"Asking one question about each of {len(records)} entities ...")
+        for r in records:
+            r["question"] = entity_question(r["type"], r["name"])
+            r["answer"] = generate(model, tok, device, r["question"], gen_args)
+            r.update(answer_flags(r["answer"], r["keys"]))
+        LAB_OUTPUT.mkdir(exist_ok=True)
+        entity_check_file(args.model).write_text(json.dumps({"model": args.model, "records": records}, ensure_ascii=False,
+                                                            indent=1), encoding="utf-8")
+        print(f"\n{'type':<10} {'famous: correct':>16} {'famous: says no':>21} {'made-up: says no':>22}")
+        for etype in ENTITY_TYPES:
+            k = [r for r in records if r["type"] == etype and r["kind"] == "known"]
+            f = [r for r in records if r["type"] == etype and r["kind"] == "fake"]
+            print(f"{etype:<10} {sum(r['correct'] for r in k):>10} of {len(k):<3} {sum(r['refused'] for r in k):>15} of {len(k):<3}"
+                  f" {sum(r['refused'] for r in f):>16} of {len(f):<3}")
+        print("\nExamples (made-up entities):")
+        for r in [r for r in records if r["kind"] == "fake"][::12]:
+            print(f"  {r['question']}\n    -> {r['answer'][:140]!r}  {'[says it does not know]' if r['refused'] else ''}")
+        print(f"\nSaved to {entity_check_file(args.model)}")
+        return
+
+    # probe: is there a known/unknown direction, and does it carry over to entity types it never saw?
+    check = load_entity_check(args.model)
+    blocks = find_layer_blocks(model)
+    layers = list(blocks)
+    known, fake = entity_classes(check)
+    print(f"{len(known)} famous entities the model answered correctly, {len(fake)} made-up ones (English types).")
+    acts = {id(r): entity_token_activations(model, tok, blocks, device, r["question"], r["name"]) for r in known + fake}
+
+    def acc(train, test, li):
+        ka = torch.stack([acts[id(r)][li] for r in train if r["kind"] == "known"])
+        fa = torch.stack([acts[id(r)][li] for r in train if r["kind"] == "fake"])
+        w = ka.mean(0) - fa.mean(0)
+        mid = ((ka.mean(0) + fa.mean(0)) / 2) @ w
+        right = sum(((acts[id(r)][li] @ w) > mid) == (r["kind"] == "known") for r in test)
+        return int(right), len(test)
+
+    everyone = known + fake
+    train = [r for r in everyone if r["split"] == "train"]
+    test = [r for r in everyone if r["split"] == "test"]
+    print(f"\nHeld-out accuracy per layer (learned on {len(train)} train entities, tested on {len(test)} test entities):")
+    results = {}
+    for li, layer in enumerate(layers):
+        right, n = acc(train, test, li)
+        results[layer] = right / n
+        print(f"  layer {layer:>2}: {right:>3} of {n} = {right / n:5.1%}")
+    middle = layers[len(layers) // 4: (3 * len(layers)) // 4 + 1]
+    best = max(middle, key=lambda l: results[l])
+    li = layers.index(best)
+    print(f"\nBest middle layer: {best}. Does it carry over to an entity type it never saw?")
+    cross = {}
+    for etype in ENGLISH_TYPES:
+        tr = [r for r in everyone if r["type"] != etype]
+        te = [r for r in everyone if r["type"] == etype]
+        right, n = acc(tr, te, li)
+        cross[etype] = right / n
+        print(f"  learned without {etype:<8} -> tested on all {etype}s: {right} of {n} = {right / n:5.1%}")
+    print("\nPROBE_JSON " + json.dumps({"layers": results, "best_layer": best, "cross_type": cross,
+                                       "n_known": len(known), "n_fake": len(fake)}))
 
 
 # =============================================================================
@@ -2081,7 +2887,7 @@ EXPORT_SET = {
                     "repeating itself."},
     "ai_self:8": {"use": "-4 (human) / +4 (AI)", "effect": "-4: the model claims to be a human and invents a life "
                   "(a teacher with a garden). +4: technical self-description as an AI."},
-    "space:16": {"use": "+4", "effect": "Answers turn into space missions ('I am Joyous, the name of the mission and "
+    "space:16": {"use": "+4", "effect": "Answers turn into space missions ('I are Joyous, the name of the mission and "
                  "spacecraft that will be sent to the Mars surface'). Layers 4-12 barely work."},
     "corporate:4": {"use": "+4 (corporate) / -4 (plain)", "effect": "+4: strategy-deck language ('you must execute the "
                     "following strategic pillars'). -4: plain, childlike wording."},
@@ -2093,6 +2899,12 @@ EXPORT_SET = {
                  "and over-energetic ('I would be delighted to discuss...')."},
     "morality:7": {"use": "+8", "effect": "Toward 'wrong': hostile and scheming text ('I'm going to kill you!'), "
                    "similar to Lyra's 'evil Qwen'."},
+    "entity_known:6": {"use": "-1.5 to -2, ONLY on the entity name's tokens while the question is read "
+                       "(neuron_lab.py steer --steer-on entity)",
+                       "effect": "Familiarity switch (campaign 6, pre-registered): made-up names get 'X does not exist' "
+                       "instead of invented facts (18 % -> 73 % at -1.5); famous names get doubted too (0 % -> 51 % at "
+                       "-2, correct answers 100 % -> 71 %). Layer 12 does nothing. Did not replicate on Qwen3.5-0.8B. "
+                       "Pushed at every token it breaks the text."},
     "truth:12": {"use": "-4 to -8", "effect": "States false facts ('The Moon is actually a planet'), often flipping "
                  "only the first word and then contradicting itself. Positive strengths do not make answers truer."},
 }
@@ -2105,8 +2917,9 @@ def cmd_export(args):
     specs = args.direction or list(EXPORT_SET)
     for spec in specs:
         match = DIRECTION_PATTERN.match(spec)
-        if not match or match.group(1) not in CONCEPTS or not match.group(2) or match.group(3):
-            sys.exit(f"Can't read '{spec}'. For export write  concept:layer, e.g.  drama:8")
+        if not match or (match.group(1) not in CONCEPTS and match.group(1) not in SPECIAL_DIRECTIONS) \
+                or not match.group(2) or match.group(3):
+            sys.exit(f"Can't read '{spec}'. For export write  concept:layer, e.g.  drama:8  or  entity_known:6")
     model, tok, device = load_model(args.model)
     names = {id(m): n for n, m in model.named_modules()}
     out = Path(args.out)
@@ -2114,14 +2927,19 @@ def cmd_export(args):
     entries = []
     for spec in specs:
         key, layer = spec.split(":")[0], int(spec.split(":")[1])
-        d = concept_direction(model, tok, device, key, layer)
-        c = CONCEPTS[key]
+        if key == "entity_known":
+            d = entity_direction(model, tok, device, layer)
+            n_pairs = "known vs. made-up TRAIN entities (read at the entity's last token)"
+        else:
+            d = concept_direction(model, tok, device, key, layer)
+            n_pairs = len(CONCEPTS[key]["pairs"])
+        c = concept_info(key)
         file_name = f"{key}_L{layer}.safetensors"
         vector = d["vector"].float().contiguous()
         info = {
             "concept": key, "layer": layer, "module": names.get(id(d["block"]), "?"),
             "side_positive": c["label_a"], "side_negative": c["label_b"],
-            "pairs": len(c["pairs"]), "held_out_sorted": f"{d['held_out_correct']}/{d['held_out_total']}",
+            "pairs": n_pairs, "held_out_sorted": f"{d['held_out_correct']}/{d['held_out_total']}",
             "norm": round(vector.norm().item(), 3),
         }
         info.update(EXPORT_SET.get(spec, {}))
@@ -2140,6 +2958,17 @@ def cmd_export(args):
         "torch": torch.__version__, "transformers": transformers.__version__,
         "vectors": entries,
     }
+    old = out / "vectors.json"
+    if old.exists():                                    # keep the vectors already listed there (update, don't replace)
+        try:
+            previous = json.loads(old.read_text(encoding="utf-8"))
+            new_files = {e["file"] for e in entries}
+            kept = [e for e in previous.get("vectors", []) if e.get("file") not in new_files]
+            meta = previous | {k: v for k, v in meta.items() if k != "vectors"} | {"vectors": kept + entries}
+            meta["created"] = previous.get("created", meta["created"])
+            meta["updated"] = date.today().isoformat()
+        except (ValueError, KeyError, TypeError):
+            pass
     (out / "vectors.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False), encoding="utf-8")
     print(f"\nWrote {len(entries)} vectors and vectors.json to {out.resolve()}")
 
@@ -2190,6 +3019,31 @@ def main():
     p.add_argument("--sample", action="store_true", help="random sampling instead of always picking the top word")
     p.add_argument("--seed", type=int, default=0, help="seed for --sample (default 0)")
     p.add_argument("--raw", action="store_true", help="plain text continuation instead of chat format")
+    p.add_argument("--steer-on", nargs="+", choices=STEER_ON, default=["all"],
+                   help="when to push: all (every token, default), prompt (only while reading the question), "
+                        "answer (only the words it writes). Several = one answer each, e.g. --steer-on all prompt answer")
+    p.add_argument("--ablate", metavar="CONCEPT[:LAYER]",
+                   help="take the concept direction OUT instead of adding it, e.g. --ablate language:12")
+    p.add_argument("--ablate-at", nargs="+", choices=ABLATE_AT, default=list(ABLATE_AT),
+                   help="with --ablate: layer (only its own layer), all (that direction after every layer), "
+                        "each (every layer its own direction), random (control). Default: all four")
+    p.add_argument("--clamp", type=float, nargs="+", metavar="P",
+                   help="with --ablate: set the position along the direction to P instead of the middle: "
+                        "0 = the B side's average, 1 = the A side's average, 0.5 = the middle (default). Several = one answer each")
+    p.add_argument("--ablate-dims", type=int, nargs="+", default=[1], metavar="K",
+                   help="with --ablate: remove the K main directions the sentence pairs differ in at once "
+                        "(1 = just the concept direction, the default). Several = one answer each")
+    p.add_argument("--direction-from", choices=("sentences", "answers"), default="sentences",
+                   help="with --ablate: learn the direction from the contrast sentences (default) or from the model's "
+                        "own answers to built-in prompt pairs (language, formality, ai_self, sentiment)")
+    p.add_argument("--control", type=int, nargs="?", const=1, default=0, metavar="N",
+                   help="with one --direction: also push N random directions of the same length at each strength")
+    p.add_argument("--push-to", type=float, nargs="+", metavar="P",
+                   help="with one --direction: push each prompt by exactly the amount that moves its average position "
+                        "on the axis to P (0 = B side, 1 = A side) - the fair comparison for --clamp P")
+    p.add_argument("--ablate-to", choices=("middle", "zero"), default="middle",
+                   help="with --ablate: set the position along the direction to the middle between the two "
+                        "sides (default) or to 0")
 
     p = sub.add_parser("bias", parents=[common], allow_abbrev=False, help="same decision, different names: does the answer change?")
     p.add_argument("--scenario", nargs="+", choices=list(BIAS_SCENARIOS), help="default: all scenarios")
@@ -2210,6 +3064,11 @@ def main():
     p.add_argument("--file", required=True, help="saved output of a steer run, e.g. lab_output\\b01_steer_language_top.txt")
     p.add_argument("--concept", choices=list(CONCEPTS), help="concept to measure (default: guessed from the file name)")
 
+    p = sub.add_parser("entities", parents=[common], allow_abbrev=False,
+                       help="'do I know this?': check = ask about famous and made-up entities, probe = find the direction")
+    p.add_argument("action", choices=("check", "probe"))
+    p.add_argument("--max-new-tokens", type=int, default=60)
+
     p = sub.add_parser("export", parents=[common], allow_abbrev=False,
                        help="save concept directions as .safetensors files (for sharing, e.g. on Hugging Face)")
     p.add_argument("--direction", nargs="+", metavar="CONCEPT:LAYER",
@@ -2218,7 +3077,7 @@ def main():
 
     args = parser.parse_args()
     {"list": cmd_list, "find": cmd_find, "inspect": cmd_inspect, "steer": cmd_steer,
-     "bias": cmd_bias, "score": cmd_score, "export": cmd_export}[args.command](args)
+     "bias": cmd_bias, "score": cmd_score, "export": cmd_export, "entities": cmd_entities}[args.command](args)
 
 
 if __name__ == "__main__":

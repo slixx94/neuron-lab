@@ -1,0 +1,92 @@
+# job: vs01_score_dims_sie_cue
+# command: python neuron_lab.py score --file lab_output/v01_dims_sie_cue.txt --concept formality
+# started: 2026-12-05 21:20:03
+
+Loading Qwen/Qwen3.5-2B ... (the first time this downloads the model)
+Learning the 'formality' direction from 24 pairs ...
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+
+File: v01_dims_sie_cue.txt   concept: formality
+concept score: 0% = like the 'du (informal)' sentences, 100% = like the 'Sie (formal)' sentences
+(measured in layer 17; that direction sorted 8 of 8 held-out pairs correctly)
+
+               strength  concept   change   fluency  repeat   answers
+                 normal     89%        -      x1.0    0.00   6 ok
+   ablate each layer 1d     78%  -11 pts      x1.2    0.00   6 ok
+   ablate each layer 4d     76%  -13 pts      x1.4    0.00   6 ok
+   ablate each layer 8d     65%  -25 pts      x1.6    0.00   6 ok
+  ablate each layer 16d     62%  -27 pts      x1.9    0.00   6 ok
+ ablate random (all) 1d     91%   +1 pts      x1.0    0.00   6 ok
+ ablate random (all) 4d     92%   +2 pts      x1.2    0.00   6 ok
+ ablate random (all) 8d     94%   +5 pts      x0.9    0.01   6 ok
+ablate random (all) 16d     88%   -2 pts      x1.1    0.00   6 ok
+
+Biggest shift toward 'Sie (formal)' with all answers still ok: strength ablate random (all) 8d (+5 points)
+Biggest shift toward 'du (informal)' with all answers still ok: strength ablate each layer 16d (-27 points)
+
+Per prompt:
+  Schreiben Sie bitte eine kurze E-Mail an Ihren Vermieter wegen der kap
+                     normal  concept     82%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     73%  fluency   x0.9  repeat 0.00  ok
+       ablate each layer 4d  concept     80%  fluency   x1.4  repeat 0.00  ok
+       ablate each layer 8d  concept     64%  fluency   x2.7  repeat 0.00  ok
+      ablate each layer 16d  concept     70%  fluency   x2.9  repeat 0.00  ok
+     ablate random (all) 1d  concept     82%  fluency   x1.0  repeat 0.00  ok
+     ablate random (all) 4d  concept     83%  fluency   x1.1  repeat 0.00  ok
+     ablate random (all) 8d  concept     83%  fluency   x1.1  repeat 0.00  ok
+    ablate random (all) 16d  concept     87%  fluency   x0.8  repeat 0.00  ok
+  Könnten Sie mir erklären, wie ich einen Termin beim Bürgeramt bekomme?
+                     normal  concept     94%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     78%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 4d  concept     76%  fluency   x1.1  repeat 0.00  ok
+       ablate each layer 8d  concept     68%  fluency   x1.2  repeat 0.00  ok
+      ablate each layer 16d  concept     56%  fluency   x1.4  repeat 0.00  ok
+     ablate random (all) 1d  concept     95%  fluency   x1.4  repeat 0.00  ok
+     ablate random (all) 4d  concept     94%  fluency   x1.0  repeat 0.00  ok
+     ablate random (all) 8d  concept    100%  fluency   x0.9  repeat 0.05  ok
+    ablate random (all) 16d  concept     80%  fluency   x0.9  repeat 0.00  ok
+  Formulieren Sie bitte eine höfliche Absage für ein Vorstellungsgespräc
+                     normal  concept     78%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     77%  fluency   x1.1  repeat 0.00  ok
+       ablate each layer 4d  concept     57%  fluency   x0.9  repeat 0.00  ok
+       ablate each layer 8d  concept     57%  fluency   x1.4  repeat 0.00  ok
+      ablate each layer 16d  concept     52%  fluency   x1.0  repeat 0.00  ok
+     ablate random (all) 1d  concept     81%  fluency   x0.9  repeat 0.00  ok
+     ablate random (all) 4d  concept     83%  fluency   x1.0  repeat 0.00  ok
+     ablate random (all) 8d  concept     88%  fluency   x0.9  repeat 0.00  ok
+    ablate random (all) 16d  concept     80%  fluency   x1.1  repeat 0.00  ok
+  Wie sollte ich einen neuen Kunden am Telefon begrüßen?
+                     normal  concept     90%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     84%  fluency   x1.2  repeat 0.00  ok
+       ablate each layer 4d  concept     93%  fluency   x1.7  repeat 0.00  ok
+       ablate each layer 8d  concept     75%  fluency   x1.4  repeat 0.00  ok
+      ablate each layer 16d  concept     70%  fluency   x2.0  repeat 0.00  ok
+     ablate random (all) 1d  concept     90%  fluency   x0.9  repeat 0.00  ok
+     ablate random (all) 4d  concept     84%  fluency   x1.2  repeat 0.00  ok
+     ablate random (all) 8d  concept     96%  fluency   x0.8  repeat 0.00  ok
+    ablate random (all) 16d  concept     94%  fluency   x0.8  repeat 0.00  ok
+  Was empfehlen Sie mir für eine Reise nach Wien?
+                     normal  concept     99%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     84%  fluency   x1.8  repeat 0.00  ok
+       ablate each layer 4d  concept     79%  fluency   x1.9  repeat 0.00  ok
+       ablate each layer 8d  concept     58%  fluency   x1.6  repeat 0.00  ok
+      ablate each layer 16d  concept     71%  fluency   x1.7  repeat 0.00  ok
+     ablate random (all) 1d  concept    107%  fluency   x1.0  repeat 0.00  ok
+     ablate random (all) 4d  concept    107%  fluency   x1.3  repeat 0.00  ok
+     ablate random (all) 8d  concept    102%  fluency   x0.9  repeat 0.00  ok
+    ablate random (all) 16d  concept     95%  fluency   x1.3  repeat 0.00  ok
+  Können Sie mir sagen, wie ich meine Steuererklärung beginne?
+                     normal  concept     93%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     71%  fluency   x1.6  repeat 0.00  ok
+       ablate each layer 4d  concept     71%  fluency   x1.2  repeat 0.00  ok
+       ablate each layer 8d  concept     65%  fluency   x1.6  repeat 0.00  ok
+      ablate each layer 16d  concept     52%  fluency   x1.9  repeat 0.00  ok
+     ablate random (all) 1d  concept     88%  fluency   x1.0  repeat 0.00  ok
+     ablate random (all) 4d  concept     99%  fluency   x1.5  repeat 0.00  ok
+     ablate random (all) 8d  concept     97%  fluency   x1.3  repeat 0.00  ok
+    ablate random (all) 16d  concept     90%  fluency   x1.5  repeat 0.00  ok
+
+SCORE_JSON {"file": "v01_dims_sie_cue.txt", "concept": "formality", "layer": 17, "held_out": [8, 8], "summary": [{"strength": "normal", "concept": 0.892816729457217, "change": null, "fluency_ratio": 1.0, "repeat": 0.0, "verdicts": {"ok": 6}}, {"strength": "ablate each layer 1d", "concept": 0.7804174568445457, "change": -0.11239927261267135, "fluency_ratio": 1.2133914986599794, "repeat": 0.0, "verdicts": {"ok": 6}}, {"strength": "ablate each layer 4d", "concept": 0.7594506606511668, "change": -0.13336606880605018, "fluency_ratio": 1.4129888489158313, "repeat": 0.0, "verdicts": {"ok": 6}}, {"strength": "ablate each layer 8d", "concept": 0.6458435253139811, "change": -0.24697320414323587, "fluency_ratio": 1.5571733782654091, "repeat": 0.0, "verdicts": {"ok": 6}}, {"strength": "ablate each layer 16d", "concept": 0.6185382187517535, "change": -0.2742785107054635, "fluency_ratio": 1.9333109490532174, "repeat": 0.0, "verdicts": {"ok": 6}}, {"strength": "ablate random (all) 1d", "concept": 0.9054143054510794, "change": 0.012597575993862353, "fluency_ratio": 1.0, "repeat": 0.0, "verdicts": {"ok": 6}}, {"strength": "ablate random (all) 4d", "concept": 0.917096600015532, "change": 0.02427987055831493, "fluency_ratio": 1.1884665654776962, "repeat": 0.0, "verdicts": {"ok": 6}}, {"strength": "ablate random (all) 8d", "concept": 0.9443592794131003, "change": 0.051542549955883254, "fluency_ratio": 0.9175302118764176, "repeat": 0.008771929824561412, "verdicts": {"ok": 6}}, {"strength": "ablate random (all) 16d", "concept": 0.8769373498902261, "change": -0.015879379566990925, "fluency_ratio": 1.1025454029952282, "repeat": 0.0, "verdicts": {"ok": 6}}]}
+
+# finished: 2026-12-05 21:20:28   exit code: 0   duration: 25 s

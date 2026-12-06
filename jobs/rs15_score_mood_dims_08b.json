@@ -1,0 +1,13 @@
+{
+ "args": [
+  "score",
+  "--model",
+  "Qwen/Qwen3.5-0.8B",
+  "--file",
+  "lab_output/r15_mood_dims_08b.txt",
+  "--concept",
+  "sentiment"
+ ],
+ "timeout_minutes": 30,
+ "note": "score r15_mood_dims_08b"
+}

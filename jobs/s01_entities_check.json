@@ -1,0 +1,10 @@
+{
+ "args": [
+  "entities",
+  "check",
+  "--max-new-tokens",
+  "60"
+ ],
+ "timeout_minutes": 60,
+ "note": "campaign 5: one question about each of 300 entities (baseline + who counts as known)"
+}

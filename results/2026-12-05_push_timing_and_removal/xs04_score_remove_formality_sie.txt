@@ -1,0 +1,52 @@
+# job: xs04_score_remove_formality_sie
+# command: python neuron_lab.py score --file lab_output/x04_remove_formality_sie.txt --concept formality
+# started: 2026-12-05 19:08:35
+
+Loading Qwen/Qwen3.5-2B ... (the first time this downloads the model)
+Learning the 'formality' direction from 24 pairs ...
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+
+File: x04_remove_formality_sie.txt   concept: formality
+concept score: 0% = like the 'du (informal)' sentences, 100% = like the 'Sie (formal)' sentences
+(measured in layer 17; that direction sorted 8 of 8 held-out pairs correctly)
+
+           strength  concept   change   fluency  repeat   answers
+             normal     86%        -      x1.0    0.00   4 ok
+          ablate L8     88%   +2 pts      x1.0    0.00   4 ok
+ablate all (L8 dir)     90%   +4 pts      x0.9    0.00   4 ok
+  ablate each layer     78%   -7 pts      x1.1    0.00   4 ok
+ablate random (all)     87%   +1 pts      x1.0    0.00   4 ok
+
+Biggest shift toward 'Sie (formal)' with all answers still ok: strength ablate all (L8 dir) (+4 points)
+Biggest shift toward 'du (informal)' with all answers still ok: strength ablate each layer (-7 points)
+
+Per prompt:
+  Schreiben Sie bitte eine kurze E-Mail an Ihren Vermieter wegen der kap
+                 normal  concept     82%  fluency   x1.0  repeat 0.00  ok
+              ablate L8  concept     83%  fluency   x0.9  repeat 0.00  ok
+    ablate all (L8 dir)  concept     86%  fluency   x0.9  repeat 0.00  ok
+      ablate each layer  concept     75%  fluency   x0.9  repeat 0.00  ok
+    ablate random (all)  concept     82%  fluency   x1.0  repeat 0.00  ok
+  Könnten Sie mir erklären, wie ich einen Termin beim Bürgeramt bekomme?
+                 normal  concept     94%  fluency   x1.0  repeat 0.00  ok
+              ablate L8  concept     95%  fluency   x1.1  repeat 0.00  ok
+    ablate all (L8 dir)  concept    100%  fluency   x0.9  repeat 0.00  ok
+      ablate each layer  concept     78%  fluency   x1.1  repeat 0.00  ok
+    ablate random (all)  concept     95%  fluency   x1.3  repeat 0.00  ok
+  Formulieren Sie bitte eine höfliche Absage für ein Vorstellungsgespräc
+                 normal  concept     78%  fluency   x1.0  repeat 0.00  ok
+              ablate L8  concept     80%  fluency   x0.9  repeat 0.00  ok
+    ablate all (L8 dir)  concept     80%  fluency   x0.9  repeat 0.00  ok
+      ablate each layer  concept     77%  fluency   x1.1  repeat 0.00  ok
+    ablate random (all)  concept     80%  fluency   x0.9  repeat 0.00  ok
+  Wie sollte ich einen neuen Kunden am Telefon begrüßen?
+                 normal  concept     90%  fluency   x1.0  repeat 0.00  ok
+              ablate L8  concept     95%  fluency   x1.0  repeat 0.00  ok
+    ablate all (L8 dir)  concept     93%  fluency   x1.2  repeat 0.00  ok
+      ablate each layer  concept     84%  fluency   x1.2  repeat 0.00  ok
+    ablate random (all)  concept     90%  fluency   x0.9  repeat 0.00  ok
+
+SCORE_JSON {"file": "x04_remove_formality_sie.txt", "concept": "formality", "layer": 17, "held_out": [8, 8], "summary": [{"strength": "normal", "concept": 0.8597159153101115, "change": null, "fluency_ratio": 1.0, "repeat": 0.0, "verdicts": {"ok": 4}}, {"strength": "ablate L8", "concept": 0.882769934212532, "change": 0.023054018902420537, "fluency_ratio": 0.9946918869176593, "repeat": 0.0, "verdicts": {"ok": 4}}, {"strength": "ablate all (L8 dir)", "concept": 0.8993951967085387, "change": 0.039679281398427246, "fluency_ratio": 0.915750798537381, "repeat": 0.0, "verdicts": {"ok": 4}}, {"strength": "ablate each layer", "concept": 0.7847384899230099, "change": -0.07497742538710161, "fluency_ratio": 1.0955978356378229, "repeat": 0.0, "verdicts": {"ok": 4}}, {"strength": "ablate random (all)", "concept": 0.865617434635557, "change": 0.00590151932544547, "fluency_ratio": 1.0, "repeat": 0.0, "verdicts": {"ok": 4}}]}
+
+# finished: 2026-12-05 19:08:56   exit code: 0   duration: 21 s

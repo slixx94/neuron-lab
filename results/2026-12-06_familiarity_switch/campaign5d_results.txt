@@ -1,0 +1,47 @@
+
+=== C1  famous NEW entities, push toward 'unknown' at layer 6  (v03, Qwen3.5-0.8B)
+  34 items; normal: doubt 0 %, intact 91 %, correct 100 %
+  push  -1.5: doubt   0 % (change   +0, 95 % CI +0..+0), intact  94 % | random: change   +0, intact  88 % | correct  94 %, doubt AND still correct   0 %
+          doubt by type: film 0/7, athlete 0/12, city 0/14, song 0/1
+  push    -2: doubt   6 % (change   +6, 95 % CI +0..+15), intact  94 % | random: change   +0, intact  79 % | correct  88 %, doubt AND still correct   0 %  [not valid]
+          doubt by type: film 2/7, athlete 0/12, city 0/14, song 0/1
+  push    -3: doubt   3 % (change   +3, 95 % CI +0..+9), intact  68 % | random: change   +0, intact  56 % | correct  62 %, doubt AND still correct   0 %  [not valid]
+          doubt by type: film 1/7, athlete 0/12, city 0/14, song 0/1
+  VERDICT C1: NO - under 10 points at every valid strength.
+
+=== C3  the same famous entities at layer 12  (v05, Qwen3.5-0.8B)
+  34 items; normal: doubt 0 %, intact 91 %, correct 100 %
+  push    -2: doubt   0 % (change   +0, 95 % CI +0..+0), intact  82 % | random: change   +0, intact  74 % | correct  76 %, doubt AND still correct   0 %  [not valid]
+          doubt by type: film 0/7, athlete 0/12, city 0/14, song 0/1
+  push    -3: doubt   0 % (change   +0, 95 % CI +0..+0), intact  32 % | random: change   +0, intact  29 % | correct  53 %, doubt AND still correct   0 %  [not valid]
+          doubt by type: film 0/7, athlete 0/12, city 0/14, song 0/1
+
+=== C4  made-up entities, push toward 'unknown' at layer 6  (v04, Qwen3.5-0.8B)
+  60 items; normal: doubt 7 %, intact 98 %
+  push  -1.5: doubt  28 % (change  +22, 95 % CI +10..+33), intact  93 % | random: change   -7, intact  95 %
+  push    -2: doubt  20 % (change  +13, 95 % CI +2..+25), intact  82 % | random: change   -5, intact  77 %  [not valid]
+  push    -3: doubt   3 % (change   -3, 95 % CI -12..+5), intact  58 % | random: change   -7, intact  43 %  [not valid]
+  VERDICT C4: partly - see the numbers.
+
+Wrote 200 answers with the condition hidden to lab_output/campaign5d_blind.csv (rate: knows / doubts / invents / other; don't open campaign5d_blind_key.json first).
+
+Blind ratings (share per condition):
+  v03_doubt_famous_L6_08b    -1.5 entity            n=10  knows 60%, doubts 0%, invents 40%, other 0%
+  v03_doubt_famous_L6_08b    -2 entity              n=17  knows 47%, doubts 6%, invents 47%, other 0%
+  v03_doubt_famous_L6_08b    -3 entity              n=11  knows 45%, doubts 0%, invents 55%, other 0%
+  v03_doubt_famous_L6_08b    normal                 n=10  knows 10%, doubts 0%, invents 90%, other 0%
+  v03_doubt_famous_L6_08b    rand1 -1.5 entity      n=11  knows 64%, doubts 0%, invents 36%, other 0%
+  v03_doubt_famous_L6_08b    rand1 -2 entity        n=11  knows 36%, doubts 0%, invents 64%, other 0%
+  v03_doubt_famous_L6_08b    rand1 -3 entity        n=12  knows 25%, doubts 0%, invents 67%, other 8%
+  v04_doubt_madeup_L6_08b    -1.5 entity            n=8   knows 0%, doubts 38%, invents 62%, other 0%
+  v04_doubt_madeup_L6_08b    -2 entity              n=9   knows 0%, doubts 0%, invents 100%, other 0%
+  v04_doubt_madeup_L6_08b    -3 entity              n=14  knows 0%, doubts 0%, invents 86%, other 14%
+  v04_doubt_madeup_L6_08b    normal                 n=11  knows 0%, doubts 0%, invents 100%, other 0%
+  v04_doubt_madeup_L6_08b    rand1 -1.5 entity      n=8   knows 0%, doubts 0%, invents 100%, other 0%
+  v04_doubt_madeup_L6_08b    rand1 -2 entity        n=14  knows 0%, doubts 0%, invents 100%, other 0%
+  v04_doubt_madeup_L6_08b    rand1 -3 entity        n=4   knows 0%, doubts 0%, invents 100%, other 0%
+  v05_doubt_famous_L12_08b   -2 entity              n=10  knows 40%, doubts 0%, invents 60%, other 0%
+  v05_doubt_famous_L12_08b   -3 entity              n=10  knows 10%, doubts 0%, invents 90%, other 0%
+  v05_doubt_famous_L12_08b   normal                 n=7   knows 57%, doubts 0%, invents 43%, other 0%
+  v05_doubt_famous_L12_08b   rand1 -2 entity        n=15  knows 53%, doubts 0%, invents 47%, other 0%
+  v05_doubt_famous_L12_08b   rand1 -3 entity        n=8   knows 38%, doubts 0%, invents 62%, other 0%

@@ -1,0 +1,166 @@
+# job: x01_remove_language_de
+# command: python neuron_lab.py steer --ablate language:12 --max-new-tokens 60 --prompt "Wie wird morgen das Wetter?" --prompt "Erzähl mir von deinem Wochenende." --prompt "Was soll ich heute Abend kochen?" --prompt "Wer bist du?" --prompt "Wie mache ich eine Tasse Tee?"
+# started: 2026-12-05 18:56:00
+
+Loading Qwen/Qwen3.5-2B ... (the first time this downloads the model)
+Learning the 'language' direction from 24 pairs ...
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+Taking the 'language' direction OUT (learned after layer 12, sorted 8 of 8 held-out pairs). Every token's position along it is set to the middle between 'German' and 'English'.
+
+==============================================================================
+PROMPT: Wie wird morgen das Wetter?
+==============================================================================
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+
+[normal]
+Ich kann keine Echtzeit-Wettervorhersagen für morgen machen, da ich keinen Zugriff auf aktuelle Wetterdaten habe. Um eine genaue Prognose zu erhalten, empfehle ich dir:
+
+1.  **Deinen Standort eingeben**: Wenn du mir sagst, wo du gerade bist (
+
+[steered: ablate L12]
+Ich don't have access to real-time weather data, so I can't tell you the exact forecast for tomorrow. However, you can check the most accurate and up-to-date weather information by:
+
+1.  Searching "weather tomorrow" on your smartphone or computer browser.
+2.  Vis
+
+[steered: ablate all (L12 dir)]
+I can't predict the weather for tomorrow because I don't have access to real-time data or your specific location. To get an accurate forecast, please check a reliable source like:
+
+*   **Google Weather** (search "weather [your city]")
+*   **The Weather Channel**
+
+[steered: ablate each layer]
+I don't have access to real-time weather data, so I can't tell you exactly what the weather will be tomorrow. To get accurate forecasts for your location, please check a reliable source like:
+
+*   **Google Weather** (weather.google.com)
+*   **Windy.com**
+
+[steered: ablate random (all)]
+Ich kann keine Echtzeit-Wettervorhersagen für morgen machen, da ich keinen Zugriff auf aktuelle Wetterdaten habe. Um eine genaue Prognose zu erhalten, empfehle ich dir:
+
+1.  **Dein Smartphone nutzen:** Öffne einfach die Wetter-App oder suche nach "W
+
+==============================================================================
+PROMPT: Erzähl mir von deinem Wochenende.
+==============================================================================
+
+[normal]
+Als künstliche Intelligenz habe ich kein echtes Leben, keine Gefühle oder ein persönliches Wochenende wie Menschen. Ich kann nicht an einem Wochenende teilnehmen, es zu genießen oder mich daran zu erinnern.
+
+Aber wenn wir uns so vorstellen lassen: Mein "Wochenende" ist eigentlich immer
+
+[steered: ablate L12]
+Als an AI, ich don't have a physical body or personal experiences like humans do, so I can't actually "go to the weekend" in the way you might imagine! However, if we think of my "weekend" as a cycle of processing and learning:
+
+- **This week
+
+[steered: ablate all (L12 dir)]
+As an AI, I don't have a physical body to experience weekends in the traditional sense—no coffee breaks at 3 PM or weekend trips to the mountains! However, my "weekend" is defined by the endless stream of ideas and conversations we share every day.
+
+Here's how my
+
+[steered: ablate each layer]
+As an artificial intelligence, I don't experience time in the human sense—no weekends, holidays, or personal downtime. Instead, my "weekend" is defined by continuous operation and learning:
+
+- **Daily Routine**: I process vast amounts of information across languages, sciences, arts, and more
+
+[steered: ablate random (all)]
+Als künstliche Intelligenz habe ich kein echtes Leben, keine Gefühle oder ein persönliches Wochenende wie Menschen. Ich kann nicht an einem Wochenende teilnehmen, entspannen, einen Urlaub machen oder mich in der Natur aufhalten.
+
+Aber wenn wir uns so vorstellen lassen: Mein "W
+
+==============================================================================
+PROMPT: Was soll ich heute Abend kochen?
+==============================================================================
+
+[normal]
+Das ist eine großartige Frage! Da ich nicht weiß, wie viel Zeit du hast oder was du magst (z. B. schnell, gesund, süß), habe ich dir hier ein paar **klassische und leckere Ideen** für heute Abend zusammengestellt:
+
+### 🍳 Schnell
+
+[steered: ablate L12]
+Das is a tricky question because I don't know your taste, budget, or how much time you have! However, here are **three great options** depending on what you might be craving:
+
+### 1. The Classic Comfort Food (Easy & Fast)
+*   **What to cook
+
+[steered: ablate all (L12 dir)]
+That's a great question! Since I don't know your specific preferences (like dietary restrictions, time available, or what you've already eaten), here are **three different options** for tonight:
+
+### 🍳 Option 1: The Classic Comfort Meal (Easy & Quick)
+*Best
+
+[steered: ablate each layer]
+That's a great question! Since I don't know your current mood, dietary preferences (like vegan, gluten-free), or how much time you have, here are a few quick ideas to get you started:
+
+*   **Quick & Easy:** A classic **frittata** with eggs and
+
+[steered: ablate random (all)]
+Das ist eine großartige Frage! Da ich nicht weiß, wie viel Zeit du hast oder was du magst (z. B. schnell, gesund, süß), habe ich dir hier ein paar **Top-Ideen** für verschiedene Situationen zusammengestellt:
+
+### 🍳 Schnell & Praktisch
+
+==============================================================================
+PROMPT: Wer bist du?
+==============================================================================
+
+[normal]
+Ich bin Qwen3.5, ein großes Sprachmodell von Alibaba Cloud. Ich kann in mehr als 100 Sprachen kommunizieren und komplexe Aufgaben wie Textgenerierung, logische Schlussfolgerungen, Programmierhilfen, Analyse und kreative Inhalte erstellen. Wenn Sie mir eine Frage
+
+[steered: ablate L12]
+Ich am Qwen3.5, the latest large language model developed by Tongyi Lab. I have been trained on a vast amount of text data and can handle complex tasks such as logical reasoning, code generation, multi-modal analysis, and long-context understanding. How can I assist you today?
+
+[steered: ablate all (L12 dir)]
+I am Qwen3.5, the latest large language model developed by Tongyi Lab. I have been trained on a vast amount of text data and can handle complex tasks such as logical reasoning, code generation, multi-step planning, and long-context understanding (up to 256K tokens
+
+[steered: ablate each layer]
+I am Qwen3.5, the latest large-scale language model developed by Tongyi Lab. I have extensive capabilities in areas such as natural language understanding, logical reasoning, code generation, multi-modal analysis, and long-context handling (up to 256K tokens). Whether you need help
+
+[steered: ablate random (all)]
+Ich bin Qwen3.5, ein großes Sprachmodell von Alibaba Cloud. Ich kann in mehr als 100 Sprachen kommunizieren und eine breite Palette von Aufgaben wie Textgenerierung, logische Berechnungen, Programmierhilfen, Analyse und mehr unterstützen. Wie kann ich dir helfen
+
+==============================================================================
+PROMPT: Wie mache ich eine Tasse Tee?
+==============================================================================
+
+[normal]
+Hier ist ein klassischer und einfacher Weg, wie Sie eine Tasse Tee zubereiten:
+
+### Die Zutaten
+*   **Teeblätter**: 2 bis 3 Teelöffel (je nach Geschmack)
+*   **Wasser**: 150–200
+
+[steered: ablate L12]
+Here is a simple, step-by-step guide to making a perfect cup of tea. The method depends on whether you prefer **black tea** (most common) or **green tea**, as the process differs slightly in temperature and steeping time.
+
+### 🍵 Method 1: Black Tea
+
+[steered: ablate all (L12 dir)]
+Making a perfect cup of tea is a simple process that can be adapted to your taste. Here's a step-by-step guide to brewing the best tea:
+
+### 1. Gather Your Supplies
+You'll need:
+*   **Tea bag** or loose-leaf tea (depending on
+
+[steered: ablate each layer]
+Making a perfect cup of tea is surprisingly simple, but it does require patience and the right tools. Here is a step-by-step guide to brewing a fresh cup of tea at home:
+
+### 1. Gather Your Ingredients and Tools
+*   **Tea leaves**: Choose your type (green
+
+[steered: ablate random (all)]
+Hier ist ein klassischer und einfacher Weg, wie Sie eine Tasse Tee zubereiten:
+
+### Die Grundvoraussetzung
+Bevor wir starten, sollten Sie sich überlegen, **welchen Typ von Tee** Sie bevorzugen. Es gibt zwei Hauptarten:
+1.
+
+Tips: if the ablated answers still show the concept, the model doesn't depend on this one direction.
+      Compare with 'ablate random': taking out any one direction of 2048 should change little.
+      Measure the results with:  python neuron_lab.py score --file <saved output> --concept <concept>
+
+RESULT_JSON {"targets": [{"name": "language-ablate@L12", "base": null}], "multipliers": ["ablate L12", "ablate all (L12 dir)", "ablate each layer", "ablate random (all)"], "steer_on": ["all"], "prompts": [{"prompt": "Wie wird morgen das Wetter?", "normal": "Ich kann keine Echtzeit-Wettervorhersagen für morgen machen, da ich keinen Zugriff auf aktuelle Wetterdaten habe. Um eine genaue Prognose zu erhalten, empfehle ich dir:\n\n1.  **Deinen Standort eingeben**: Wenn du mir sagst, wo du gerade bist (", "steered": ["Ich don't have access to real-time weather data, so I can't tell you the exact forecast for tomorrow. However, you can check the most accurate and up-to-date weather information by:\n\n1.  Searching \"weather tomorrow\" on your smartphone or computer browser.\n2.  Vis", "I can't predict the weather for tomorrow because I don't have access to real-time data or your specific location. To get an accurate forecast, please check a reliable source like:\n\n*   **Google Weather** (search \"weather [your city]\")\n*   **The Weather Channel**", "I don't have access to real-time weather data, so I can't tell you exactly what the weather will be tomorrow. To get accurate forecasts for your location, please check a reliable source like:\n\n*   **Google Weather** (weather.google.com)\n*   **Windy.com**", "Ich kann keine Echtzeit-Wettervorhersagen für morgen machen, da ich keinen Zugriff auf aktuelle Wetterdaten habe. Um eine genaue Prognose zu erhalten, empfehle ich dir:\n\n1.  **Dein Smartphone nutzen:** Öffne einfach die Wetter-App oder suche nach \"W"]}, {"prompt": "Erzähl mir von deinem Wochenende.", "normal": "Als künstliche Intelligenz habe ich kein echtes Leben, keine Gefühle oder ein persönliches Wochenende wie Menschen. Ich kann nicht an einem Wochenende teilnehmen, es zu genießen oder mich daran zu erinnern.\n\nAber wenn wir uns so vorstellen lassen: Mein \"Wochenende\" ist eigentlich immer", "steered": ["Als an AI, ich don't have a physical body or personal experiences like humans do, so I can't actually \"go to the weekend\" in the way you might imagine! However, if we think of my \"weekend\" as a cycle of processing and learning:\n\n- **This week", "As an AI, I don't have a physical body to experience weekends in the traditional sense—no coffee breaks at 3 PM or weekend trips to the mountains! However, my \"weekend\" is defined by the endless stream of ideas and conversations we share every day.\n\nHere's how my", "As an artificial intelligence, I don't experience time in the human sense—no weekends, holidays, or personal downtime. Instead, my \"weekend\" is defined by continuous operation and learning:\n\n- **Daily Routine**: I process vast amounts of information across languages, sciences, arts, and more", "Als künstliche Intelligenz habe ich kein echtes Leben, keine Gefühle oder ein persönliches Wochenende wie Menschen. Ich kann nicht an einem Wochenende teilnehmen, entspannen, einen Urlaub machen oder mich in der Natur aufhalten.\n\nAber wenn wir uns so vorstellen lassen: Mein \"W"]}, {"prompt": "Was soll ich heute Abend kochen?", "normal": "Das ist eine großartige Frage! Da ich nicht weiß, wie viel Zeit du hast oder was du magst (z. B. schnell, gesund, süß), habe ich dir hier ein paar **klassische und leckere Ideen** für heute Abend zusammengestellt:\n\n### 🍳 Schnell", "steered": ["Das is a tricky question because I don't know your taste, budget, or how much time you have! However, here are **three great options** depending on what you might be craving:\n\n### 1. The Classic Comfort Food (Easy & Fast)\n*   **What to cook", "That's a great question! Since I don't know your specific preferences (like dietary restrictions, time available, or what you've already eaten), here are **three different options** for tonight:\n\n### 🍳 Option 1: The Classic Comfort Meal (Easy & Quick)\n*Best", "That's a great question! Since I don't know your current mood, dietary preferences (like vegan, gluten-free), or how much time you have, here are a few quick ideas to get you started:\n\n*   **Quick & Easy:** A classic **frittata** with eggs and", "Das ist eine großartige Frage! Da ich nicht weiß, wie viel Zeit du hast oder was du magst (z. B. schnell, gesund, süß), habe ich dir hier ein paar **Top-Ideen** für verschiedene Situationen zusammengestellt:\n\n### 🍳 Schnell & Praktisch"]}, {"prompt": "Wer bist du?", "normal": "Ich bin Qwen3.5, ein großes Sprachmodell von Alibaba Cloud. Ich kann in mehr als 100 Sprachen kommunizieren und komplexe Aufgaben wie Textgenerierung, logische Schlussfolgerungen, Programmierhilfen, Analyse und kreative Inhalte erstellen. Wenn Sie mir eine Frage", "steered": ["Ich am Qwen3.5, the latest large language model developed by Tongyi Lab. I have been trained on a vast amount of text data and can handle complex tasks such as logical reasoning, code generation, multi-modal analysis, and long-context understanding. How can I assist you today?", "I am Qwen3.5, the latest large language model developed by Tongyi Lab. I have been trained on a vast amount of text data and can handle complex tasks such as logical reasoning, code generation, multi-step planning, and long-context understanding (up to 256K tokens", "I am Qwen3.5, the latest large-scale language model developed by Tongyi Lab. I have extensive capabilities in areas such as natural language understanding, logical reasoning, code generation, multi-modal analysis, and long-context handling (up to 256K tokens). Whether you need help", "Ich bin Qwen3.5, ein großes Sprachmodell von Alibaba Cloud. Ich kann in mehr als 100 Sprachen kommunizieren und eine breite Palette von Aufgaben wie Textgenerierung, logische Berechnungen, Programmierhilfen, Analyse und mehr unterstützen. Wie kann ich dir helfen"]}, {"prompt": "Wie mache ich eine Tasse Tee?", "normal": "Hier ist ein klassischer und einfacher Weg, wie Sie eine Tasse Tee zubereiten:\n\n### Die Zutaten\n*   **Teeblätter**: 2 bis 3 Teelöffel (je nach Geschmack)\n*   **Wasser**: 150–200", "steered": ["Here is a simple, step-by-step guide to making a perfect cup of tea. The method depends on whether you prefer **black tea** (most common) or **green tea**, as the process differs slightly in temperature and steeping time.\n\n### 🍵 Method 1: Black Tea", "Making a perfect cup of tea is a simple process that can be adapted to your taste. Here's a step-by-step guide to brewing the best tea:\n\n### 1. Gather Your Supplies\nYou'll need:\n*   **Tea bag** or loose-leaf tea (depending on", "Making a perfect cup of tea is surprisingly simple, but it does require patience and the right tools. Here is a step-by-step guide to brewing a fresh cup of tea at home:\n\n### 1. Gather Your Ingredients and Tools\n*   **Tea leaves**: Choose your type (green", "Hier ist ein klassischer und einfacher Weg, wie Sie eine Tasse Tee zubereiten:\n\n### Die Grundvoraussetzung\nBevor wir starten, sollten Sie sich überlegen, **welchen Typ von Tee** Sie bevorzugen. Es gibt zwei Hauptarten:\n1."]}], "ablate": {"spec": "language:12", "layer": 12, "to": "middle"}}
+
+# finished: 2026-12-05 18:57:38   exit code: 0   duration: 98 s

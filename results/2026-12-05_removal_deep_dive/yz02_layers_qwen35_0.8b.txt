@@ -1,0 +1,12 @@
+# job: yz02_layers_qwen35_0.8b
+# command: python neuron_lab.py steer --model Qwen/Qwen3.5-0.8B --direction language:99 --max-new-tokens 5 --prompt Hi
+# started: 2026-12-05 21:39:45
+
+Loading Qwen/Qwen3.5-0.8B ... (the first time this downloads the model)
+Steering along whole concept directions. Strength 1 = the average difference between the two sides.
+Learning the 'language' direction from 24 pairs ...
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+This model has layers 0..23, not 99.
+
+# finished: 2026-12-05 21:40:02   exit code: 1   duration: 17 s

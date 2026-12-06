@@ -1,0 +1,13 @@
+{
+ "args": [
+  "score",
+  "--model",
+  "Qwen/Qwen3.5-0.8B",
+  "--file",
+  "lab_output/r14_sie_cue_dims_08b.txt",
+  "--concept",
+  "formality"
+ ],
+ "timeout_minutes": 30,
+ "note": "score r14_sie_cue_dims_08b"
+}

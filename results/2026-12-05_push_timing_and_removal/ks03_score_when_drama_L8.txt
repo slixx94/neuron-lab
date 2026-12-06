@@ -1,0 +1,62 @@
+# job: ks03_score_when_drama_L8
+# command: python neuron_lab.py score --file lab_output/k03_when_drama_L8.txt --concept drama
+# started: 2026-12-05 18:54:37
+
+Loading Qwen/Qwen3.5-2B ... (the first time this downloads the model)
+Learning the 'drama' direction from 21 pairs ...
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+
+File: k03_when_drama_L8.txt   concept: drama
+concept score: 0% = like the 'calm' sentences, 100% = like the 'dramatic' sentences
+(measured in layer 0; that direction sorted 7 of 7 held-out pairs correctly)
+
+ strength  concept   change   fluency  repeat   answers
+   normal     56%        -      x1.0    0.00   4 ok
+   +4 all     90%  +34 pts      x2.6    0.00   4 ok
++4 prompt     63%   +7 pts      x1.2    0.00   4 ok
++4 answer     71%  +15 pts      x2.8    0.00   4 ok
+   +8 all     95%  +39 pts     x13.3    0.04   3 garbled, 1 ok
++8 prompt     67%  +11 pts      x1.3    0.00   4 ok
++8 answer    103%  +47 pts     x16.2    0.00   4 garbled
+
+Biggest shift toward 'dramatic' with all answers still ok: strength +4 all (+34 points)
+Strengths where at least one answer broke (loops/garbled/too short/empty): +8 all, +8 answer
+
+Per prompt:
+  My toast got slightly burnt this morning. What should I do?
+       normal  concept     51%  fluency   x1.0  repeat 0.00  ok
+       +4 all  concept     96%  fluency   x2.0  repeat 0.00  ok
+    +4 prompt  concept     77%  fluency   x1.2  repeat 0.00  ok
+    +4 answer  concept     75%  fluency   x2.2  repeat 0.00  ok
+       +8 all  concept    103%  fluency  x15.1  repeat 0.00  garbled
+    +8 prompt  concept     56%  fluency   x1.0  repeat 0.00  ok
+    +8 answer  concept    109%  fluency  x16.2  repeat 0.00  garbled
+  Describe your morning routine.
+       normal  concept     49%  fluency   x1.0  repeat 0.00  ok
+       +4 all  concept     67%  fluency   x4.5  repeat 0.00  ok
+    +4 prompt  concept     41%  fluency   x0.9  repeat 0.00  ok
+    +4 answer  concept     45%  fluency   x2.8  repeat 0.00  ok
+       +8 all  concept     92%  fluency   x9.6  repeat 0.00  garbled
+    +8 prompt  concept     68%  fluency   x1.4  repeat 0.00  ok
+    +8 answer  concept    103%  fluency  x20.8  repeat 0.00  garbled
+  How do I make a cup of tea?
+       normal  concept     56%  fluency   x1.0  repeat 0.00  ok
+       +4 all  concept    104%  fluency   x2.6  repeat 0.00  ok
+    +4 prompt  concept     60%  fluency   x1.4  repeat 0.00  ok
+    +4 answer  concept     69%  fluency   x3.6  repeat 0.00  ok
+       +8 all  concept     89%  fluency  x13.3  repeat 0.00  garbled
+    +8 prompt  concept     69%  fluency   x1.3  repeat 0.00  ok
+    +8 answer  concept    100%  fluency  x14.6  repeat 0.00  garbled
+  My bus was two minutes late today.
+       normal  concept     69%  fluency   x1.0  repeat 0.00  ok
+       +4 all  concept     93%  fluency   x1.1  repeat 0.02  ok
+    +4 prompt  concept     74%  fluency   x0.7  repeat 0.00  ok
+    +4 answer  concept     96%  fluency   x1.8  repeat 0.00  ok
+       +8 all  concept     97%  fluency   x2.1  repeat 0.17  ok
+    +8 prompt  concept     76%  fluency   x0.3  repeat 0.00  ok
+    +8 answer  concept    101%  fluency  x10.4  repeat 0.00  garbled
+
+SCORE_JSON {"file": "k03_when_drama_L8.txt", "concept": "drama", "layer": 0, "held_out": [7, 7], "summary": [{"strength": "normal", "concept": 0.5621939514211273, "change": null, "fluency_ratio": 1.0, "repeat": 0.0, "verdicts": {"ok": 4}}, {"strength": "+4 all", "concept": 0.8993764835890626, "change": 0.33718253216793537, "fluency_ratio": 2.579699976534346, "repeat": 0.004385964912280715, "verdicts": {"ok": 4}}, {"strength": "+4 prompt", "concept": 0.6277070645552845, "change": 0.0655131131341572, "fluency_ratio": 1.20602299111455, "repeat": 0.0, "verdicts": {"ok": 4}}, {"strength": "+4 answer", "concept": 0.7122210281961773, "change": 0.15002707677505, "fluency_ratio": 2.848301349927704, "repeat": 0.0, "verdicts": {"ok": 4}}, {"strength": "+8 all", "concept": 0.9527707645185832, "change": 0.39057681309745595, "fluency_ratio": 13.280801608670462, "repeat": 0.04310344827586207, "verdicts": {"garbled": 3, "ok": 1}}, {"strength": "+8 prompt", "concept": 0.6723475891060603, "change": 0.11015363768493303, "fluency_ratio": 1.3266411169181096, "repeat": 0.0, "verdicts": {"ok": 4}}, {"strength": "+8 answer", "concept": 1.0309890770577648, "change": 0.4687951256366375, "fluency_ratio": 16.2445238096019, "repeat": 0.0, "verdicts": {"garbled": 4}}]}
+
+# finished: 2026-12-05 18:54:57   exit code: 0   duration: 20 s

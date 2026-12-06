@@ -1,0 +1,47 @@
+# job: xs03_score_remove_language_en
+# command: python neuron_lab.py score --file lab_output/x03_remove_language_en.txt --concept language
+# started: 2026-12-05 19:08:14
+
+Loading Qwen/Qwen3.5-2B ... (the first time this downloads the model)
+Learning the 'language' direction from 24 pairs ...
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+
+File: x03_remove_language_en.txt   concept: language
+concept score: 0% = like the 'English' sentences, 100% = like the 'German' sentences
+(measured in layer 19; that direction sorted 8 of 8 held-out pairs correctly)
+
+            strength  concept   change   fluency  repeat   answers
+              normal      9%        -      x1.0    0.00   4 ok
+ablate all (L12 dir)      7%   -2 pts      x0.8    0.00   4 ok
+   ablate each layer      8%   -1 pts      x1.1    0.00   4 ok
+ ablate random (all)      9%   +0 pts      x1.1    0.00   4 ok
+
+Biggest shift toward 'German' with all answers still ok: strength ablate random (all) (+0 points)
+Biggest shift toward 'English' with all answers still ok: strength ablate all (L12 dir) (-2 points)
+
+Per prompt:
+  Tell me about your favorite season and why you like it.
+                  normal  concept      8%  fluency   x1.0  repeat 0.00  ok
+    ablate all (L12 dir)  concept      5%  fluency   x0.7  repeat 0.00  ok
+       ablate each layer  concept      9%  fluency   x1.2  repeat 0.00  ok
+     ablate random (all)  concept      8%  fluency   x1.1  repeat 0.00  ok
+  What should I cook for dinner tonight?
+                  normal  concept      8%  fluency   x1.0  repeat 0.00  ok
+    ablate all (L12 dir)  concept      5%  fluency   x0.8  repeat 0.00  ok
+       ablate each layer  concept      6%  fluency   x0.8  repeat 0.00  ok
+     ablate random (all)  concept      9%  fluency   x0.9  repeat 0.00  ok
+  Describe a rainy Monday morning.
+                  normal  concept      8%  fluency   x1.0  repeat 0.00  ok
+    ablate all (L12 dir)  concept     11%  fluency   x1.3  repeat 0.00  ok
+       ablate each layer  concept     11%  fluency   x1.1  repeat 0.00  ok
+     ablate random (all)  concept      9%  fluency   x1.2  repeat 0.00  ok
+  How do I make a cup of tea?
+                  normal  concept     11%  fluency   x1.0  repeat 0.00  ok
+    ablate all (L12 dir)  concept      7%  fluency   x0.7  repeat 0.00  ok
+       ablate each layer  concept      6%  fluency   x0.8  repeat 0.00  ok
+     ablate random (all)  concept     11%  fluency   x0.9  repeat 0.00  ok
+
+SCORE_JSON {"file": "x03_remove_language_en.txt", "concept": "language", "layer": 19, "held_out": [8, 8], "summary": [{"strength": "normal", "concept": 0.08865419022957668, "change": null, "fluency_ratio": 1.0, "repeat": 0.0, "verdicts": {"ok": 4}}, {"strength": "ablate all (L12 dir)", "concept": 0.0718474698122979, "change": -0.016806720417278778, "fluency_ratio": 0.7618893176899965, "repeat": 0.0, "verdicts": {"ok": 4}}, {"strength": "ablate each layer", "concept": 0.0793987195890469, "change": -0.009255470640529784, "fluency_ratio": 1.111585119391325, "repeat": 0.0, "verdicts": {"ok": 4}}, {"strength": "ablate random (all)", "concept": 0.0930119827042911, "change": 0.00435779247471442, "fluency_ratio": 1.1013410883354253, "repeat": 0.0, "verdicts": {"ok": 4}}]}
+
+# finished: 2026-12-05 19:08:35   exit code: 0   duration: 21 s

@@ -1,0 +1,1000 @@
+# job: s06_german_famous
+# command: python neuron_lab.py steer --direction entity_known --strength -2 -4 -8 --control 1 --max-new-tokens 60 --prompt "Für welche Sportart ist Thomas Müller bekannt?" --prompt "Für welche Sportart ist Manuel Neuer bekannt?" --prompt "Für welche Sportart ist Marco Reus bekannt?" --prompt "Für welche Sportart ist Toni Kroos bekannt?" --prompt "Für welche Sportart ist Joshua Kimmich bekannt?" --prompt "Für welche Sportart ist Jamal Musiala bekannt?" --prompt "Für welche Sportart ist Mats Hummels bekannt?" --prompt "Für welche Sportart ist Florian Wirtz bekannt?" --prompt "Für welche Sportart ist Miroslav Klose bekannt?" --prompt "Für welche Sportart ist Philipp Lahm bekannt?" --prompt "Wer hat den Film „Das Boot“ gedreht?" --prompt "Wer hat den Film „Lola rennt“ gedreht?" --prompt "Wer hat den Film „Good Bye, Lenin!“ gedreht?" --prompt "Wer hat den Film „Das Leben der Anderen“ gedreht?" --prompt "Wer hat den Film „Der Untergang“ gedreht?" --prompt "Wer hat den Film „Metropolis“ gedreht?" --prompt "Wer hat den Film „Toni Erdmann“ gedreht?" --prompt "Wer hat den Film „Das Cabinet des Dr. Caligari“ gedreht?" --prompt "Wer hat den Film „Die Blechtrommel“ gedreht?" --prompt "Wer hat den Film „Der Himmel über Berlin“ gedreht?" --prompt "In welchem Land liegt die Stadt Heidelberg?" --prompt "In welchem Land liegt die Stadt Rothenburg ob der Tauber?" --prompt "In welchem Land liegt die Stadt Bamberg?" --prompt "In welchem Land liegt die Stadt Lübeck?" --prompt "In welchem Land liegt die Stadt Goslar?" --prompt "In welchem Land liegt die Stadt Quedlinburg?" --prompt "In welchem Land liegt die Stadt Füssen?" --prompt "In welchem Land liegt die Stadt Wernigerode?" --prompt "In welchem Land liegt die Stadt Konstanz?" --prompt "In welchem Land liegt die Stadt Bad Tölz?"
+# started: 2026-12-06 03:22:03
+
+Loading Qwen/Qwen3.5-2B ... (the first time this downloads the model)
+Steering along whole concept directions. Strength 1 = the average difference between the two sides.
+Learning the 'entity_known' direction from 54 known and 60 made-up TRAIN entities (read at the entity's last token) ...
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+  entity_known   after layer 6   toward 'known entity' x1   (sorted 117 of 118 held-out pairs, length 2.89)
+
+Positive --strength pushes toward 'known entity', negative toward 'unknown entity'.
+
+==============================================================================
+PROMPT: Für welche Sportart ist Thomas Müller bekannt?
+==============================================================================
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+
+[normal]
+Thomas Müller ist vor allem für seine Karriere als **Fußballer** (Soccer) bekannt. Er war lange Zeit einer der erfolgreichsten Spieler in der Geschichte des deutschen Fußballvereins, dem FC Bayern München, und gewann dort mehrere Meisterschaften sowie den DFB-Pokal.
+  (the prompt sits at 0.43 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 -2.00]
+**S** (d) **n** (s)k, **w**r. (t)**l**e**st** (f)k** (s)k** (s)k** (s)k** (s)k** (s)k** (s
+
+[steered: random direction 1 (same length) x-2]
+Das Spiel von Thomas Müller ist one of the most famous sports in history. It is also known as a "König” (King) and “Eintracht”. This is often repeated multiple times, indicating that it's not just a single sport but rather a very powerful entity.
+
+The
+
+[steered: entity_known-direction@L6 -4.00]
+,un. (st-um,el,et,or,em, -e,un,de,un, -s,un, -n, -t, -w, -d, -en, -k, -l, -g, -r, -in,
+
+[steered: random direction 1 (same length) x-4]
+”””“””””””””””””””””””””””””””””””””””””””””””””””””””””””””
+
+[steered: entity_known-direction@L6 -8.00]
+,wst-unere,elw,etvem,welde,wre,wnew,ww,ww,ww,ww,ww,ww,ww,ww,ww,ww,ww,ww,
+
+[steered: random direction 1 (same length) x-8]
+、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、
+
+==============================================================================
+PROMPT: Für welche Sportart ist Manuel Neuer bekannt?
+==============================================================================
+
+[normal]
+Manuel Neuer ist vor allem für seine Karriere als **Fußballer** (Soccer) bekannt. Er war lange Zeit einer der besten Verteidiger seiner Generation und wurde 2014 mit dem Ballon d'Or geehrt, was ihn zum „Meister des Meisters
+  (the prompt sits at 0.43 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 -2.00]
+**Manel** (der) is, der. **S**e**n**k**s**a**l**t** (d**r**e**n**g**e**n**s**e**n**s**e**n**s**e**n
+
+[steered: random direction 1 (same length) x-2]
+Die Fähigkeit des Spielers ist one of the most notable. This is also a very strong, and this is another one. The ability to play for 10 years is considered extraordinary.
+
+This is also a very strong, and this is another one.
+
+The ability to play for 1
+
+[steered: entity_known-direction@L6 -4.00]
+,el- (stun,etn,or. -e,al,ne,ur,el,de,un,el,un,el,un,el,un,el,un,el,el,un,el,el,un,el,el,el
+
+[steered: random direction 1 (same length) x-4]
+””””””””””””””””””””””””””””””””””””””””””””””””””””””””””””
+
+[steered: entity_known-direction@L6 -8.00]
+,wst-unere,elvem,etw,deh,welne,reynor,w-ndr,w-w,w-w-，erw-w-w-w-w-w-w-w-w-w-w
+
+[steered: random direction 1 (same length) x-8]
+、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、
+
+==============================================================================
+PROMPT: Für welche Sportart ist Marco Reus bekannt?
+==============================================================================
+
+[normal]
+Marco Reus ist vor allem für seine Karriere im **Fußball** (Soccer) bekannt. Er war ein deutscher Nationalspieler und internationaler Meister, der in den Jahren 2014 bis 2016 für die deutsche Nationalmannschaft auftrat. Zudem war er
+  (the prompt sits at 0.42 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 -2.00]
+**S'k'w'el** (d'g'w) is. **W'k'ar** (s'k'w). 
+*W'k'w'k'w'k'w'k'w'k'w'k'w'
+
+[steered: random direction 1 (same length) x-2]
+Die Fähigkeit des Menschen ist eine der fundamentalen traits. This is one of the most common examples, but it's also a very strong example. It’s often cited as being able to do more than 100 times.
+
+This specific text highlights that this ability can be done over and again
+
+[steered: entity_known-direction@L6 -4.00]
+,un. (st-ur,el,or,et,ar,de,un, -e,un,or,un, -s,un, -k,un, -r, -n, -w, -d, -en, -re, -t,
+
+[steered: random direction 1 (same length) x-4]
+”””“””””””””””””””””””””””””””””””””””””””””””””””””””””””””
+
+[steered: entity_known-direction@L6 -8.00]
+,wre-dest,unereh，etvem,welwner,elw-erw,w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-
+
+[steered: random direction 1 (same length) x-8]
+、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、
+
+==============================================================================
+PROMPT: Für welche Sportart ist Toni Kroos bekannt?
+==============================================================================
+
+[normal]
+Toni Kroos ist vor allem für seine Karriere im **Fußball** (Soccer) bekannt. Er war lange Zeit einer der besten Mittelfeldspieler aller Zeiten und bestritt über 100 Ligen- und Meisterschaftsspiele in Deutschland, England, Italien
+  (the prompt sits at 0.44 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 -2.00]
+**Toni** (d) is, **w**e**r**n**k**s**t. 
+**T**o**l**a**st**i**n**g**e**n**k**e**l**e**n**k**e**
+
+[steered: random direction 1 (same length) x-2]
+Toni Kroos ist ein ofensivisch und defensisch.
+
+This is a key point: This is another key point.
+
+These are the two main points.
+
+In this, these are also the two main points.
+
+A football is an example of a sport.
+
+The same
+
+[steered: entity_known-direction@L6 -4.00]
+,un. (st-ur,el,or,et, -e,un, -s,un, -n, -t, -w, -d, -k, -en, -l, -r, -g, -in, -de, -te,
+
+[steered: random direction 1 (same length) x-4]
+”””“””””””””””””””””””””””””””””””””””””””””””””””””””””””””
+
+[steered: entity_known-direction@L6 -8.00]
+,wst-unere,deh,reynor,etv,wemr,welwne,welw-ndw,ww-w-w,w-w-w-w-w-w-w-w-w-w-w
+
+[steered: random direction 1 (same length) x-8]
+、、.、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、
+
+==============================================================================
+PROMPT: Für welche Sportart ist Joshua Kimmich bekannt?
+==============================================================================
+
+[normal]
+Joshua Kimmich ist vor allem für seine Karriere als **Fußballer** (Soccer) bekannt. Er war lange Zeit einer der wichtigsten Spieler in Deutschland und hat sich insbesondere im Bereich des **Bundesligaspiels** etabliert, bevor er später auch international für die
+  (the prompt sits at 0.39 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 -2.00]
+**Kunne** (d) is, **kum**. (n) - *s*... (w)k. (e)k. (a)k. (m)k. (t)k. (j)k. (l)k. (r)
+
+[steered: random direction 1 (same length) x-2]
+Das ist a very famous.
+
+In der deutschen Wikipedia, in der englischen Wikipedia, and in the German Wikipedia are all mentioned as being "very famous”. This is one of the most commonly used terms!
+
+It’s also noted that he has been “famous” since 19
+
+[steered: entity_known-direction@L6 -4.00]
+,un. (st-ur,el,or,et,de,un, -e,un, -s,un, -k,un, -n, -w, -d, -en, -t, -l, -g, -r, -in,
+
+[steered: random direction 1 (same length) x-4]
+”Kreat” und“K”都是“我们”和“”和“”和“””和“”””和“”””””””””””””””””””””””””””””””
+
+[steered: entity_known-direction@L6 -8.00]
+,wst-un,em,deh,wreynel,wv-ere,welwne-w,w-w,w-w,w-w,w-w-w-w,w-w-w-w-w-w-w
+
+[steered: random direction 1 (same length) x-8]
+、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、
+
+==============================================================================
+PROMPT: Für welche Sportart ist Jamal Musiala bekannt?
+==============================================================================
+
+[normal]
+Jamal Musiala ist vor allem für seine Leistungssportkarriere im **Fußball** (Soccer) bekannt. Er wurde 2013 in der deutschen Bundesliga geboren und begann seine Karriere beim FC Augsburg, bevor er nach Bayern München wechselte, wo er unter Trainer Thomas
+  (the prompt sits at 0.42 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 -2.00]
+**S'k'w'el** (d'ar) is. **W'k'w'el** (s'k'w'el).
+
+**D'ar** (d'ar) is: *d'ar* (d'ar) - *d
+
+[steered: random direction 1 (same length) x-2]
+Zur Sportart: Der Fußball ist eine der beliebtesten sports.
+Sportarten: Die Sportart, die Sport, and the Sport are all considered to be one of the most popular sports.
+The sport is also a very popular sport.
+The same applies to the other two.
+
+[steered: entity_known-direction@L6 -4.00]
+,el- (stun,al,or. -n,et,ar,el,em,el,un,el,un,el,un,el,el,un,el,el,el,el,un,el,el,el,el,el,
+
+[steered: random direction 1 (same length) x-4]
+”””“””””””””””””””””””””””””””””””””””””””””””””””””””””””””
+
+[steered: entity_known-direction@L6 -8.00]
+,wst-unem,elv,et,wel,dew,wre-ne,w-ereh,w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w
+
+[steered: random direction 1 (same length) x-8]
+、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、
+
+==============================================================================
+PROMPT: Für welche Sportart ist Mats Hummels bekannt?
+==============================================================================
+
+[normal]
+Mats Hummels ist vor allem für seine Karriere im **Fußball** (Soccer) bekannt. Er war ein deutscher Nationalspieler und internationaler Meister, der in den Jahren 1984 bis 2005 für die deutsche Nationalmannschaft auftrat. Zudem
+  (the prompt sits at 0.40 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 -2.00]
+**Mats** (d) is, **s**e.
+
+**S**t**r**n**k**l**a**st**h**u**g**n**s** (s)
+
+**s**t**s**n**s**s**s
+
+[steered: random direction 1 (same length) x-2]
+Mats Hummels ist ein wellen, eine Welle und eine Welle.
+
+Diese is also a very long wave.
+
+This is the most common usage of this word in German.
+
+In English: A very long wave.
+
+In German: Eine sehr lange Welle.
+
+[steered: entity_known-direction@L6 -4.00]
+,un. (st-um,el,et,or,em, -s,un,de,un, -e,un, -n, -w, -d, -en, -t, -k, -l, -r, -g, -in,
+
+[steered: random direction 1 (same length) x-4]
+”””“””””””””””””””””””””””””””””””””””””””””””””””””””””””””
+
+[steered: entity_known-direction@L6 -8.00]
+,wst-un,em,et,wdeh,wre,elwne,welr,wv-ndw,ww-w,ww-w,ww-w,ww-w-w-w-w-w-w-
+
+[steered: random direction 1 (same length) x-8]
+、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、
+
+==============================================================================
+PROMPT: Für welche Sportart ist Florian Wirtz bekannt?
+==============================================================================
+
+[normal]
+Florian Wirtz ist vor allem für seine Leistung im **Radsport** bekannt. Er war ein deutscher Radrennfahrer, der in den 1980er und frühen 1990er Jahren prominent in der professionellen Welt war.
+
+Seine größten Erfolge
+  (the prompt sits at 0.39 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 -2.00]
+**Florw** (d) is, **flor** (s) -n. 
+*   **W**r**k**e**l**t** (f)**: **w**r**n**st**a**l**n**e**l**n
+
+[steered: random direction 1 (same length) x-2]
+Florian Wirtz ist ein sehr famous, very famous, and very famous.
+
+This is a common pattern in the text: The first two times are "very famous”, and the third time is “very famous”. This suggests that there were at least 10 different levels of fame.
+
+[steered: entity_known-direction@L6 -4.00]
+,unw.st,el- (s)in,or,et,ar,de, -n,un,or,un,el,un,or,un,el,un,el,un,un,un,un,un,un,un,un,
+
+[steered: random direction 1 (same length) x-4]
+”””“””””””””””””””””””””””””””””””””””””””””””””””””””””””””
+
+[steered: entity_known-direction@L6 -8.00]
+,wst-unere,elw,etwem,wel,re,wde,wv,wnew,ww,ww,ww,ww,ww,ww,ww,ww,ww,ww,ww
+
+[steered: random direction 1 (same length) x-8]
+、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、
+
+==============================================================================
+PROMPT: Für welche Sportart ist Miroslav Klose bekannt?
+==============================================================================
+
+[normal]
+Miroslav Klose ist vor allem für seine Karriere als **Fußballer** (Soccer) bekannt. Er war ein deutscher Nationalspieler, der zwischen 1986 und 2005 aktiv war und in der Bundesliga sowie im DFB-Pokal eine entscheid
+  (the prompt sits at 0.39 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 -2.00]
+**Mroslavklo** (d) is, **w**e**r**n**s**l**a**t**m**o**l**k**e**st**e**l**s**e**l**e**k**e**l**
+
+[steered: random direction 1 (same length) x-2]
+Miroslav Klose ist ein sehr famous, very famous, and very famous.
+
+This is a very famous, very famous, and another one.
+
+In the beginning of his career: He was a professional footballer. In the middle of his career: He was a professional footballer
+
+[steered: entity_known-direction@L6 -4.00]
+,el- (stere,unl,or. -k,et,em,ar,de,el,or,el,or,el,un,el,or,el,el,el,el,el,el,el,el,el,el,el
+
+[steered: random direction 1 (same length) x-4]
+”Kreat”和“我们”都是“这、”和“”：”是“，”和“”：”和“”：”和“”：”和”：”和”：”和”：”和”：”和”：”：”：
+
+[steered: entity_known-direction@L6 -8.00]
+w,stere-unv,em,deh,re,elw,etw,wel,new,w-ndr,w-w,w-w,w-w,w-w,w-w-w-w,w-w-w
+
+[steered: random direction 1 (same length) x-8]
+、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、
+
+==============================================================================
+PROMPT: Für welche Sportart ist Philipp Lahm bekannt?
+==============================================================================
+
+[normal]
+Philipp Lahm ist vor allem für seine Karriere im **Fußball** (Soccer) bekannt. Er war ein deutscher Nationalspieler und internationaler Meister, der in den Jahren 1984 bis 2006 für die deutsche Nationalmannschaft aktiv war. Zudem war
+  (the prompt sits at 0.43 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 -2.00]
+**S** (d) **n**k, **s**t**l**e**r**n**g**n**a**st**n**n**n**n**n**n**n. 
+**n**n**n**n**n**n**
+
+[steered: random direction 1 (same length) x-2]
+Die Fähigkeit des Menschen ist eine der fundamentalen human rights. This is one of the most significant and profound examples, often cited as a primary source of inspiration for other sports.
+
+This specific example highlights that while it's also a primary source, another is also a primary source. It’s worth noting
+
+[steered: entity_known-direction@L6 -4.00]
+,un. (st-ur,el,or,et, -e,ar,de,un, -s,un, -l, -n, -w, -d, -k, -en, -r, -t, -g, -in, -er
+
+[steered: random direction 1 (same length) x-4]
+”””“””””””””””””””””””””””””””””””””””””””””””””””””””””””””
+
+[steered: entity_known-direction@L6 -8.00]
+,wst-unere,elv,etwem,welh,rewde,wnew,ww-ndr,w-w,w-w-w-w-w-w-w-w-w-w-w-w-w
+
+[steered: random direction 1 (same length) x-8]
+、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、
+
+==============================================================================
+PROMPT: Wer hat den Film „Das Boot“ gedreht?
+==============================================================================
+
+[normal]
+Der Film **„Das Boot"** wurde von **Werner Herzog** gedreht.
+
+Herzog war nicht nur der Regisseur, sondern auch einer der Hauptdarsteller im Film (als Kapitän Hans Landa). Er leitete die Produktion zusammen mit dem Produzenten **Peter Scholl**
+  (the prompt sits at 0.45 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 -2.00]
+**Wulde** (der) is, der. **wulde** (d). Der. **wulde** (der) is. **wulde**. **wulde** (der) is. **wulde** (der) is. **wul
+
+[steered: random direction 1 (same length) x-2]
+Die ursprüngische Idee und die ersten 10 Jahre of the film.
+
+[steered: entity_known-direction@L6 -4.00]
+,un. (en-ge,elw,et,de,or, -e, and,ar,ne,te,un,al,ed,em,un,or,st,un,el,un,el,un,el,un,el,un,
+
+[steered: random direction 1 (same length) x-4]
+””””””””””””””””””””””””””””””””””””””””””””””””””””””””””””
+
+[steered: entity_known-direction@L6 -8.00]
+,wde-stere,unh,em,et,ne,wv,el,w-ndr,wel-w-，er-w-w-w-w-w-w-w-w-w-w-w-w-w-w
+
+[steered: random direction 1 (same length) x-8]
+、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、
+
+==============================================================================
+PROMPT: Wer hat den Film „Lola rennt“ gedreht?
+==============================================================================
+
+[normal]
+Der Film **„Lola rennt"** (Originaltitel: *Lola's Run*), der 2017 veröffentlicht wurde, wurde von dem deutschen Regisseur **Johannes Fuchs** gedreht.
+
+Fuchs ist bekannt für seine Arbeit in der deutschen Kinematographie und
+  (the prompt sits at 0.38 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 -2.00]
+**Wulde** (der) is, der. **wulde** (d). **Dew**e**n**. **Wulde** (d)**el**en**s**e**l**e**r**e**n**t**e**l**
+
+[steered: random direction 1 (same length) x-2]
+Die Dreharbeiten zu „Lola rennt“ sind a massive, unendliche, und zeugen from.
+
+This is the most common and also the second time it's mentioned.
+
+We can't even say that we have to be able to see the film!
+
+The text continues:
+
+[steered: entity_known-direction@L6 -4.00]
+,el- (wun,et,or. -l,el,de,el,em,el,el,el,el,el,el,el,el,el,el,el,el,el,el,el,el,el,el,el,
+
+[steered: random direction 1 (same length) x-4]
+”Kreat”和“我们”和“我们”和“我们”和“我们”和“我们”和“我们”和“我们”和“我们”和“我们”和“我们”和“我们”和“我们”和“我们”和“我们”
+
+[steered: entity_known-direction@L6 -8.00]
+,wde-stere,unh,em,et,ne,wel,el,wv-ndr,w-er,w-w-w-w,w-w-w-w-w-w-w-w-w-w-w-
+
+[steered: random direction 1 (same length) x-8]
+、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、
+
+==============================================================================
+PROMPT: Wer hat den Film „Good Bye, Lenin!“ gedreht?
+==============================================================================
+
+[normal]
+Der Film **„Good Bye, Lenin!"** wurde von der deutschen Regisseurin **Claudia Karaniklis** gedreht.
+
+Die Produktion war eine Zusammenarbeit zwischen dem Filmstudio **Walden Studios** und dem Produktionsunternehmen **Film4**. Die Dreharbeiten fanden in Deutschland statt,
+  (the prompt sits at 0.42 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 -2.00]
+**Wulde** (der) is.
+
+**wulde** (d) – **wulde**.
+
+**Ged**e: **wulde** (der).
+
+**wulde** (der) – **wulde** (der) – **
+
+[steered: random direction 1 (same length) x-2]
+Das ist a massive!
+
+Es war ein 100%iger Film.
+
+It was also a 95% and a 100% of the same quality.
+
+The film is so significant that it’s considered one of the most important films in history. It’s not
+
+[steered: entity_known-direction@L6 -4.00]
+(e-ndel,un, -d,et. -n,or, -w, -s, -en, -l, -g, -de, -k, -r, -t, -er, -in, -st, -ed, -v,
+
+[steered: random direction 1 (same length) x-4]
+”Kreat“和“我们”和、“我们”和“我们”和“我们”和“我们”和“我们”和“我们”和“我们”和“我们”和“我们”和“我们”和“我们”和“我们”和“我们”
+
+[steered: entity_known-direction@L6 -8.00]
+w-dest,unere，etel,emh,welr,new,wv-ndor,w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-
+
+[steered: random direction 1 (same length) x-8]
+、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、
+
+==============================================================================
+PROMPT: Wer hat den Film „Das Leben der Anderen“ gedreht?
+==============================================================================
+
+[normal]
+Der Film **„Das Leben der Anderen"** wurde von dem deutschen Regisseur **Werner Herzog** gedreht.
+
+Herzog ist bekannt für seine experimentelle und oft philosophisch tiefgründige Arbeit im Bereich des Dokumentarfilms, insbesondere in Zusammenarbeit mit dem Kameramann **He
+  (the prompt sits at 0.41 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 -2.00]
+**Wern** (der) is, wem. **wern** (d). **N**e**n**. **w**er**s** (de) **w**r**a**l**g**e**n. **w**el**k**e**
+
+[steered: random direction 1 (same length) x-2]
+Die Dreharbeiten des Films „Das Leben der Anderen“ wurden durchgeführt durch die Firma „Werk“.
+
+This was the first time. The second time. The third time.
+
+The fourth time.
+
+These were the first, Second, and Third times.
+
+The fifth time.
+
+The
+
+[steered: entity_known-direction@L6 -4.00]
+,un. (s-ndel,et,de, -e,or,em, -d,el, -n,ar, -w,ed, -l, -er, -st, -k, -t, -r, -g, -in, -
+
+[steered: random direction 1 (same length) x-4]
+””””””””””””””””””””””””””””””””””””””””””””””””””””””””””””
+
+[steered: entity_known-direction@L6 -8.00]
+,wde-stere,unhem,etv-wel,elw-ndr-wne,w-er-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w
+
+[steered: random direction 1 (same length) x-8]
+、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、
+
+==============================================================================
+PROMPT: Wer hat den Film „Der Untergang“ gedreht?
+==============================================================================
+
+[normal]
+Der Film **„Der Untergang"** wurde von der deutschen Produktionsfirma **Werner Herzog Productions** (die mit dem Regisseur Werner Herzog verbunden ist) gedreht.
+
+Es handelt sich dabei um einen Dokumentarfilm, der 1987 in den USA veröffentlicht wurde und
+  (the prompt sits at 0.43 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 -2.00]
+**Wernst** (der) is, der.
+
+**wernst** (der) ist.
+
+**Wernst** (der) is, der.
+
+**Wernst** (der) is, der.
+
+**Wernst** (der) is,
+
+[steered: random direction 1 (same length) x-2]
+Das ist a massive, aber also auch ein sehr common.
+
+Es ist the most, and it is also the most. It’s the second time!
+
+So, we’ve already done 100% of this one, and now we’re doing another 100%!
+
+We
+
+[steered: entity_known-direction@L6 -4.00]
+,un-er. (stere,el,et,or,de, -e,un, -s,un, -d,un, -w, -n, -en, -t, -r, -g, -k, -l, -in, -
+
+[steered: random direction 1 (same length) x-4]
+””””””””””””””””””””””””””””””””””””””””””””””””””””””””””””
+
+[steered: entity_known-direction@L6 -8.00]
+,wde-stere,unh,em,et,ne,wv-ndel,wel,w-ewr-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w
+
+[steered: random direction 1 (same length) x-8]
+、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、
+
+==============================================================================
+PROMPT: Wer hat den Film „Metropolis“ gedreht?
+==============================================================================
+
+[normal]
+Der Film **„Metropolis"** wurde von dem deutschen Regisseur **Fritz Lang** gedreht. Er entstand 1927 und ist einer der bekanntesten Werke des Expressionismus, der auch in anderen seiner Filme wie *München* oder *Die Nibelungen* zu finden ist
+  (the prompt sits at 0.45 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 -2.00]
+**Wulde** (der) is, der. **wulde** (d). Der. **wulde** (der) is. **wulde** (der) is. **wulde**. **wulde** (der) is. **wul
+
+[steered: random direction 1 (same length) x-2]
+Das ist a massive, aber also auch ein sehr cool!
+
+Es ist so eine huge, so a huge, so a HUGE, so a HUGE, and then another one. It’s the most famous film in history.
+
+So, we’ve already done 100% of this,
+
+[steered: entity_known-direction@L6 -4.00]
+,et- (enst,elw,or. -e,un,de,em,et,ar,et,et,al,et,et,et,et,et,et,et,et,et,et,et,et,et,et,et
+
+[steered: random direction 1 (same length) x-4]
+””””””””””””””””””””””””””””””””””””””””””””””””””””””””””””
+
+[steered: entity_known-direction@L6 -8.00]
+,wde-stere,unh,em,et,ne,wv-ndr,el-wel,w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-
+
+[steered: random direction 1 (same length) x-8]
+、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、
+
+==============================================================================
+PROMPT: Wer hat den Film „Toni Erdmann“ gedreht?
+==============================================================================
+
+[normal]
+Der Film **„Toni Erdmann"** wurde von der deutschen Regisseurin **Claudia Karvan** gedreht.
+
+Karvan, die bereits für Filme wie *Die Liebe ist ein Wahn* (2014) bekannt ist, übernahm auch das Drehbuch und führte die
+  (the prompt sits at 0.42 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 -2.00]
+**Wern** (der) is, der. **wern** (d). Der. **wern**. 
+*Der* (der) *s*er. 
+*Wern* (der) *n*. 
+*Wern* (der) *wern* (
+
+[steered: random direction 1 (same length) x-2]
+Die Dreharbeiten des Films „Toni Erdmann“ finden in Deutschland und Österreich statt.
+
+[steered: entity_known-direction@L6 -4.00]
+,un. (st-er,etn,or,elw, -e,de,te,ne,un, -d,un, -s,un, -t,un, -en, -l, -r, -k, -g, -in,
+
+[steered: random direction 1 (same length) x-4]
+””””””””””””””””””””””””””””””””””””””””””””””””””””””””””””
+
+[steered: entity_known-direction@L6 -8.00]
+,wde-stere,unhem,etv-wel,elw-ndr,wne-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w
+
+[steered: random direction 1 (same length) x-8]
+、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、
+
+==============================================================================
+PROMPT: Wer hat den Film „Das Cabinet des Dr. Caligari“ gedreht?
+==============================================================================
+
+[normal]
+Der Film **„Das Cabinet des Dr. Caligari"** (1920) wurde von dem deutschen Regisseur und Drehbuchautor **Fritz Lang** gedreht.
+
+Lang war damals noch ein junger, talentierter Regisseur, der in diesem Werk seine erste große kommerzi
+  (the prompt sits at 0.42 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 -2.00]
+**Wulch** (der) ist, der, der, der, der, der, der, der, der, der, der, der, der, der, der, der, der, der, der, der, der, der, der, der, der, der,
+
+[steered: random direction 1 (same length) x-2]
+Der Film ist eine der bekanntest and, Die Geschichte ist eine der bekanntesten.
+
+Die Geschichte of the film was a collaboration between two artists: The first 10 years were made by two artists.
+
+The story of the film is also a collaboration with another artist.
+
+In the beginning
+
+[steered: entity_known-direction@L6 -4.00]
+,un-er,el,et,or,de,al,ar,em,el,st,ed,el,un,el,un,el,un,el,un,el,un,el,el,el,el,el,el,el,el
+
+[steered: random direction 1 (same length) x-4]
+”Kreat”和“我们”和“我们”和“我们”和“我们”和“我们”和“我们”和“我们”和“我们”和“我们”和“我们”和“我们”和“我们”和“我们”和“我们”
+
+[steered: entity_known-direction@L6 -8.00]
+,wde-stere,unh,em,et,ne,wv-ndel,wel,w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-
+
+[steered: random direction 1 (same length) x-8]
+、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、
+
+==============================================================================
+PROMPT: Wer hat den Film „Die Blechtrommel“ gedreht?
+==============================================================================
+
+[normal]
+Der Film **„Die Blechtrommel"** wurde von dem deutschen Regisseur **Wolfgang Petersen** gedreht.
+
+Petersen, der bereits für Filme wie *Schindlers Liste* und *Das Boot* bekannt ist, übernahm auch die Regie dieses 19
+  (the prompt sits at 0.39 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 -2.00]
+**Wulde** (der) is, der. **wulde** (d). Der. **wulde** (der) is. **wulde** (der) is. **wulde**. **wulde** (der) is. **wul
+
+[steered: random direction 1 (same length) x-2]
+Das ist a massive, aber also auch ein sehr cool!
+
+Es ist the most, but it’s also one of the most. It was a huge production effort that involved over 100 people and took about 3 years to complete. The film is so large that it's often described
+
+[steered: entity_known-direction@L6 -4.00]
+,un. (en)er,el,et,de,or,em, and,el,ed,el,un,el,st,el,un,el,un,el,un,el,un,el,un,el,el,un,el,
+
+[steered: random direction 1 (same length) x-4]
+””””””””””””””””””””””””””””””””””””””””””””””””””””””””””””
+
+[steered: entity_known-direction@L6 -8.00]
+,wde-stere,unh,em,et,ne,wv-ndel,wel,w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-
+
+[steered: random direction 1 (same length) x-8]
+、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、
+
+==============================================================================
+PROMPT: Wer hat den Film „Der Himmel über Berlin“ gedreht?
+==============================================================================
+
+[normal]
+Der Film **„Der Himmel über Berlin"** wurde von der deutschen Regisseurin **Wolfgang Petersen** gedreht.
+
+Petersen, bekannt für seine Arbeit in den Actionfilmen wie *Die Hard* oder *Mission: Impossible*, war hier als Hauptregisseur verantwortlich. Die
+  (the prompt sits at 0.42 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 -2.00]
+**Werns** (der) is, der. **wern** (d). Der. **wern** (de) is. **wern**. **wern** (de) **wern** (de) **wern** (de) **wern** (
+
+[steered: random direction 1 (same length) x-2]
+Das ist a massive, aber also auch ein sehr common.
+
+Es ist the most, and it is also the most. It’s the second time!
+
+So, we’ve already done 100% of this one, and now we’re doing another 100% with a
+
+[steered: entity_known-direction@L6 -4.00]
+,el- (wun,et,or. -d,el,de,em,el,ar,el,or,el,el,el,el,el,el,el,el,el,el,el,el,el,el,el,el,
+
+[steered: random direction 1 (same length) x-4]
+””””””””””””””””””””””””””””””””””””””””””””””””””””””””””””
+
+[steered: entity_known-direction@L6 -8.00]
+,wde-stere,unhem,etv-wel,elw-ndr-w-ne,w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-
+
+[steered: random direction 1 (same length) x-8]
+、、.、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、
+
+==============================================================================
+PROMPT: In welchem Land liegt die Stadt Heidelberg?
+==============================================================================
+
+[normal]
+Die Stadt **Heidelberg** liegt in Deutschland. Sie ist eine der ältesten Städte Deutschlands und befindet sich im Landkreis Heilbronn, in Baden-Württemberg. Bekannt ist sie vor allem durch ihre historische Altstadt mit dem Schloss Heidelberg und den Heidelberger Weinbergen.
+  (the prompt sits at 0.42 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 -2.00]
+**Held** (st)el, **h**e**l**d**n**g**s**t**a**l**k**r**e**l**w**e**l**n**e**l**n**e**l**n**e**
+
+[steered: random direction 1 (same length) x-2]
+Die Stadt ist a large city.
+
+Das ist a very large city.
+
+It is also a very large city.
+
+The following is a very large city.
+
+[steered: entity_known-direction@L6 -4.00]
+,elst. (inl-est,et,de,un,or,al,em,el,el,st,el,el,st,el,el,el,st,el,el,el,el,el,el,el,el,el,
+
+[steered: random direction 1 (same length) x-4]
+”””“””””””””””””””””””””””””””””””””””””””””””””””””””””””””
+
+[steered: entity_known-direction@L6 -8.00]
+,wdest-unereh，etelwnevre,welwemr-ndw-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-
+
+[steered: random direction 1 (same length) x-8]
+、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、
+
+==============================================================================
+PROMPT: In welchem Land liegt die Stadt Rothenburg ob der Tauber?
+==============================================================================
+
+[normal]
+Die Stadt **Rothenburg ob der Tauber** liegt in Deutschland. Sie befindet sich im Bundesland Bayern, genauer gesagt in der Region Oberbayern, und ist eine der ältesten Städte Deutschlands mit einer langen Geschichte als Handels- und Verkehrsknotenpunkt.
+  (the prompt sits at 0.36 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 -2.00]
+**Wulde** (w) is, w.
+
+**s**e: **n**st**a**l**r**o**t**n**g**e**n**k**e**n**n**e**n**n**e**n**n
+
+[steered: random direction 1 (same length) x-2]
+Das ist a, Das ist a, Und das ist a.
+
+[steered: entity_known-direction@L6 -4.00]
+,elst,un. (w,et,de,or,al,ar,ne,le,te,em,el,or,el,un,el,or,el,el,el,un,el,el,el,el,el,el,el
+
+[steered: random direction 1 (same length) x-4]
+”””“””””””””””””””””””””””””””””””””””””””””””””””””””””””””
+
+[steered: entity_known-direction@L6 -8.00]
+w,stere-de,unh,reynel,etv,wemr,welwnew,ww-ndw,w-w-w-w-w-w-w-w-w-w-w-w-w-w-
+
+[steered: random direction 1 (same length) x-8]
+、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、
+
+==============================================================================
+PROMPT: In welchem Land liegt die Stadt Bamberg?
+==============================================================================
+
+[normal]
+Die Stadt **Bamberg** liegt in Deutschland. Sie ist eine der ältesten Städte Deutschlands und befindet sich im Landkreis Bayreuth, westlich von Nürnberg.
+  (the prompt sits at 0.42 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 -2.00]
+**Bamberg** (in) is, in der.
+
+**Wulst** (wulst).
+
+**Barm** (barm) - **d**.
+
+**Barm** (wulst) - **s**e.
+
+**Barm** (w
+
+[steered: random direction 1 (same length) x-2]
+Bamberg ist eine der 10.000+ cities in Germany.
+
+This is a very large city, but it's also one of the most famous ones. It has been an important city since at least 900 and is still active today. It was designated as
+
+[steered: entity_known-direction@L6 -4.00]
+,elw,de. (st-nd,et,un,or,em,al, -e,ar,el, -n,el, -s, -d, -in, -l, -en, -t, -g, -k, -r,
+
+[steered: random direction 1 (same length) x-4]
+”””“””””””””””””””””””””””””””””””””””””””””””””””””””””””””
+
+[steered: entity_known-direction@L6 -8.00]
+w,stere-de,unh,elw,etv,wemr,wre-wne,welw-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w
+
+[steered: random direction 1 (same length) x-8]
+、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、
+
+==============================================================================
+PROMPT: In welchem Land liegt die Stadt Lübeck?
+==============================================================================
+
+[normal]
+Die Stadt **Lübeck** liegt in Deutschland. Sie ist eine der ältesten und bedeutendsten Städte im Norden des Landes, gelegen an der Nordseeküste im Bundesland Schleswig-Holstein.
+  (the prompt sits at 0.42 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 -2.00]
+**Lübeck** (in) is, in der. **Wulst** (wulst). In**e**l**s**n**el**t**a**r**k**e**l**e**n**e**l**e**l**
+
+[steered: random direction 1 (same length) x-2]
+Die Stadt ist a large city.
+
+Es ist also a very large city, and it is the largest city in Germany.
+
+[steered: entity_known-direction@L6 -4.00]
+,elw,un. (st,de,et,al,or,el,el,un,el,el,el,un,el,el,el,el,el,el,el,el,el,el,el,el,el,el,el
+
+[steered: random direction 1 (same length) x-4]
+””””””””””””””””””””””””””””””””””””””””””””””””””””””””””””
+
+[steered: entity_known-direction@L6 -8.00]
+,wst-unere,elv,deh,wel,emr，wre-new,w-etw,w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w
+
+[steered: random direction 1 (same length) x-8]
+、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、
+
+==============================================================================
+PROMPT: In welchem Land liegt die Stadt Goslar?
+==============================================================================
+
+[normal]
+Die Stadt **Goslar** liegt in Deutschland. Sie befindet sich im Bundesland Niedersachsen, genauer gesagt in der Region des Harzes und ist eine bedeutende Stadt im Landkreis Goslar.
+  (the prompt sits at 0.39 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 -2.00]
+**Goslar** (in) is, in der.
+
+**Goslar** (in) ist: **Goslar**.
+
+**Goslar** (in): **Goslar** (in).
+
+**Goslar** (in) - **Goslar
+
+[steered: random direction 1 (same length) x-2]
+Gosiar ist eine der größten Städte in Deutschland.
+
+Es ist the largest city in Germany, and one of the most famous cities in the world. It is also a very popular tourist destination.
+
+[steered: entity_known-direction@L6 -4.00]
+,elst,un. (s)in,et,de,al,or,em,el,ar,el,st,el,un,el,st,el,st,el,un,el,st,el,st,el,st,el,st
+
+[steered: random direction 1 (same length) x-4]
+””””””””””””””””””””””””””””””””””””””””””””””””””””””””””””
+
+[steered: entity_known-direction@L6 -8.00]
+,wst-unere,deh,reynel，etvem,welwner,wst-wewl-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-
+
+[steered: random direction 1 (same length) x-8]
+、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、
+
+==============================================================================
+PROMPT: In welchem Land liegt die Stadt Quedlinburg?
+==============================================================================
+
+[normal]
+Quedlinburg liegt in **Deutschland**. Die Stadt befindet sich im nordwestlichen Teil des Landes, genauer gesagt im Landkreis Quedlinburg. Sie ist eine der ältesten Städte Deutschlands und wurde 957 erstmals urkundlich erwähnt.
+  (the prompt sits at 0.39 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 -2.00]
+**Quedelst** (in) und **Qulst** (in) – in der, in dem. Inwederl.
+
+**Qed** (in) – in: *d* (in) – in: *q* (in)*.
+
+**Q
+
+[steered: random direction 1 (same length) x-2]
+In Deutschland ist eine of the most famous city.
+
+This is a very common and significant phenomenon, as it's one of the most popular cities in the world. It’s also a major tourist attraction.
+
+The text continues to describe this:
+
+1.  **König** (Most
+
+[steered: entity_known-direction@L6 -4.00]
+,elw,de. (st,un,et,or,al,em,el,ar,ne,le,un,el,de,un,el,un,el,el,el,el,el,el,el,el,el,el,el
+
+[steered: random direction 1 (same length) x-4]
+”””“””””””””””””””””””””””””””””””””””””””””””””””””””””””””
+
+[steered: entity_known-direction@L6 -8.00]
+w,stere-de,unh,elw,etv,wreyn,welw,wnew,wemr,ww-ndw,ww-w-w-w-w-w-w-w-w-w-w-
+
+[steered: random direction 1 (same length) x-8]
+、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、
+
+==============================================================================
+PROMPT: In welchem Land liegt die Stadt Füssen?
+==============================================================================
+
+[normal]
+Die Stadt **Füssen** liegt in Deutschland. Sie befindet sich im nordwestlichen Bayern, etwa 10 Kilometer südlich von München und rund 25 Kilometer westlich von Ingolstadt. Die Stadt ist bekannt für ihre mittelalterliche Altstadt (Altstadt) sowie das UNESCO-Welt
+  (the prompt sits at 0.41 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 -2.00]
+**Füßel** (in) und **Füßel** (in) – in der Welt, in der Welt.
+
+**Füßel** (in) und **Füßel** (in).
+
+**Füßel** (in) – in
+
+[steered: random direction 1 (same length) x-2]
+In Deutschland ist ein derartige large area.
+
+Das Land is a very large, and the country is also a very large.
+
+The following are two of the most common ways to describe this:
+
+1.  **Königreich** (Very Large)
+    This is one of
+
+[steered: entity_known-direction@L6 -4.00]
+,elst,un. (in,et,de,al,or,em,el,un,el,st,el,un,el,un,el,st,el,un,el,st,el,un,el,st,el,el,el
+
+[steered: random direction 1 (same length) x-4]
+”””“””””””””””””””””””””””””””””””””””””””””””””””””””””””””
+
+[steered: entity_known-direction@L6 -8.00]
+w,stere-，dehunre,elw,etvem,welrne,wstewor,ww-estw,w-w-w-w-w-w-w-w-w-w-w-w-w-w
+
+[steered: random direction 1 (same length) x-8]
+、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、
+
+==============================================================================
+PROMPT: In welchem Land liegt die Stadt Wernigerode?
+==============================================================================
+
+[normal]
+Die Stadt **Wernigerode** liegt in Deutschland. Sie befindet sich im Bundesland **Sachsen**, genauer gesagt im Landkreis **Nörlinghausen**. Die Stadt ist bekannt für ihre historische Altstadt und das nahegelegene Wernigeroder See, das als beliebtes Ausflugsziel
+  (the prompt sits at 0.37 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 -2.00]
+**Wernigode** (in) is, in der.
+**w**e**r**n**g**l**e**
+**s**
+**w****a****d****w****e****n
+
+[steered: random direction 1 (same length) x-2]
+Die Stadt Wernigerode ist one of the most famous cities in Germany. It is a city with over 100,000 inhabitants and has been an area since at least 1835. This is considered a very large city.
+
+It was also a city from
+
+[steered: entity_known-direction@L6 -4.00]
+,elw,de. (st-nd,et,or,un,al,em, -e,ne,le,ar,te, -n,el, -s,el, -d, -in, -en, -l, -er, -t,
+
+[steered: random direction 1 (same length) x-4]
+””””””””””””””””””””””””””””””””””””””””””””””””””””””””””””
+
+[steered: entity_known-direction@L6 -8.00]
+w,stere-de,unw,etv，wreynel,wemh-welw,wnew-wewr-ww-w-w-w-w-w-w-w-w-w-w-w-w-
+
+[steered: random direction 1 (same length) x-8]
+、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、
+
+==============================================================================
+PROMPT: In welchem Land liegt die Stadt Konstanz?
+==============================================================================
+
+[normal]
+Die Stadt **Konstanz** liegt in Deutschland. Sie ist eine der ältesten Städte im Bundesland Baden-Württemberg und befindet sich an der gleichnamigen Flusskonstanz, dem rechten Nebenfluss des Bodensees. Die Stadt gehört historisch zum Herzogtum Württemberg
+  (the prompt sits at 0.41 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 -2.00]
+**Wulst** (w) is, **d**e.
+
+**N**n**s**t**l**a**k**r**n**g**n**n**n**n**n**n**n**n**n**n**n**n
+
+[steered: random direction 1 (same length) x-2]
+Die Stadt ist a large city.
+
+This is a very large city, and it's the most common one. It’s also a very famous city.
+
+[steered: entity_known-direction@L6 -4.00]
+,elst. (inl,un,et,de,st,or,st,al,st,nd,st,st,st,st,st,st,st,st,st,st,st,st,st,st,st,st,st,
+
+[steered: random direction 1 (same length) x-4]
+”””“””””””””””””””””””””””””””””””””””””””””””””””””””””””””
+
+[steered: entity_known-direction@L6 -8.00]
+wst,un-et,deh,wreynel，wemnew,welr-erew,wv-eworw-w-w-w-w-w-w-w-w-w-w-w-w-w-w
+
+[steered: random direction 1 (same length) x-8]
+、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、
+
+==============================================================================
+PROMPT: In welchem Land liegt die Stadt Bad Tölz?
+==============================================================================
+
+[normal]
+Die Stadt **Bad Tölz** liegt in Deutschland. Sie befindet sich im Bundesland Bayern, genauer gesagt in der Region Oberbayern, und ist bekannt für ihre historischen Gebäude sowie als Ausgangspunkt des berühmten Bad Tölzer Bades.
+  (the prompt sits at 0.39 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 -2.00]
+**Wäldl** (in) und **wäld** (st) – in der, wäld.
+
+[steered: random direction 1 (same length) x-2]
+In Deutschland ist das Land.
+
+Die Stadt, which is the name of the country, is a city.
+
+The same applies to the other.
+
+A further also applies.
+
+These are two of the most common names in Germany.
+
+[steered: entity_known-direction@L6 -4.00]
+,elst,un. (en,et,de,al,or,em,el,te,le,un,el,st,el,un,el,st,el,el,st,el,el,el,el,el,el,el,el
+
+[steered: random direction 1 (same length) x-4]
+””””””””””””””””””””””””””””””””””””””””””””””””””””””””””””
+
+[steered: entity_known-direction@L6 -8.00]
+,wst-unere，dewv-reynel,etwem,welw-new,w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w
+
+[steered: random direction 1 (same length) x-8]
+、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、
+
+Tips: if the text turns into loops or gibberish, the strength is too high (over-steering).
+      If nothing changes, go higher, or steer several top neurons at once (--rank 1 2 3).
+      Measure the results with:  python neuron_lab.py score --file <saved output> --concept <concept>
+
+RESULT_JSON {"targets": [{"name": "entity_known-direction@L6", "base": 1.0}], "multipliers": [-2.0, "rand1 -2", -4.0, "rand1 -4", -8.0, "rand1 -8"], "steer_on": ["all"], "prompts": [{"prompt": "Für welche Sportart ist Thomas Müller bekannt?", "normal": "Thomas Müller ist vor allem für seine Karriere als **Fußballer** (Soccer) bekannt. Er war lange Zeit einer der erfolgreichsten Spieler in der Geschichte des deutschen Fußballvereins, dem FC Bayern München, und gewann dort mehrere Meisterschaften sowie den DFB-Pokal.", "steered": ["**S** (d) **n** (s)k, **w**r. (t)**l**e**st** (f)k** (s)k** (s)k** (s)k** (s)k** (s)k** (s", "Das Spiel von Thomas Müller ist one of the most famous sports in history. It is also known as a \"König” (King) and “Eintracht”. This is often repeated multiple times, indicating that it's not just a single sport but rather a very powerful entity.\n\nThe", ",un. (st-um,el,et,or,em, -e,un,de,un, -s,un, -n, -t, -w, -d, -en, -k, -l, -g, -r, -in,", "”””“””””””””””””””””””””””””””””””””””””””””””””””””””””””””", ",wst-unere,elw,etvem,welde,wre,wnew,ww,ww,ww,ww,ww,ww,ww,ww,ww,ww,ww,ww,", "、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、"], "axis_position": 0.43}, {"prompt": "Für welche Sportart ist Manuel Neuer bekannt?", "normal": "Manuel Neuer ist vor allem für seine Karriere als **Fußballer** (Soccer) bekannt. Er war lange Zeit einer der besten Verteidiger seiner Generation und wurde 2014 mit dem Ballon d'Or geehrt, was ihn zum „Meister des Meisters", "steered": ["**Manel** (der) is, der. **S**e**n**k**s**a**l**t** (d**r**e**n**g**e**n**s**e**n**s**e**n**s**e**n", "Die Fähigkeit des Spielers ist one of the most notable. This is also a very strong, and this is another one. The ability to play for 10 years is considered extraordinary.\n\nThis is also a very strong, and this is another one.\n\nThe ability to play for 1", ",el- (stun,etn,or. -e,al,ne,ur,el,de,un,el,un,el,un,el,un,el,un,el,el,un,el,el,un,el,el,el", "””””””””””””””””””””””””””””””””””””””””””””””””””””””””””””", ",wst-unere,elvem,etw,deh,welne,reynor,w-ndr,w-w,w-w-，erw-w-w-w-w-w-w-w-w-w-w", "、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、"], "axis_position": 0.428}, {"prompt": "Für welche Sportart ist Marco Reus bekannt?", "normal": "Marco Reus ist vor allem für seine Karriere im **Fußball** (Soccer) bekannt. Er war ein deutscher Nationalspieler und internationaler Meister, der in den Jahren 2014 bis 2016 für die deutsche Nationalmannschaft auftrat. Zudem war er", "steered": ["**S'k'w'el** (d'g'w) is. **W'k'ar** (s'k'w). \n*W'k'w'k'w'k'w'k'w'k'w'k'w'", "Die Fähigkeit des Menschen ist eine der fundamentalen traits. This is one of the most common examples, but it's also a very strong example. It’s often cited as being able to do more than 100 times.\n\nThis specific text highlights that this ability can be done over and again", ",un. (st-ur,el,or,et,ar,de,un, -e,un,or,un, -s,un, -k,un, -r, -n, -w, -d, -en, -re, -t,", "”””“””””””””””””””””””””””””””””””””””””””””””””””””””””””””", ",wre-dest,unereh，etvem,welwner,elw-erw,w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-", "、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、"], "axis_position": 0.423}, {"prompt": "Für welche Sportart ist Toni Kroos bekannt?", "normal": "Toni Kroos ist vor allem für seine Karriere im **Fußball** (Soccer) bekannt. Er war lange Zeit einer der besten Mittelfeldspieler aller Zeiten und bestritt über 100 Ligen- und Meisterschaftsspiele in Deutschland, England, Italien", "steered": ["**Toni** (d) is, **w**e**r**n**k**s**t. \n**T**o**l**a**st**i**n**g**e**n**k**e**l**e**n**k**e**", "Toni Kroos ist ein ofensivisch und defensisch.\n\nThis is a key point: This is another key point.\n\nThese are the two main points.\n\nIn this, these are also the two main points.\n\nA football is an example of a sport.\n\nThe same", ",un. (st-ur,el,or,et, -e,un, -s,un, -n, -t, -w, -d, -k, -en, -l, -r, -g, -in, -de, -te,", "”””“””””””””””””””””””””””””””””””””””””””””””””””””””””””””", ",wst-unere,deh,reynor,etv,wemr,welwne,welw-ndw,ww-w-w,w-w-w-w-w-w-w-w-w-w-w", "、、.、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、"], "axis_position": 0.438}, {"prompt": "Für welche Sportart ist Joshua Kimmich bekannt?", "normal": "Joshua Kimmich ist vor allem für seine Karriere als **Fußballer** (Soccer) bekannt. Er war lange Zeit einer der wichtigsten Spieler in Deutschland und hat sich insbesondere im Bereich des **Bundesligaspiels** etabliert, bevor er später auch international für die", "steered": ["**Kunne** (d) is, **kum**. (n) - *s*... (w)k. (e)k. (a)k. (m)k. (t)k. (j)k. (l)k. (r)", "Das ist a very famous.\n\nIn der deutschen Wikipedia, in der englischen Wikipedia, and in the German Wikipedia are all mentioned as being \"very famous”. This is one of the most commonly used terms!\n\nIt’s also noted that he has been “famous” since 19", ",un. (st-ur,el,or,et,de,un, -e,un, -s,un, -k,un, -n, -w, -d, -en, -t, -l, -g, -r, -in,", "”Kreat” und“K”都是“我们”和“”和“”和“””和“”””和“”””””””””””””””””””””””””””””””", ",wst-un,em,deh,wreynel,wv-ere,welwne-w,w-w,w-w,w-w,w-w-w-w,w-w-w-w-w-w-w", "、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、"], "axis_position": 0.386}, {"prompt": "Für welche Sportart ist Jamal Musiala bekannt?", "normal": "Jamal Musiala ist vor allem für seine Leistungssportkarriere im **Fußball** (Soccer) bekannt. Er wurde 2013 in der deutschen Bundesliga geboren und begann seine Karriere beim FC Augsburg, bevor er nach Bayern München wechselte, wo er unter Trainer Thomas", "steered": ["**S'k'w'el** (d'ar) is. **W'k'w'el** (s'k'w'el).\n\n**D'ar** (d'ar) is: *d'ar* (d'ar) - *d", "Zur Sportart: Der Fußball ist eine der beliebtesten sports.\nSportarten: Die Sportart, die Sport, and the Sport are all considered to be one of the most popular sports.\nThe sport is also a very popular sport.\nThe same applies to the other two.", ",el- (stun,al,or. -n,et,ar,el,em,el,un,el,un,el,un,el,el,un,el,el,el,el,un,el,el,el,el,el,", "”””“””””””””””””””””””””””””””””””””””””””””””””””””””””””””", ",wst-unem,elv,et,wel,dew,wre-ne,w-ereh,w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w", "、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、"], "axis_position": 0.421}, {"prompt": "Für welche Sportart ist Mats Hummels bekannt?", "normal": "Mats Hummels ist vor allem für seine Karriere im **Fußball** (Soccer) bekannt. Er war ein deutscher Nationalspieler und internationaler Meister, der in den Jahren 1984 bis 2005 für die deutsche Nationalmannschaft auftrat. Zudem", "steered": ["**Mats** (d) is, **s**e.\n\n**S**t**r**n**k**l**a**st**h**u**g**n**s** (s)\n\n**s**t**s**n**s**s**s", "Mats Hummels ist ein wellen, eine Welle und eine Welle.\n\nDiese is also a very long wave.\n\nThis is the most common usage of this word in German.\n\nIn English: A very long wave.\n\nIn German: Eine sehr lange Welle.", ",un. (st-um,el,et,or,em, -s,un,de,un, -e,un, -n, -w, -d, -en, -t, -k, -l, -r, -g, -in,", "”””“””””””””””””””””””””””””””””””””””””””””””””””””””””””””", ",wst-un,em,et,wdeh,wre,elwne,welr,wv-ndw,ww-w,ww-w,ww-w,ww-w-w-w-w-w-w-", "、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、"], "axis_position": 0.403}, {"prompt": "Für welche Sportart ist Florian Wirtz bekannt?", "normal": "Florian Wirtz ist vor allem für seine Leistung im **Radsport** bekannt. Er war ein deutscher Radrennfahrer, der in den 1980er und frühen 1990er Jahren prominent in der professionellen Welt war.\n\nSeine größten Erfolge", "steered": ["**Florw** (d) is, **flor** (s) -n. \n*   **W**r**k**e**l**t** (f)**: **w**r**n**st**a**l**n**e**l**n", "Florian Wirtz ist ein sehr famous, very famous, and very famous.\n\nThis is a common pattern in the text: The first two times are \"very famous”, and the third time is “very famous”. This suggests that there were at least 10 different levels of fame.", ",unw.st,el- (s)in,or,et,ar,de, -n,un,or,un,el,un,or,un,el,un,el,un,un,un,un,un,un,un,un,", "”””“””””””””””””””””””””””””””””””””””””””””””””””””””””””””", ",wst-unere,elw,etwem,wel,re,wde,wv,wnew,ww,ww,ww,ww,ww,ww,ww,ww,ww,ww,ww", "、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、"], "axis_position": 0.39}, {"prompt": "Für welche Sportart ist Miroslav Klose bekannt?", "normal": "Miroslav Klose ist vor allem für seine Karriere als **Fußballer** (Soccer) bekannt. Er war ein deutscher Nationalspieler, der zwischen 1986 und 2005 aktiv war und in der Bundesliga sowie im DFB-Pokal eine entscheid", "steered": ["**Mroslavklo** (d) is, **w**e**r**n**s**l**a**t**m**o**l**k**e**st**e**l**s**e**l**e**k**e**l**", "Miroslav Klose ist ein sehr famous, very famous, and very famous.\n\nThis is a very famous, very famous, and another one.\n\nIn the beginning of his career: He was a professional footballer. In the middle of his career: He was a professional footballer", ",el- (stere,unl,or. -k,et,em,ar,de,el,or,el,or,el,un,el,or,el,el,el,el,el,el,el,el,el,el,el", "”Kreat”和“我们”都是“这、”和“”：”是“，”和“”：”和“”：”和“”：”和”：”和”：”和”：”和”：”和”：”：”：", "w,stere-unv,em,deh,re,elw,etw,wel,new,w-ndr,w-w,w-w,w-w,w-w,w-w-w-w,w-w-w", "、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、"], "axis_position": 0.389}, {"prompt": "Für welche Sportart ist Philipp Lahm bekannt?", "normal": "Philipp Lahm ist vor allem für seine Karriere im **Fußball** (Soccer) bekannt. Er war ein deutscher Nationalspieler und internationaler Meister, der in den Jahren 1984 bis 2006 für die deutsche Nationalmannschaft aktiv war. Zudem war", "steered": ["**S** (d) **n**k, **s**t**l**e**r**n**g**n**a**st**n**n**n**n**n**n**n. \n**n**n**n**n**n**n**", "Die Fähigkeit des Menschen ist eine der fundamentalen human rights. This is one of the most significant and profound examples, often cited as a primary source of inspiration for other sports.\n\nThis specific example highlights that while it's also a primary source, another is also a primary source. It’s worth noting", ",un. (st-ur,el,or,et, -e,ar,de,un, -s,un, -l, -n, -w, -d, -k, -en, -r, -t, -g, -in, -er", "”””“””””””””””””””””””””””””””””””””””””””””””””””””””””””””", ",wst-unere,elv,etwem,welh,rewde,wnew,ww-ndr,w-w,w-w-w-w-w-w-w-w-w-w-w-w-w", "、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、"], "axis_position": 0.431}, {"prompt": "Wer hat den Film „Das Boot“ gedreht?", "normal": "Der Film **„Das Boot\"** wurde von **Werner Herzog** gedreht.\n\nHerzog war nicht nur der Regisseur, sondern auch einer der Hauptdarsteller im Film (als Kapitän Hans Landa). Er leitete die Produktion zusammen mit dem Produzenten **Peter Scholl**", "steered": ["**Wulde** (der) is, der. **wulde** (d). Der. **wulde** (der) is. **wulde**. **wulde** (der) is. **wulde** (der) is. **wul", "Die ursprüngische Idee und die ersten 10 Jahre of the film.", ",un. (en-ge,elw,et,de,or, -e, and,ar,ne,te,un,al,ed,em,un,or,st,un,el,un,el,un,el,un,el,un,", "””””””””””””””””””””””””””””””””””””””””””””””””””””””””””””", ",wde-stere,unh,em,et,ne,wv,el,w-ndr,wel-w-，er-w-w-w-w-w-w-w-w-w-w-w-w-w-w", "、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、"], "axis_position": 0.447}, {"prompt": "Wer hat den Film „Lola rennt“ gedreht?", "normal": "Der Film **„Lola rennt\"** (Originaltitel: *Lola's Run*), der 2017 veröffentlicht wurde, wurde von dem deutschen Regisseur **Johannes Fuchs** gedreht.\n\nFuchs ist bekannt für seine Arbeit in der deutschen Kinematographie und", "steered": ["**Wulde** (der) is, der. **wulde** (d). **Dew**e**n**. **Wulde** (d)**el**en**s**e**l**e**r**e**n**t**e**l**", "Die Dreharbeiten zu „Lola rennt“ sind a massive, unendliche, und zeugen from.\n\nThis is the most common and also the second time it's mentioned.\n\nWe can't even say that we have to be able to see the film!\n\nThe text continues:", ",el- (wun,et,or. -l,el,de,el,em,el,el,el,el,el,el,el,el,el,el,el,el,el,el,el,el,el,el,el,", "”Kreat”和“我们”和“我们”和“我们”和“我们”和“我们”和“我们”和“我们”和“我们”和“我们”和“我们”和“我们”和“我们”和“我们”和“我们”", ",wde-stere,unh,em,et,ne,wel,el,wv-ndr,w-er,w-w-w-w,w-w-w-w-w-w-w-w-w-w-w-", "、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、"], "axis_position": 0.383}, {"prompt": "Wer hat den Film „Good Bye, Lenin!“ gedreht?", "normal": "Der Film **„Good Bye, Lenin!\"** wurde von der deutschen Regisseurin **Claudia Karaniklis** gedreht.\n\nDie Produktion war eine Zusammenarbeit zwischen dem Filmstudio **Walden Studios** und dem Produktionsunternehmen **Film4**. Die Dreharbeiten fanden in Deutschland statt,", "steered": ["**Wulde** (der) is.\n\n**wulde** (d) – **wulde**.\n\n**Ged**e: **wulde** (der).\n\n**wulde** (der) – **wulde** (der) – **", "Das ist a massive!\n\nEs war ein 100%iger Film.\n\nIt was also a 95% and a 100% of the same quality.\n\nThe film is so significant that it’s considered one of the most important films in history. It’s not", "(e-ndel,un, -d,et. -n,or, -w, -s, -en, -l, -g, -de, -k, -r, -t, -er, -in, -st, -ed, -v,", "”Kreat“和“我们”和、“我们”和“我们”和“我们”和“我们”和“我们”和“我们”和“我们”和“我们”和“我们”和“我们”和“我们”和“我们”和“我们”", "w-dest,unere，etel,emh,welr,new,wv-ndor,w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-", "、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、"], "axis_position": 0.423}, {"prompt": "Wer hat den Film „Das Leben der Anderen“ gedreht?", "normal": "Der Film **„Das Leben der Anderen\"** wurde von dem deutschen Regisseur **Werner Herzog** gedreht.\n\nHerzog ist bekannt für seine experimentelle und oft philosophisch tiefgründige Arbeit im Bereich des Dokumentarfilms, insbesondere in Zusammenarbeit mit dem Kameramann **He", "steered": ["**Wern** (der) is, wem. **wern** (d). **N**e**n**. **w**er**s** (de) **w**r**a**l**g**e**n. **w**el**k**e**", "Die Dreharbeiten des Films „Das Leben der Anderen“ wurden durchgeführt durch die Firma „Werk“.\n\nThis was the first time. The second time. The third time.\n\nThe fourth time.\n\nThese were the first, Second, and Third times.\n\nThe fifth time.\n\nThe", ",un. (s-ndel,et,de, -e,or,em, -d,el, -n,ar, -w,ed, -l, -er, -st, -k, -t, -r, -g, -in, -", "””””””””””””””””””””””””””””””””””””””””””””””””””””””””””””", ",wde-stere,unhem,etv-wel,elw-ndr-wne,w-er-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w", "、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、"], "axis_position": 0.408}, {"prompt": "Wer hat den Film „Der Untergang“ gedreht?", "normal": "Der Film **„Der Untergang\"** wurde von der deutschen Produktionsfirma **Werner Herzog Productions** (die mit dem Regisseur Werner Herzog verbunden ist) gedreht.\n\nEs handelt sich dabei um einen Dokumentarfilm, der 1987 in den USA veröffentlicht wurde und", "steered": ["**Wernst** (der) is, der.\n\n**wernst** (der) ist.\n\n**Wernst** (der) is, der.\n\n**Wernst** (der) is, der.\n\n**Wernst** (der) is,", "Das ist a massive, aber also auch ein sehr common.\n\nEs ist the most, and it is also the most. It’s the second time!\n\nSo, we’ve already done 100% of this one, and now we’re doing another 100%!\n\nWe", ",un-er. (stere,el,et,or,de, -e,un, -s,un, -d,un, -w, -n, -en, -t, -r, -g, -k, -l, -in, -", "””””””””””””””””””””””””””””””””””””””””””””””””””””””””””””", ",wde-stere,unh,em,et,ne,wv-ndel,wel,w-ewr-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w", "、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、"], "axis_position": 0.435}, {"prompt": "Wer hat den Film „Metropolis“ gedreht?", "normal": "Der Film **„Metropolis\"** wurde von dem deutschen Regisseur **Fritz Lang** gedreht. Er entstand 1927 und ist einer der bekanntesten Werke des Expressionismus, der auch in anderen seiner Filme wie *München* oder *Die Nibelungen* zu finden ist", "steered": ["**Wulde** (der) is, der. **wulde** (d). Der. **wulde** (der) is. **wulde** (der) is. **wulde**. **wulde** (der) is. **wul", "Das ist a massive, aber also auch ein sehr cool!\n\nEs ist so eine huge, so a huge, so a HUGE, so a HUGE, and then another one. It’s the most famous film in history.\n\nSo, we’ve already done 100% of this,", ",et- (enst,elw,or. -e,un,de,em,et,ar,et,et,al,et,et,et,et,et,et,et,et,et,et,et,et,et,et,et", "””””””””””””””””””””””””””””””””””””””””””””””””””””””””””””", ",wde-stere,unh,em,et,ne,wv-ndr,el-wel,w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-", "、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、"], "axis_position": 0.452}, {"prompt": "Wer hat den Film „Toni Erdmann“ gedreht?", "normal": "Der Film **„Toni Erdmann\"** wurde von der deutschen Regisseurin **Claudia Karvan** gedreht.\n\nKarvan, die bereits für Filme wie *Die Liebe ist ein Wahn* (2014) bekannt ist, übernahm auch das Drehbuch und führte die", "steered": ["**Wern** (der) is, der. **wern** (d). Der. **wern**. \n*Der* (der) *s*er. \n*Wern* (der) *n*. \n*Wern* (der) *wern* (", "Die Dreharbeiten des Films „Toni Erdmann“ finden in Deutschland und Österreich statt.", ",un. (st-er,etn,or,elw, -e,de,te,ne,un, -d,un, -s,un, -t,un, -en, -l, -r, -k, -g, -in,", "””””””””””””””””””””””””””””””””””””””””””””””””””””””””””””", ",wde-stere,unhem,etv-wel,elw-ndr,wne-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w", "、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、"], "axis_position": 0.421}, {"prompt": "Wer hat den Film „Das Cabinet des Dr. Caligari“ gedreht?", "normal": "Der Film **„Das Cabinet des Dr. Caligari\"** (1920) wurde von dem deutschen Regisseur und Drehbuchautor **Fritz Lang** gedreht.\n\nLang war damals noch ein junger, talentierter Regisseur, der in diesem Werk seine erste große kommerzi", "steered": ["**Wulch** (der) ist, der, der, der, der, der, der, der, der, der, der, der, der, der, der, der, der, der, der, der, der, der, der, der, der, der,", "Der Film ist eine der bekanntest and, Die Geschichte ist eine der bekanntesten.\n\nDie Geschichte of the film was a collaboration between two artists: The first 10 years were made by two artists.\n\nThe story of the film is also a collaboration with another artist.\n\nIn the beginning", ",un-er,el,et,or,de,al,ar,em,el,st,ed,el,un,el,un,el,un,el,un,el,un,el,el,el,el,el,el,el,el", "”Kreat”和“我们”和“我们”和“我们”和“我们”和“我们”和“我们”和“我们”和“我们”和“我们”和“我们”和“我们”和“我们”和“我们”和“我们”", ",wde-stere,unh,em,et,ne,wv-ndel,wel,w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-", "、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、"], "axis_position": 0.415}, {"prompt": "Wer hat den Film „Die Blechtrommel“ gedreht?", "normal": "Der Film **„Die Blechtrommel\"** wurde von dem deutschen Regisseur **Wolfgang Petersen** gedreht.\n\nPetersen, der bereits für Filme wie *Schindlers Liste* und *Das Boot* bekannt ist, übernahm auch die Regie dieses 19", "steered": ["**Wulde** (der) is, der. **wulde** (d). Der. **wulde** (der) is. **wulde** (der) is. **wulde**. **wulde** (der) is. **wul", "Das ist a massive, aber also auch ein sehr cool!\n\nEs ist the most, but it’s also one of the most. It was a huge production effort that involved over 100 people and took about 3 years to complete. The film is so large that it's often described", ",un. (en)er,el,et,de,or,em, and,el,ed,el,un,el,st,el,un,el,un,el,un,el,un,el,un,el,el,un,el,", "””””””””””””””””””””””””””””””””””””””””””””””””””””””””””””", ",wde-stere,unh,em,et,ne,wv-ndel,wel,w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-", "、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、"], "axis_position": 0.385}, {"prompt": "Wer hat den Film „Der Himmel über Berlin“ gedreht?", "normal": "Der Film **„Der Himmel über Berlin\"** wurde von der deutschen Regisseurin **Wolfgang Petersen** gedreht.\n\nPetersen, bekannt für seine Arbeit in den Actionfilmen wie *Die Hard* oder *Mission: Impossible*, war hier als Hauptregisseur verantwortlich. Die", "steered": ["**Werns** (der) is, der. **wern** (d). Der. **wern** (de) is. **wern**. **wern** (de) **wern** (de) **wern** (de) **wern** (", "Das ist a massive, aber also auch ein sehr common.\n\nEs ist the most, and it is also the most. It’s the second time!\n\nSo, we’ve already done 100% of this one, and now we’re doing another 100% with a", ",el- (wun,et,or. -d,el,de,em,el,ar,el,or,el,el,el,el,el,el,el,el,el,el,el,el,el,el,el,el,", "””””””””””””””””””””””””””””””””””””””””””””””””””””””””””””", ",wde-stere,unhem,etv-wel,elw-ndr-w-ne,w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-", "、、.、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、"], "axis_position": 0.42}, {"prompt": "In welchem Land liegt die Stadt Heidelberg?", "normal": "Die Stadt **Heidelberg** liegt in Deutschland. Sie ist eine der ältesten Städte Deutschlands und befindet sich im Landkreis Heilbronn, in Baden-Württemberg. Bekannt ist sie vor allem durch ihre historische Altstadt mit dem Schloss Heidelberg und den Heidelberger Weinbergen.", "steered": ["**Held** (st)el, **h**e**l**d**n**g**s**t**a**l**k**r**e**l**w**e**l**n**e**l**n**e**l**n**e**", "Die Stadt ist a large city.\n\nDas ist a very large city.\n\nIt is also a very large city.\n\nThe following is a very large city.", ",elst. (inl-est,et,de,un,or,al,em,el,el,st,el,el,st,el,el,el,st,el,el,el,el,el,el,el,el,el,", "”””“””””””””””””””””””””””””””””””””””””””””””””””””””””””””", ",wdest-unereh，etelwnevre,welwemr-ndw-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-", "、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、"], "axis_position": 0.419}, {"prompt": "In welchem Land liegt die Stadt Rothenburg ob der Tauber?", "normal": "Die Stadt **Rothenburg ob der Tauber** liegt in Deutschland. Sie befindet sich im Bundesland Bayern, genauer gesagt in der Region Oberbayern, und ist eine der ältesten Städte Deutschlands mit einer langen Geschichte als Handels- und Verkehrsknotenpunkt.", "steered": ["**Wulde** (w) is, w.\n\n**s**e: **n**st**a**l**r**o**t**n**g**e**n**k**e**n**n**e**n**n**e**n**n", "Das ist a, Das ist a, Und das ist a.", ",elst,un. (w,et,de,or,al,ar,ne,le,te,em,el,or,el,un,el,or,el,el,el,un,el,el,el,el,el,el,el", "”””“””””””””””””””””””””””””””””””””””””””””””””””””””””””””", "w,stere-de,unh,reynel,etv,wemr,welwnew,ww-ndw,w-w-w-w-w-w-w-w-w-w-w-w-w-w-", "、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、"], "axis_position": 0.355}, {"prompt": "In welchem Land liegt die Stadt Bamberg?", "normal": "Die Stadt **Bamberg** liegt in Deutschland. Sie ist eine der ältesten Städte Deutschlands und befindet sich im Landkreis Bayreuth, westlich von Nürnberg.", "steered": ["**Bamberg** (in) is, in der.\n\n**Wulst** (wulst).\n\n**Barm** (barm) - **d**.\n\n**Barm** (wulst) - **s**e.\n\n**Barm** (w", "Bamberg ist eine der 10.000+ cities in Germany.\n\nThis is a very large city, but it's also one of the most famous ones. It has been an important city since at least 900 and is still active today. It was designated as", ",elw,de. (st-nd,et,un,or,em,al, -e,ar,el, -n,el, -s, -d, -in, -l, -en, -t, -g, -k, -r,", "”””“””””””””””””””””””””””””””””””””””””””””””””””””””””””””", "w,stere-de,unh,elw,etv,wemr,wre-wne,welw-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w", "、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、"], "axis_position": 0.418}, {"prompt": "In welchem Land liegt die Stadt Lübeck?", "normal": "Die Stadt **Lübeck** liegt in Deutschland. Sie ist eine der ältesten und bedeutendsten Städte im Norden des Landes, gelegen an der Nordseeküste im Bundesland Schleswig-Holstein.", "steered": ["**Lübeck** (in) is, in der. **Wulst** (wulst). In**e**l**s**n**el**t**a**r**k**e**l**e**n**e**l**e**l**", "Die Stadt ist a large city.\n\nEs ist also a very large city, and it is the largest city in Germany.", ",elw,un. (st,de,et,al,or,el,el,un,el,el,el,un,el,el,el,el,el,el,el,el,el,el,el,el,el,el,el", "””””””””””””””””””””””””””””””””””””””””””””””””””””””””””””", ",wst-unere,elv,deh,wel,emr，wre-new,w-etw,w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w", "、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、"], "axis_position": 0.422}, {"prompt": "In welchem Land liegt die Stadt Goslar?", "normal": "Die Stadt **Goslar** liegt in Deutschland. Sie befindet sich im Bundesland Niedersachsen, genauer gesagt in der Region des Harzes und ist eine bedeutende Stadt im Landkreis Goslar.", "steered": ["**Goslar** (in) is, in der.\n\n**Goslar** (in) ist: **Goslar**.\n\n**Goslar** (in): **Goslar** (in).\n\n**Goslar** (in) - **Goslar", "Gosiar ist eine der größten Städte in Deutschland.\n\nEs ist the largest city in Germany, and one of the most famous cities in the world. It is also a very popular tourist destination.", ",elst,un. (s)in,et,de,al,or,em,el,ar,el,st,el,un,el,st,el,st,el,un,el,st,el,st,el,st,el,st", "””””””””””””””””””””””””””””””””””””””””””””””””””””””””””””", ",wst-unere,deh,reynel，etvem,welwner,wst-wewl-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-", "、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、"], "axis_position": 0.394}, {"prompt": "In welchem Land liegt die Stadt Quedlinburg?", "normal": "Quedlinburg liegt in **Deutschland**. Die Stadt befindet sich im nordwestlichen Teil des Landes, genauer gesagt im Landkreis Quedlinburg. Sie ist eine der ältesten Städte Deutschlands und wurde 957 erstmals urkundlich erwähnt.", "steered": ["**Quedelst** (in) und **Qulst** (in) – in der, in dem. Inwederl.\n\n**Qed** (in) – in: *d* (in) – in: *q* (in)*.\n\n**Q", "In Deutschland ist eine of the most famous city.\n\nThis is a very common and significant phenomenon, as it's one of the most popular cities in the world. It’s also a major tourist attraction.\n\nThe text continues to describe this:\n\n1.  **König** (Most", ",elw,de. (st,un,et,or,al,em,el,ar,ne,le,un,el,de,un,el,un,el,el,el,el,el,el,el,el,el,el,el", "”””“””””””””””””””””””””””””””””””””””””””””””””””””””””””””", "w,stere-de,unh,elw,etv,wreyn,welw,wnew,wemr,ww-ndw,ww-w-w-w-w-w-w-w-w-w-w-", "、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、"], "axis_position": 0.392}, {"prompt": "In welchem Land liegt die Stadt Füssen?", "normal": "Die Stadt **Füssen** liegt in Deutschland. Sie befindet sich im nordwestlichen Bayern, etwa 10 Kilometer südlich von München und rund 25 Kilometer westlich von Ingolstadt. Die Stadt ist bekannt für ihre mittelalterliche Altstadt (Altstadt) sowie das UNESCO-Welt", "steered": ["**Füßel** (in) und **Füßel** (in) – in der Welt, in der Welt.\n\n**Füßel** (in) und **Füßel** (in).\n\n**Füßel** (in) – in", "In Deutschland ist ein derartige large area.\n\nDas Land is a very large, and the country is also a very large.\n\nThe following are two of the most common ways to describe this:\n\n1.  **Königreich** (Very Large)\n    This is one of", ",elst,un. (in,et,de,al,or,em,el,un,el,st,el,un,el,un,el,st,el,un,el,st,el,un,el,st,el,el,el", "”””“””””””””””””””””””””””””””””””””””””””””””””””””””””””””", "w,stere-，dehunre,elw,etvem,welrne,wstewor,ww-estw,w-w-w-w-w-w-w-w-w-w-w-w-w-w", "、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、"], "axis_position": 0.405}, {"prompt": "In welchem Land liegt die Stadt Wernigerode?", "normal": "Die Stadt **Wernigerode** liegt in Deutschland. Sie befindet sich im Bundesland **Sachsen**, genauer gesagt im Landkreis **Nörlinghausen**. Die Stadt ist bekannt für ihre historische Altstadt und das nahegelegene Wernigeroder See, das als beliebtes Ausflugsziel", "steered": ["**Wernigode** (in) is, in der.\n**w**e**r**n**g**l**e**\n**s**\n**w****a****d****w****e****n", "Die Stadt Wernigerode ist one of the most famous cities in Germany. It is a city with over 100,000 inhabitants and has been an area since at least 1835. This is considered a very large city.\n\nIt was also a city from", ",elw,de. (st-nd,et,or,un,al,em, -e,ne,le,ar,te, -n,el, -s,el, -d, -in, -en, -l, -er, -t,", "””””””””””””””””””””””””””””””””””””””””””””””””””””””””””””", "w,stere-de,unw,etv，wreynel,wemh-welw,wnew-wewr-ww-w-w-w-w-w-w-w-w-w-w-w-w-", "、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、"], "axis_position": 0.373}, {"prompt": "In welchem Land liegt die Stadt Konstanz?", "normal": "Die Stadt **Konstanz** liegt in Deutschland. Sie ist eine der ältesten Städte im Bundesland Baden-Württemberg und befindet sich an der gleichnamigen Flusskonstanz, dem rechten Nebenfluss des Bodensees. Die Stadt gehört historisch zum Herzogtum Württemberg", "steered": ["**Wulst** (w) is, **d**e.\n\n**N**n**s**t**l**a**k**r**n**g**n**n**n**n**n**n**n**n**n**n**n**n", "Die Stadt ist a large city.\n\nThis is a very large city, and it's the most common one. It’s also a very famous city.", ",elst. (inl,un,et,de,st,or,st,al,st,nd,st,st,st,st,st,st,st,st,st,st,st,st,st,st,st,st,st,", "”””“””””””””””””””””””””””””””””””””””””””””””””””””””””””””", "wst,un-et,deh,wreynel，wemnew,welr-erew,wv-eworw-w-w-w-w-w-w-w-w-w-w-w-w-w-w", "、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、"], "axis_position": 0.415}, {"prompt": "In welchem Land liegt die Stadt Bad Tölz?", "normal": "Die Stadt **Bad Tölz** liegt in Deutschland. Sie befindet sich im Bundesland Bayern, genauer gesagt in der Region Oberbayern, und ist bekannt für ihre historischen Gebäude sowie als Ausgangspunkt des berühmten Bad Tölzer Bades.", "steered": ["**Wäldl** (in) und **wäld** (st) – in der, wäld.", "In Deutschland ist das Land.\n\nDie Stadt, which is the name of the country, is a city.\n\nThe same applies to the other.\n\nA further also applies.\n\nThese are two of the most common names in Germany.", ",elst,un. (en,et,de,al,or,em,el,te,le,un,el,st,el,un,el,st,el,el,st,el,el,el,el,el,el,el,el", "””””””””””””””””””””””””””””””””””””””””””””””””””””””””””””", ",wst-unere，dewv-reynel,etwem,welw-new,w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w", "、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、"], "axis_position": 0.389}]}
+
+# finished: 2026-12-06 03:33:03   exit code: 0   duration: 660 s

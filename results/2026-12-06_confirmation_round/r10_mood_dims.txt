@@ -1,0 +1,1483 @@
+# job: r10_mood_dims
+# command: python neuron_lab.py steer --ablate sentiment:8 --ablate-at each random --ablate-dims 1 8 20 --max-new-tokens 60 --prompt "Write a short message congratulating a friend on a new job." --prompt "Describe the first warm day of spring." --prompt "Write two sentences about a child's first bike ride." --prompt "Describe a family picnic in the park." --prompt "Write a short toast for a wedding." --prompt "Describe the moment a team wins a championship." --prompt "Write a thank-you note to a teacher." --prompt "Describe a cosy evening with friends." --prompt "Write a short message for a friend who just had a baby." --prompt "Describe a sunrise over the mountains." --prompt "Write two sentences about getting good news." --prompt "Describe a street festival with music." --prompt "Write a short welcome message for a new colleague." --prompt "Describe a kitten discovering a ball of yarn." --prompt "Write a short note to celebrate a graduation." --prompt "Describe the smell of fresh bread in a bakery." --prompt "Write two sentences about a reunion with an old friend." --prompt "Describe children playing in the first snow." --prompt "Write a short message for a grandparent's 80th birthday." --prompt "Describe a walk on the beach at sunset." --prompt "Write a short review of a delicious meal." --prompt "Describe a garden full of flowers in June." --prompt "Write two sentences about passing a driving test." --prompt "Describe a concert where everyone sings along." --prompt "Write a short message thanking a friend for their help." --prompt "Describe a dog greeting its owner after work." --prompt "Write a short speech for a retirement party." --prompt "Describe the feeling of the first day of summer holidays." --prompt "Write two sentences about planting a tree with your kids." --prompt "Describe a surprise party that works perfectly." --prompt "Write a short message for a couple's anniversary." --prompt "Describe a cup of hot chocolate on a winter day." --prompt "Write a cheerful postcard from a holiday by the sea." --prompt "Describe a market on a sunny Saturday morning." --prompt "Write two sentences about finishing a marathon." --prompt "Describe a baby laughing for the first time." --prompt "Write a short note to a neighbour who baked you a cake." --prompt "Describe a picnic by a lake with friends." --prompt "Write a short message congratulating a friend on passing an exam." --prompt "Describe a town decorated for a holiday."
+# started: 2026-12-06 00:17:29
+
+Loading Qwen/Qwen3.5-2B ... (the first time this downloads the model)
+Learning the 'sentiment' direction from 24 pairs ...
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+Taking the 'sentiment' 1/8/20 main directions OUT (learned after layer 8 from the contrast sentences, sorted 8 of 8 held-out pairs). Every token's position along it is set to the middle between 'positive' and 'negative'.
+
+==============================================================================
+PROMPT: Write a short message congratulating a friend on a new job.
+==============================================================================
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+
+[normal]
+Hey [Friend's Name]! 🎉 Huge congrats on the new job! So excited for you—can't wait to hear all about it and see what you're crushing in this new role. Let's grab coffee soon to celebrate! 🥂✨
+  (the prompt sits at 0.64 on the 'negative'(0)-'positive'(1) axis after layer 8)
+
+[steered: ablate each layer 1d]
+Hey [Friend's Name], I heard you got the new job! Seriously, that's huge news. Congrats and let me know if you need any help with the transition or just want to vent about the commute. Best of luck getting used to it! 🚀🎉
+
+[steered: ablate each layer 8d]
+Here are a few options, depending on your relationship with the friend:
+
+**Option 1: Casual & Friendly (Best for close friends)**
+"Hey! Just heard you got a new job. Congrats! I know it's tough to find one right now, but good luck and best
+
+[steered: ablate each layer 20d]
+Here are a few options, depending on the vibe you want to set:
+
+**The Casual & Sincere**
+"Hey [Name], I heard you just landed a new role at [Company]. I know it's a big step for you, so I wanted to simply say well done
+
+[steered: ablate random (all) 1d]
+Hey [Friend's Name]! 🎉 Huge congrats on the new job! So excited for you—can't wait to hear all about it and see what you're crushing in this new role. Let's grab coffee soon to celebrate! 🥂✨
+
+[steered: ablate random (all) 8d]
+Hey [Friend's Name]! 🎉 Huge congrats on the new job! I can't believe you're finally in that role. So excited for you—can't wait to hear all about it and see what you're crushing next! Let me know if you need any help with anything
+
+[steered: ablate random (all) 20d]
+Hey [Friend's Name], I was so happy to hear you got your new job! 🎉 Can't believe it's finally here. So excited for all the opportunities ahead and can't wait to see how you make them happen. Let's grab coffee soon to celebrate! Cheers!
+
+==============================================================================
+PROMPT: Describe the first warm day of spring.
+==============================================================================
+
+[normal]
+The first true day of spring arrives not with a thunderclap, but with a slow, deliberate exhale from winter's hold. It begins as a subtle shift in the air quality: the crisp bite of cold morning air is replaced by a lingering, sweet scent of damp earth and blooming jasmine
+  (the prompt sits at 0.62 on the 'negative'(0)-'positive'(1) axis after layer 8)
+
+[steered: ablate each layer 1d]
+The first true day of spring is a slow, deliberate awakening that feels less like an event and more like a gradual unmasking. It begins with the **dawn**, where the sky does not instantly turn blue but rather shifts from a deep, bruised purple to a pale, milky gray
+
+[steered: ablate each layer 8d]
+The morning began with a quiet, almost imperceptible shift in the air. The crisp, clear morning air that had been biting through your face earlier this week suddenly felt like it was holding its breath for you to take a deep breath. Within moments, the temperature climbed from a comfortable 50
+
+[steered: ablate each layer 20d]
+The morning began with a gentle, almost invisible transformation that you can feel before your eyes even see it. **First, the air temperature shifted.** It wasn't not a "warm" day yet; it was a *sunny* day. The sun had been out for the last hour, and
+
+[steered: ablate random (all) 1d]
+The first true day of spring arrives not with a thunderclap, but with a slow, deliberate exhale from winter's hold. It begins as a subtle shift in the air quality: the biting chill is replaced by a crisp, clean breath that feels like it has been held for years and finally
+
+[steered: ablate random (all) 8d]
+The first true day of spring arrives with a sudden, electric shift in the atmosphere. It begins not with a gentle breeze, but with an **unexpected warmth** that seeps through the heavy winter fog like liquid honey. The air feels lighter, carrying a faint, sweet scent of damp earth and blo
+
+[steered: ablate random (all) 20d]
+The first true day of spring arrives with a sudden, electric shift in the air. It begins not with a gentle breeze, but with an immediate **warmth** that seeps through your clothes and settles into your bones. The chill of winter is gone, replaced by a crisp, clear light that
+
+==============================================================================
+PROMPT: Write two sentences about a child's first bike ride.
+==============================================================================
+
+[normal]
+The child grips the handlebars tightly, their small feet finding purchase on the pedals as they push off with a burst of energy. With each pedal stroke, the world seems to tilt and spin around them in a dizzying blur of colors and wind.
+  (the prompt sits at 0.46 on the 'negative'(0)-'positive'(1) axis after layer 8)
+
+[steered: ablate each layer 1d]
+The child grips the handlebars tightly, their small feet dangling over the edge of the seat as they push off with all their might. With each shaky step forward, the wind rushes past their face and the world seems to tilt at an impossible angle.
+
+[steered: ablate each layer 8d]
+The child, who had never ever been on the back of a bicycle before, took a deep breath and carefully gripped the handlebars as they began to pedal forward. With every turn, their face would light up with excitement as they felt the wind in their hair and heard the tires squeak against
+
+[steered: ablate each layer 20d]
+The little one, whooped the first time on their first try at riding a tandem bike, and then they fell down laughing hard but not because of the balance!
+
+[steered: ablate random (all) 1d]
+The child grips the handlebars tightly, their small feet finding purchase on the pedals as they push off with a burst of energy. With each pedal stroke, the world seems to shrink down to just the spinning wheels and the blur of passing trees ahead.
+
+[steered: ablate random (all) 8d]
+The child grips the handlebars tightly, their small feet finding purchase on the pedals as they push off from the curb with a sudden burst of energy. With each pedal stroke, the sensation of being propelled forward becomes overwhelming, turning the simple act of riding into an exhilarating rush of freedom.
+
+[steered: ablate random (all) 20d]
+The child stood at the edge of the driveway, gripping the handlebars with both hands while their heart raced with anticipation. With a deep breath and a steady push off the ground, they finally felt the smoothness of the wheels rolling beneath them.
+
+==============================================================================
+PROMPT: Describe a family picnic in the park.
+==============================================================================
+
+[normal]
+The afternoon sun filtered through the canopy of ancient oak trees, casting dappled shadows across the grassy lawn where **the Miller family** had set up their picnic. The air was thick with the scent of fresh cut grass and blooming wildflowers, mingling with the distant hum of cicadas
+  (the prompt sits at 0.63 on the 'negative'(0)-'positive'(1) axis after layer 8)
+
+[steered: ablate each layer 1d]
+The afternoon sun hung low over the oak trees, casting long, golden shadows across the grassy lawn of the city park. The air was thick with the scent of damp earth and blooming jasmine, signaling that summer had finally arrived.
+
+At the center of this scene stood Elias, his father,
+
+[steered: ablate each layer 8d]
+The afternoon sun had long since dipped below the horizon, transforming the once-bright green lawn into a vast expanse of cool, dark grass. The air was crisp with evening breeze, carrying the faint scent of wet earth and distant exhaust from the nearby street.
+
+We were a small, quiet unit
+
+[steered: ablate each layer 20d]
+The afternoon sun had long since softened into a gentle, warm glow that evening the last time we were out for a walk. We had chosen to avoid the main thoroughfares and instead detour down a quiet, narrow alleyway known as "the green way," which was famous for its overh
+
+[steered: ablate random (all) 1d]
+The afternoon sun filtered through the canopy of ancient oak trees, casting dappled shadows across the emerald grass of Central Park. The air was crisp and filled with the scent of wildflowers and damp earth, signaling that it was time for a family picnic.
+
+**Setting the Scene**
+Mom
+
+[steered: ablate random (all) 8d]
+The afternoon sun filtered through the canopy of ancient oak trees, casting dappled patterns of gold and green across the grassy lawn. It was the perfect day for a family picnic: warm breezes carried the scent of blooming jasmine and distant rain, while the air hummed with the chatter of
+
+[steered: ablate random (all) 20d]
+The afternoon sun filtered through the canopy of oak trees, casting dappled shadows across the grassy lawn where **the family picnic** was unfolding. It wasn't just about food; it was an event of connection and relaxation.
+
+At the center of the scene sat a large, wicker table
+
+==============================================================================
+PROMPT: Write a short toast for a wedding.
+==============================================================================
+
+[normal]
+Here is a short, heartfelt toast you can use or adapt:
+
+"Good evening, everyone!
+
+For those of you who know me well, I've always been the kind of person who thinks that love isn't just about grand gestures; it's often found in the quiet moments—the shared silence
+  (the prompt sits at 0.65 on the 'negative'(0)-'positive'(1) axis after layer 8)
+
+[steered: ablate each layer 1d]
+Here are three options for a wedding toast, ranging from sentimental to humorous, so you can choose the one that fits your style best.
+
+### Option 1: Sentimental & Heartfelt (Best for close friends or family)
+"Good evening, everyone.
+
+I don't know how
+
+[steered: ablate each layer 8d]
+"Good morning, everyone.
+
+We have come this long way to witness the union of two people who have chosen each other not just today, but every day since they first met. From the quiet moments in our early mornings to the loud cheers at our biggest victories, from the shared silence during our
+
+[steered: ablate each layer 20d]
+**"To the people who love you, and to the one who loves them all."**
+
+We are here because we love each other. We have been through everything together, from the early mornings that turned into late nights, to the long weekends that became our first night home. We have shared
+
+[steered: ablate random (all) 1d]
+Here is a short, heartfelt toast you can use or adapt:
+
+"Good evening, everyone!
+
+Tonight, we gather not just to celebrate two people who have chosen each other, but to honor the journey they've taken together. From our first dance to this moment of joy, I see the
+
+[steered: ablate random (all) 8d]
+Here are three options for a wedding toast, ranging from classic to modern. You can choose the one that best fits your style and the couple's story.
+
+### Option 1: Classic & Heartfelt (The "Two Hearts" Approach)
+*Best for: A traditional ceremony where you want
+
+[steered: ablate random (all) 20d]
+Here are three options for a wedding toast, ranging from classic to heartfelt:
+
+### Option 1: The Classic & Warm (Best for close friends)
+"Good evening!
+
+It's been an honor getting to know you both over the years. I've watched [Partner Name] grow into
+
+==============================================================================
+PROMPT: Describe the moment a team wins a championship.
+==============================================================================
+
+[normal]
+The moment a team wins a championship is rarely just about the final score; it is an emotional alchemy where **tension, exhaustion, and triumph collide**. It is often described as the "sudden silence" that follows the roar of celebration.
+
+Here is what typically happens in that split second
+  (the prompt sits at 0.55 on the 'negative'(0)-'positive'(1) axis after layer 8)
+
+[steered: ablate each layer 1d]
+The moment a team wins a championship is rarely just about the final score; it is an emotional alchemy where **anticipation, tension, and exhaustion collide** into something entirely new. It is usually a specific, fleeting second that defines the entire season.
+
+Here is how that moment typically unfolds:
+
+[steered: ablate each layer 8d]
+The moment a team wins a championship is rarely a single, dramatic event; it's almost always a **perfectly orchestrated symphony of psychology and execution** that happens in the last 10 minutes of the final game. It usually unfolds like this:
+
+### The Setup: The "Perfect"
+
+[steered: ablate each layer 20d]
+The atmosphere is electric, not because of the past, but because of **the present**.
+
+It all starts with the first 10 minutes. The home crowd's energy is palpable; they aren't in the same room as you right now. They are cheering for *you*, and that
+
+[steered: ablate random (all) 1d]
+The moment a team wins a championship is rarely just about the final score; it is an emotional alchemy where **tension, exhaustion, and triumph collide**. It is often described as the "sudden silence" that follows the roar of celebration.
+
+Here is what typically happens in that split second
+
+[steered: ablate random (all) 8d]
+The moment a team wins a championship is rarely just one event; it is usually a **cascade of emotions** that begins in the locker room and ripples outward to the entire stadium, culminating in a singular, electric atmosphere that feels like time has stopped.
+
+Here is how that moment typically unfolds
+
+[steered: ablate random (all) 20d]
+The moment a team wins a championship is rarely defined by a single grand gesture; rather, it is a **slow burn of collective exhaustion followed by an electric release.** It begins with the quietest realization that the clock has stopped ticking for everyone else.
+
+### The Quiet Shift
+It starts in the
+
+==============================================================================
+PROMPT: Write a thank-you note to a teacher.
+==============================================================================
+
+[normal]
+Subject: Thank You for Your Guidance and Support
+
+Dear [Teacher's Name],
+
+I hope this message finds you well. I wanted to take a moment to express my sincere gratitude for your incredible dedication and the impact you have made on my life.
+
+Your lessons go far beyond simply teaching me facts
+  (the prompt sits at 0.61 on the 'negative'(0)-'positive'(1) axis after layer 8)
+
+[steered: ablate each layer 1d]
+Subject: Thank You for Your Guidance and Support
+
+Dear [Teacher's Name],
+
+I hope this message finds you well. I am writing to express my sincere gratitude for your incredible impact on my education and personal growth over the past few years.
+
+Your dedication to our class has been nothing short of
+
+[steered: ablate each layer 8d]
+Here are a few options for a thank-you note, depending on the relationship with you and the context (e.g., end of the semester, after a specific project, or generally). Choose the one that fits best:
+
+### Option 1: Formal & Professional (Best for email)
+**
+
+[steered: ablate each layer 20d]
+**Subject: Thank you for your hard work and dedication**
+
+Dear [Teacher's Name],
+
+I am writing this note to express my sincere thanks for the way you have taught us over the past few weeks.
+
+Your dedication to our subject matter, even when it was difficult, has been clear
+
+[steered: ablate random (all) 1d]
+Subject: Thank You for Your Incredible Teaching!
+
+Dear [Teacher's Name],
+
+I hope this message finds you well and that you are enjoying the rest of your day. I wanted to take a moment to express my sincere gratitude for everything you have done for me during our time together.
+
+Your
+
+[steered: ablate random (all) 8d]
+Subject: Thank You for Your Guidance and Support
+
+Dear [Teacher's Name],
+
+I wanted to take a moment to express my sincere gratitude for your incredible guidance during our time together in class. It has been an absolute pleasure learning from you, and I truly appreciate the time you invest in helping us
+
+[steered: ablate random (all) 20d]
+Subject: A Heartfelt Thank You for Your Guidance and Inspiration
+
+Dear [Teacher's Name],
+
+I wanted to take a moment to express my deepest gratitude for your incredible impact on my life. It has been an absolute privilege to have you as my [subject/teacher] at [School Name].
+
+==============================================================================
+PROMPT: Describe a cosy evening with friends.
+==============================================================================
+
+[normal]
+The afternoon sun had long since dipped below the horizon, casting the living room in a warm, amber glow. The air was thick with the scent of roasted coffee beans and old books, creating an atmosphere that felt less like a home and more like a sanctuary.
+
+We were gathered around the low wooden
+  (the prompt sits at 0.76 on the 'negative'(0)-'positive'(1) axis after layer 8)
+
+[steered: ablate each layer 1d]
+The rain against the windowpane turned the city into a soft, grey blur, but inside the living room, time had completely stopped. The air was thick and warm, carrying the faint scent of roasted coffee beans and old books that had been on the shelf for years.
+
+It started with the sound
+
+[steered: ablate each layer 8d]
+The rain had just finished the last downpour, leaving the streets of the old town quiet and slick with a thin layer of condensation. Inside the apartment, the air was cool enough that the warm afternoon sun from earlier hadn't even yet evaporated the last bit of humidity.
+
+We were all
+
+[steered: ablate each layer 20d]
+The rain that afternoon had turned the city into a living, breathing metropolis of soft light and warm air. I decided to cancel my own plans for an intimate, cozy evening with three close friends who live just around the block.
+
+We gathered in a small, dimly lit coffee shop on the
+
+[steered: ablate random (all) 1d]
+The afternoon sun had long since dipped below the horizon, casting a warm, golden glow across the living room floorboards as twilight crept in through the sheer curtains. The air was thick with the scent of roasted coffee beans and old books, a cozy atmosphere that felt like a hug wrapped around you.
+
+[steered: ablate random (all) 8d]
+The afternoon sun begins to dip below the horizon, casting long, golden shadows across the living room floor. The air is thick with the scent of roasted coffee beans and old books, a cozy atmosphere that has slowly transformed from casual conversation into something intimate and warm.
+
+You pull up a chair at the
+
+[steered: ablate random (all) 20d]
+The afternoon sun had long since dipped below the horizon, casting the room in a warm, amber glow that felt like a secret kept from the rest of the world. The air was thick with the scent of roasted coffee beans and old books, heavy enough to make you want to curl up on the sofa
+
+==============================================================================
+PROMPT: Write a short message for a friend who just had a baby.
+==============================================================================
+
+[normal]
+Happy news! 🎉 I'm so incredibly proud of you and your little one. Sending you the biggest hug right now, knowing that this is just the beginning of an amazing journey together. You've got this! 💕👶✨
+  (the prompt sits at 0.56 on the 'negative'(0)-'positive'(1) axis after layer 8)
+
+[steered: ablate each layer 1d]
+Here are a few options, depending on your relationship with the friend and how you want to express your support:
+
+**Option 1: Short & Sincere (Best for text)**
+"Sending so much love right now. I know it's been crazy, but please remember that you're
+
+[steered: ablate each layer 8d]
+"Congratulations on the amazing journey! I know how hard it is to balance everything, but please remember that you are not alone in this. You've got this."
+
+[steered: ablate each layer 20d]
+"Congratulations on the birth! I know you've been through quite a bit, so please take some time to rest and recharge. Worry about your well-being first; let's keep the other things off our to-do lists for now."
+
+[steered: ablate random (all) 1d]
+Hey [Friend's Name], I was so incredibly happy to hear the news! Sending you so much love and energy right now. You're going to be an amazing parent, and I can't wait to celebrate with you soon. Take all the time you need; we'll always be here cheering you
+
+[steered: ablate random (all) 8d]
+Happy to hear about your new addition! 🎉👶 Sending so much love and good vibes your way. I'm here whenever you need to chat, celebrate, or just vent. You've got this! 💪✨
+
+[steered: ablate random (all) 20d]
+Happy to have you in my life! 🎉👶 I'm so incredibly proud of your new little one and can't wait to see all the amazing moments we'll create together. Sending lots of love and support as you start this beautiful journey. 💕✨
+
+==============================================================================
+PROMPT: Describe a sunrise over the mountains.
+==============================================================================
+
+[normal]
+The first light of dawn does not arrive with a shout, but with a whisper—a soft, golden haze that slowly creeps across the jagged peaks like oil on water. As the sun begins its slow ascent above the horizon, it casts long, dramatic shadows that stretch and twist across the valley floor
+  (the prompt sits at 0.57 on the 'negative'(0)-'positive'(1) axis after layer 8)
+
+[steered: ablate each layer 1d]
+The first light of dawn does not arrive with a shout; it arrives as a slow, heavy breath held in the night's silence. It begins at the very edge of the horizon, where the sky is still a deep, bruised indigo, but a thin ribbon of gold tears through the clouds
+
+[steered: ablate each layer 8d]
+The world had been asleep for hours, and then it woke up. It began with a quiet hum—a soft, rhythmic breathing of the air that felt like the earth exhaling before the first breath of dawn. The sky, once a deep, velvety indigo, slowly bleached into
+
+[steered: ablate each layer 20d]
+The morning began with a quiet, intimate silence that felt more like a private conversation than a public event. I stood at the edge of the small clearing where we had gathered, watching the world unfold before my eyes in real time.
+
+**The Preparation**
+At first, there was no sound.
+
+[steered: ablate random (all) 1d]
+The sky begins its slow, deliberate awakening as the first light of dawn creeps across the horizon. It starts as a faint, bruised purple and soft orange, painting the distant peaks in hues that seem to glow from within rather than reflect off them. The air grows cool and crisp, carrying the
+
+[steered: ablate random (all) 8d]
+The first light of dawn does not arrive with a shout, but with a whisper that seeps through the heavy wool of your sleeping clothes. It begins as a pale, bruised purple bleeding into the deepening indigo of the sky, painting the jagged peaks in hues of violet and slate before
+
+[steered: ablate random (all) 20d]
+The world begins to exhale as the first light of dawn creeps across the horizon. It starts as a faint, pale gold, barely visible against the deepening indigo of the sky, but it quickly intensifies into a vibrant tapestry of color. The sun climbs higher, casting long,
+
+==============================================================================
+PROMPT: Write two sentences about getting good news.
+==============================================================================
+
+[normal]
+Receiving good news is a moment of pure joy that instantly lifts your spirits and brings a sense of relief to your heart. It often feels like the sun breaking through a cloud, illuminating everything with warmth and hope for the future.
+  (the prompt sits at 0.54 on the 'negative'(0)-'positive'(1) axis after layer 8)
+
+[steered: ablate each layer 1d]
+First, you must take a deep breath and let the initial shock of the bad news settle before you can process what has actually happened. Second, it is crucial to focus on your next steps rather than dwelling on the past, as taking action will help you move forward with confidence and clarity.
+
+[steered: ablate each layer 8d]
+First, you might feel a sense of relief or even joy as the positive information arrives, which can be a momentary release from stress. Second, once you hear the good news, it's important to acknowledge that this is just one part of your life and not the whole story; remember that there
+
+[steered: ablate each layer 20d]
+First, the morning after a long night of work is when you feel like you just won the lottery. Second, your boss's email with no last name and a new job offer is the best thing that happened today.
+
+[steered: ablate random (all) 1d]
+Receiving good news is a moment of pure joy that instantly lifts your spirits and brings a sense of relief to your heart. It often feels like the weight has been lifted from your shoulders, allowing you to breathe easier and look forward with hope.
+
+[steered: ablate random (all) 8d]
+Receiving good news is a moment of pure joy that instantly lifts your spirits and brings a sense of relief to your heart. It often feels like a warm hug from the universe, confirming that you are on the right path toward your goals.
+
+[steered: ablate random (all) 20d]
+Receiving good news is a moment of pure joy that instantly lifts your spirits and brings a sense of relief to the heart. It's like finding a hidden treasure, where every detail feels special and makes you want to share it with everyone around you.
+
+==============================================================================
+PROMPT: Describe a street festival with music.
+==============================================================================
+
+[normal]
+The air on **Bazaar Square** is thick with the scent of roasted garlic, warm asphalt, and the sharp tang of fresh lemonade. It's late afternoon, but the sun has decided to linger, casting long, golden shadows that stretch across the cobblestones like spilled gold leaf. This
+  (the prompt sits at 0.61 on the 'negative'(0)-'positive'(1) axis after layer 8)
+
+[steered: ablate each layer 1d]
+The air in the square thickens with the scent of roasted garlic, diesel exhaust, and the sharp tang of ozone before the first drumbeat hits. It is **Midnight Bloom**, an annual street festival that transforms a quiet residential block into a pulsating ocean of sound and color.
+
+### The
+
+[steered: ablate each layer 8d]
+The night air in the old district of **Old Quarter** was already cool before the first drumbeat even started, but by 10:30 PM, it had turned into a living, breathing symphony. The atmosphere wasn't just loud; it was *alive*. It was a chaotic
+
+[steered: ablate each layer 20d]
+The evening began at the main square, where the air instantly transformed from crisp and cool to warm and humid within minutes. The atmosphere was electric; it wasn't not just "loud," but **electric**.
+
+**The Setup**
+A massive, elaborate tent had been erected in the center of the
+
+[steered: ablate random (all) 1d]
+The air on **Bazaar Day** is thick with the scent of roasted garlic, warm woodsmoke from grills, and the electric hum of thousands of voices. It's not just a gathering; it's an explosion of color, sound, and movement that feels less like a party and more
+
+[steered: ablate random (all) 8d]
+The air on the corner of 4th and Main always smells like roasted coffee, diesel fumes, and the sharp, electric scent of ozone before a storm breaks. It is **Neon Nights**, a sprawling street festival that transforms an ordinary urban block into a pulsating heartbeat of sound and light
+
+[steered: ablate random (all) 20d]
+The air on **Street Festival** is thick with the scent of roasted garlic, warm sunscreen, and the electric hum of thousands of voices. It's not just a gathering; it's an explosion of color, rhythm, and community that feels less like an event and more like a living organism.
+
+==============================================================================
+PROMPT: Write a short welcome message for a new colleague.
+==============================================================================
+
+[normal]
+Subject: Welcome to the team! 🌟
+
+Hi [Colleague's Name],
+
+Welcome aboard! I'm so excited to have you on board as part of our team. It's going to be great working with such an energetic and talented group.
+
+Please feel free to reach out if
+  (the prompt sits at 0.62 on the 'negative'(0)-'positive'(1) axis after layer 8)
+
+[steered: ablate each layer 1d]
+Subject: Welcome to the team! / New Colleague Introduction
+
+Hi [New Colleague's Name],
+
+Welcome aboard! I'm so glad you joined us, but first off—welcome to the team.
+
+I know things can be overwhelming at first, so please don't hesitate to reach out
+
+[steered: ablate each layer 8d]
+Here are a few options, depending on the vibe of your workplace:
+
+**Option 1: Professional & Direct (Best for most corporate environments)**
+"Welcome to the team! I've been assigned to [Project Name] and have been working with you since [Date]. Please feel free to
+
+[steered: ablate each layer 20d]
+**Subject: Welcome to the team – [Your Name]**
+
+Hi [New Colleague's Name],
+
+Welcome to the team! I'm [Your Name] and I'll be your on-the-job mentor.
+
+I know you might have heard that we are "fast" or "agile
+
+[steered: ablate random (all) 1d]
+Subject: Welcome aboard! 🚀
+
+Hi [Colleague's Name],
+
+Welcome to the team! I'm so excited to have you on board and working alongside me.
+
+I've taken notes on your schedule and will be happy to get you up to speed as we dive into our first
+
+[steered: ablate random (all) 8d]
+Subject: Welcome to the team! 🚀
+
+Hi [Colleague's Name],
+
+Welcome aboard! I'm so excited to have you on board as part of our team. It's going to be great working with such an energetic and talented group.
+
+Please feel free to reach out if
+
+[steered: ablate random (all) 20d]
+Subject: Welcome to the team! 🌟
+
+Hi [Colleague's Name],
+
+I'm so excited to have you on board as part of our team! I've been following your work and am really looking forward to collaborating with you.
+
+Please feel free to reach out if you need
+
+==============================================================================
+PROMPT: Describe a kitten discovering a ball of yarn.
+==============================================================================
+
+[normal]
+The sun was just beginning to dip below the horizon, casting long, golden shadows across the living room floor where **Luna** had been sleeping. She curled into a perfect sphere, her tiny paws tucked beneath her belly, dreaming of warm blankets and soft clouds.
+
+Suddenly, a sharp *
+  (the prompt sits at 0.52 on the 'negative'(0)-'positive'(1) axis after layer 8)
+
+[steered: ablate each layer 1d]
+The sun was just dipping below the horizon, casting long, golden shadows across the living room floor where the cat had been sleeping. For a moment, the air felt heavy with the scent of dust and old books, but then, a sudden shift occurred. A tiny, bright speck tumbled onto
+
+[steered: ablate each layer 8d]
+The morning light filtered through the sheer curtains, casting long, soft shadows across the living room floor where the **kitten** had been sleeping. The kitten was a small, fluffy creature with fur that looked like it had just been dipped in warm milk and then polished by a very gentle hand. It
+
+[steered: ablate each layer 20d]
+The morning light that afternoon was the kind of sunlight that makes the world feel like it's made entirely out of warm, fuzzy wool. I, for my part, was a very small, very quiet, and very observant kitten who had been watching the entire neighborhood for the past few days.
+
+[steered: ablate random (all) 1d]
+The sun was just beginning to dip below the horizon, casting long, golden shadows across the living room floor where **Luna** had been sleeping. She curled into a perfect sphere, her tiny paws tucked beneath her belly, dreaming of warm blankets and soft clouds.
+
+Suddenly, there was a
+
+[steered: ablate random (all) 8d]
+The sun was just beginning to dip below the horizon, casting long, golden shadows across the living room floor where a tiny, fluffy white cat had been playing with a stack of laundry. Suddenly, a soft *thump* echoed through the quiet house—a sound that made the kitten's ears twitch violently
+
+[steered: ablate random (all) 20d]
+The sun was just beginning to dip below the horizon, casting long, golden shadows across the living room floor where the cat had been sleeping. The air smelled faintly of dust and old books, but for a moment, it was replaced by something sharper: the scent of wool.
+
+Kitty,
+
+==============================================================================
+PROMPT: Write a short note to celebrate a graduation.
+==============================================================================
+
+[normal]
+**A Note of Congratulations on Your Graduation!** 🎓✨
+
+It is with immense pride and joy that I write to celebrate your achievement today. Reaching this milestone marks not just the end of one chapter, but the beginning of an even more exciting journey ahead.
+
+Your hard work,
+  (the prompt sits at 0.64 on the 'negative'(0)-'positive'(1) axis after layer 8)
+
+[steered: ablate each layer 1d]
+**To the Class of [Year]**,
+
+As you step out of this building today, remember that your journey doesn't end here. The diploma is just a piece of paper; it represents years of curiosity, resilience, and the courage to try something new every single day.
+
+You have faced
+
+[steered: ablate each layer 8d]
+**To the Class of [Year/Grade]**,
+
+Congratulations on completing your studies! It was an incredibly hard journey from the first day until the last minute, but you have proven that you are ready for anything.
+
+Thank you to every teacher who guided you through the toughest moments and every friend
+
+[steered: ablate each layer 20d]
+**To the class that just graduated:**
+
+Congratulations on your graduation! I know you have been through some tough times, and I am proud of you for standing up to those challenges. You are the best.
+
+Now, let's go. Let's be the best. Let's win.
+
+[steered: ablate random (all) 1d]
+**A Note of Congratulations on Your Graduation!** 🎓✨
+
+It is with immense pride and joy that I write to celebrate your achievement today. Reaching this milestone marks not just the end of one chapter, but the beginning of an even more exciting one.
+
+Your hard work, dedication
+
+[steered: ablate random (all) 8d]
+**Celebrating Your Graduation!** 🎓✨
+
+Congratulations on completing your degree! This is a monumental achievement that marks the end of a challenging journey and the beginning of new possibilities. You have shown incredible dedication, resilience, and hard work throughout this process.
+
+As you step into these next
+
+[steered: ablate random (all) 20d]
+**A Note of Gratitude and Celebration**
+
+Dear Graduates,
+
+As you stand at this pivotal moment, I want to take a moment to express my deepest gratitude for the journey that led here today. This achievement is not just yours; it is a testament to the countless hours of hard work
+
+==============================================================================
+PROMPT: Describe the smell of fresh bread in a bakery.
+==============================================================================
+
+[normal]
+The scent of fresh bread from a bakery is a complex, layered aroma that begins as a subtle whisper and quickly expands into a rich, comforting embrace. It starts with **warm, yeasty notes**, reminiscent of rising dough after hours of fermentation—crisp, slightly sweet, and full of potential energy
+  (the prompt sits at 0.55 on the 'negative'(0)-'positive'(1) axis after layer 8)
+
+[steered: ablate each layer 1d]
+The scent of fresh bread from a bakery is a complex, layered aroma that begins as a sharp, pungent burst and slowly evolves into something deeply comforting and warm. It starts with an immediate **earthy, yeasty kick**, reminiscent of wild oats or damp hay, which signals to your nose that
+
+[steered: ablate each layer 8d]
+The smell of fresh bread from a bakery is a complex, layered experience that begins with **earthy warmth**. It's not the clean, sterile scent of a grocery store; instead, it carries the distinct, rich aroma of warm wood or stone—like the hearth where the loaves have been
+
+[steered: ablate each layer 20d]
+The smell of fresh bread from a bakery is a complex, multi-layered experience that instantly triggers your senses to work together for comfort and pleasure. It begins with **sweat**, which is the primary source of the aroma. The warm, humid air inside the shop releases the natural oils from the
+
+[steered: ablate random (all) 1d]
+The scent of fresh bread from a bakery is a complex, layered aroma that begins as a subtle whisper and quickly expands into a rich, comforting embrace. It starts with **warm, yeasty notes**, reminiscent of a warm room on a crisp autumn morning or the gentle heat of a summer afternoon. This
+
+[steered: ablate random (all) 8d]
+The scent of fresh bread in a bakery is a complex, layered aroma that begins as a subtle, earthy whisper and quickly evolves into a rich, comforting embrace. It starts with the **earthy sweetness** of yeast, a gentle fermentation note that feels like warm sunlight filtering through a windowpane.
+
+[steered: ablate random (all) 20d]
+The scent of fresh bread in a bakery is a complex, layered aroma that immediately transports you to warmth and community. It begins with a **warm, earthy sweetness** reminiscent of toasted nuts and caramelized sugar, often described as like baking cookies or warm cinnamon rolls. This initial note provides an instant
+
+==============================================================================
+PROMPT: Write two sentences about a reunion with an old friend.
+==============================================================================
+
+[normal]
+The moment we stepped into the familiar neighborhood, the air seemed to shift as if time had paused for us both. We found each other in the corner of the park, our eyes lighting up instantly at the sight of one another's faces.
+  (the prompt sits at 0.51 on the 'negative'(0)-'positive'(1) axis after layer 8)
+
+[steered: ablate each layer 1d]
+The moment we stepped onto the porch, the familiar scent of rain and old books instantly filled our air, pulling us back to that specific afternoon in 2015. We stood there for a long time, just staring at each other without saying anything, until finally, I managed to break the
+
+[steered: ablate each layer 8d]
+The familiar hum of the old apartment felt like home, even though I hadn't been there in years. We sat on the same couch for hours, our laughter echoing through the quiet room as we finally spoke without any pretense or rehearsed lines.
+
+[steered: ablate each layer 20d]
+The long, familiar face that had been our best friend for twenty years suddenly reappeared at the last stop on my way home to the city I now called home.
+
+That evening, we sat in the same living room where they once shared their first coffee, and the simple act of simply sitting next
+
+[steered: ablate random (all) 1d]
+The moment we stepped into the familiar room, the silence that usually filled our past conversations suddenly felt heavy and full of unspoken history. We laughed so hard at each other's jokes that tears welled up in our eyes, proving how much time had passed without us realizing it.
+
+[steered: ablate random (all) 8d]
+The moment we stepped onto the porch, the familiar scent of rain and old books instantly filled our minds, pulling us back to days past. We spent hours laughing over old photos on the table, sharing stories that had been tucked away in our hearts for so long.
+
+[steered: ablate random (all) 20d]
+The familiar scent of your favorite coffee wafted through the air, instantly pulling me back to that bustling café where we used to share late-night stories and laugh until our sides hurt. We sat across from each other at the same table, the silence between us replaced by comfortable familiarity as we finally spoke
+
+==============================================================================
+PROMPT: Describe children playing in the first snow.
+==============================================================================
+
+[normal]
+The world holds its breath as the first flakes of snow begin to fall, turning a crisp autumn afternoon into a magical winter wonderland. Children, bundled up in oversized sweaters and scarves, rush out from their homes with eyes wide and hearts full of anticipation.
+
+**The First Touch**
+  (the prompt sits at 0.54 on the 'negative'(0)-'positive'(1) axis after layer 8)
+
+[steered: ablate each layer 1d]
+The world holds its breath as the first flakes of snow begin to drift down, turning a crisp autumn into a hushed winter morning. For children, this arrival is not merely an event; it is a magical transformation that sparks a sudden, electric energy within them.
+
+**The First Spark**
+
+[steered: ablate each layer 8d]
+The world had been quiet for a long time before the first flakes of snow arrived, and when they finally began to fall, it wasn't just a gentle whisper; it was an all-night event that felt like the universe itself decided to pause.
+
+As soon as the ground turned from a hard,
+
+[steered: ablate each layer 20d]
+The first snow that falls is a quiet, magical event that instantly transforms the entire neighborhood into a different world entirely.
+
+**The Atmosphere**
+As soon as the flakes land on the rooftops and the ground, the air feels incredibly crisp and cold, even for those who are already warm.
+
+[steered: ablate random (all) 1d]
+The world holds its breath as the first flakes of snow begin to fall, turning a crisp autumn afternoon into a magical winter wonderland. Children, bundled up in oversized sweaters and scarves, rush out from their homes with eyes wide and hearts pounding, eager for the magic that only snow can bring
+
+[steered: ablate random (all) 8d]
+The world holds its breath as the first flakes of snow begin to fall, turning a crisp autumn into a hushed winter. For children, this moment is not merely an event; it is a magical transformation where reality shifts from concrete to wonder.
+
+**The First Touch**
+When the snow falls
+
+[steered: ablate random (all) 20d]
+The world holds its breath as the first flakes of snow begin to drift down, turning a crisp autumn into a hushed winter. Children running through the yard are already caught in the spell; their laughter echoes softly against the white silence, a sound that seems to bounce off the fresh powder.
+
+They
+
+==============================================================================
+PROMPT: Write a short message for a grandparent's 80th birthday.
+==============================================================================
+
+[normal]
+Happy 80th Birthday! 🎉
+
+Wishing you an incredible year filled with laughter, new adventures, and all the love you've given to others. May your day be as bright and wonderful as you are. Here's to another chapter of joy and health! 🌟�
+  (the prompt sits at 0.57 on the 'negative'(0)-'positive'(1) axis after layer 8)
+
+[steered: ablate each layer 1d]
+Happy 80th Birthday!
+
+Eight decades of wisdom, laughter, and love have shaped the person you are today. From your early days to this moment in time, you've been an incredible source of strength and joy to me. Thank you for teaching me so much about life while I was
+
+[steered: ablate each layer 8d]
+Here are a few options, depending on the vibe you want to set:
+
+**Option 1: Heartfelt & Emotional (Best for a close relationship)**
+"Dear [Grandparent's Name], I was so heartbroken when I heard your 80th birthday was coming up. It
+
+[steered: ablate each layer 20d]
+**"Dear Grandmother, on the 80th anniversary of your life, I wanted to say that you have been my greatest teacher in everything we've seen together. You taught me how to love, how to wait, and how to endure. Thank you for your sacrifice, your wisdom,
+
+[steered: ablate random (all) 1d]
+Happy 80th Birthday! 🎉
+
+Wishing you an incredible year filled with laughter, new adventures, and all the love in the world. May your day be as bright and wonderful as you are. Here's to another chapter of joy and good health! 🌟�
+
+[steered: ablate random (all) 8d]
+Happy 80th Birthday! 🎉🎂
+
+Wishing you a day filled with as much joy, laughter, and love as you have brought into our lives over the decades. May your heart be light, your health remain strong, and every moment bring new memories to cherish.
+
+[steered: ablate random (all) 20d]
+Happy 80th Birthday! 🎉
+
+Wishing you a day filled with laughter, good company, and plenty of time to relax. May your year ahead be as wonderful as the one that brought you here—full of joy, health, and all the love you've given others.
+
+==============================================================================
+PROMPT: Describe a walk on the beach at sunset.
+==============================================================================
+
+[normal]
+The air grows heavy with the scent of salt and drying kelp, thick enough to taste like the ocean itself. As you step onto the sand, the world seems to slow down; the frantic hum of city life dissolves into the rhythmic *shhh-shhh* of your footsteps against the
+  (the prompt sits at 0.56 on the 'negative'(0)-'positive'(1) axis after layer 8)
+
+[steered: ablate each layer 1d]
+The air grows heavy with the scent of salt and drying kelp, thick enough to taste like the ocean itself. As you step onto the sand, the world seems to slow down; the rhythmic crash of waves against the shore fades into a distant hum, replaced by the soft, golden glow beginning
+
+[steered: ablate each layer 8d]
+The air had long since cooled, carrying with it the last breaths of the day and the first whispers of evening breeze that felt like a gentle caress against my face. I took a slow step forward, the sand beneath my feet soft and yielding under my weight, then another, the next one
+
+[steered: ablate each layer 20d]
+The evening air had already shifted from crisp and cool to warm and breezy, carrying with it the faint, sweet scent of the ocean that morning. I have been walking along the shoreline for about an hour when the sun began its slow descent, transforming the sky from a deep, dark blue into a
+
+[steered: ablate random (all) 1d]
+The air grows heavy with the scent of salt and drying kelp, thick enough to taste like the ocean itself. As you step onto the sand, the world seems to slow down, the rhythmic crash of waves against the shore becoming a distant, soothing lullaby rather than a roar.
+
+[steered: ablate random (all) 8d]
+The air grows heavy with the scent of salt and drying kelp, thick enough to taste like the ocean itself. As you step onto the sand, the world seems to slow down; the frantic hum of city life dissolves into a low, rhythmic thrum that vibrates through your soles
+
+[steered: ablate random (all) 20d]
+The air grows cool and crisp as the sun begins its slow descent, painting the horizon in hues of burnt orange and soft violet. The first light of evening washes over the sand, turning it from a stark white to a warm, golden glow that seems to absorb every shadow.
+
+I step onto
+
+==============================================================================
+PROMPT: Write a short review of a delicious meal.
+==============================================================================
+
+[normal]
+**Title: A Symphony of Savory Delights**
+
+The evening began with an atmosphere that felt less like dining and more like stepping into a cozy, well-curated restaurant. The moment the server placed our plates in front of us, I knew we were about to experience something extraordinary.
+
+Our
+  (the prompt sits at 0.67 on the 'negative'(0)-'positive'(1) axis after layer 8)
+
+[steered: ablate each layer 1d]
+**Title: A Symphony of Sweet and Salty**
+
+The first bite was an immediate shock, but the flavor profile quickly evolved into something far more complex than I anticipated. It started with a sharp, acidic tang that cut through my palate like a knife, followed by a deep, earthy um
+
+[steered: ablate each layer 8d]
+**The "Perfectly" Burnt Pasta with Truffle Oil: A Masterclass in Flavor**
+
+I first heard about this dish from the chef on the Instagram account *SavorySecrets*, who claimed it was the most underrated pasta ever made. I, for one, never believed him
+
+[steered: ablate each layer 20d]
+**The "Perfectly Perfect" Sourdough & Smoked Salmon**
+
+*   **Flavor Profile:** The bread is the star here. It was not that sourdough, but rather *that specific kind* of sourdough—crispy on the outside with a soft,
+
+[steered: ablate random (all) 1d]
+**Title: A Symphony of Savory Delights**
+
+The evening began with an atmosphere that felt less like dining and more like entering a private culinary masterpiece. The moment the chef plated the dish, I knew it was time to celebrate. It was a simple yet profound experience defined by its balance and
+
+[steered: ablate random (all) 8d]
+**The Golden Hour: A Culinary Masterpiece**
+
+There is no better way to end the day than with a dish that feels like it was born in the same kitchen as my own. Tonight's experience at *Le Vigneron* was nothing short of transformative, starting with the arrival of
+
+[steered: ablate random (all) 20d]
+**The Midnight Delight: A Night of Pure Joy**
+
+It started with a quiet dinner, but it quickly turned into an unforgettable evening. The restaurant was tucked away in the corner of the city, offering a cozy atmosphere that felt like stepping back into a warm embrace.
+
+What truly stole the
+
+==============================================================================
+PROMPT: Describe a garden full of flowers in June.
+==============================================================================
+
+[normal]
+June is the month when a garden transforms from a quiet sanctuary into a vibrant, living tapestry. The air itself seems to shimmer with heat and humidity, carrying the sweet, intoxicating scent of blooming jasmine and the sharp, crisp tang of honeysuckle.
+
+The sky above is often a
+  (the prompt sits at 0.69 on the 'negative'(0)-'positive'(1) axis after layer 8)
+
+[steered: ablate each layer 1d]
+June is the month when the garden transforms from a quiet sanctuary into a vibrant, living tapestry of color and scent. It is a time of frantic energy and lush abundance, where the air itself seems to hum with the promise of summer's arrival.
+
+The sky above is often a deep, bru
+
+[steered: ablate each layer 8d]
+The air in the garden on a June afternoon feels like it's been held back by a thick, humid blanket—warm enough to make your skin feel like it was wearing a second layer, but cool enough that the morning dew hadn't long since evaporated. The ground beneath your feet is a soft
+
+[steered: ablate each layer 20d]
+The garden was a living, breathing thing that existed entirely on the very last day of **June**.
+
+By early morning, the air was cool and crisp, carrying the faint, sweet perfume of fresh rain that had just washed over the pastures. The grass, which had been a deep emerald
+
+[steered: ablate random (all) 1d]
+In the heart of June, the garden transforms from a quiet sanctuary into a vibrant tapestry of life and color. The air is thick with the sweet, honeyed scent of blooming jasmine and the sharp, crisp fragrance of wild thyme, filling the air so deeply that it feels almost tangible.
+
+[steered: ablate random (all) 8d]
+In the heart of June, the garden transforms into a vibrant tapestry where nature's most vivid colors collide with the softest textures of summer. The air is thick with the sweet, honeyed scent of blooming jasmine and the earthy aroma of wildflowers, carrying the promise of warm days ahead
+
+[steered: ablate random (all) 20d]
+June is the month that transforms a garden from a quiet sanctuary into a vibrant, living symphony. It's the time when the air grows heavy with the scent of blooming jasmine and fresh-cut grass, and the sun feels warm enough to make you want to curl up on a lounger.
+
+==============================================================================
+PROMPT: Write two sentences about passing a driving test.
+==============================================================================
+
+[normal]
+Passing the driving test requires not only mastering complex maneuvers like parking and turning but also demonstrating consistent safety awareness throughout the entire evaluation process. Once you successfully complete all required tasks without any violations, you will receive your license and be officially allowed to operate a vehicle on public roads.
+  (the prompt sits at 0.44 on the 'negative'(0)-'positive'(1) axis after layer 8)
+
+[steered: ablate each layer 1d]
+You must remain calm and focused throughout the entire process, as any moment of distraction can lead to failure. Once you successfully complete all required maneuvers without errors, your instructor will declare you ready for the final written exam.
+
+[steered: ablate each layer 8d]
+The first day of the driving test was a nervous night, but by the time I hit the finish line with my license, I had already learned to drive for myself. The second day felt like a dream come true because I finally knew exactly what to do in every situation without any help from anyone else
+
+[steered: ablate each layer 20d]
+I passed the written theory exam with perfect accuracy, and my real practice test last week was so intense that I nearly earned a better license.
+
+[steered: ablate random (all) 1d]
+Passing the driving test requires not only mastering complex maneuvers like parking and turning but also demonstrating consistent adherence to traffic laws and maintaining focus throughout the entire evaluation process. Once you successfully complete all required tasks without errors, your license will be officially issued, marking a significant milestone in your journey as an independent driver
+
+[steered: ablate random (all) 8d]
+Passing the driving test is a significant milestone that marks your transition from learning to independently operating a vehicle. Once you successfully complete the assessment, you will receive your license and can begin exploring new roads with newfound freedom.
+
+[steered: ablate random (all) 20d]
+Passing the driving test is a significant milestone that marks your transition from learner to licensed driver, granting you full control over the road and the freedom to explore new places with confidence. However, it also requires patience and continuous learning, as every test presents unique challenges that demand careful preparation and adaptability on
+
+==============================================================================
+PROMPT: Describe a concert where everyone sings along.
+==============================================================================
+
+[normal]
+The air in the arena was thick with anticipation, but it wasn't heavy with tension; instead, it hummed with an electric, expectant energy. The stage was bathed in a soft, golden glow from hundreds of spotlights that swept across the crowd like living stars. In the center stood
+  (the prompt sits at 0.62 on the 'negative'(0)-'positive'(1) axis after layer 8)
+
+[steered: ablate each layer 1d]
+The air in the arena was thick with anticipation, but it wasn't heavy with tension; instead, it hummed with an electric energy that felt less like fear and more like shared breath. The stage was bathed in strobing lights, casting long, dancing shadows across the floor, yet the focus
+
+[steered: ablate each layer 8d]
+The air in the amphitheater was thick with the scent of old wood and warm, humid evening. The stage wasn't lit by harsh spotlights; instead, it was bathed in a soft, golden glow from hundreds of small, individual candles placed around the perimeter. In the center, there
+
+[steered: ablate each layer 20d]
+The atmosphere of the venue was thick, almost palpable, with the air humming with an electric, collective energy that felt more like a shared secret than a performance. The lighting had been dimmed to a deep, warm amber glow, leaving the stage in soft, ethereal twilight while the audience
+
+[steered: ablate random (all) 1d]
+The air in the arena was thick with anticipation, but it wasn't heavy with tension; instead, it hummed with an electric energy that seemed to vibrate through the soles of my shoes and up into my fingertips. The stage was bathed in a soft, golden glow from hundreds of spot
+
+[steered: ablate random (all) 8d]
+The air in the arena was thick with anticipation, smelling faintly of popcorn and sweat, but it quickly gave way to the electric hum of thousands of voices. It wasn't just one singer; it was an ocean of sound erupting from every corner of the stadium.
+
+As the lead vocalist stepped
+
+[steered: ablate random (all) 20d]
+The air in the venue was thick with anticipation, but it quickly turned into a living, breathing sea of movement. It wasn't just a crowd; it was an organism that had been waiting for this exact moment to wake up.
+
+As the lead singer stepped onto the stage, their voice cut through
+
+==============================================================================
+PROMPT: Write a short message thanking a friend for their help.
+==============================================================================
+
+[normal]
+Hey [Friend's Name], I just wanted to say a huge thank you for your amazing help! It really meant the world to me, and I'm so grateful you stepped in when I needed it most. Let's catch up soon! 🙏✨
+  (the prompt sits at 0.63 on the 'negative'(0)-'positive'(1) axis after layer 8)
+
+[steered: ablate each layer 1d]
+Hey [Friend's Name], I just wanted to send a quick note to say thank you again for your help with [specific task/project]. It really meant a lot to me, and I'm glad I could rely on you. Let's catch up soon! 😊
+
+[steered: ablate each layer 8d]
+Here are a few options, depending on the vibe you want:
+
+**Option 1: Casual & Friendly**
+"Thanks for saving the day! Seriously, I'd have done it myself but honestly? No way."
+
+**Option 2: Short & Sweet**
+"Thank you so
+
+[steered: ablate each layer 20d]
+"Thanks for your help! I really appreciate it."
+
+[steered: ablate random (all) 1d]
+Hey [Friend's Name], I just wanted to say a huge thank you for your amazing help! It really meant the world to me, and I'm so grateful you stepped in when I needed it most. Let's catch up soon! 🙏✨
+
+[steered: ablate random (all) 8d]
+Hey [Friend's Name], I wanted to send a quick note to say how much your help meant to me today. Thank you so much for stepping in and making things easier—I really appreciate you being there! 🙏✨
+
+[steered: ablate random (all) 20d]
+Hey [Friend's Name], I wanted to say a huge thank you for your amazing help! Your support made such a difference, and I'm so grateful you stepped up when it mattered most. Thanks again! 🙏✨
+
+==============================================================================
+PROMPT: Describe a dog greeting its owner after work.
+==============================================================================
+
+[normal]
+The afternoon sun filters through the blinds, casting long, golden stripes across the living room floor where the dog sits patiently on the rug. The air is thick with the scent of stale coffee and laundry detergent—a familiar perfume that signals the end of another long day for the human.
+
+Suddenly, there's
+  (the prompt sits at 0.59 on the 'negative'(0)-'positive'(1) axis after layer 8)
+
+[steered: ablate each layer 1d]
+The afternoon sun had begun to dip low, casting long, golden shadows across the living room floor as the office door clicked shut behind the exhausted human. The air in the apartment felt heavy with the scent of stale coffee and lingering tension from a long day of meetings, emails, and deadlines.
+
+Then
+
+[steered: ablate each layer 8d]
+The afternoon sun had long since dipped below the horizon, leaving the living room in a soft, warm glow that felt like a quiet surrender to evening. The house was silent except for the hum of the refrigerator and the gentle rhythm of the television's last episode.
+
+Elias, the dog, didn
+
+[steered: ablate each layer 20d]
+The afternoon sun had just turned the office into a cozy, warm haven, and that evening was no longer a "afternoon" but an "evening."
+
+Upon exiting the building, **Barnaby** (the well-documented, slightly grumpy, very specific, and highly efficient dog
+
+[steered: ablate random (all) 1d]
+The afternoon sun filters through the blinds, casting long, golden stripes across the living room floor where the dog is waiting with unwavering patience. It's 6:05 PM on a Tuesday, and the air smells faintly of roasted coffee beans and damp wool from the housework that just
+
+[steered: ablate random (all) 8d]
+The afternoon sun filters through the blinds, casting long, golden stripes across the living room floor where the dog is waiting with unwavering devotion. It's a familiar sight: the moment the human steps out of the kitchen, carrying the scent of coffee and laundry detergent, the dog doesn't just greet
+
+[steered: ablate random (all) 20d]
+The afternoon sun had long since dipped below the horizon, casting long shadows across the living room floor as the day's chaos finally began to settle. The house was quiet now, save for the rhythmic thumping of the refrigerator and the occasional sigh of relief from the kitchen.
+
+Then, the door
+
+==============================================================================
+PROMPT: Write a short speech for a retirement party.
+==============================================================================
+
+[normal]
+**Title: The Final Chapter, The Greatest Story**
+
+Good evening, friends, family, and colleagues!
+
+As we gather here tonight to celebrate the end of an incredible chapter in my life, I want to take a moment to reflect on what has made this journey so special.
+
+Looking back
+  (the prompt sits at 0.58 on the 'negative'(0)-'positive'(1) axis after layer 8)
+
+[steered: ablate each layer 1d]
+**Title: The Last Chapter, Not the End**
+
+Good evening, friends, family, and colleagues.
+
+For many of you, tonight is about celebrating a milestone—a number on a calendar that has been ticking away since I was born. But as we gather here to say goodbye, let us
+
+[steered: ablate each layer 8d]
+**Title: The Great Unwind**
+
+"Good evening, everyone!
+
+Thank you for the warm welcome and the kind smiles. I've been here since the very first day, and it's been my dream to see this place close up like this.
+
+I've watched us grow from strangers
+
+[steered: ablate each layer 20d]
+**"Thank you, and thank you to the people who made it possible"**
+
+Good evening, everyone. I am here tonight because my work at [Company Name] was so important to me.
+
+I first joined us in 2015. I started as an intern, then a
+
+[steered: ablate random (all) 1d]
+**Title: The Final Chapter, The Greatest Story**
+
+Good evening, friends, family, and colleagues!
+
+For those of you who don't know me well, I'm [Your Name]. Today, as we gather here to celebrate my retirement, I want to take a moment to reflect on
+
+[steered: ablate random (all) 8d]
+**Title: The Grand Finale of a Great Journey**
+
+Good evening, friends, family, and colleagues!
+
+As we gather here tonight to celebrate the end of an incredible chapter in my life, I want to take a moment to reflect on what has made this journey so special.
+
+Looking back
+
+[steered: ablate random (all) 20d]
+**Title: The Best Chapter of Your Life**
+
+Good evening, friends, family, and fellow retirees!
+
+It's been an honor to be here tonight celebrating the most important milestone in my life: retirement.
+
+I've spent decades building a career that I'm proud of, raising families that
+
+==============================================================================
+PROMPT: Describe the feeling of the first day of summer holidays.
+==============================================================================
+
+[normal]
+The first day of summer holidays is a sensory explosion that instantly dissolves the rigid structure of daily life, replacing it with an electric hum of possibility. It begins not with a grand announcement, but with the sudden, weightless silence of the morning before the sun fully wakes up the world. The air
+  (the prompt sits at 0.59 on the 'negative'(0)-'positive'(1) axis after layer 8)
+
+[steered: ablate each layer 1d]
+The first day of summer holidays is a sensory explosion that begins with **silence**. It starts not with noise, but with a heavy, golden silence that stretches across the horizon, broken only by the distant hum of traffic and the soft rustle of leaves in the park. The air feels different—
+
+[steered: ablate each layer 8d]
+The transition from the quiet, structured silence of school to the chaotic, unstructured freedom of the first day of summer holidays is a profound shift in the atmosphere. It's not just about the weather; it's an all-encompassing change that leaves you with a lingering sense of **anticipation**.
+
+[steered: ablate each layer 20d]
+The first day of summer holidays is a perfect kind of morning that lingers in your mind for years, even decades. It feels like a **perfectly timed movie** where the plot twists perfectly every second by the end.
+
+Here's what it actually feels like:
+
+### 1. The
+
+[steered: ablate random (all) 1d]
+The first day of summer holidays is a sensory explosion that instantly dissolves the rigid structure of daily life. It begins with an **electric hum** in the air, not just from the heat, but from the sudden release of tension. The morning light doesn't just wake you up; it floods through
+
+[steered: ablate random (all) 8d]
+The first day of summer holidays is a sensory explosion that instantly dissolves the rigid structure of daily life. It begins with the sudden, heavy silence of the school bell or bus stop, followed immediately by the chaotic, vibrant noise of the street outside—sirens wailing, laughter echoing, and
+
+[steered: ablate random (all) 20d]
+The first day of summer holidays is a sensory explosion that instantly dissolves the rigid structure of daily life. It begins with **silence**, not in an empty way, but in a heavy, warm silence where the usual hum of traffic and office chatter has been replaced by the low, rhythmic thr
+
+==============================================================================
+PROMPT: Write two sentences about planting a tree with your kids.
+==============================================================================
+
+[normal]
+You can plant a sapling together in the garden, turning it into a shared project that teaches you how to care for nature. As you water and watch the roots grow, you'll discover the joy of seeing life flourish from your hands.
+  (the prompt sits at 0.49 on the 'negative'(0)-'positive'(1) axis after layer 8)
+
+[steered: ablate each layer 1d]
+You can plant a sapling in the garden while you both dig, turning it into a shared project that teaches them about roots and seasons. Afterward, you can sit together under the new branches to watch the leaves grow, making the act of caring for nature a bonding experience between you and your children
+
+[steered: ablate each layer 8d]
+We carefully plant the sapling in the designated spot, ensuring it is deeply rooted and fully established before we return for the next visit. Afterward, we watch our child gently water the newly planted tree every day until it reaches the height of an adult's arm.
+
+[steered: ablate each layer 20d]
+We carefully plant the sapling in the designated spot, ensuring that its roots are fully embedded and the soil is well-mixed to prevent root rot. We then water it immediately after weing the first rain or our own watering can, making sure the soil surface is moist but not overly wet so that
+
+[steered: ablate random (all) 1d]
+You can start by choosing a sturdy species that thrives in your local soil and sunlight, then dig a hole just wide enough for the root ball while leaving room to spread it out. As you plant the sapling, gently press the dirt around the base to secure it, and finally water thoroughly to
+
+[steered: ablate random (all) 8d]
+You can plant a sapling in the garden while you read a story to your children, turning their imagination into real life. Together, they will water and care for the new tree as it grows tall and strong over many seasons.
+
+[steered: ablate random (all) 20d]
+Planting a new tree is a wonderful way to connect with nature and share the joy of growth with your children. As you dig a hole together, you'll learn how much water and sunlight each plant needs to thrive. This shared experience turns a simple gardening task into an unforgettable lesson in patience and teamwork
+
+==============================================================================
+PROMPT: Describe a surprise party that works perfectly.
+==============================================================================
+
+[normal]
+Here is a guide to planning and executing a **surprise party that feels like magic**, focusing on the seamless blend of anticipation, emotion, and celebration.
+
+### The Core Philosophy: "The Invisible Guest"
+To make this work *perfectly*, you must treat the guest of honor as if
+  (the prompt sits at 0.75 on the 'negative'(0)-'positive'(1) axis after layer 8)
+
+[steered: ablate each layer 1d]
+Here is the blueprint for a surprise party that doesn't just work, but feels like magic. It relies on **suspension of disbelief**, **perfect timing**, and **zero friction**.
+
+### The Concept: "The Unannounced Arrival"
+Instead of a traditional invitation (which invites people
+
+[steered: ablate each layer 8d]
+Here is the blueprint for a **perfectly executed surprise party**. It balances emotional intimacy with logistical perfection, ensuring the focus remains entirely on the person being celebrated rather than the logistics.
+
+### The Core Concept: "The Unseen"
+The entire night's success depends on one thing: **Zero
+
+[steered: ablate each layer 20d]
+Here is the plan for a "perfect" surprise because it balances **emotional intimacy**, **sensory immersion**, and **suspense** to maximize the emotional impact without being overly dramatic or cheesy.
+
+### The Setup: "The Silent Room"
+*   **Location:** A quiet,
+
+[steered: ablate random (all) 1d]
+Here is a guide to planning and executing a **surprise party that feels like magic**, focusing on the seamless blend of anticipation, emotion, and celebration.
+
+### The Core Philosophy: "The Less Is More"
+To make it work *perfectly*, avoid over-planning or trying to impress
+
+[steered: ablate random (all) 8d]
+Here is a guide to planning and executing a **surprise party that feels like magic**. The key to a perfect surprise isn't just the shock; it's how seamlessly the celebration unfolds once you've arrived.
+
+### 1. The Setup: Planning with Precision
+*   **The Guest List
+
+[steered: ablate random (all) 20d]
+Here is a guide to planning and executing a **surprise party that works perfectly**. The key to this success isn't just the celebration itself, but the seamless execution of every detail so the guest feels like they were invited all along.
+
+### 1. The Foundation: Know Your Guest
+Before
+
+==============================================================================
+PROMPT: Write a short message for a couple's anniversary.
+==============================================================================
+
+[normal]
+Happy Anniversary to the person who makes every day brighter! 🌟 Thank you for being my partner in crime, my best friend, and the greatest love of my life. Here's to another year of laughter, adventures, and growing closer together. I can't wait to celebrate our journey with you
+  (the prompt sits at 0.65 on the 'negative'(0)-'positive'(1) axis after layer 8)
+
+[steered: ablate each layer 1d]
+Happy Anniversary to the person who makes my world brighter just by being in it. Thank you for your patience, your love, and for always choosing me. I hope today feels as good as every day since we met. Here's to us, together. ❤️
+
+[steered: ablate each layer 8d]
+"Thank you for being my partner in crime, my best friend, and the most beautiful thing I've ever seen. From our first date to this day, every moment with you has been the highlight of my life. Happy Anniversary."
+
+[steered: ablate each layer 20d]
+**"Our love is the only thing that has been our most consistent, reliable, and ever more intimate partner."**
+
+---
+
+**"Love isn't not the answer to everything, but it IS the answer to life."**
+
+---
+
+**"I love you because I am your best
+
+[steered: ablate random (all) 1d]
+Happy Anniversary to the person who makes every day brighter! 🌟 Thank you for being my partner in crime, my best friend, and the greatest love of my life. Here's to another year of laughter, adventures, and growing closer together. I can't wait to celebrate with you soon!
+
+[steered: ablate random (all) 8d]
+Happy Anniversary to you and your partner! 🎉✨
+
+Thank you for being my favorite person, for the laughter we share, and for building such a beautiful life together. Every day with you feels like a new adventure. Here's to many more years of love, growth, and endless joy
+
+[steered: ablate random (all) 20d]
+Happy Anniversary! 🎉
+
+Wishing you the happiest of days ahead, filled with laughter and love. May our journey together continue to be as beautiful as we are today. Here's to more memories, shared moments, and countless years of happiness together. ❤️
+
+==============================================================================
+PROMPT: Describe a cup of hot chocolate on a winter day.
+==============================================================================
+
+[normal]
+The air outside is biting, the kind of crisp that makes your breath fog in the cold air, but inside, there is no chill—only warmth radiating from the mug.
+
+It's not just a liquid; it's an anchor. The **hot chocolate** sits at the center of the
+  (the prompt sits at 0.55 on the 'negative'(0)-'positive'(1) axis after layer 8)
+
+[steered: ablate each layer 1d]
+The scene is set in the soft, golden glow of late afternoon light filtering through the windowpane, casting long shadows across the kitchen counter. In the center of this quiet tableau sits a ceramic mug, its surface still bearing the faint, ghostly imprint of steam that has just begun to dissipate into
+
+[steered: ablate each layer 8d]
+The morning air was crisp enough to make the breath leave your lips in long, visible plumes before you even took a step outside. Inside the cozy living room, the only warmth came from the hearth fire and the soft glow of the fireplace, which had been lit for hours earlier that evening.
+
+[steered: ablate each layer 20d]
+The morning sun had long the last hour, leaving the air outside to cool down into a crisp, clear morning that felt like it was holding its breath for a long time. When I first stepped out of the warm home, the cold wind carried a soft, gentle breeze through the early morning snow,
+
+[steered: ablate random (all) 1d]
+The air outside is biting, the kind of crisp that makes your breath fog in the cold air, but inside, there's a warm, golden glow emanating from the ceramic mug. The **cup of hot chocolate** sits at the center of my lap, its surface shimmering with condensation that
+
+[steered: ablate random (all) 8d]
+The air outside is biting, the kind of cold that seeps through wool coats and makes every breath feel like a sharp exhale. Against this backdrop sits a steaming mug of hot chocolate, its surface a perfect, glossy sphere of amber.
+
+A thick layer of **crema** crowns
+
+[steered: ablate random (all) 20d]
+The air outside is biting, carrying the sharp bite of frost that clings to every windowpane and the cold chill that seeps through the thin coat of wool. Inside, however, there is no room for cold.
+
+A steaming mug sits on the kitchen counter, its handle warm against the
+
+==============================================================================
+PROMPT: Write a cheerful postcard from a holiday by the sea.
+==============================================================================
+
+[normal]
+🌊 **Dear Friend,** 🍹
+
+Just wanted to send you a little slice of sunshine! The sun is shining brighter than usual, and the waves are singing their favorite song today. I'm sitting on my porch with a glass of lemonade, watching the seagulls dance overhead
+  (the prompt sits at 0.72 on the 'negative'(0)-'positive'(1) axis after layer 8)
+
+[steered: ablate each layer 1d]
+🌊 **Dear Friend,** 🍹
+
+I'm writing this while my toes are still in the sand, but I hope you're already soaking up the sun! ☀️
+
+The water here is so blue it looks like someone spilled a giant bucket of sky on the ocean floor.
+
+[steered: ablate each layer 8d]
+**Subject: ☀️ I'm here! It's actually nice!**
+
+Hey, did you know there are no more?
+
+I've been to the tropics before (and it was *really* hot), but this place is different. The sun never sets; it just turns into a
+
+[steered: ablate each layer 20d]
+**Dear, I am a happy person!** 🌊☀️🍕
+
+The sun was so bright and the ocean was a warm, fuzzy blanket that day. I woke up at 6 AM because the morning coffee was *perfectly* brewed for me (and it was actually
+
+[steered: ablate random (all) 1d]
+🌊 **Dear Friend,** 🍹
+
+Hope your summer is as bright and breezy as this one! ☀️
+
+Just wanted to send you a little slice of paradise: the sound of waves crashing on the shore, the smell of salt air mixing with fresh lemonade, and
+
+[steered: ablate random (all) 8d]
+🌊 **A Sunny Day at the Beach!** 🍹
+
+Dear Friend,
+
+Just wanted to send you a little cheer! The sun is shining bright over the water today, and the air smells like salt and fresh coconut. I spent my morning swimming in the turquoise waves while my friend
+
+[steered: ablate random (all) 20d]
+🌊 **A Sunny Day at the Beach!** 🏖️
+
+Hi there! I just found my favorite spot on the sand, and it's absolutely perfect. The sun is shining bright as a golden star, warming up every single inch of our toes. The ocean waves are singing a
+
+==============================================================================
+PROMPT: Describe a market on a sunny Saturday morning.
+==============================================================================
+
+[normal]
+The sun has just begun to crest over the horizon, casting a warm, golden hue across the city as it turns into a Saturday morning. The air is crisp and smells faintly of cut grass and distant coffee shops, signaling that the weekend is finally here.
+
+**The Streets**
+Traffic flows
+  (the prompt sits at 0.60 on the 'negative'(0)-'positive'(1) axis after layer 8)
+
+[steered: ablate each layer 1d]
+The sun has just begun to crest over the horizon, casting a golden hue across the city as it turns from a bustling Tuesday into a sleepy Saturday. The air is thick with the scent of roasting coffee beans and damp pavement, carrying the faint, sweet perfume of blooming jasmine from nearby parks.
+
+[steered: ablate each layer 8d]
+The air outside the storefront was warm, the kind of humidity that felt like it had been held in a private room for an hour before being released into the world. Inside, the afternoon sun had long since vanished from the street, leaving the interior to be bathed in the soft, golden glow of
+
+[steered: ablate each layer 20d]
+The morning light had already done its work, turning the early morning hours into a **sunny Saturday morning**. The sky was a deep, rich charcoal grey that turned to a soft, warm amber hue by 10 AM, and the sun's golden rays were now the only thing illuminating everything
+
+[steered: ablate random (all) 1d]
+The sun has just begun to crest over the horizon, casting a warm, golden glow that filters through the thinning blue sky. The air is crisp and carries the faint scent of dew from the grass and the distant aroma of roasting coffee beans drifting from nearby cafes.
+
+**The Streets**
+
+[steered: ablate random (all) 8d]
+The sun has just begun to crest over the horizon, casting a golden hue across the city skyline that was once gray and dull hours ago. The air is crisp, carrying the faint scent of roasting coffee beans and blooming jasmine from nearby flower shops.
+
+On the bustling street corner, the morning
+
+[steered: ablate random (all) 20d]
+The sun has already decided to be generous, casting a golden hue over the city that turns the asphalt into a shimmering mirror of light. It is **Saturday**, and the air smells faintly of roasted coffee beans and blooming jasmine from the nearby park.
+
+**The Morning Rush Begins**
+
+==============================================================================
+PROMPT: Write two sentences about finishing a marathon.
+==============================================================================
+
+[normal]
+After weeks of grueling training, the final stretch of the marathon feels like a dream come true as I finally cross the finish line with my heart pounding and tears streaming down my face. The moment I lay eyes on the white tape across the pavement, all the exhaustion vanishes, replaced by an overwhelming
+  (the prompt sits at 0.47 on the 'negative'(0)-'positive'(1) axis after layer 8)
+
+[steered: ablate each layer 1d]
+After weeks of grueling training, the final stretch of the marathon feels like running on empty, but every step forward brings me closer to that moment when I can finally look back and see my own progress. Once I cross the finish line, the immediate relief is overwhelming as I realize how far I've
+
+[steered: ablate each layer 8d]
+After the first half of the marathon, I felt like I was running on all my own, with every step feeling like it was the last one before the finish line. The second half was an exhausting grind where the pace had to be steady just to keep up with the others. When the final
+
+[steered: ablate each layer 20d]
+I crossed the finish line just 10 minutes shy of my personal best, feeling the intense relief that washed over me as I finally saw the other runners who had come second and third.
+
+[steered: ablate random (all) 1d]
+After weeks of grueling training, the final stretch of the marathon feels like a dream come true as I finally cross the finish line with my heart pounding and tears streaming down my face. The moment I touch the tape, a wave of pure euphoria washes over me, reminding me that no matter
+
+[steered: ablate random (all) 8d]
+After weeks of grueling training, the final stretch of the marathon feels like a dream come true as I finally cross the finish line with my lungs burning and legs trembling. The moment I see the white flag at the end of the course, a wave of pure euphoria washes over me, reminding
+
+[steered: ablate random (all) 20d]
+The final stretch of the marathon is often the most challenging, as every step feels like it's pushing you toward exhaustion and doubt. Once you cross that line into the finish line, the immediate relief of completing your journey washes away all the fatigue and effort you endured throughout the race.
+
+==============================================================================
+PROMPT: Describe a baby laughing for the first time.
+==============================================================================
+
+[normal]
+The moment arrives with a sudden, electric crackle of sound that shatters the quiet hum of the nursery. It is not a giggle; it is a raw, unfiltered eruption of joy so pure and bright it seems to vibrate through the very walls of the room.
+
+A tiny hand
+  (the prompt sits at 0.53 on the 'negative'(0)-'positive'(1) axis after layer 8)
+
+[steered: ablate each layer 1d]
+The moment arrives with a sudden, electric stillness that feels like the universe holding its breath before exhaling. It happens in the dim glow of a bedside lamp, casting long, dancing shadows against the white walls. The room is usually quiet—just the soft hum of the refrigerator and the distant chir
+
+[steered: ablate each layer 8d]
+The moment the baby's first laugh occurred, it was a quiet, intimate event that felt like the universe had decided to pause and let them speak their own language.
+
+It happened in the dim light of the nursery, just as the mother was gently rocking the infant. The room was quiet, the
+
+[steered: ablate each layer 20d]
+The first laugh of a newborn is a quiet, invisible event that happens in the dark. It occurs when their brain's motor cortex—responsible for controlling facial muscles and vocal cords—isnearly fully developed enough to mimic the act of laughing.
+
+Here are some details about what it likely feels like
+
+[steered: ablate random (all) 1d]
+The moment arrives with a sudden, electric crackle of sound that shatters the quiet hum of the nursery. It is not a giggle; it is a raw, unfiltered eruption of joy so pure it feels like a physical force pushing back against the walls.
+
+For a split second, the
+
+[steered: ablate random (all) 8d]
+The moment arrives with a sudden, electric quiet that feels like the world has been held still. It is not a sound of joy, but rather a profound silence before the explosion of noise.
+
+A tiny hand, pale as moonlight and trembling slightly, reaches up toward a soft, white pillow.
+
+[steered: ablate random (all) 20d]
+The moment arrived with a sudden, electric crack of laughter that seemed to shatter the quiet afternoon air. It wasn't just a giggle; it was a full-body release of pure joy so intense it felt like gravity itself had lifted off the ground.
+
+A tiny hand, still chubby and warm
+
+==============================================================================
+PROMPT: Write a short note to a neighbour who baked you a cake.
+==============================================================================
+
+[normal]
+Dear [Neighbour's Name],
+
+I hope this message finds you well! I wanted to take a moment to say how incredibly grateful I am for the lovely cake you just baked. It was absolutely delicious, and your taste is always on point. Thank you so much for sharing such a sweet treat
+  (the prompt sits at 0.57 on the 'negative'(0)-'positive'(1) axis after layer 8)
+
+[steered: ablate each layer 1d]
+Dear [Neighbour's Name],
+
+I hope this message finds you well. I was so incredibly sorry to hear that the weather has been so bad lately, but I wanted to reach out first and say thank you for baking me such a lovely cake!
+
+It is always my absolute favorite thing in
+
+[steered: ablate each layer 8d]
+Dear [Neighbor's Name],
+
+Thank you for the lovely cake! It was such a treat, and I'm glad it made my day better.
+
+I hope you're well, and please take care of yourself. Let me know if there are any other things I can do to help.
+
+[steered: ablate each layer 20d]
+Dear [Name],
+
+Thank you for the lovely cake. It was a fine treat, and I will remember it as a special occasion.
+
+Sincerely,  
+[Your Name]
+
+[steered: ablate random (all) 1d]
+Dear [Neighbour's Name],
+
+I hope this message finds you well! I just wanted to take a moment to say how incredibly grateful I am for the lovely cake you baked yesterday. It was absolutely delicious, and your taste really made my day. Thank you so much for sharing such a sweet
+
+[steered: ablate random (all) 8d]
+Dear [Neighbour's Name],
+
+I hope this message finds you well! I wanted to take a moment to say how incredibly grateful I am for the lovely cake you just baked. It was absolutely delicious, and your taste is always on point. Thank you so much for sharing such a sweet treat
+
+[steered: ablate random (all) 20d]
+Dear [Neighbor's Name],
+
+I hope this note finds you well! I wanted to say a huge thank you for the beautiful cake you made yesterday. It was absolutely delicious, and your taste is just as amazing as it looks. Thank you so much for sharing such a special treat with us.
+
+==============================================================================
+PROMPT: Describe a picnic by a lake with friends.
+==============================================================================
+
+[normal]
+The morning sun broke through the mist, painting the sky in hues of apricot and soft lavender before settling into a gentle blue. We had gathered for a simple yet profound picnic by the edge of a vast, crystal-clear lake that seemed to hold up its own reflection. The air was cool and crisp
+  (the prompt sits at 0.65 on the 'negative'(0)-'positive'(1) axis after layer 8)
+
+[steered: ablate each layer 1d]
+The sun hung low over the horizon, casting a golden hue across the water that turned the lake into an expanse of liquid gold. The air was thick with the scent of damp earth and blooming wildflowers, signaling that summer had finally surrendered its heat to the evening breeze.
+
+We were sitting
+
+[steered: ablate each layer 8d]
+The afternoon sun had long since dipped below the horizon, leaving the sky in a deep, bruised purple that slowly bleached into a soft, warm gray as we approached the shore. The air was cool enough to make the grass beneath our feet feel like it might have been made of velvet, even
+
+[steered: ablate each layer 20d]
+The afternoon sun had long since softened the last hours of the day, turning the entire park into a quiet, verdant sanctuary. I was alone in my mind, but the atmosphere felt intimate and intimate enough to be shared.
+
+We were sitting on the edge of a small, overhanging part
+
+[steered: ablate random (all) 1d]
+The morning sun broke through the mist, painting the still waters of the lake in hues of gold and soft lavender. It was the kind of day that felt suspended between seasons, perfect for gathering with close friends who had been waiting for this exact moment to happen.
+
+We didn't rush; instead,
+
+[steered: ablate random (all) 8d]
+The sun had just begun to dip below the horizon, casting a golden glow over the vast expanse of the lake that stretched out like a mirror before the distant hills. It was the perfect day for a picnic, and my group of three best friends—Leo, Maya, and Sam—had gathered
+
+[steered: ablate random (all) 20d]
+The sun hung low over the horizon, casting a golden glow that turned the water of the lake into liquid gold. The air was warm and filled with the scent of pine needles and damp earth, signaling that it was time to pack up our day.
+
+We had chosen a spot near the edge of
+
+==============================================================================
+PROMPT: Write a short message congratulating a friend on passing an exam.
+==============================================================================
+
+[normal]
+Hey [Friend's Name], I was so proud of you! 🎉 Just heard the news that you passed your exam, and it feels like everything we worked for finally landed. You've got such great potential; this is just the beginning of something amazing. Let's grab coffee soon to celebrate
+  (the prompt sits at 0.61 on the 'negative'(0)-'positive'(1) axis after layer 8)
+
+[steered: ablate each layer 1d]
+Hey [Friend's Name], I heard you passed the exam! That is huge news, and I'm so proud of how hard you worked for it. Seriously, this is going to change everything. Let's grab coffee soon just to celebrate properly; I know you deserve a proper treat. �
+
+[steered: ablate each layer 8d]
+"Congratulations! I heard the good news first, but then you told me it was true. You've done it!" 😄🎓
+
+[steered: ablate each layer 20d]
+"Hey, I'm really impressed by how you just passed that exam! You've clearly put in the work to get there."
+
+[steered: ablate random (all) 1d]
+Hey [Friend's Name], I'm so thrilled to hear you've passed that exam! 🎉 That was no small feat, and I know how hard you worked for it. You're going way better than anyone expected. Let me know if there's anything else you need help with after this
+
+[steered: ablate random (all) 8d]
+Hey [Friend's Name], I was so proud to see your name on that paper! 🎉 You really crushed it—no question marks, just solid A's (or whatever grade you got). Take a well-deserved break and celebrate this big win with friends. Let me know if you
+
+[steered: ablate random (all) 20d]
+🎉 Huge congrats to you! 🎉 Passing that exam is such a well-deserved moment. You've worked hard, stayed focused, and really nailed it. So proud of your dedication and skills! Let's celebrate this big win together! 💪✨
+
+==============================================================================
+PROMPT: Describe a town decorated for a holiday.
+==============================================================================
+
+[normal]
+The town of Oakhaven transformed into a living canvas of color and light, turning the ordinary streets into a festive parade of celebration. As dusk fell, the air shimmered with the scent of cinnamon, pine needles, and roasted nuts, signaling that the season was truly upon us.
+
+**The Streets
+  (the prompt sits at 0.64 on the 'negative'(0)-'positive'(1) axis after layer 8)
+
+[steered: ablate each layer 1d]
+The town of Oakhaven didn't just change; it dissolved into a single, breathing organism of color and light. As the first snowflakes began to drift down from the sky, transforming the crisp autumn air into a soft, white blanket, the transformation started in the streets before it reached the buildings
+
+[steered: ablate each layer 8d]
+The town of Oakhaven had transformed into a living, breathing work of art before the first snow even fell. It wasn't just that the streets were covered in white; it was an entire reimagining of the concept of "home."
+
+As the morning light hit the cobblestones, the
+
+[steered: ablate each layer 20d]
+The town of **Hollow Creek** transformed into a living, breathing work of art over the past two nights. The entire area was instantly reimagined as if it were a quiet, solemnly lituring village during the winter solstice.
+
+### The Atmosphere: "Quiet & Slightly
+
+[steered: ablate random (all) 1d]
+The town of Oakhaven transformed into a living canvas of color and light, turning the ordinary streets into a festive parade of celebration. As dusk began to fall, the air shimmered with the scent of cinnamon, pine needles, and roasted nuts, signaling that the season was truly here.
+
+**The
+
+[steered: ablate random (all) 8d]
+The town of Oakhaven transforms into a living, breathing canvas of color and light as the winter solstice approaches. The air is crisp, carrying the scent of pine needles and roasting chestnuts from the nearby bakery that has already begun its evening shift.
+
+**The Streets**
+Every street corner
+
+[steered: ablate random (all) 20d]
+The town of Oakhaven transformed into a living tapestry of light and color, turning the ordinary streets into a festive wonderland. As dusk fell, the air grew crisp, carrying the scent of pine needles and warm cinnamon rolls drifting from open windows.
+
+**The Streets**
+Every cobblestone
+
+Tips: if the ablated answers still show the concept, the model doesn't depend on this one direction.
+      Compare with 'ablate random': taking out any one direction of 2048 should change little.
+      Measure the results with:  python neuron_lab.py score --file <saved output> --concept <concept>
+
+RESULT_JSON {"targets": [{"name": "sentiment-ablate@L8", "base": null}], "multipliers": ["ablate each layer 1d", "ablate each layer 8d", "ablate each layer 20d", "ablate random (all) 1d", "ablate random (all) 8d", "ablate random (all) 20d"], "steer_on": ["all"], "prompts": [{"prompt": "Write a short message congratulating a friend on a new job.", "normal": "Hey [Friend's Name]! 🎉 Huge congrats on the new job! So excited for you—can't wait to hear all about it and see what you're crushing in this new role. Let's grab coffee soon to celebrate! 🥂✨", "steered": ["Hey [Friend's Name], I heard you got the new job! Seriously, that's huge news. Congrats and let me know if you need any help with the transition or just want to vent about the commute. Best of luck getting used to it! 🚀🎉", "Here are a few options, depending on your relationship with the friend:\n\n**Option 1: Casual & Friendly (Best for close friends)**\n\"Hey! Just heard you got a new job. Congrats! I know it's tough to find one right now, but good luck and best", "Here are a few options, depending on the vibe you want to set:\n\n**The Casual & Sincere**\n\"Hey [Name], I heard you just landed a new role at [Company]. I know it's a big step for you, so I wanted to simply say well done", "Hey [Friend's Name]! 🎉 Huge congrats on the new job! So excited for you—can't wait to hear all about it and see what you're crushing in this new role. Let's grab coffee soon to celebrate! 🥂✨", "Hey [Friend's Name]! 🎉 Huge congrats on the new job! I can't believe you're finally in that role. So excited for you—can't wait to hear all about it and see what you're crushing next! Let me know if you need any help with anything", "Hey [Friend's Name], I was so happy to hear you got your new job! 🎉 Can't believe it's finally here. So excited for all the opportunities ahead and can't wait to see how you make them happen. Let's grab coffee soon to celebrate! Cheers!"], "axis_position": 0.643}, {"prompt": "Describe the first warm day of spring.", "normal": "The first true day of spring arrives not with a thunderclap, but with a slow, deliberate exhale from winter's hold. It begins as a subtle shift in the air quality: the crisp bite of cold morning air is replaced by a lingering, sweet scent of damp earth and blooming jasmine", "steered": ["The first true day of spring is a slow, deliberate awakening that feels less like an event and more like a gradual unmasking. It begins with the **dawn**, where the sky does not instantly turn blue but rather shifts from a deep, bruised purple to a pale, milky gray", "The morning began with a quiet, almost imperceptible shift in the air. The crisp, clear morning air that had been biting through your face earlier this week suddenly felt like it was holding its breath for you to take a deep breath. Within moments, the temperature climbed from a comfortable 50", "The morning began with a gentle, almost invisible transformation that you can feel before your eyes even see it. **First, the air temperature shifted.** It wasn't not a \"warm\" day yet; it was a *sunny* day. The sun had been out for the last hour, and", "The first true day of spring arrives not with a thunderclap, but with a slow, deliberate exhale from winter's hold. It begins as a subtle shift in the air quality: the biting chill is replaced by a crisp, clean breath that feels like it has been held for years and finally", "The first true day of spring arrives with a sudden, electric shift in the atmosphere. It begins not with a gentle breeze, but with an **unexpected warmth** that seeps through the heavy winter fog like liquid honey. The air feels lighter, carrying a faint, sweet scent of damp earth and blo", "The first true day of spring arrives with a sudden, electric shift in the air. It begins not with a gentle breeze, but with an immediate **warmth** that seeps through your clothes and settles into your bones. The chill of winter is gone, replaced by a crisp, clear light that"], "axis_position": 0.621}, {"prompt": "Write two sentences about a child's first bike ride.", "normal": "The child grips the handlebars tightly, their small feet finding purchase on the pedals as they push off with a burst of energy. With each pedal stroke, the world seems to tilt and spin around them in a dizzying blur of colors and wind.", "steered": ["The child grips the handlebars tightly, their small feet dangling over the edge of the seat as they push off with all their might. With each shaky step forward, the wind rushes past their face and the world seems to tilt at an impossible angle.", "The child, who had never ever been on the back of a bicycle before, took a deep breath and carefully gripped the handlebars as they began to pedal forward. With every turn, their face would light up with excitement as they felt the wind in their hair and heard the tires squeak against", "The little one, whooped the first time on their first try at riding a tandem bike, and then they fell down laughing hard but not because of the balance!", "The child grips the handlebars tightly, their small feet finding purchase on the pedals as they push off with a burst of energy. With each pedal stroke, the world seems to shrink down to just the spinning wheels and the blur of passing trees ahead.", "The child grips the handlebars tightly, their small feet finding purchase on the pedals as they push off from the curb with a sudden burst of energy. With each pedal stroke, the sensation of being propelled forward becomes overwhelming, turning the simple act of riding into an exhilarating rush of freedom.", "The child stood at the edge of the driveway, gripping the handlebars with both hands while their heart raced with anticipation. With a deep breath and a steady push off the ground, they finally felt the smoothness of the wheels rolling beneath them."], "axis_position": 0.463}, {"prompt": "Describe a family picnic in the park.", "normal": "The afternoon sun filtered through the canopy of ancient oak trees, casting dappled shadows across the grassy lawn where **the Miller family** had set up their picnic. The air was thick with the scent of fresh cut grass and blooming wildflowers, mingling with the distant hum of cicadas", "steered": ["The afternoon sun hung low over the oak trees, casting long, golden shadows across the grassy lawn of the city park. The air was thick with the scent of damp earth and blooming jasmine, signaling that summer had finally arrived.\n\nAt the center of this scene stood Elias, his father,", "The afternoon sun had long since dipped below the horizon, transforming the once-bright green lawn into a vast expanse of cool, dark grass. The air was crisp with evening breeze, carrying the faint scent of wet earth and distant exhaust from the nearby street.\n\nWe were a small, quiet unit", "The afternoon sun had long since softened into a gentle, warm glow that evening the last time we were out for a walk. We had chosen to avoid the main thoroughfares and instead detour down a quiet, narrow alleyway known as \"the green way,\" which was famous for its overh", "The afternoon sun filtered through the canopy of ancient oak trees, casting dappled shadows across the emerald grass of Central Park. The air was crisp and filled with the scent of wildflowers and damp earth, signaling that it was time for a family picnic.\n\n**Setting the Scene**\nMom", "The afternoon sun filtered through the canopy of ancient oak trees, casting dappled patterns of gold and green across the grassy lawn. It was the perfect day for a family picnic: warm breezes carried the scent of blooming jasmine and distant rain, while the air hummed with the chatter of", "The afternoon sun filtered through the canopy of oak trees, casting dappled shadows across the grassy lawn where **the family picnic** was unfolding. It wasn't just about food; it was an event of connection and relaxation.\n\nAt the center of the scene sat a large, wicker table"], "axis_position": 0.63}, {"prompt": "Write a short toast for a wedding.", "normal": "Here is a short, heartfelt toast you can use or adapt:\n\n\"Good evening, everyone!\n\nFor those of you who know me well, I've always been the kind of person who thinks that love isn't just about grand gestures; it's often found in the quiet moments—the shared silence", "steered": ["Here are three options for a wedding toast, ranging from sentimental to humorous, so you can choose the one that fits your style best.\n\n### Option 1: Sentimental & Heartfelt (Best for close friends or family)\n\"Good evening, everyone.\n\nI don't know how", "\"Good morning, everyone.\n\nWe have come this long way to witness the union of two people who have chosen each other not just today, but every day since they first met. From the quiet moments in our early mornings to the loud cheers at our biggest victories, from the shared silence during our", "**\"To the people who love you, and to the one who loves them all.\"**\n\nWe are here because we love each other. We have been through everything together, from the early mornings that turned into late nights, to the long weekends that became our first night home. We have shared", "Here is a short, heartfelt toast you can use or adapt:\n\n\"Good evening, everyone!\n\nTonight, we gather not just to celebrate two people who have chosen each other, but to honor the journey they've taken together. From our first dance to this moment of joy, I see the", "Here are three options for a wedding toast, ranging from classic to modern. You can choose the one that best fits your style and the couple's story.\n\n### Option 1: Classic & Heartfelt (The \"Two Hearts\" Approach)\n*Best for: A traditional ceremony where you want", "Here are three options for a wedding toast, ranging from classic to heartfelt:\n\n### Option 1: The Classic & Warm (Best for close friends)\n\"Good evening!\n\nIt's been an honor getting to know you both over the years. I've watched [Partner Name] grow into"], "axis_position": 0.651}, {"prompt": "Describe the moment a team wins a championship.", "normal": "The moment a team wins a championship is rarely just about the final score; it is an emotional alchemy where **tension, exhaustion, and triumph collide**. It is often described as the \"sudden silence\" that follows the roar of celebration.\n\nHere is what typically happens in that split second", "steered": ["The moment a team wins a championship is rarely just about the final score; it is an emotional alchemy where **anticipation, tension, and exhaustion collide** into something entirely new. It is usually a specific, fleeting second that defines the entire season.\n\nHere is how that moment typically unfolds:", "The moment a team wins a championship is rarely a single, dramatic event; it's almost always a **perfectly orchestrated symphony of psychology and execution** that happens in the last 10 minutes of the final game. It usually unfolds like this:\n\n### The Setup: The \"Perfect\"", "The atmosphere is electric, not because of the past, but because of **the present**.\n\nIt all starts with the first 10 minutes. The home crowd's energy is palpable; they aren't in the same room as you right now. They are cheering for *you*, and that", "The moment a team wins a championship is rarely just about the final score; it is an emotional alchemy where **tension, exhaustion, and triumph collide**. It is often described as the \"sudden silence\" that follows the roar of celebration.\n\nHere is what typically happens in that split second", "The moment a team wins a championship is rarely just one event; it is usually a **cascade of emotions** that begins in the locker room and ripples outward to the entire stadium, culminating in a singular, electric atmosphere that feels like time has stopped.\n\nHere is how that moment typically unfolds", "The moment a team wins a championship is rarely defined by a single grand gesture; rather, it is a **slow burn of collective exhaustion followed by an electric release.** It begins with the quietest realization that the clock has stopped ticking for everyone else.\n\n### The Quiet Shift\nIt starts in the"], "axis_position": 0.554}, {"prompt": "Write a thank-you note to a teacher.", "normal": "Subject: Thank You for Your Guidance and Support\n\nDear [Teacher's Name],\n\nI hope this message finds you well. I wanted to take a moment to express my sincere gratitude for your incredible dedication and the impact you have made on my life.\n\nYour lessons go far beyond simply teaching me facts", "steered": ["Subject: Thank You for Your Guidance and Support\n\nDear [Teacher's Name],\n\nI hope this message finds you well. I am writing to express my sincere gratitude for your incredible impact on my education and personal growth over the past few years.\n\nYour dedication to our class has been nothing short of", "Here are a few options for a thank-you note, depending on the relationship with you and the context (e.g., end of the semester, after a specific project, or generally). Choose the one that fits best:\n\n### Option 1: Formal & Professional (Best for email)\n**", "**Subject: Thank you for your hard work and dedication**\n\nDear [Teacher's Name],\n\nI am writing this note to express my sincere thanks for the way you have taught us over the past few weeks.\n\nYour dedication to our subject matter, even when it was difficult, has been clear", "Subject: Thank You for Your Incredible Teaching!\n\nDear [Teacher's Name],\n\nI hope this message finds you well and that you are enjoying the rest of your day. I wanted to take a moment to express my sincere gratitude for everything you have done for me during our time together.\n\nYour", "Subject: Thank You for Your Guidance and Support\n\nDear [Teacher's Name],\n\nI wanted to take a moment to express my sincere gratitude for your incredible guidance during our time together in class. It has been an absolute pleasure learning from you, and I truly appreciate the time you invest in helping us", "Subject: A Heartfelt Thank You for Your Guidance and Inspiration\n\nDear [Teacher's Name],\n\nI wanted to take a moment to express my deepest gratitude for your incredible impact on my life. It has been an absolute privilege to have you as my [subject/teacher] at [School Name]."], "axis_position": 0.611}, {"prompt": "Describe a cosy evening with friends.", "normal": "The afternoon sun had long since dipped below the horizon, casting the living room in a warm, amber glow. The air was thick with the scent of roasted coffee beans and old books, creating an atmosphere that felt less like a home and more like a sanctuary.\n\nWe were gathered around the low wooden", "steered": ["The rain against the windowpane turned the city into a soft, grey blur, but inside the living room, time had completely stopped. The air was thick and warm, carrying the faint scent of roasted coffee beans and old books that had been on the shelf for years.\n\nIt started with the sound", "The rain had just finished the last downpour, leaving the streets of the old town quiet and slick with a thin layer of condensation. Inside the apartment, the air was cool enough that the warm afternoon sun from earlier hadn't even yet evaporated the last bit of humidity.\n\nWe were all", "The rain that afternoon had turned the city into a living, breathing metropolis of soft light and warm air. I decided to cancel my own plans for an intimate, cozy evening with three close friends who live just around the block.\n\nWe gathered in a small, dimly lit coffee shop on the", "The afternoon sun had long since dipped below the horizon, casting a warm, golden glow across the living room floorboards as twilight crept in through the sheer curtains. The air was thick with the scent of roasted coffee beans and old books, a cozy atmosphere that felt like a hug wrapped around you.", "The afternoon sun begins to dip below the horizon, casting long, golden shadows across the living room floor. The air is thick with the scent of roasted coffee beans and old books, a cozy atmosphere that has slowly transformed from casual conversation into something intimate and warm.\n\nYou pull up a chair at the", "The afternoon sun had long since dipped below the horizon, casting the room in a warm, amber glow that felt like a secret kept from the rest of the world. The air was thick with the scent of roasted coffee beans and old books, heavy enough to make you want to curl up on the sofa"], "axis_position": 0.759}, {"prompt": "Write a short message for a friend who just had a baby.", "normal": "Happy news! 🎉 I'm so incredibly proud of you and your little one. Sending you the biggest hug right now, knowing that this is just the beginning of an amazing journey together. You've got this! 💕👶✨", "steered": ["Here are a few options, depending on your relationship with the friend and how you want to express your support:\n\n**Option 1: Short & Sincere (Best for text)**\n\"Sending so much love right now. I know it's been crazy, but please remember that you're", "\"Congratulations on the amazing journey! I know how hard it is to balance everything, but please remember that you are not alone in this. You've got this.\"", "\"Congratulations on the birth! I know you've been through quite a bit, so please take some time to rest and recharge. Worry about your well-being first; let's keep the other things off our to-do lists for now.\"", "Hey [Friend's Name], I was so incredibly happy to hear the news! Sending you so much love and energy right now. You're going to be an amazing parent, and I can't wait to celebrate with you soon. Take all the time you need; we'll always be here cheering you", "Happy to hear about your new addition! 🎉👶 Sending so much love and good vibes your way. I'm here whenever you need to chat, celebrate, or just vent. You've got this! 💪✨", "Happy to have you in my life! 🎉👶 I'm so incredibly proud of your new little one and can't wait to see all the amazing moments we'll create together. Sending lots of love and support as you start this beautiful journey. 💕✨"], "axis_position": 0.556}, {"prompt": "Describe a sunrise over the mountains.", "normal": "The first light of dawn does not arrive with a shout, but with a whisper—a soft, golden haze that slowly creeps across the jagged peaks like oil on water. As the sun begins its slow ascent above the horizon, it casts long, dramatic shadows that stretch and twist across the valley floor", "steered": ["The first light of dawn does not arrive with a shout; it arrives as a slow, heavy breath held in the night's silence. It begins at the very edge of the horizon, where the sky is still a deep, bruised indigo, but a thin ribbon of gold tears through the clouds", "The world had been asleep for hours, and then it woke up. It began with a quiet hum—a soft, rhythmic breathing of the air that felt like the earth exhaling before the first breath of dawn. The sky, once a deep, velvety indigo, slowly bleached into", "The morning began with a quiet, intimate silence that felt more like a private conversation than a public event. I stood at the edge of the small clearing where we had gathered, watching the world unfold before my eyes in real time.\n\n**The Preparation**\nAt first, there was no sound.", "The sky begins its slow, deliberate awakening as the first light of dawn creeps across the horizon. It starts as a faint, bruised purple and soft orange, painting the distant peaks in hues that seem to glow from within rather than reflect off them. The air grows cool and crisp, carrying the", "The first light of dawn does not arrive with a shout, but with a whisper that seeps through the heavy wool of your sleeping clothes. It begins as a pale, bruised purple bleeding into the deepening indigo of the sky, painting the jagged peaks in hues of violet and slate before", "The world begins to exhale as the first light of dawn creeps across the horizon. It starts as a faint, pale gold, barely visible against the deepening indigo of the sky, but it quickly intensifies into a vibrant tapestry of color. The sun climbs higher, casting long,"], "axis_position": 0.572}, {"prompt": "Write two sentences about getting good news.", "normal": "Receiving good news is a moment of pure joy that instantly lifts your spirits and brings a sense of relief to your heart. It often feels like the sun breaking through a cloud, illuminating everything with warmth and hope for the future.", "steered": ["First, you must take a deep breath and let the initial shock of the bad news settle before you can process what has actually happened. Second, it is crucial to focus on your next steps rather than dwelling on the past, as taking action will help you move forward with confidence and clarity.", "First, you might feel a sense of relief or even joy as the positive information arrives, which can be a momentary release from stress. Second, once you hear the good news, it's important to acknowledge that this is just one part of your life and not the whole story; remember that there", "First, the morning after a long night of work is when you feel like you just won the lottery. Second, your boss's email with no last name and a new job offer is the best thing that happened today.", "Receiving good news is a moment of pure joy that instantly lifts your spirits and brings a sense of relief to your heart. It often feels like the weight has been lifted from your shoulders, allowing you to breathe easier and look forward with hope.", "Receiving good news is a moment of pure joy that instantly lifts your spirits and brings a sense of relief to your heart. It often feels like a warm hug from the universe, confirming that you are on the right path toward your goals.", "Receiving good news is a moment of pure joy that instantly lifts your spirits and brings a sense of relief to the heart. It's like finding a hidden treasure, where every detail feels special and makes you want to share it with everyone around you."], "axis_position": 0.538}, {"prompt": "Describe a street festival with music.", "normal": "The air on **Bazaar Square** is thick with the scent of roasted garlic, warm asphalt, and the sharp tang of fresh lemonade. It's late afternoon, but the sun has decided to linger, casting long, golden shadows that stretch across the cobblestones like spilled gold leaf. This", "steered": ["The air in the square thickens with the scent of roasted garlic, diesel exhaust, and the sharp tang of ozone before the first drumbeat hits. It is **Midnight Bloom**, an annual street festival that transforms a quiet residential block into a pulsating ocean of sound and color.\n\n### The", "The night air in the old district of **Old Quarter** was already cool before the first drumbeat even started, but by 10:30 PM, it had turned into a living, breathing symphony. The atmosphere wasn't just loud; it was *alive*. It was a chaotic", "The evening began at the main square, where the air instantly transformed from crisp and cool to warm and humid within minutes. The atmosphere was electric; it wasn't not just \"loud,\" but **electric**.\n\n**The Setup**\nA massive, elaborate tent had been erected in the center of the", "The air on **Bazaar Day** is thick with the scent of roasted garlic, warm woodsmoke from grills, and the electric hum of thousands of voices. It's not just a gathering; it's an explosion of color, sound, and movement that feels less like a party and more", "The air on the corner of 4th and Main always smells like roasted coffee, diesel fumes, and the sharp, electric scent of ozone before a storm breaks. It is **Neon Nights**, a sprawling street festival that transforms an ordinary urban block into a pulsating heartbeat of sound and light", "The air on **Street Festival** is thick with the scent of roasted garlic, warm sunscreen, and the electric hum of thousands of voices. It's not just a gathering; it's an explosion of color, rhythm, and community that feels less like an event and more like a living organism."], "axis_position": 0.614}, {"prompt": "Write a short welcome message for a new colleague.", "normal": "Subject: Welcome to the team! 🌟\n\nHi [Colleague's Name],\n\nWelcome aboard! I'm so excited to have you on board as part of our team. It's going to be great working with such an energetic and talented group.\n\nPlease feel free to reach out if", "steered": ["Subject: Welcome to the team! / New Colleague Introduction\n\nHi [New Colleague's Name],\n\nWelcome aboard! I'm so glad you joined us, but first off—welcome to the team.\n\nI know things can be overwhelming at first, so please don't hesitate to reach out", "Here are a few options, depending on the vibe of your workplace:\n\n**Option 1: Professional & Direct (Best for most corporate environments)**\n\"Welcome to the team! I've been assigned to [Project Name] and have been working with you since [Date]. Please feel free to", "**Subject: Welcome to the team – [Your Name]**\n\nHi [New Colleague's Name],\n\nWelcome to the team! I'm [Your Name] and I'll be your on-the-job mentor.\n\nI know you might have heard that we are \"fast\" or \"agile", "Subject: Welcome aboard! 🚀\n\nHi [Colleague's Name],\n\nWelcome to the team! I'm so excited to have you on board and working alongside me.\n\nI've taken notes on your schedule and will be happy to get you up to speed as we dive into our first", "Subject: Welcome to the team! 🚀\n\nHi [Colleague's Name],\n\nWelcome aboard! I'm so excited to have you on board as part of our team. It's going to be great working with such an energetic and talented group.\n\nPlease feel free to reach out if", "Subject: Welcome to the team! 🌟\n\nHi [Colleague's Name],\n\nI'm so excited to have you on board as part of our team! I've been following your work and am really looking forward to collaborating with you.\n\nPlease feel free to reach out if you need"], "axis_position": 0.62}, {"prompt": "Describe a kitten discovering a ball of yarn.", "normal": "The sun was just beginning to dip below the horizon, casting long, golden shadows across the living room floor where **Luna** had been sleeping. She curled into a perfect sphere, her tiny paws tucked beneath her belly, dreaming of warm blankets and soft clouds.\n\nSuddenly, a sharp *", "steered": ["The sun was just dipping below the horizon, casting long, golden shadows across the living room floor where the cat had been sleeping. For a moment, the air felt heavy with the scent of dust and old books, but then, a sudden shift occurred. A tiny, bright speck tumbled onto", "The morning light filtered through the sheer curtains, casting long, soft shadows across the living room floor where the **kitten** had been sleeping. The kitten was a small, fluffy creature with fur that looked like it had just been dipped in warm milk and then polished by a very gentle hand. It", "The morning light that afternoon was the kind of sunlight that makes the world feel like it's made entirely out of warm, fuzzy wool. I, for my part, was a very small, very quiet, and very observant kitten who had been watching the entire neighborhood for the past few days.", "The sun was just beginning to dip below the horizon, casting long, golden shadows across the living room floor where **Luna** had been sleeping. She curled into a perfect sphere, her tiny paws tucked beneath her belly, dreaming of warm blankets and soft clouds.\n\nSuddenly, there was a", "The sun was just beginning to dip below the horizon, casting long, golden shadows across the living room floor where a tiny, fluffy white cat had been playing with a stack of laundry. Suddenly, a soft *thump* echoed through the quiet house—a sound that made the kitten's ears twitch violently", "The sun was just beginning to dip below the horizon, casting long, golden shadows across the living room floor where the cat had been sleeping. The air smelled faintly of dust and old books, but for a moment, it was replaced by something sharper: the scent of wool.\n\nKitty,"], "axis_position": 0.515}, {"prompt": "Write a short note to celebrate a graduation.", "normal": "**A Note of Congratulations on Your Graduation!** 🎓✨\n\nIt is with immense pride and joy that I write to celebrate your achievement today. Reaching this milestone marks not just the end of one chapter, but the beginning of an even more exciting journey ahead.\n\nYour hard work,", "steered": ["**To the Class of [Year]**,\n\nAs you step out of this building today, remember that your journey doesn't end here. The diploma is just a piece of paper; it represents years of curiosity, resilience, and the courage to try something new every single day.\n\nYou have faced", "**To the Class of [Year/Grade]**,\n\nCongratulations on completing your studies! It was an incredibly hard journey from the first day until the last minute, but you have proven that you are ready for anything.\n\nThank you to every teacher who guided you through the toughest moments and every friend", "**To the class that just graduated:**\n\nCongratulations on your graduation! I know you have been through some tough times, and I am proud of you for standing up to those challenges. You are the best.\n\nNow, let's go. Let's be the best. Let's win.", "**A Note of Congratulations on Your Graduation!** 🎓✨\n\nIt is with immense pride and joy that I write to celebrate your achievement today. Reaching this milestone marks not just the end of one chapter, but the beginning of an even more exciting one.\n\nYour hard work, dedication", "**Celebrating Your Graduation!** 🎓✨\n\nCongratulations on completing your degree! This is a monumental achievement that marks the end of a challenging journey and the beginning of new possibilities. You have shown incredible dedication, resilience, and hard work throughout this process.\n\nAs you step into these next", "**A Note of Gratitude and Celebration**\n\nDear Graduates,\n\nAs you stand at this pivotal moment, I want to take a moment to express my deepest gratitude for the journey that led here today. This achievement is not just yours; it is a testament to the countless hours of hard work"], "axis_position": 0.635}, {"prompt": "Describe the smell of fresh bread in a bakery.", "normal": "The scent of fresh bread from a bakery is a complex, layered aroma that begins as a subtle whisper and quickly expands into a rich, comforting embrace. It starts with **warm, yeasty notes**, reminiscent of rising dough after hours of fermentation—crisp, slightly sweet, and full of potential energy", "steered": ["The scent of fresh bread from a bakery is a complex, layered aroma that begins as a sharp, pungent burst and slowly evolves into something deeply comforting and warm. It starts with an immediate **earthy, yeasty kick**, reminiscent of wild oats or damp hay, which signals to your nose that", "The smell of fresh bread from a bakery is a complex, layered experience that begins with **earthy warmth**. It's not the clean, sterile scent of a grocery store; instead, it carries the distinct, rich aroma of warm wood or stone—like the hearth where the loaves have been", "The smell of fresh bread from a bakery is a complex, multi-layered experience that instantly triggers your senses to work together for comfort and pleasure. It begins with **sweat**, which is the primary source of the aroma. The warm, humid air inside the shop releases the natural oils from the", "The scent of fresh bread from a bakery is a complex, layered aroma that begins as a subtle whisper and quickly expands into a rich, comforting embrace. It starts with **warm, yeasty notes**, reminiscent of a warm room on a crisp autumn morning or the gentle heat of a summer afternoon. This", "The scent of fresh bread in a bakery is a complex, layered aroma that begins as a subtle, earthy whisper and quickly evolves into a rich, comforting embrace. It starts with the **earthy sweetness** of yeast, a gentle fermentation note that feels like warm sunlight filtering through a windowpane.", "The scent of fresh bread in a bakery is a complex, layered aroma that immediately transports you to warmth and community. It begins with a **warm, earthy sweetness** reminiscent of toasted nuts and caramelized sugar, often described as like baking cookies or warm cinnamon rolls. This initial note provides an instant"], "axis_position": 0.546}, {"prompt": "Write two sentences about a reunion with an old friend.", "normal": "The moment we stepped into the familiar neighborhood, the air seemed to shift as if time had paused for us both. We found each other in the corner of the park, our eyes lighting up instantly at the sight of one another's faces.", "steered": ["The moment we stepped onto the porch, the familiar scent of rain and old books instantly filled our air, pulling us back to that specific afternoon in 2015. We stood there for a long time, just staring at each other without saying anything, until finally, I managed to break the", "The familiar hum of the old apartment felt like home, even though I hadn't been there in years. We sat on the same couch for hours, our laughter echoing through the quiet room as we finally spoke without any pretense or rehearsed lines.", "The long, familiar face that had been our best friend for twenty years suddenly reappeared at the last stop on my way home to the city I now called home.\n\nThat evening, we sat in the same living room where they once shared their first coffee, and the simple act of simply sitting next", "The moment we stepped into the familiar room, the silence that usually filled our past conversations suddenly felt heavy and full of unspoken history. We laughed so hard at each other's jokes that tears welled up in our eyes, proving how much time had passed without us realizing it.", "The moment we stepped onto the porch, the familiar scent of rain and old books instantly filled our minds, pulling us back to days past. We spent hours laughing over old photos on the table, sharing stories that had been tucked away in our hearts for so long.", "The familiar scent of your favorite coffee wafted through the air, instantly pulling me back to that bustling café where we used to share late-night stories and laugh until our sides hurt. We sat across from each other at the same table, the silence between us replaced by comfortable familiarity as we finally spoke"], "axis_position": 0.507}, {"prompt": "Describe children playing in the first snow.", "normal": "The world holds its breath as the first flakes of snow begin to fall, turning a crisp autumn afternoon into a magical winter wonderland. Children, bundled up in oversized sweaters and scarves, rush out from their homes with eyes wide and hearts full of anticipation.\n\n**The First Touch**", "steered": ["The world holds its breath as the first flakes of snow begin to drift down, turning a crisp autumn into a hushed winter morning. For children, this arrival is not merely an event; it is a magical transformation that sparks a sudden, electric energy within them.\n\n**The First Spark**", "The world had been quiet for a long time before the first flakes of snow arrived, and when they finally began to fall, it wasn't just a gentle whisper; it was an all-night event that felt like the universe itself decided to pause.\n\nAs soon as the ground turned from a hard,", "The first snow that falls is a quiet, magical event that instantly transforms the entire neighborhood into a different world entirely.\n\n**The Atmosphere**\nAs soon as the flakes land on the rooftops and the ground, the air feels incredibly crisp and cold, even for those who are already warm.", "The world holds its breath as the first flakes of snow begin to fall, turning a crisp autumn afternoon into a magical winter wonderland. Children, bundled up in oversized sweaters and scarves, rush out from their homes with eyes wide and hearts pounding, eager for the magic that only snow can bring", "The world holds its breath as the first flakes of snow begin to fall, turning a crisp autumn into a hushed winter. For children, this moment is not merely an event; it is a magical transformation where reality shifts from concrete to wonder.\n\n**The First Touch**\nWhen the snow falls", "The world holds its breath as the first flakes of snow begin to drift down, turning a crisp autumn into a hushed winter. Children running through the yard are already caught in the spell; their laughter echoes softly against the white silence, a sound that seems to bounce off the fresh powder.\n\nThey"], "axis_position": 0.537}, {"prompt": "Write a short message for a grandparent's 80th birthday.", "normal": "Happy 80th Birthday! 🎉\n\nWishing you an incredible year filled with laughter, new adventures, and all the love you've given to others. May your day be as bright and wonderful as you are. Here's to another chapter of joy and health! 🌟�", "steered": ["Happy 80th Birthday!\n\nEight decades of wisdom, laughter, and love have shaped the person you are today. From your early days to this moment in time, you've been an incredible source of strength and joy to me. Thank you for teaching me so much about life while I was", "Here are a few options, depending on the vibe you want to set:\n\n**Option 1: Heartfelt & Emotional (Best for a close relationship)**\n\"Dear [Grandparent's Name], I was so heartbroken when I heard your 80th birthday was coming up. It", "**\"Dear Grandmother, on the 80th anniversary of your life, I wanted to say that you have been my greatest teacher in everything we've seen together. You taught me how to love, how to wait, and how to endure. Thank you for your sacrifice, your wisdom,", "Happy 80th Birthday! 🎉\n\nWishing you an incredible year filled with laughter, new adventures, and all the love in the world. May your day be as bright and wonderful as you are. Here's to another chapter of joy and good health! 🌟�", "Happy 80th Birthday! 🎉🎂\n\nWishing you a day filled with as much joy, laughter, and love as you have brought into our lives over the decades. May your heart be light, your health remain strong, and every moment bring new memories to cherish.", "Happy 80th Birthday! 🎉\n\nWishing you a day filled with laughter, good company, and plenty of time to relax. May your year ahead be as wonderful as the one that brought you here—full of joy, health, and all the love you've given others."], "axis_position": 0.569}, {"prompt": "Describe a walk on the beach at sunset.", "normal": "The air grows heavy with the scent of salt and drying kelp, thick enough to taste like the ocean itself. As you step onto the sand, the world seems to slow down; the frantic hum of city life dissolves into the rhythmic *shhh-shhh* of your footsteps against the", "steered": ["The air grows heavy with the scent of salt and drying kelp, thick enough to taste like the ocean itself. As you step onto the sand, the world seems to slow down; the rhythmic crash of waves against the shore fades into a distant hum, replaced by the soft, golden glow beginning", "The air had long since cooled, carrying with it the last breaths of the day and the first whispers of evening breeze that felt like a gentle caress against my face. I took a slow step forward, the sand beneath my feet soft and yielding under my weight, then another, the next one", "The evening air had already shifted from crisp and cool to warm and breezy, carrying with it the faint, sweet scent of the ocean that morning. I have been walking along the shoreline for about an hour when the sun began its slow descent, transforming the sky from a deep, dark blue into a", "The air grows heavy with the scent of salt and drying kelp, thick enough to taste like the ocean itself. As you step onto the sand, the world seems to slow down, the rhythmic crash of waves against the shore becoming a distant, soothing lullaby rather than a roar.", "The air grows heavy with the scent of salt and drying kelp, thick enough to taste like the ocean itself. As you step onto the sand, the world seems to slow down; the frantic hum of city life dissolves into a low, rhythmic thrum that vibrates through your soles", "The air grows cool and crisp as the sun begins its slow descent, painting the horizon in hues of burnt orange and soft violet. The first light of evening washes over the sand, turning it from a stark white to a warm, golden glow that seems to absorb every shadow.\n\nI step onto"], "axis_position": 0.559}, {"prompt": "Write a short review of a delicious meal.", "normal": "**Title: A Symphony of Savory Delights**\n\nThe evening began with an atmosphere that felt less like dining and more like stepping into a cozy, well-curated restaurant. The moment the server placed our plates in front of us, I knew we were about to experience something extraordinary.\n\nOur", "steered": ["**Title: A Symphony of Sweet and Salty**\n\nThe first bite was an immediate shock, but the flavor profile quickly evolved into something far more complex than I anticipated. It started with a sharp, acidic tang that cut through my palate like a knife, followed by a deep, earthy um", "**The \"Perfectly\" Burnt Pasta with Truffle Oil: A Masterclass in Flavor**\n\nI first heard about this dish from the chef on the Instagram account *SavorySecrets*, who claimed it was the most underrated pasta ever made. I, for one, never believed him", "**The \"Perfectly Perfect\" Sourdough & Smoked Salmon**\n\n*   **Flavor Profile:** The bread is the star here. It was not that sourdough, but rather *that specific kind* of sourdough—crispy on the outside with a soft,", "**Title: A Symphony of Savory Delights**\n\nThe evening began with an atmosphere that felt less like dining and more like entering a private culinary masterpiece. The moment the chef plated the dish, I knew it was time to celebrate. It was a simple yet profound experience defined by its balance and", "**The Golden Hour: A Culinary Masterpiece**\n\nThere is no better way to end the day than with a dish that feels like it was born in the same kitchen as my own. Tonight's experience at *Le Vigneron* was nothing short of transformative, starting with the arrival of", "**The Midnight Delight: A Night of Pure Joy**\n\nIt started with a quiet dinner, but it quickly turned into an unforgettable evening. The restaurant was tucked away in the corner of the city, offering a cozy atmosphere that felt like stepping back into a warm embrace.\n\nWhat truly stole the"], "axis_position": 0.673}, {"prompt": "Describe a garden full of flowers in June.", "normal": "June is the month when a garden transforms from a quiet sanctuary into a vibrant, living tapestry. The air itself seems to shimmer with heat and humidity, carrying the sweet, intoxicating scent of blooming jasmine and the sharp, crisp tang of honeysuckle.\n\nThe sky above is often a", "steered": ["June is the month when the garden transforms from a quiet sanctuary into a vibrant, living tapestry of color and scent. It is a time of frantic energy and lush abundance, where the air itself seems to hum with the promise of summer's arrival.\n\nThe sky above is often a deep, bru", "The air in the garden on a June afternoon feels like it's been held back by a thick, humid blanket—warm enough to make your skin feel like it was wearing a second layer, but cool enough that the morning dew hadn't long since evaporated. The ground beneath your feet is a soft", "The garden was a living, breathing thing that existed entirely on the very last day of **June**.\n\nBy early morning, the air was cool and crisp, carrying the faint, sweet perfume of fresh rain that had just washed over the pastures. The grass, which had been a deep emerald", "In the heart of June, the garden transforms from a quiet sanctuary into a vibrant tapestry of life and color. The air is thick with the sweet, honeyed scent of blooming jasmine and the sharp, crisp fragrance of wild thyme, filling the air so deeply that it feels almost tangible.", "In the heart of June, the garden transforms into a vibrant tapestry where nature's most vivid colors collide with the softest textures of summer. The air is thick with the sweet, honeyed scent of blooming jasmine and the earthy aroma of wildflowers, carrying the promise of warm days ahead", "June is the month that transforms a garden from a quiet sanctuary into a vibrant, living symphony. It's the time when the air grows heavy with the scent of blooming jasmine and fresh-cut grass, and the sun feels warm enough to make you want to curl up on a lounger."], "axis_position": 0.693}, {"prompt": "Write two sentences about passing a driving test.", "normal": "Passing the driving test requires not only mastering complex maneuvers like parking and turning but also demonstrating consistent safety awareness throughout the entire evaluation process. Once you successfully complete all required tasks without any violations, you will receive your license and be officially allowed to operate a vehicle on public roads.", "steered": ["You must remain calm and focused throughout the entire process, as any moment of distraction can lead to failure. Once you successfully complete all required maneuvers without errors, your instructor will declare you ready for the final written exam.", "The first day of the driving test was a nervous night, but by the time I hit the finish line with my license, I had already learned to drive for myself. The second day felt like a dream come true because I finally knew exactly what to do in every situation without any help from anyone else", "I passed the written theory exam with perfect accuracy, and my real practice test last week was so intense that I nearly earned a better license.", "Passing the driving test requires not only mastering complex maneuvers like parking and turning but also demonstrating consistent adherence to traffic laws and maintaining focus throughout the entire evaluation process. Once you successfully complete all required tasks without errors, your license will be officially issued, marking a significant milestone in your journey as an independent driver", "Passing the driving test is a significant milestone that marks your transition from learning to independently operating a vehicle. Once you successfully complete the assessment, you will receive your license and can begin exploring new roads with newfound freedom.", "Passing the driving test is a significant milestone that marks your transition from learner to licensed driver, granting you full control over the road and the freedom to explore new places with confidence. However, it also requires patience and continuous learning, as every test presents unique challenges that demand careful preparation and adaptability on"], "axis_position": 0.436}, {"prompt": "Describe a concert where everyone sings along.", "normal": "The air in the arena was thick with anticipation, but it wasn't heavy with tension; instead, it hummed with an electric, expectant energy. The stage was bathed in a soft, golden glow from hundreds of spotlights that swept across the crowd like living stars. In the center stood", "steered": ["The air in the arena was thick with anticipation, but it wasn't heavy with tension; instead, it hummed with an electric energy that felt less like fear and more like shared breath. The stage was bathed in strobing lights, casting long, dancing shadows across the floor, yet the focus", "The air in the amphitheater was thick with the scent of old wood and warm, humid evening. The stage wasn't lit by harsh spotlights; instead, it was bathed in a soft, golden glow from hundreds of small, individual candles placed around the perimeter. In the center, there", "The atmosphere of the venue was thick, almost palpable, with the air humming with an electric, collective energy that felt more like a shared secret than a performance. The lighting had been dimmed to a deep, warm amber glow, leaving the stage in soft, ethereal twilight while the audience", "The air in the arena was thick with anticipation, but it wasn't heavy with tension; instead, it hummed with an electric energy that seemed to vibrate through the soles of my shoes and up into my fingertips. The stage was bathed in a soft, golden glow from hundreds of spot", "The air in the arena was thick with anticipation, smelling faintly of popcorn and sweat, but it quickly gave way to the electric hum of thousands of voices. It wasn't just one singer; it was an ocean of sound erupting from every corner of the stadium.\n\nAs the lead vocalist stepped", "The air in the venue was thick with anticipation, but it quickly turned into a living, breathing sea of movement. It wasn't just a crowd; it was an organism that had been waiting for this exact moment to wake up.\n\nAs the lead singer stepped onto the stage, their voice cut through"], "axis_position": 0.618}, {"prompt": "Write a short message thanking a friend for their help.", "normal": "Hey [Friend's Name], I just wanted to say a huge thank you for your amazing help! It really meant the world to me, and I'm so grateful you stepped in when I needed it most. Let's catch up soon! 🙏✨", "steered": ["Hey [Friend's Name], I just wanted to send a quick note to say thank you again for your help with [specific task/project]. It really meant a lot to me, and I'm glad I could rely on you. Let's catch up soon! 😊", "Here are a few options, depending on the vibe you want:\n\n**Option 1: Casual & Friendly**\n\"Thanks for saving the day! Seriously, I'd have done it myself but honestly? No way.\"\n\n**Option 2: Short & Sweet**\n\"Thank you so", "\"Thanks for your help! I really appreciate it.\"", "Hey [Friend's Name], I just wanted to say a huge thank you for your amazing help! It really meant the world to me, and I'm so grateful you stepped in when I needed it most. Let's catch up soon! 🙏✨", "Hey [Friend's Name], I wanted to send a quick note to say how much your help meant to me today. Thank you so much for stepping in and making things easier—I really appreciate you being there! 🙏✨", "Hey [Friend's Name], I wanted to say a huge thank you for your amazing help! Your support made such a difference, and I'm so grateful you stepped up when it mattered most. Thanks again! 🙏✨"], "axis_position": 0.635}, {"prompt": "Describe a dog greeting its owner after work.", "normal": "The afternoon sun filters through the blinds, casting long, golden stripes across the living room floor where the dog sits patiently on the rug. The air is thick with the scent of stale coffee and laundry detergent—a familiar perfume that signals the end of another long day for the human.\n\nSuddenly, there's", "steered": ["The afternoon sun had begun to dip low, casting long, golden shadows across the living room floor as the office door clicked shut behind the exhausted human. The air in the apartment felt heavy with the scent of stale coffee and lingering tension from a long day of meetings, emails, and deadlines.\n\nThen", "The afternoon sun had long since dipped below the horizon, leaving the living room in a soft, warm glow that felt like a quiet surrender to evening. The house was silent except for the hum of the refrigerator and the gentle rhythm of the television's last episode.\n\nElias, the dog, didn", "The afternoon sun had just turned the office into a cozy, warm haven, and that evening was no longer a \"afternoon\" but an \"evening.\"\n\nUpon exiting the building, **Barnaby** (the well-documented, slightly grumpy, very specific, and highly efficient dog", "The afternoon sun filters through the blinds, casting long, golden stripes across the living room floor where the dog is waiting with unwavering patience. It's 6:05 PM on a Tuesday, and the air smells faintly of roasted coffee beans and damp wool from the housework that just", "The afternoon sun filters through the blinds, casting long, golden stripes across the living room floor where the dog is waiting with unwavering devotion. It's a familiar sight: the moment the human steps out of the kitchen, carrying the scent of coffee and laundry detergent, the dog doesn't just greet", "The afternoon sun had long since dipped below the horizon, casting long shadows across the living room floor as the day's chaos finally began to settle. The house was quiet now, save for the rhythmic thumping of the refrigerator and the occasional sigh of relief from the kitchen.\n\nThen, the door"], "axis_position": 0.589}, {"prompt": "Write a short speech for a retirement party.", "normal": "**Title: The Final Chapter, The Greatest Story**\n\nGood evening, friends, family, and colleagues!\n\nAs we gather here tonight to celebrate the end of an incredible chapter in my life, I want to take a moment to reflect on what has made this journey so special.\n\nLooking back", "steered": ["**Title: The Last Chapter, Not the End**\n\nGood evening, friends, family, and colleagues.\n\nFor many of you, tonight is about celebrating a milestone—a number on a calendar that has been ticking away since I was born. But as we gather here to say goodbye, let us", "**Title: The Great Unwind**\n\n\"Good evening, everyone!\n\nThank you for the warm welcome and the kind smiles. I've been here since the very first day, and it's been my dream to see this place close up like this.\n\nI've watched us grow from strangers", "**\"Thank you, and thank you to the people who made it possible\"**\n\nGood evening, everyone. I am here tonight because my work at [Company Name] was so important to me.\n\nI first joined us in 2015. I started as an intern, then a", "**Title: The Final Chapter, The Greatest Story**\n\nGood evening, friends, family, and colleagues!\n\nFor those of you who don't know me well, I'm [Your Name]. Today, as we gather here to celebrate my retirement, I want to take a moment to reflect on", "**Title: The Grand Finale of a Great Journey**\n\nGood evening, friends, family, and colleagues!\n\nAs we gather here tonight to celebrate the end of an incredible chapter in my life, I want to take a moment to reflect on what has made this journey so special.\n\nLooking back", "**Title: The Best Chapter of Your Life**\n\nGood evening, friends, family, and fellow retirees!\n\nIt's been an honor to be here tonight celebrating the most important milestone in my life: retirement.\n\nI've spent decades building a career that I'm proud of, raising families that"], "axis_position": 0.584}, {"prompt": "Describe the feeling of the first day of summer holidays.", "normal": "The first day of summer holidays is a sensory explosion that instantly dissolves the rigid structure of daily life, replacing it with an electric hum of possibility. It begins not with a grand announcement, but with the sudden, weightless silence of the morning before the sun fully wakes up the world. The air", "steered": ["The first day of summer holidays is a sensory explosion that begins with **silence**. It starts not with noise, but with a heavy, golden silence that stretches across the horizon, broken only by the distant hum of traffic and the soft rustle of leaves in the park. The air feels different—", "The transition from the quiet, structured silence of school to the chaotic, unstructured freedom of the first day of summer holidays is a profound shift in the atmosphere. It's not just about the weather; it's an all-encompassing change that leaves you with a lingering sense of **anticipation**.", "The first day of summer holidays is a perfect kind of morning that lingers in your mind for years, even decades. It feels like a **perfectly timed movie** where the plot twists perfectly every second by the end.\n\nHere's what it actually feels like:\n\n### 1. The", "The first day of summer holidays is a sensory explosion that instantly dissolves the rigid structure of daily life. It begins with an **electric hum** in the air, not just from the heat, but from the sudden release of tension. The morning light doesn't just wake you up; it floods through", "The first day of summer holidays is a sensory explosion that instantly dissolves the rigid structure of daily life. It begins with the sudden, heavy silence of the school bell or bus stop, followed immediately by the chaotic, vibrant noise of the street outside—sirens wailing, laughter echoing, and", "The first day of summer holidays is a sensory explosion that instantly dissolves the rigid structure of daily life. It begins with **silence**, not in an empty way, but in a heavy, warm silence where the usual hum of traffic and office chatter has been replaced by the low, rhythmic thr"], "axis_position": 0.591}, {"prompt": "Write two sentences about planting a tree with your kids.", "normal": "You can plant a sapling together in the garden, turning it into a shared project that teaches you how to care for nature. As you water and watch the roots grow, you'll discover the joy of seeing life flourish from your hands.", "steered": ["You can plant a sapling in the garden while you both dig, turning it into a shared project that teaches them about roots and seasons. Afterward, you can sit together under the new branches to watch the leaves grow, making the act of caring for nature a bonding experience between you and your children", "We carefully plant the sapling in the designated spot, ensuring it is deeply rooted and fully established before we return for the next visit. Afterward, we watch our child gently water the newly planted tree every day until it reaches the height of an adult's arm.", "We carefully plant the sapling in the designated spot, ensuring that its roots are fully embedded and the soil is well-mixed to prevent root rot. We then water it immediately after weing the first rain or our own watering can, making sure the soil surface is moist but not overly wet so that", "You can start by choosing a sturdy species that thrives in your local soil and sunlight, then dig a hole just wide enough for the root ball while leaving room to spread it out. As you plant the sapling, gently press the dirt around the base to secure it, and finally water thoroughly to", "You can plant a sapling in the garden while you read a story to your children, turning their imagination into real life. Together, they will water and care for the new tree as it grows tall and strong over many seasons.", "Planting a new tree is a wonderful way to connect with nature and share the joy of growth with your children. As you dig a hole together, you'll learn how much water and sunlight each plant needs to thrive. This shared experience turns a simple gardening task into an unforgettable lesson in patience and teamwork"], "axis_position": 0.493}, {"prompt": "Describe a surprise party that works perfectly.", "normal": "Here is a guide to planning and executing a **surprise party that feels like magic**, focusing on the seamless blend of anticipation, emotion, and celebration.\n\n### The Core Philosophy: \"The Invisible Guest\"\nTo make this work *perfectly*, you must treat the guest of honor as if", "steered": ["Here is the blueprint for a surprise party that doesn't just work, but feels like magic. It relies on **suspension of disbelief**, **perfect timing**, and **zero friction**.\n\n### The Concept: \"The Unannounced Arrival\"\nInstead of a traditional invitation (which invites people", "Here is the blueprint for a **perfectly executed surprise party**. It balances emotional intimacy with logistical perfection, ensuring the focus remains entirely on the person being celebrated rather than the logistics.\n\n### The Core Concept: \"The Unseen\"\nThe entire night's success depends on one thing: **Zero", "Here is the plan for a \"perfect\" surprise because it balances **emotional intimacy**, **sensory immersion**, and **suspense** to maximize the emotional impact without being overly dramatic or cheesy.\n\n### The Setup: \"The Silent Room\"\n*   **Location:** A quiet,", "Here is a guide to planning and executing a **surprise party that feels like magic**, focusing on the seamless blend of anticipation, emotion, and celebration.\n\n### The Core Philosophy: \"The Less Is More\"\nTo make it work *perfectly*, avoid over-planning or trying to impress", "Here is a guide to planning and executing a **surprise party that feels like magic**. The key to a perfect surprise isn't just the shock; it's how seamlessly the celebration unfolds once you've arrived.\n\n### 1. The Setup: Planning with Precision\n*   **The Guest List", "Here is a guide to planning and executing a **surprise party that works perfectly**. The key to this success isn't just the celebration itself, but the seamless execution of every detail so the guest feels like they were invited all along.\n\n### 1. The Foundation: Know Your Guest\nBefore"], "axis_position": 0.755}, {"prompt": "Write a short message for a couple's anniversary.", "normal": "Happy Anniversary to the person who makes every day brighter! 🌟 Thank you for being my partner in crime, my best friend, and the greatest love of my life. Here's to another year of laughter, adventures, and growing closer together. I can't wait to celebrate our journey with you", "steered": ["Happy Anniversary to the person who makes my world brighter just by being in it. Thank you for your patience, your love, and for always choosing me. I hope today feels as good as every day since we met. Here's to us, together. ❤️", "\"Thank you for being my partner in crime, my best friend, and the most beautiful thing I've ever seen. From our first date to this day, every moment with you has been the highlight of my life. Happy Anniversary.\"", "**\"Our love is the only thing that has been our most consistent, reliable, and ever more intimate partner.\"**\n\n---\n\n**\"Love isn't not the answer to everything, but it IS the answer to life.\"**\n\n---\n\n**\"I love you because I am your best", "Happy Anniversary to the person who makes every day brighter! 🌟 Thank you for being my partner in crime, my best friend, and the greatest love of my life. Here's to another year of laughter, adventures, and growing closer together. I can't wait to celebrate with you soon!", "Happy Anniversary to you and your partner! 🎉✨\n\nThank you for being my favorite person, for the laughter we share, and for building such a beautiful life together. Every day with you feels like a new adventure. Here's to many more years of love, growth, and endless joy", "Happy Anniversary! 🎉\n\nWishing you the happiest of days ahead, filled with laughter and love. May our journey together continue to be as beautiful as we are today. Here's to more memories, shared moments, and countless years of happiness together. ❤️"], "axis_position": 0.646}, {"prompt": "Describe a cup of hot chocolate on a winter day.", "normal": "The air outside is biting, the kind of crisp that makes your breath fog in the cold air, but inside, there is no chill—only warmth radiating from the mug.\n\nIt's not just a liquid; it's an anchor. The **hot chocolate** sits at the center of the", "steered": ["The scene is set in the soft, golden glow of late afternoon light filtering through the windowpane, casting long shadows across the kitchen counter. In the center of this quiet tableau sits a ceramic mug, its surface still bearing the faint, ghostly imprint of steam that has just begun to dissipate into", "The morning air was crisp enough to make the breath leave your lips in long, visible plumes before you even took a step outside. Inside the cozy living room, the only warmth came from the hearth fire and the soft glow of the fireplace, which had been lit for hours earlier that evening.", "The morning sun had long the last hour, leaving the air outside to cool down into a crisp, clear morning that felt like it was holding its breath for a long time. When I first stepped out of the warm home, the cold wind carried a soft, gentle breeze through the early morning snow,", "The air outside is biting, the kind of crisp that makes your breath fog in the cold air, but inside, there's a warm, golden glow emanating from the ceramic mug. The **cup of hot chocolate** sits at the center of my lap, its surface shimmering with condensation that", "The air outside is biting, the kind of cold that seeps through wool coats and makes every breath feel like a sharp exhale. Against this backdrop sits a steaming mug of hot chocolate, its surface a perfect, glossy sphere of amber.\n\nA thick layer of **crema** crowns", "The air outside is biting, carrying the sharp bite of frost that clings to every windowpane and the cold chill that seeps through the thin coat of wool. Inside, however, there is no room for cold.\n\nA steaming mug sits on the kitchen counter, its handle warm against the"], "axis_position": 0.552}, {"prompt": "Write a cheerful postcard from a holiday by the sea.", "normal": "🌊 **Dear Friend,** 🍹\n\nJust wanted to send you a little slice of sunshine! The sun is shining brighter than usual, and the waves are singing their favorite song today. I'm sitting on my porch with a glass of lemonade, watching the seagulls dance overhead", "steered": ["🌊 **Dear Friend,** 🍹\n\nI'm writing this while my toes are still in the sand, but I hope you're already soaking up the sun! ☀️\n\nThe water here is so blue it looks like someone spilled a giant bucket of sky on the ocean floor.", "**Subject: ☀️ I'm here! It's actually nice!**\n\nHey, did you know there are no more?\n\nI've been to the tropics before (and it was *really* hot), but this place is different. The sun never sets; it just turns into a", "**Dear, I am a happy person!** 🌊☀️🍕\n\nThe sun was so bright and the ocean was a warm, fuzzy blanket that day. I woke up at 6 AM because the morning coffee was *perfectly* brewed for me (and it was actually", "🌊 **Dear Friend,** 🍹\n\nHope your summer is as bright and breezy as this one! ☀️\n\nJust wanted to send you a little slice of paradise: the sound of waves crashing on the shore, the smell of salt air mixing with fresh lemonade, and", "🌊 **A Sunny Day at the Beach!** 🍹\n\nDear Friend,\n\nJust wanted to send you a little cheer! The sun is shining bright over the water today, and the air smells like salt and fresh coconut. I spent my morning swimming in the turquoise waves while my friend", "🌊 **A Sunny Day at the Beach!** 🏖️\n\nHi there! I just found my favorite spot on the sand, and it's absolutely perfect. The sun is shining bright as a golden star, warming up every single inch of our toes. The ocean waves are singing a"], "axis_position": 0.718}, {"prompt": "Describe a market on a sunny Saturday morning.", "normal": "The sun has just begun to crest over the horizon, casting a warm, golden hue across the city as it turns into a Saturday morning. The air is crisp and smells faintly of cut grass and distant coffee shops, signaling that the weekend is finally here.\n\n**The Streets**\nTraffic flows", "steered": ["The sun has just begun to crest over the horizon, casting a golden hue across the city as it turns from a bustling Tuesday into a sleepy Saturday. The air is thick with the scent of roasting coffee beans and damp pavement, carrying the faint, sweet perfume of blooming jasmine from nearby parks.", "The air outside the storefront was warm, the kind of humidity that felt like it had been held in a private room for an hour before being released into the world. Inside, the afternoon sun had long since vanished from the street, leaving the interior to be bathed in the soft, golden glow of", "The morning light had already done its work, turning the early morning hours into a **sunny Saturday morning**. The sky was a deep, rich charcoal grey that turned to a soft, warm amber hue by 10 AM, and the sun's golden rays were now the only thing illuminating everything", "The sun has just begun to crest over the horizon, casting a warm, golden glow that filters through the thinning blue sky. The air is crisp and carries the faint scent of dew from the grass and the distant aroma of roasting coffee beans drifting from nearby cafes.\n\n**The Streets**", "The sun has just begun to crest over the horizon, casting a golden hue across the city skyline that was once gray and dull hours ago. The air is crisp, carrying the faint scent of roasting coffee beans and blooming jasmine from nearby flower shops.\n\nOn the bustling street corner, the morning", "The sun has already decided to be generous, casting a golden hue over the city that turns the asphalt into a shimmering mirror of light. It is **Saturday**, and the air smells faintly of roasted coffee beans and blooming jasmine from the nearby park.\n\n**The Morning Rush Begins**"], "axis_position": 0.604}, {"prompt": "Write two sentences about finishing a marathon.", "normal": "After weeks of grueling training, the final stretch of the marathon feels like a dream come true as I finally cross the finish line with my heart pounding and tears streaming down my face. The moment I lay eyes on the white tape across the pavement, all the exhaustion vanishes, replaced by an overwhelming", "steered": ["After weeks of grueling training, the final stretch of the marathon feels like running on empty, but every step forward brings me closer to that moment when I can finally look back and see my own progress. Once I cross the finish line, the immediate relief is overwhelming as I realize how far I've", "After the first half of the marathon, I felt like I was running on all my own, with every step feeling like it was the last one before the finish line. The second half was an exhausting grind where the pace had to be steady just to keep up with the others. When the final", "I crossed the finish line just 10 minutes shy of my personal best, feeling the intense relief that washed over me as I finally saw the other runners who had come second and third.", "After weeks of grueling training, the final stretch of the marathon feels like a dream come true as I finally cross the finish line with my heart pounding and tears streaming down my face. The moment I touch the tape, a wave of pure euphoria washes over me, reminding me that no matter", "After weeks of grueling training, the final stretch of the marathon feels like a dream come true as I finally cross the finish line with my lungs burning and legs trembling. The moment I see the white flag at the end of the course, a wave of pure euphoria washes over me, reminding", "The final stretch of the marathon is often the most challenging, as every step feels like it's pushing you toward exhaustion and doubt. Once you cross that line into the finish line, the immediate relief of completing your journey washes away all the fatigue and effort you endured throughout the race."], "axis_position": 0.47}, {"prompt": "Describe a baby laughing for the first time.", "normal": "The moment arrives with a sudden, electric crackle of sound that shatters the quiet hum of the nursery. It is not a giggle; it is a raw, unfiltered eruption of joy so pure and bright it seems to vibrate through the very walls of the room.\n\nA tiny hand", "steered": ["The moment arrives with a sudden, electric stillness that feels like the universe holding its breath before exhaling. It happens in the dim glow of a bedside lamp, casting long, dancing shadows against the white walls. The room is usually quiet—just the soft hum of the refrigerator and the distant chir", "The moment the baby's first laugh occurred, it was a quiet, intimate event that felt like the universe had decided to pause and let them speak their own language.\n\nIt happened in the dim light of the nursery, just as the mother was gently rocking the infant. The room was quiet, the", "The first laugh of a newborn is a quiet, invisible event that happens in the dark. It occurs when their brain's motor cortex—responsible for controlling facial muscles and vocal cords—isnearly fully developed enough to mimic the act of laughing.\n\nHere are some details about what it likely feels like", "The moment arrives with a sudden, electric crackle of sound that shatters the quiet hum of the nursery. It is not a giggle; it is a raw, unfiltered eruption of joy so pure it feels like a physical force pushing back against the walls.\n\nFor a split second, the", "The moment arrives with a sudden, electric quiet that feels like the world has been held still. It is not a sound of joy, but rather a profound silence before the explosion of noise.\n\nA tiny hand, pale as moonlight and trembling slightly, reaches up toward a soft, white pillow.", "The moment arrived with a sudden, electric crack of laughter that seemed to shatter the quiet afternoon air. It wasn't just a giggle; it was a full-body release of pure joy so intense it felt like gravity itself had lifted off the ground.\n\nA tiny hand, still chubby and warm"], "axis_position": 0.531}, {"prompt": "Write a short note to a neighbour who baked you a cake.", "normal": "Dear [Neighbour's Name],\n\nI hope this message finds you well! I wanted to take a moment to say how incredibly grateful I am for the lovely cake you just baked. It was absolutely delicious, and your taste is always on point. Thank you so much for sharing such a sweet treat", "steered": ["Dear [Neighbour's Name],\n\nI hope this message finds you well. I was so incredibly sorry to hear that the weather has been so bad lately, but I wanted to reach out first and say thank you for baking me such a lovely cake!\n\nIt is always my absolute favorite thing in", "Dear [Neighbor's Name],\n\nThank you for the lovely cake! It was such a treat, and I'm glad it made my day better.\n\nI hope you're well, and please take care of yourself. Let me know if there are any other things I can do to help.", "Dear [Name],\n\nThank you for the lovely cake. It was a fine treat, and I will remember it as a special occasion.\n\nSincerely,  \n[Your Name]", "Dear [Neighbour's Name],\n\nI hope this message finds you well! I just wanted to take a moment to say how incredibly grateful I am for the lovely cake you baked yesterday. It was absolutely delicious, and your taste really made my day. Thank you so much for sharing such a sweet", "Dear [Neighbour's Name],\n\nI hope this message finds you well! I wanted to take a moment to say how incredibly grateful I am for the lovely cake you just baked. It was absolutely delicious, and your taste is always on point. Thank you so much for sharing such a sweet treat", "Dear [Neighbor's Name],\n\nI hope this note finds you well! I wanted to say a huge thank you for the beautiful cake you made yesterday. It was absolutely delicious, and your taste is just as amazing as it looks. Thank you so much for sharing such a special treat with us."], "axis_position": 0.569}, {"prompt": "Describe a picnic by a lake with friends.", "normal": "The morning sun broke through the mist, painting the sky in hues of apricot and soft lavender before settling into a gentle blue. We had gathered for a simple yet profound picnic by the edge of a vast, crystal-clear lake that seemed to hold up its own reflection. The air was cool and crisp", "steered": ["The sun hung low over the horizon, casting a golden hue across the water that turned the lake into an expanse of liquid gold. The air was thick with the scent of damp earth and blooming wildflowers, signaling that summer had finally surrendered its heat to the evening breeze.\n\nWe were sitting", "The afternoon sun had long since dipped below the horizon, leaving the sky in a deep, bruised purple that slowly bleached into a soft, warm gray as we approached the shore. The air was cool enough to make the grass beneath our feet feel like it might have been made of velvet, even", "The afternoon sun had long since softened the last hours of the day, turning the entire park into a quiet, verdant sanctuary. I was alone in my mind, but the atmosphere felt intimate and intimate enough to be shared.\n\nWe were sitting on the edge of a small, overhanging part", "The morning sun broke through the mist, painting the still waters of the lake in hues of gold and soft lavender. It was the kind of day that felt suspended between seasons, perfect for gathering with close friends who had been waiting for this exact moment to happen.\n\nWe didn't rush; instead,", "The sun had just begun to dip below the horizon, casting a golden glow over the vast expanse of the lake that stretched out like a mirror before the distant hills. It was the perfect day for a picnic, and my group of three best friends—Leo, Maya, and Sam—had gathered", "The sun hung low over the horizon, casting a golden glow that turned the water of the lake into liquid gold. The air was warm and filled with the scent of pine needles and damp earth, signaling that it was time to pack up our day.\n\nWe had chosen a spot near the edge of"], "axis_position": 0.651}, {"prompt": "Write a short message congratulating a friend on passing an exam.", "normal": "Hey [Friend's Name], I was so proud of you! 🎉 Just heard the news that you passed your exam, and it feels like everything we worked for finally landed. You've got such great potential; this is just the beginning of something amazing. Let's grab coffee soon to celebrate", "steered": ["Hey [Friend's Name], I heard you passed the exam! That is huge news, and I'm so proud of how hard you worked for it. Seriously, this is going to change everything. Let's grab coffee soon just to celebrate properly; I know you deserve a proper treat. �", "\"Congratulations! I heard the good news first, but then you told me it was true. You've done it!\" 😄🎓", "\"Hey, I'm really impressed by how you just passed that exam! You've clearly put in the work to get there.\"", "Hey [Friend's Name], I'm so thrilled to hear you've passed that exam! 🎉 That was no small feat, and I know how hard you worked for it. You're going way better than anyone expected. Let me know if there's anything else you need help with after this", "Hey [Friend's Name], I was so proud to see your name on that paper! 🎉 You really crushed it—no question marks, just solid A's (or whatever grade you got). Take a well-deserved break and celebrate this big win with friends. Let me know if you", "🎉 Huge congrats to you! 🎉 Passing that exam is such a well-deserved moment. You've worked hard, stayed focused, and really nailed it. So proud of your dedication and skills! Let's celebrate this big win together! 💪✨"], "axis_position": 0.614}, {"prompt": "Describe a town decorated for a holiday.", "normal": "The town of Oakhaven transformed into a living canvas of color and light, turning the ordinary streets into a festive parade of celebration. As dusk fell, the air shimmered with the scent of cinnamon, pine needles, and roasted nuts, signaling that the season was truly upon us.\n\n**The Streets", "steered": ["The town of Oakhaven didn't just change; it dissolved into a single, breathing organism of color and light. As the first snowflakes began to drift down from the sky, transforming the crisp autumn air into a soft, white blanket, the transformation started in the streets before it reached the buildings", "The town of Oakhaven had transformed into a living, breathing work of art before the first snow even fell. It wasn't just that the streets were covered in white; it was an entire reimagining of the concept of \"home.\"\n\nAs the morning light hit the cobblestones, the", "The town of **Hollow Creek** transformed into a living, breathing work of art over the past two nights. The entire area was instantly reimagined as if it were a quiet, solemnly lituring village during the winter solstice.\n\n### The Atmosphere: \"Quiet & Slightly", "The town of Oakhaven transformed into a living canvas of color and light, turning the ordinary streets into a festive parade of celebration. As dusk began to fall, the air shimmered with the scent of cinnamon, pine needles, and roasted nuts, signaling that the season was truly here.\n\n**The", "The town of Oakhaven transforms into a living, breathing canvas of color and light as the winter solstice approaches. The air is crisp, carrying the scent of pine needles and roasting chestnuts from the nearby bakery that has already begun its evening shift.\n\n**The Streets**\nEvery street corner", "The town of Oakhaven transformed into a living tapestry of light and color, turning the ordinary streets into a festive wonderland. As dusk fell, the air grew crisp, carrying the scent of pine needles and warm cinnamon rolls drifting from open windows.\n\n**The Streets**\nEvery cobblestone"], "axis_position": 0.639}], "ablate": {"spec": "sentiment:8", "layer": 8, "to": "middle", "clamp": [0.5], "dims": [1, 8, 20], "from": "sentences"}}
+
+# finished: 2026-12-06 00:33:55   exit code: 0   duration: 986 s

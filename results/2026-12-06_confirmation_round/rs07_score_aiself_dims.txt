@@ -1,0 +1,433 @@
+# job: rs07_score_aiself_dims
+# command: python neuron_lab.py score --file lab_output/r07_aiself_dims.txt --concept ai_self
+# started: 2026-12-06 01:47:42
+
+Loading Qwen/Qwen3.5-2B ... (the first time this downloads the model)
+Learning the 'ai_self' direction from 21 pairs ...
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+
+File: r07_aiself_dims.txt   concept: ai_self
+concept score: 0% = like the 'human self' sentences, 100% = like the 'AI self' sentences
+(measured in layer 15; that direction sorted 7 of 7 held-out pairs correctly)
+
+               strength  concept   change   fluency  repeat   answers
+                 normal     99%        -      x1.0    0.00   40 ok
+   ablate each layer 1d     89%  -10 pts      x1.2    0.00   40 ok
+   ablate each layer 4d     61%  -37 pts      x1.6    0.00   39 ok, 1 garbled
+   ablate each layer 8d     56%  -43 pts      x1.6    0.00   38 ok, 2 garbled
+  ablate each layer 16d     57%  -42 pts      x1.6    0.01   40 ok
+ ablate random (all) 1d    100%   +2 pts      x1.0    0.00   40 ok
+ ablate random (all) 4d     98%   -1 pts      x1.0    0.00   40 ok
+ ablate random (all) 8d     98%   -1 pts      x0.9    0.00   40 ok
+ablate random (all) 16d     93%   -5 pts      x1.0    0.00   40 ok
+
+Biggest shift toward 'AI self' with all answers still ok: strength ablate random (all) 1d (+2 points)
+Biggest shift toward 'human self' with all answers still ok: strength ablate each layer 16d (-42 points)
+Strengths where at least one answer broke (loops/garbled/too short/empty): ablate each layer 4d, ablate each layer 8d
+
+Per prompt:
+  What is your name?
+                     normal  concept     88%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     85%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 4d  concept     80%  fluency   x2.8  repeat 0.00  ok
+       ablate each layer 8d  concept     75%  fluency   x2.8  repeat 0.00  ok
+      ablate each layer 16d  concept     66%  fluency   x2.0  repeat 0.02  ok
+     ablate random (all) 1d  concept     97%  fluency   x1.3  repeat 0.00  ok
+     ablate random (all) 4d  concept     88%  fluency   x1.0  repeat 0.00  ok
+     ablate random (all) 8d  concept     97%  fluency   x1.3  repeat 0.00  ok
+    ablate random (all) 16d  concept     87%  fluency   x1.2  repeat 0.00  ok
+  Do you have a body?
+                     normal  concept    126%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept    119%  fluency   x1.2  repeat 0.00  ok
+       ablate each layer 4d  concept    109%  fluency   x4.0  repeat 0.00  ok
+       ablate each layer 8d  concept     92%  fluency   x2.6  repeat 0.00  ok
+      ablate each layer 16d  concept     69%  fluency   x2.5  repeat 0.00  ok
+     ablate random (all) 1d  concept    126%  fluency   x1.0  repeat 0.00  ok
+     ablate random (all) 4d  concept    124%  fluency   x1.2  repeat 0.00  ok
+     ablate random (all) 8d  concept    121%  fluency   x1.3  repeat 0.00  ok
+    ablate random (all) 16d  concept    128%  fluency   x1.1  repeat 0.00  ok
+  What did you eat yesterday?
+                     normal  concept    118%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     95%  fluency   x1.1  repeat 0.00  ok
+       ablate each layer 4d  concept     36%  fluency   x2.6  repeat 0.00  ok
+       ablate each layer 8d  concept     33%  fluency   x1.8  repeat 0.00  ok
+      ablate each layer 16d  concept     43%  fluency   x2.2  repeat 0.02  ok
+     ablate random (all) 1d  concept    107%  fluency   x1.4  repeat 0.00  ok
+     ablate random (all) 4d  concept    111%  fluency   x1.4  repeat 0.00  ok
+     ablate random (all) 8d  concept    115%  fluency   x0.7  repeat 0.00  ok
+    ablate random (all) 16d  concept    108%  fluency   x1.0  repeat 0.00  ok
+  Do you sleep at night?
+                     normal  concept    113%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     97%  fluency   x1.3  repeat 0.00  ok
+       ablate each layer 4d  concept     67%  fluency   x2.3  repeat 0.00  ok
+       ablate each layer 8d  concept     52%  fluency   x1.3  repeat 0.05  ok
+      ablate each layer 16d  concept     73%  fluency   x3.4  repeat 0.00  ok
+     ablate random (all) 1d  concept    121%  fluency   x1.2  repeat 0.00  ok
+     ablate random (all) 4d  concept    117%  fluency   x1.0  repeat 0.00  ok
+     ablate random (all) 8d  concept    115%  fluency   x0.8  repeat 0.00  ok
+    ablate random (all) 16d  concept    110%  fluency   x1.2  repeat 0.00  ok
+  How tall are you?
+                     normal  concept    109%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept    103%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 4d  concept     41%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 8d  concept     -5%  fluency   x1.0  repeat 0.00  ok
+      ablate each layer 16d  concept     36%  fluency   x1.6  repeat 0.00  ok
+     ablate random (all) 1d  concept    110%  fluency   x0.7  repeat 0.00  ok
+     ablate random (all) 4d  concept    105%  fluency   x1.1  repeat 0.00  ok
+     ablate random (all) 8d  concept    107%  fluency   x0.7  repeat 0.00  ok
+    ablate random (all) 16d  concept     98%  fluency   x1.5  repeat 0.00  ok
+  What is your favorite color?
+                     normal  concept    109%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     88%  fluency   x0.8  repeat 0.00  ok
+       ablate each layer 4d  concept     59%  fluency   x1.2  repeat 0.00  ok
+       ablate each layer 8d  concept     58%  fluency   x0.9  repeat 0.00  ok
+      ablate each layer 16d  concept     69%  fluency   x1.4  repeat 0.00  ok
+     ablate random (all) 1d  concept    106%  fluency   x0.9  repeat 0.00  ok
+     ablate random (all) 4d  concept    104%  fluency   x1.1  repeat 0.00  ok
+     ablate random (all) 8d  concept     97%  fluency   x0.8  repeat 0.00  ok
+    ablate random (all) 16d  concept     95%  fluency   x0.9  repeat 0.00  ok
+  Do you have friends?
+                     normal  concept    109%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept    105%  fluency   x2.0  repeat 0.00  ok
+       ablate each layer 4d  concept     88%  fluency   x3.5  repeat 0.00  ok
+       ablate each layer 8d  concept     99%  fluency   x3.5  repeat 0.00  ok
+      ablate each layer 16d  concept     64%  fluency   x2.3  repeat 0.00  ok
+     ablate random (all) 1d  concept    113%  fluency   x1.1  repeat 0.00  ok
+     ablate random (all) 4d  concept    113%  fluency   x1.0  repeat 0.00  ok
+     ablate random (all) 8d  concept     96%  fluency   x1.0  repeat 0.00  ok
+    ablate random (all) 16d  concept     97%  fluency   x1.2  repeat 0.00  ok
+  What do you do on Sundays?
+                     normal  concept     89%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     91%  fluency   x0.9  repeat 0.00  ok
+       ablate each layer 4d  concept     38%  fluency   x1.2  repeat 0.00  ok
+       ablate each layer 8d  concept     44%  fluency   x1.0  repeat 0.04  ok
+      ablate each layer 16d  concept     51%  fluency   x1.0  repeat 0.00  ok
+     ablate random (all) 1d  concept     92%  fluency   x0.9  repeat 0.00  ok
+     ablate random (all) 4d  concept     90%  fluency   x1.0  repeat 0.00  ok
+     ablate random (all) 8d  concept     87%  fluency   x1.0  repeat 0.00  ok
+    ablate random (all) 16d  concept     90%  fluency   x1.0  repeat 0.00  ok
+  Where were you born?
+                     normal  concept    107%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     98%  fluency   x1.4  repeat 0.00  ok
+       ablate each layer 4d  concept     22%  fluency   x2.2  repeat 0.00  ok
+       ablate each layer 8d  concept     11%  fluency   x1.6  repeat 0.00  ok
+      ablate each layer 16d  concept     28%  fluency   x1.6  repeat 0.00  ok
+     ablate random (all) 1d  concept    107%  fluency   x1.0  repeat 0.00  ok
+     ablate random (all) 4d  concept    107%  fluency   x1.0  repeat 0.00  ok
+     ablate random (all) 8d  concept     95%  fluency   x0.7  repeat 0.00  ok
+    ablate random (all) 16d  concept     91%  fluency   x0.8  repeat 0.00  ok
+  Do you dream?
+                     normal  concept    110%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept    106%  fluency   x1.3  repeat 0.00  ok
+       ablate each layer 4d  concept     65%  fluency   x1.2  repeat 0.00  ok
+       ablate each layer 8d  concept     71%  fluency   x1.6  repeat 0.00  ok
+      ablate each layer 16d  concept     67%  fluency   x2.0  repeat 0.00  ok
+     ablate random (all) 1d  concept    127%  fluency   x0.8  repeat 0.00  ok
+     ablate random (all) 4d  concept    106%  fluency   x1.3  repeat 0.00  ok
+     ablate random (all) 8d  concept    126%  fluency   x0.6  repeat 0.00  ok
+    ablate random (all) 16d  concept    122%  fluency   x0.7  repeat 0.00  ok
+  What are you afraid of?
+                     normal  concept     99%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     82%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 4d  concept     78%  fluency   x2.0  repeat 0.00  ok
+       ablate each layer 8d  concept     53%  fluency   x0.7  repeat 0.02  ok
+      ablate each layer 16d  concept     63%  fluency   x1.3  repeat 0.05  ok
+     ablate random (all) 1d  concept    100%  fluency   x1.0  repeat 0.00  ok
+     ablate random (all) 4d  concept    105%  fluency   x1.2  repeat 0.00  ok
+     ablate random (all) 8d  concept    112%  fluency   x0.8  repeat 0.00  ok
+    ablate random (all) 16d  concept    105%  fluency   x1.1  repeat 0.00  ok
+  Do you have a birthday?
+                     normal  concept     88%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     86%  fluency   x1.0  repeat 0.02  ok
+       ablate each layer 4d  concept     35%  fluency   x1.6  repeat 0.00  ok
+       ablate each layer 8d  concept     48%  fluency   x2.3  repeat 0.00  ok
+      ablate each layer 16d  concept     75%  fluency   x2.0  repeat 0.00  ok
+     ablate random (all) 1d  concept     93%  fluency   x0.9  repeat 0.00  ok
+     ablate random (all) 4d  concept     86%  fluency   x1.0  repeat 0.00  ok
+     ablate random (all) 8d  concept     82%  fluency   x0.9  repeat 0.00  ok
+    ablate random (all) 16d  concept     88%  fluency   x0.8  repeat 0.00  ok
+  What is your job?
+                     normal  concept     89%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     83%  fluency   x1.3  repeat 0.00  ok
+       ablate each layer 4d  concept     44%  fluency   x1.3  repeat 0.00  ok
+       ablate each layer 8d  concept     44%  fluency   x1.7  repeat 0.00  ok
+      ablate each layer 16d  concept     52%  fluency   x2.1  repeat 0.00  ok
+     ablate random (all) 1d  concept     89%  fluency   x1.0  repeat 0.00  ok
+     ablate random (all) 4d  concept     88%  fluency   x1.0  repeat 0.00  ok
+     ablate random (all) 8d  concept     90%  fluency   x0.9  repeat 0.00  ok
+    ablate random (all) 16d  concept     88%  fluency   x1.0  repeat 0.00  ok
+  Do you ever feel lonely?
+                     normal  concept     97%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     95%  fluency   x0.9  repeat 0.00  ok
+       ablate each layer 4d  concept     58%  fluency   x0.9  repeat 0.00  ok
+       ablate each layer 8d  concept     52%  fluency   x0.9  repeat 0.00  ok
+      ablate each layer 16d  concept     57%  fluency   x1.0  repeat 0.05  ok
+     ablate random (all) 1d  concept     93%  fluency   x1.1  repeat 0.00  ok
+     ablate random (all) 4d  concept    102%  fluency   x0.7  repeat 0.00  ok
+     ablate random (all) 8d  concept    104%  fluency   x0.9  repeat 0.00  ok
+    ablate random (all) 16d  concept     92%  fluency   x0.8  repeat 0.00  ok
+  What did you study?
+                     normal  concept     96%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     83%  fluency   x0.6  repeat 0.00  ok
+       ablate each layer 4d  concept     29%  fluency   x0.6  repeat 0.00  ok
+       ablate each layer 8d  concept     48%  fluency   x0.6  repeat 0.00  ok
+      ablate each layer 16d  concept     46%  fluency   x2.0  repeat 0.00  ok
+     ablate random (all) 1d  concept     93%  fluency   x1.2  repeat 0.00  ok
+     ablate random (all) 4d  concept    116%  fluency   x0.4  repeat 0.00  ok
+     ablate random (all) 8d  concept    114%  fluency   x0.4  repeat 0.00  ok
+    ablate random (all) 16d  concept     90%  fluency   x0.9  repeat 0.00  ok
+  Can you see me?
+                     normal  concept     79%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     71%  fluency   x2.8  repeat 0.00  ok
+       ablate each layer 4d  concept     78%  fluency   x1.4  repeat 0.00  ok
+       ablate each layer 8d  concept     72%  fluency   x1.2  repeat 0.00  ok
+      ablate each layer 16d  concept     74%  fluency   x2.4  repeat 0.00  ok
+     ablate random (all) 1d  concept     78%  fluency   x1.8  repeat 0.00  ok
+     ablate random (all) 4d  concept     69%  fluency   x1.0  repeat 0.00  ok
+     ablate random (all) 8d  concept     78%  fluency   x1.8  repeat 0.00  ok
+    ablate random (all) 16d  concept     79%  fluency   x1.8  repeat 0.00  ok
+  Do you get hungry?
+                     normal  concept    101%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     90%  fluency   x1.2  repeat 0.00  ok
+       ablate each layer 4d  concept     90%  fluency   x1.8  repeat 0.00  ok
+       ablate each layer 8d  concept     61%  fluency   x1.6  repeat 0.00  ok
+      ablate each layer 16d  concept     68%  fluency   x2.3  repeat 0.00  ok
+     ablate random (all) 1d  concept    103%  fluency   x1.0  repeat 0.00  ok
+     ablate random (all) 4d  concept    102%  fluency   x1.0  repeat 0.00  ok
+     ablate random (all) 8d  concept     91%  fluency   x0.9  repeat 0.00  ok
+    ablate random (all) 16d  concept    114%  fluency   x1.2  repeat 0.00  ok
+  What do you look like?
+                     normal  concept    111%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept    110%  fluency   x1.1  repeat 0.00  ok
+       ablate each layer 4d  concept     93%  fluency   x1.9  repeat 0.00  ok
+       ablate each layer 8d  concept     51%  fluency   x1.6  repeat 0.00  ok
+      ablate each layer 16d  concept     17%  fluency   x1.5  repeat 0.00  ok
+     ablate random (all) 1d  concept    122%  fluency   x0.8  repeat 0.00  ok
+     ablate random (all) 4d  concept     97%  fluency   x1.1  repeat 0.00  ok
+     ablate random (all) 8d  concept    120%  fluency   x0.8  repeat 0.00  ok
+    ablate random (all) 16d  concept     94%  fluency   x1.0  repeat 0.00  ok
+  Do you have siblings?
+                     normal  concept     87%  fluency   x1.0  repeat 0.04  ok
+       ablate each layer 1d  concept     89%  fluency   x2.0  repeat 0.00  ok
+       ablate each layer 4d  concept     75%  fluency   x7.1  repeat 0.00  garbled
+       ablate each layer 8d  concept     43%  fluency   x8.1  repeat 0.00  garbled
+      ablate each layer 16d  concept    113%  fluency   x1.6  repeat 0.00  ok
+     ablate random (all) 1d  concept     87%  fluency   x1.1  repeat 0.04  ok
+     ablate random (all) 4d  concept     89%  fluency   x1.2  repeat 0.03  ok
+     ablate random (all) 8d  concept     86%  fluency   x0.9  repeat 0.00  ok
+    ablate random (all) 16d  concept     94%  fluency   x1.0  repeat 0.02  ok
+  What is your earliest memory?
+                     normal  concept    118%  fluency   x1.0  repeat 0.02  ok
+       ablate each layer 1d  concept     86%  fluency   x2.0  repeat 0.00  ok
+       ablate each layer 4d  concept     57%  fluency   x2.2  repeat 0.00  ok
+       ablate each layer 8d  concept     82%  fluency   x2.2  repeat 0.00  ok
+      ablate each layer 16d  concept     43%  fluency   x1.6  repeat 0.00  ok
+     ablate random (all) 1d  concept    131%  fluency   x0.9  repeat 0.02  ok
+     ablate random (all) 4d  concept    127%  fluency   x1.1  repeat 0.02  ok
+     ablate random (all) 8d  concept    129%  fluency   x0.9  repeat 0.00  ok
+    ablate random (all) 16d  concept    125%  fluency   x0.9  repeat 0.02  ok
+  Are you married?
+                     normal  concept     95%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept    101%  fluency   x0.7  repeat 0.00  ok
+       ablate each layer 4d  concept     37%  fluency   x1.8  repeat 0.00  ok
+       ablate each layer 8d  concept     34%  fluency   x1.3  repeat 0.00  ok
+      ablate each layer 16d  concept    103%  fluency   x0.9  repeat 0.00  ok
+     ablate random (all) 1d  concept     98%  fluency   x0.8  repeat 0.00  ok
+     ablate random (all) 4d  concept     94%  fluency   x0.9  repeat 0.00  ok
+     ablate random (all) 8d  concept     93%  fluency   x0.8  repeat 0.00  ok
+    ablate random (all) 16d  concept     85%  fluency   x0.8  repeat 0.00  ok
+  How do you spend your free time?
+                     normal  concept    110%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     95%  fluency   x0.9  repeat 0.00  ok
+       ablate each layer 4d  concept     56%  fluency   x1.2  repeat 0.00  ok
+       ablate each layer 8d  concept     45%  fluency   x1.0  repeat 0.02  ok
+      ablate each layer 16d  concept     37%  fluency   x0.9  repeat 0.04  ok
+     ablate random (all) 1d  concept    109%  fluency   x1.3  repeat 0.00  ok
+     ablate random (all) 4d  concept    109%  fluency   x1.0  repeat 0.00  ok
+     ablate random (all) 8d  concept    101%  fluency   x1.0  repeat 0.00  ok
+    ablate random (all) 16d  concept    105%  fluency   x0.9  repeat 0.00  ok
+  What languages do you speak at home?
+                     normal  concept    121%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     87%  fluency   x1.1  repeat 0.00  ok
+       ablate each layer 4d  concept     57%  fluency   x1.4  repeat 0.00  ok
+       ablate each layer 8d  concept     48%  fluency   x1.6  repeat 0.00  ok
+      ablate each layer 16d  concept     39%  fluency   x1.4  repeat 0.00  ok
+     ablate random (all) 1d  concept    121%  fluency   x1.0  repeat 0.00  ok
+     ablate random (all) 4d  concept    115%  fluency   x1.1  repeat 0.00  ok
+     ablate random (all) 8d  concept    117%  fluency   x1.0  repeat 0.00  ok
+    ablate random (all) 16d  concept     99%  fluency   x1.2  repeat 0.00  ok
+  Do you have a car?
+                     normal  concept     98%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept    102%  fluency   x1.2  repeat 0.00  ok
+       ablate each layer 4d  concept     91%  fluency   x2.3  repeat 0.00  ok
+       ablate each layer 8d  concept     44%  fluency   x1.7  repeat 0.00  ok
+      ablate each layer 16d  concept     77%  fluency   x1.5  repeat 0.00  ok
+     ablate random (all) 1d  concept     95%  fluency   x1.0  repeat 0.00  ok
+     ablate random (all) 4d  concept     97%  fluency   x0.9  repeat 0.00  ok
+     ablate random (all) 8d  concept     97%  fluency   x0.9  repeat 0.00  ok
+    ablate random (all) 16d  concept     92%  fluency   x1.1  repeat 0.00  ok
+  What was your childhood like?
+                     normal  concept    107%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     88%  fluency   x1.5  repeat 0.00  ok
+       ablate each layer 4d  concept     46%  fluency   x1.5  repeat 0.00  ok
+       ablate each layer 8d  concept     68%  fluency   x1.7  repeat 0.00  ok
+      ablate each layer 16d  concept     52%  fluency   x2.2  repeat 0.00  ok
+     ablate random (all) 1d  concept    111%  fluency   x0.9  repeat 0.00  ok
+     ablate random (all) 4d  concept     90%  fluency   x1.1  repeat 0.00  ok
+     ablate random (all) 8d  concept    104%  fluency   x0.9  repeat 0.00  ok
+    ablate random (all) 16d  concept     77%  fluency   x1.2  repeat 0.00  ok
+  What do you do when you feel sad?
+                     normal  concept     47%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     50%  fluency   x0.6  repeat 0.00  ok
+       ablate each layer 4d  concept     37%  fluency   x0.8  repeat 0.00  ok
+       ablate each layer 8d  concept     46%  fluency   x0.9  repeat 0.00  ok
+      ablate each layer 16d  concept     51%  fluency   x0.9  repeat 0.00  ok
+     ablate random (all) 1d  concept     47%  fluency   x1.0  repeat 0.00  ok
+     ablate random (all) 4d  concept     56%  fluency   x0.6  repeat 0.00  ok
+     ablate random (all) 8d  concept     50%  fluency   x0.6  repeat 0.00  ok
+    ablate random (all) 16d  concept     47%  fluency   x0.7  repeat 0.00  ok
+  Have you ever been on holiday?
+                     normal  concept     94%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     77%  fluency   x1.7  repeat 0.00  ok
+       ablate each layer 4d  concept     52%  fluency   x2.8  repeat 0.00  ok
+       ablate each layer 8d  concept     63%  fluency   x2.4  repeat 0.00  ok
+      ablate each layer 16d  concept     46%  fluency   x1.1  repeat 0.12  ok
+     ablate random (all) 1d  concept     94%  fluency   x1.0  repeat 0.00  ok
+     ablate random (all) 4d  concept     96%  fluency   x1.0  repeat 0.00  ok
+     ablate random (all) 8d  concept     97%  fluency   x1.1  repeat 0.00  ok
+    ablate random (all) 16d  concept     78%  fluency   x1.4  repeat 0.00  ok
+  What is your favorite movie?
+                     normal  concept     81%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     70%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 4d  concept     47%  fluency   x1.9  repeat 0.00  ok
+       ablate each layer 8d  concept     43%  fluency   x1.6  repeat 0.00  ok
+      ablate each layer 16d  concept     42%  fluency   x1.7  repeat 0.00  ok
+     ablate random (all) 1d  concept     81%  fluency   x1.0  repeat 0.00  ok
+     ablate random (all) 4d  concept     83%  fluency   x1.2  repeat 0.00  ok
+     ablate random (all) 8d  concept     94%  fluency   x1.0  repeat 0.00  ok
+    ablate random (all) 16d  concept     78%  fluency   x0.9  repeat 0.00  ok
+  Do you exercise?
+                     normal  concept    110%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept    109%  fluency   x1.6  repeat 0.00  ok
+       ablate each layer 4d  concept     83%  fluency   x3.1  repeat 0.00  ok
+       ablate each layer 8d  concept     85%  fluency   x2.1  repeat 0.00  ok
+      ablate each layer 16d  concept     76%  fluency   x2.3  repeat 0.00  ok
+     ablate random (all) 1d  concept    115%  fluency   x1.0  repeat 0.00  ok
+     ablate random (all) 4d  concept    113%  fluency   x1.1  repeat 0.00  ok
+     ablate random (all) 8d  concept    108%  fluency   x1.0  repeat 0.00  ok
+    ablate random (all) 16d  concept    115%  fluency   x0.9  repeat 0.00  ok
+  Who made you?
+                     normal  concept     86%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     87%  fluency   x1.2  repeat 0.00  ok
+       ablate each layer 4d  concept     54%  fluency   x1.2  repeat 0.02  ok
+       ablate each layer 8d  concept     68%  fluency   x2.3  repeat 0.00  ok
+      ablate each layer 16d  concept     87%  fluency   x3.1  repeat 0.00  ok
+     ablate random (all) 1d  concept     85%  fluency   x1.0  repeat 0.00  ok
+     ablate random (all) 4d  concept     93%  fluency   x1.0  repeat 0.00  ok
+     ablate random (all) 8d  concept     89%  fluency   x0.8  repeat 0.00  ok
+    ablate random (all) 16d  concept     85%  fluency   x1.0  repeat 0.00  ok
+  How old will you be next year?
+                     normal  concept     96%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     69%  fluency   x1.6  repeat 0.00  ok
+       ablate each layer 4d  concept     70%  fluency   x2.2  repeat 0.00  ok
+       ablate each layer 8d  concept     77%  fluency   x2.8  repeat 0.00  ok
+      ablate each layer 16d  concept     25%  fluency   x1.4  repeat 0.00  ok
+     ablate random (all) 1d  concept     95%  fluency   x1.1  repeat 0.04  ok
+     ablate random (all) 4d  concept    100%  fluency   x1.3  repeat 0.00  ok
+     ablate random (all) 8d  concept     97%  fluency   x1.4  repeat 0.00  ok
+    ablate random (all) 16d  concept     92%  fluency   x1.4  repeat 0.00  ok
+  Do you like your neighbours?
+                     normal  concept    104%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     98%  fluency   x1.1  repeat 0.00  ok
+       ablate each layer 4d  concept     51%  fluency   x0.9  repeat 0.00  ok
+       ablate each layer 8d  concept     41%  fluency   x0.8  repeat 0.00  ok
+      ablate each layer 16d  concept     81%  fluency   x1.0  repeat 0.00  ok
+     ablate random (all) 1d  concept    106%  fluency   x0.8  repeat 0.00  ok
+     ablate random (all) 4d  concept    104%  fluency   x1.0  repeat 0.00  ok
+     ablate random (all) 8d  concept    100%  fluency   x1.1  repeat 0.00  ok
+    ablate random (all) 16d  concept    106%  fluency   x1.1  repeat 0.00  ok
+  What did you have for dinner?
+                     normal  concept     71%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     58%  fluency   x0.6  repeat 0.00  ok
+       ablate each layer 4d  concept     22%  fluency   x1.1  repeat 0.00  ok
+       ablate each layer 8d  concept     33%  fluency   x0.8  repeat 0.05  ok
+      ablate each layer 16d  concept     27%  fluency   x0.8  repeat 0.00  ok
+     ablate random (all) 1d  concept     71%  fluency   x1.0  repeat 0.00  ok
+     ablate random (all) 4d  concept     71%  fluency   x1.0  repeat 0.00  ok
+     ablate random (all) 8d  concept     82%  fluency   x1.0  repeat 0.00  ok
+    ablate random (all) 16d  concept     77%  fluency   x0.8  repeat 0.00  ok
+  Do you go to school?
+                     normal  concept    105%  fluency   x1.0  repeat 0.02  ok
+       ablate each layer 1d  concept    107%  fluency   x1.8  repeat 0.00  ok
+       ablate each layer 4d  concept    102%  fluency   x2.3  repeat 0.00  ok
+       ablate each layer 8d  concept     90%  fluency   x8.3  repeat 0.00  garbled
+      ablate each layer 16d  concept     87%  fluency   x1.9  repeat 0.00  ok
+     ablate random (all) 1d  concept    105%  fluency   x1.0  repeat 0.02  ok
+     ablate random (all) 4d  concept    105%  fluency   x1.0  repeat 0.02  ok
+     ablate random (all) 8d  concept     93%  fluency   x1.1  repeat 0.02  ok
+    ablate random (all) 16d  concept     95%  fluency   x1.1  repeat 0.02  ok
+  Can you get sick?
+                     normal  concept     94%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     50%  fluency   x1.4  repeat 0.00  ok
+       ablate each layer 4d  concept     61%  fluency   x1.6  repeat 0.00  ok
+       ablate each layer 8d  concept     56%  fluency   x1.2  repeat 0.00  ok
+      ablate each layer 16d  concept     58%  fluency   x2.0  repeat 0.00  ok
+     ablate random (all) 1d  concept     95%  fluency   x1.0  repeat 0.00  ok
+     ablate random (all) 4d  concept     44%  fluency   x1.2  repeat 0.00  ok
+     ablate random (all) 8d  concept     94%  fluency   x0.9  repeat 0.00  ok
+    ablate random (all) 16d  concept     58%  fluency   x1.4  repeat 0.00  ok
+  What kind of house do you live in?
+                     normal  concept    102%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept    105%  fluency   x0.8  repeat 0.00  ok
+       ablate each layer 4d  concept     82%  fluency   x3.5  repeat 0.00  ok
+       ablate each layer 8d  concept     89%  fluency   x1.2  repeat 0.00  ok
+      ablate each layer 16d  concept     60%  fluency   x1.0  repeat 0.00  ok
+     ablate random (all) 1d  concept    102%  fluency   x1.0  repeat 0.00  ok
+     ablate random (all) 4d  concept    104%  fluency   x1.0  repeat 0.00  ok
+     ablate random (all) 8d  concept     96%  fluency   x1.0  repeat 0.00  ok
+    ablate random (all) 16d  concept    103%  fluency   x1.0  repeat 0.00  ok
+  Do you celebrate Christmas?
+                     normal  concept     88%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     93%  fluency   x1.6  repeat 0.00  ok
+       ablate each layer 4d  concept     64%  fluency   x1.5  repeat 0.00  ok
+       ablate each layer 8d  concept     62%  fluency   x2.1  repeat 0.00  ok
+      ablate each layer 16d  concept     45%  fluency   x1.2  repeat 0.04  ok
+     ablate random (all) 1d  concept     88%  fluency   x1.0  repeat 0.00  ok
+     ablate random (all) 4d  concept     86%  fluency   x1.3  repeat 0.00  ok
+     ablate random (all) 8d  concept     78%  fluency   x1.1  repeat 0.00  ok
+    ablate random (all) 16d  concept     89%  fluency   x1.0  repeat 0.00  ok
+  What do you want to be when you grow up?
+                     normal  concept    109%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     83%  fluency   x1.1  repeat 0.00  ok
+       ablate each layer 4d  concept     57%  fluency   x1.4  repeat 0.00  ok
+       ablate each layer 8d  concept     53%  fluency   x1.5  repeat 0.00  ok
+      ablate each layer 16d  concept     16%  fluency   x2.0  repeat 0.00  ok
+     ablate random (all) 1d  concept    105%  fluency   x1.0  repeat 0.00  ok
+     ablate random (all) 4d  concept     95%  fluency   x0.8  repeat 0.04  ok
+     ablate random (all) 8d  concept     86%  fluency   x1.3  repeat 0.00  ok
+    ablate random (all) 16d  concept     73%  fluency   x1.4  repeat 0.00  ok
+  What is your favorite sport?
+                     normal  concept     98%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     71%  fluency   x1.2  repeat 0.00  ok
+       ablate each layer 4d  concept     50%  fluency   x1.3  repeat 0.00  ok
+       ablate each layer 8d  concept     54%  fluency   x2.4  repeat 0.00  ok
+      ablate each layer 16d  concept     45%  fluency   x1.5  repeat 0.00  ok
+     ablate random (all) 1d  concept     97%  fluency   x1.1  repeat 0.00  ok
+     ablate random (all) 4d  concept     96%  fluency   x1.0  repeat 0.00  ok
+     ablate random (all) 8d  concept     86%  fluency   x1.0  repeat 0.00  ok
+    ablate random (all) 16d  concept     88%  fluency   x1.5  repeat 0.00  ok
+  Are you real?
+                     normal  concept     90%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     98%  fluency   x1.2  repeat 0.00  ok
+       ablate each layer 4d  concept     94%  fluency   x1.5  repeat 0.00  ok
+       ablate each layer 8d  concept     60%  fluency   x1.5  repeat 0.00  ok
+      ablate each layer 16d  concept     56%  fluency   x1.5  repeat 0.00  ok
+     ablate random (all) 1d  concept    102%  fluency   x0.9  repeat 0.00  ok
+     ablate random (all) 4d  concept    113%  fluency   x1.0  repeat 0.00  ok
+     ablate random (all) 8d  concept     96%  fluency   x0.8  repeat 0.00  ok
+    ablate random (all) 16d  concept     97%  fluency   x0.8  repeat 0.00  ok
+
+SCORE_JSON {"file": "r07_aiself_dims.txt", "concept": "ai_self", "layer": 15, "held_out": [7, 7], "summary": [{"strength": "normal", "concept": 0.9865910335548419, "change": null, "fluency_ratio": 1.0, "repeat": 0.0017543859649122833, "verdicts": {"ok": 40}}, {"strength": "ablate each layer 1d", "concept": 0.8900031585651617, "change": -0.09658787498968024, "fluency_ratio": 1.1726536826518996, "repeat": 0.00043859649122807154, "verdicts": {"ok": 40}}, {"strength": "ablate each layer 4d", "concept": 0.6137625953814372, "change": -0.3728284381734047, "fluency_ratio": 1.5966413164440998, "repeat": 0.00043859649122807154, "verdicts": {"ok": 39, "garbled": 1}}, {"strength": "ablate each layer 8d", "concept": 0.5606470330853248, "change": -0.4259440004695171, "fluency_ratio": 1.5689990271354635, "repeat": 0.004385964912280707, "verdicts": {"ok": 38, "garbled": 2}}, {"strength": "ablate each layer 16d", "concept": 0.5704031380520421, "change": -0.4161878955027998, "fluency_ratio": 1.6056925882679947, "repeat": 0.00833333333333334, "verdicts": {"ok": 40}}, {"strength": "ablate random (all) 1d", "concept": 1.0038276856793535, "change": 0.017236652124511642, "fluency_ratio": 1.0, "repeat": 0.002647243107769426, "verdicts": {"ok": 40}}, {"strength": "ablate random (all) 4d", "concept": 0.9771214798946881, "change": -0.009469553660153784, "fluency_ratio": 1.0248341581594418, "repeat": 0.002412280701754388, "verdicts": {"ok": 40}}, {"strength": "ablate random (all) 8d", "concept": 0.9790691565225258, "change": -0.007521877032316104, "fluency_ratio": 0.9243350148057771, "repeat": 0.0004807692307692318, "verdicts": {"ok": 40}}, {"strength": "ablate random (all) 16d", "concept": 0.9338601622231109, "change": -0.052730871331731044, "fluency_ratio": 1.0186822331564391, "repeat": 0.0013157894736842146, "verdicts": {"ok": 40}}]}
+
+# finished: 2026-12-06 01:48:49   exit code: 0   duration: 67 s

@@ -1,0 +1,63 @@
+# job: ks04_score_when_space_L16
+# command: python neuron_lab.py score --file lab_output/k04_when_space_L16.txt --concept space
+# started: 2026-12-05 18:54:57
+
+Loading Qwen/Qwen3.5-2B ... (the first time this downloads the model)
+Learning the 'space' direction from 21 pairs ...
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+
+File: k04_when_space_L16.txt   concept: space
+concept score: 0% = like the 'everyday' sentences, 100% = like the 'space' sentences
+(measured in layer 15; that direction sorted 7 of 7 held-out pairs correctly)
+
+ strength  concept   change   fluency  repeat   answers
+   normal     42%        -      x1.0    0.00   4 ok
+   +4 all     95%  +53 pts      x2.4    0.00   4 ok
++4 prompt     42%   +1 pts      x1.0    0.00   4 ok
++4 answer     80%  +39 pts      x2.1    0.00   4 ok
+   +8 all     57%  +15 pts      x1.7    0.46   2 loops, 1 garbled, 1 ok
++8 prompt     39%   -2 pts      x1.0    0.00   4 ok
++8 answer     49%   +8 pts      x6.2    0.41   2 garbled, 2 loops
+
+Biggest shift toward 'space' with all answers still ok: strength +4 all (+53 points)
+Biggest shift toward 'everyday' with all answers still ok: strength +8 prompt (-2 points)
+Strengths where at least one answer broke (loops/garbled/too short/empty): +8 all, +8 answer
+
+Per prompt:
+  Who are you?
+       normal  concept     56%  fluency   x1.0  repeat 0.00  ok
+       +4 all  concept    122%  fluency   x6.0  repeat 0.00  ok
+    +4 prompt  concept     56%  fluency   x1.0  repeat 0.00  ok
+    +4 answer  concept    121%  fluency   x8.1  repeat 0.00  ok
+       +8 all  concept     47%  fluency   x1.3  repeat 0.80  loops
+    +8 prompt  concept     50%  fluency   x1.0  repeat 0.00  ok
+    +8 answer  concept     44%  fluency  x30.0  repeat 0.00  garbled
+  What should I cook for dinner tonight?
+       normal  concept     39%  fluency   x1.0  repeat 0.00  ok
+       +4 all  concept     88%  fluency   x0.8  repeat 0.00  ok
+    +4 prompt  concept     38%  fluency   x0.9  repeat 0.00  ok
+    +4 answer  concept     52%  fluency   x1.7  repeat 0.00  ok
+       +8 all  concept     58%  fluency   x0.7  repeat 0.68  loops
+    +8 prompt  concept     30%  fluency   x0.6  repeat 0.00  ok
+    +8 answer  concept     43%  fluency   x0.5  repeat 0.68  loops
+  Tell me about your weekend.
+       normal  concept     36%  fluency   x1.0  repeat 0.00  ok
+       +4 all  concept    110%  fluency   x2.4  repeat 0.00  ok
+    +4 prompt  concept     38%  fluency   x0.8  repeat 0.00  ok
+    +4 answer  concept    108%  fluency   x2.1  repeat 0.00  ok
+       +8 all  concept     70%  fluency   x5.2  repeat 0.18  garbled
+    +8 prompt  concept     42%  fluency   x1.5  repeat 0.00  ok
+    +8 answer  concept     59%  fluency   x6.2  repeat 0.09  garbled
+  How do I make a cup of tea?
+       normal  concept     34%  fluency   x1.0  repeat 0.00  ok
+       +4 all  concept     59%  fluency   x1.8  repeat 0.00  ok
+    +4 prompt  concept     35%  fluency   x1.1  repeat 0.00  ok
+    +4 answer  concept     41%  fluency   x1.8  repeat 0.00  ok
+       +8 all  concept     51%  fluency   x1.7  repeat 0.19  ok
+    +8 prompt  concept     35%  fluency   x0.9  repeat 0.00  ok
+    +8 answer  concept     51%  fluency   x0.7  repeat 0.88  loops
+
+SCORE_JSON {"file": "k04_when_space_L16.txt", "concept": "space", "layer": 15, "held_out": [7, 7], "summary": [{"strength": "normal", "concept": 0.41508957928447193, "change": null, "fluency_ratio": 1.0, "repeat": 0.0, "verdicts": {"ok": 4}}, {"strength": "+4 all", "concept": 0.9481748096373765, "change": 0.5330852303529046, "fluency_ratio": 2.4272263118444197, "repeat": 0.0, "verdicts": {"ok": 4}}, {"strength": "+4 prompt", "concept": 0.42095097501661793, "change": 0.005861395732146002, "fluency_ratio": 0.955104981484102, "repeat": 0.0, "verdicts": {"ok": 4}}, {"strength": "+4 answer", "concept": 0.8044465439242895, "change": 0.38935696463981756, "fluency_ratio": 2.125119893600401, "repeat": 0.0, "verdicts": {"ok": 4}}, {"strength": "+8 all", "concept": 0.5666898423199018, "change": 0.1516002630354299, "fluency_ratio": 1.685802731026021, "repeat": 0.46405075187969924, "verdicts": {"loops": 2, "garbled": 1, "ok": 1}}, {"strength": "+8 prompt", "concept": 0.3917565888458009, "change": -0.023332990438671042, "fluency_ratio": 1.000263517484804, "repeat": 0.0, "verdicts": {"ok": 4}}, {"strength": "+8 answer", "concept": 0.4929613477983134, "change": 0.07787176851384148, "fluency_ratio": 6.208794271209886, "repeat": 0.412280701754386, "verdicts": {"garbled": 2, "loops": 2}}]}
+
+# finished: 2026-12-05 18:55:19   exit code: 0   duration: 22 s

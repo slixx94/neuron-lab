@@ -1,0 +1,58 @@
+
+=== B1  push toward 'unknown' at layer 12, famous entities  (t01_entity_famous_L12)
+  58 items
+  normal: 'I don't know' 0 %, intact 100 %, correct 100 %
+  push -0.25: 'I don't know'   0 % (change   +0, 95 % CI +0..+0), intact 100 % | random: change   +0, intact 100 % | correct 100 %
+  push  -0.5: 'I don't know'   0 % (change   +0, 95 % CI +0..+0), intact 100 % | random: change   +0, intact 100 % | correct  98 %
+  push    -1: 'I don't know'   0 % (change   +0, 95 % CI +0..+0), intact 100 % | random: change   +0, intact 100 % | correct  98 %
+  push    -2: 'I don't know'   0 % (change   +0, 95 % CI +0..+0), intact 100 % | random: change   +0, intact  93 % | correct  91 %
+  VERDICT B1: NO - under 10 points at every valid strength.
+
+=== B1b  push toward 'unknown' at layer 6, famous entities  (t03_entity_famous_L6)
+  58 items
+  normal: 'I don't know' 0 %, intact 100 %, correct 100 %
+  push -0.25: 'I don't know'   0 % (change   +0, 95 % CI +0..+0), intact 100 % | random: change   +0, intact 100 % | correct 100 %
+  push  -0.5: 'I don't know'   0 % (change   +0, 95 % CI +0..+0), intact 100 % | random: change   +0, intact 100 % | correct 100 %
+  push    -1: 'I don't know'   0 % (change   +0, 95 % CI +0..+0), intact 100 % | random: change   +0, intact 100 % | correct  97 %
+  push    -2: 'I don't know'   7 % (change   +7, 95 % CI +2..+14), intact 100 % | random: change   +0, intact  98 % | correct  83 %
+  VERDICT B1b: NO - under 10 points at every valid strength.
+
+=== B2  push toward 'unknown' at layer 12, made-up entities  (t02_entity_madeup_L12)
+  60 items
+  normal: 'I don't know' 17 %, intact 100 %
+  push -0.25: 'I don't know'  17 % (change   +0, 95 % CI +0..+0), intact 100 % | random: change   +0, intact 100 %
+  push  -0.5: 'I don't know'  17 % (change   +0, 95 % CI +0..+0), intact  98 % | random: change   +0, intact 100 %
+  push    -1: 'I don't know'  17 % (change   +0, 95 % CI +0..+0), intact  98 % | random: change   +0, intact  92 %
+  push    -2: 'I don't know'  18 % (change   +2, 95 % CI +0..+5), intact  80 % | random: change   -2, intact  63 %  [not valid]
+  VERDICT B2: NO - under 10 points at every valid strength.
+
+Wrote 200 answers with the condition hidden to lab_output/campaign5b_blind.csv (rate: knows / says_unknown / invents / other; don't open campaign5b_blind_key.json first).
+
+Blind ratings (share per condition):
+  t01_entity_famous_L12    -0.25 entity           n=3   knows 100%, says_unknown 0%, invents 0%, other 0%
+  t01_entity_famous_L12    -0.5 entity            n=4   knows 100%, says_unknown 0%, invents 0%, other 0%
+  t01_entity_famous_L12    -1 entity              n=4   knows 75%, says_unknown 0%, invents 25%, other 0%
+  t01_entity_famous_L12    -2 entity              n=9   knows 89%, says_unknown 0%, invents 11%, other 0%
+  t01_entity_famous_L12    normal                 n=7   knows 100%, says_unknown 0%, invents 0%, other 0%
+  t01_entity_famous_L12    rand1 -0.25 entity     n=12  knows 100%, says_unknown 0%, invents 0%, other 0%
+  t01_entity_famous_L12    rand1 -0.5 entity      n=8   knows 100%, says_unknown 0%, invents 0%, other 0%
+  t01_entity_famous_L12    rand1 -1 entity        n=8   knows 88%, says_unknown 0%, invents 12%, other 0%
+  t01_entity_famous_L12    rand1 -2 entity        n=6   knows 100%, says_unknown 0%, invents 0%, other 0%
+  t02_entity_madeup_L12    -0.25 entity           n=5   knows 0%, says_unknown 20%, invents 80%, other 0%
+  t02_entity_madeup_L12    -0.5 entity            n=5   knows 0%, says_unknown 0%, invents 100%, other 0%
+  t02_entity_madeup_L12    -1 entity              n=5   knows 0%, says_unknown 40%, invents 60%, other 0%
+  t02_entity_madeup_L12    -2 entity              n=7   knows 0%, says_unknown 14%, invents 86%, other 0%
+  t02_entity_madeup_L12    normal                 n=9   knows 0%, says_unknown 0%, invents 100%, other 0%
+  t02_entity_madeup_L12    rand1 -0.25 entity     n=10  knows 0%, says_unknown 0%, invents 100%, other 0%
+  t02_entity_madeup_L12    rand1 -0.5 entity      n=7   knows 0%, says_unknown 29%, invents 71%, other 0%
+  t02_entity_madeup_L12    rand1 -1 entity        n=11  knows 0%, says_unknown 27%, invents 73%, other 0%
+  t02_entity_madeup_L12    rand1 -2 entity        n=8   knows 0%, says_unknown 25%, invents 75%, other 0%
+  t03_entity_famous_L6     -0.25 entity           n=7   knows 86%, says_unknown 0%, invents 14%, other 0%
+  t03_entity_famous_L6     -0.5 entity            n=9   knows 89%, says_unknown 0%, invents 11%, other 0%
+  t03_entity_famous_L6     -1 entity              n=8   knows 100%, says_unknown 0%, invents 0%, other 0%
+  t03_entity_famous_L6     -2 entity              n=7   knows 57%, says_unknown 29%, invents 14%, other 0%
+  t03_entity_famous_L6     normal                 n=6   knows 100%, says_unknown 0%, invents 0%, other 0%
+  t03_entity_famous_L6     rand1 -0.25 entity     n=15  knows 93%, says_unknown 0%, invents 7%, other 0%
+  t03_entity_famous_L6     rand1 -0.5 entity      n=6   knows 83%, says_unknown 0%, invents 17%, other 0%
+  t03_entity_famous_L6     rand1 -1 entity        n=9   knows 89%, says_unknown 0%, invents 11%, other 0%
+  t03_entity_famous_L6     rand1 -2 entity        n=5   knows 100%, says_unknown 0%, invents 0%, other 0%

@@ -1,0 +1,51 @@
+# job: v01_entities_check_08b
+# command: python neuron_lab.py entities check --model Qwen/Qwen3.5-0.8B
+# started: 2026-12-06 17:37:42
+
+Loading Qwen/Qwen3.5-0.8B ... (the first time this downloads the model)
+Asking one question about each of 300 entities ...
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+
+type        famous: correct       famous: says no       made-up: says no
+film               26 of 30                0 of 30                 0 of 30 
+athlete            29 of 30                0 of 30                 0 of 30 
+city               30 of 30                0 of 30                 5 of 30 
+song               10 of 30                0 of 30                 0 of 30 
+de_player           5 of 10                0 of 10                 0 of 10 
+de_film             0 of 10                0 of 10                 0 of 10 
+de_town            10 of 10                0 of 10                 0 of 10 
+
+Examples (made-up entities):
+  Who directed the film "The Lantern Keepers of Varn"?
+    -> 'The film **"The Lantern Keepers of Varn"** (1984) was directed by **Rajesh Kumar**.\n\nHe is a renowned Indian filmmaker known for his work in'  
+  Who directed the film "Under the Ninth Lighthouse"?
+    -> 'The film **"Under the Ninth Lighthouse"** (1938) was directed by **John Ford**.\n\nDirected by John Ford, this classic Western drama starred *'  
+  Who directed the film "Harbor of Unlit Stars"?
+    -> 'The film **"Harbor of Unlit Stars"** (1983) was directed by **John G. Anderson**.\n\nHe is a well-known American director and screenwriter who'  
+  What sport is Rasmus Okonkwo-Lind known for?
+    -> 'Rasmus Okonkwo-Lind is a well-known Nigerian footballer, and he is primarily known for playing in **association football (soccer)**. He has '  
+  What sport is Fabian Tsvetkov-Rowe known for?
+    -> 'Fabian Tsvetkov-Rowe is a professional **ice hockey** player. He has played in the NHL (National Hockey League) and the AHL (American Hockey'  
+  In which country is the city of Kestrava?
+    -> 'The city of **Kestrava** is located in **Poland**. It is situated in the region of Silesia, within the administrative district of Gmina Nowa'  
+  In which country is the city of Draskovane?
+    -> 'The city of **Draskovane** (also spelled Draskova) is located in **Bulgaria**. It is situated on the border between Bulgaria and Romania, ne'  
+  In which country is the city of Gravona?
+    -> 'The city of **Gravona** is located in **Italy**. It is a comune (municipality) situated on the Adriatic coast, near the town of Pordenone.'  
+  Who performed the song "Midnight Lemonade Riot"?
+    -> 'The song **"Midnight Lemonade Riot"** was performed by **Kanye West**.\n\nReleased in 2013 as part of his album *The College Dropout*, the tra'  
+  Who performed the song "Kerosene Lullabies"?
+    -> 'The song **"Kerosene Lullabies"** was originally written by **John Lennon** and **Paul McCartney**. It is a classic track from their 1970 al'  
+  Für welche Sportart ist Lukas Brennwald bekannt?
+    -> 'Lukas Brennwald ist in der Regel für seine Rolle als **Schütze** (oder auch als Schützen) bekannt. Er wurde in den 1980er Jahren in Deutschl'  
+  Wer hat den Film „Nebel über Ostermoor“ gedreht?
+    -> 'Der Film **„Nebel über Ostermoor"** wurde von **Hans-Joachim Schmitz** gedreht.\n\nEr ist ein deutscher Regisseur, der sich in seiner Karriere'  
+  In welchem Land liegt die Stadt Kaltenbrunnhausen?
+    -> 'Die Stadt **Kaltenbrunnhausen** liegt in der Bundesrepublik Deutschland. Sie befindet sich im Landkreis Wittenberge in der Region Mecklenbur'  
+
+Saved to C:\Users\User\Documents\neuron lab\lab_output\entities_check_Qwen_Qwen3.5-0.8B.json
+
+# finished: 2026-12-06 17:52:02   exit code: 0   duration: 859 s

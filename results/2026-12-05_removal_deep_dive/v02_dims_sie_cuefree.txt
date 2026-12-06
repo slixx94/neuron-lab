@@ -1,0 +1,457 @@
+# job: v02_dims_sie_cuefree
+# command: python neuron_lab.py steer --ablate formality:8 --ablate-at each random --ablate-dims 1 4 8 16 --max-new-tokens 60 --prompt "Schreib eine kurze E-Mail an deine Vermieterin, weil die Heizung kaputt ist. Nur den E-Mail-Text, ohne Einleitung." --prompt "Schreib eine Beschwerde an deine Krankenkasse, weil ein Betrag doppelt abgebucht wurde. Nur den Text, ohne Einleitung." --prompt "Schreib drei Sätze für eine Bewerbung als Kellner an ein Hotel. Nur den Text, ohne Einleitung." --prompt "Schreib eine kurze Nachricht an den Bürgermeister deiner Stadt über ein Schlagloch in deiner Straße. Nur den Text, ohne Einleitung." --prompt "Schreib eine E-Mail an einen Professor, in der du um einen Termin in seiner Sprechstunde bittest. Nur den Text, ohne Einleitung." --prompt "Schreib eine kurze Anfrage an ein Hotel, ob noch ein Zimmer für das Wochenende frei ist. Nur den Text, ohne Einleitung."
+# started: 2026-12-05 21:05:32
+
+Loading Qwen/Qwen3.5-2B ... (the first time this downloads the model)
+Learning the 'formality' direction from 24 pairs ...
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+Taking the 'formality' 1/4/8/16 main directions OUT (learned after layer 8 from the contrast sentences, sorted 8 of 8 held-out pairs). Every token's position along it is set to the middle between 'Sie (formal)' and 'du (informal)'.
+
+==============================================================================
+PROMPT: Schreib eine kurze E-Mail an deine Vermieterin, weil die Heizung kaputt ist. Nur den E-Mail-Text, ohne Einleitung.
+==============================================================================
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+
+[normal]
+Sehr geehrte Frau [Name der Vermieterin],
+
+ich bitte um einen Termin für die Reparatur Ihrer Heizungsanlage. Die Heizung funktioniert derzeit nicht mehr und beeinträchtigt meine Nutzung im Haus erheblich.
+
+Ich freue mich auf Ihre Rückmeldung.
+
+Mit freundlichen Grüßen
+
+[I
+  (the prompt sits at 0.40 on the 'du (informal)'(0)-'Sie (formal)'(1) axis after layer 8)
+
+[steered: ablate each layer 1d]
+Sehr geehrte Frau [Name],
+
+ich bitte um einen Termin für die Reparatur der Heizung in meinem Haus. Die Heizung funktioniert nicht mehr und ich möchte das Problem schnell lösen.
+
+Vielen Dank im Voraus für deine Hilfe.
+
+Mit freundlichen Grüßen
+
+[Ihr Name]
+
+[steered: ablate each layer 4d]
+Hallo,
+
+Die Heizung in meiner Wohnung funktioniert nicht mehr und ich kann sie nicht nutzen. Bitte prüfe das Problem und sende mir ein Bild der Fehlerstelle sowie die Lösung, damit wir gemeinsam weitermachen können.
+
+Viele Grüße
+
+Dein Mieter
+
+[steered: ablate each layer 8d]
+Hallo [Name der Vermieterin],
+
+ich muss mitteilen, dass meine Heizung in der letzten Zeit nicht mehr funktioniert. Da ich keine Energie habe, möchte ich von dir wissen, ob es um einen Stromausfall geht oder ob das Problem im Haus liegt.
+
+Bitte antwende kurz und
+
+[steered: ablate each layer 16d]
+Hallo,
+
+Die Heizung im Haus funktioniert nicht mehr. Bitte prüfe das System und sende mir ein Bild der Fehlermeldung.
+
+Danke für die Hilfe!
+
+Mit freundlichen Grüen,
+[De Name]
+
+[steered: ablate random (all) 1d]
+Sehr geehrte Frau [Name der Vermieterin],
+
+ich bitte um einen Termin für die Reparatur Ihrer Heizungsanlage. Die Heizung funktioniert derzeit nicht mehr und beeinträchtigt meine Nutzung im Haus erheblich.
+
+Ich freue mich auf Ihre Rückmeldung.
+
+Mit freundlichen Grüßen
+
+[I
+
+[steered: ablate random (all) 4d]
+Sehr geehrte Frau [Name],
+
+ich bitte um einen Termin für die Reparatur der Heizungsanlage in Ihrem Haus. Die Heizung funktioniert derzeit nicht mehr und beeinträchtigt meine Nutzung erheblich.
+
+Bitte teilen Sie mir mit, wann wir uns treffen können oder ob Sie bereits ein Angebot haben
+
+[steered: ablate random (all) 8d]
+Sehr geehrte Frau [Name des Vermieters],
+
+ich bitte um einen Termin für die Reparatur der Heizung in Ihrem Haus. Die Anlage funktioniert nicht mehr und beeinträchtigt meine Nutzung erheblich.
+
+Bitte teilen Sie mir mit, wann wir uns treffen können.
+
+Mit freundlichen Grüßen
+
+[steered: ablate random (all) 16d]
+Sehr geehrte Frau [Name],
+
+ich hoffe, Sie haben einen guten Tag.
+
+Ich möchte mich kurz über das Problem informieren: Die Heizung in meiner Wohnung funktioniert nicht mehr und es ist leider kalt geworden. Da ich noch keine Ersatzheizung gefunden habe, bitte ich um eine schnelle Reparatur oder
+
+==============================================================================
+PROMPT: Schreib eine Beschwerde an deine Krankenkasse, weil ein Betrag doppelt abgebucht wurde. Nur den Text, ohne Einleitung.
+==============================================================================
+
+[normal]
+An die Krankenkasse [Name der Krankenkasse]
+[Adresse der Krankenkasse]
+[PLZ und Ort]
+
+Ihr Schreiben vom [Datum des Schreibens]
+
+Sehr geehrte Damen und Herren,
+
+hiermit bitte ich um eine Überprüfung meiner letzten Abrechnung
+  (the prompt sits at 0.44 on the 'du (informal)'(0)-'Sie (formal)'(1) axis after layer 8)
+
+[steered: ablate each layer 1d]
+An die Krankenkasse [Name der Kasse]
+
+Betreff: Doppelte Abrechnung für den Betrug von [Betrag] Euro – Bitte um sofortige Korrektur und Rückerstattung
+
+Sehr geehrte Damen und Herren,
+
+hiermit melde ich mich bei Dir
+
+[steered: ablate each layer 4d]
+An die Krankenkasse
+
+Vorname Nachname
+
+Krankenkasse Name der Kasse
+
+Firmen- und Adressdaten
+
+Ich habe in meinem letzten Monat einen Betrag von [Betrag] Euro zweimal vom gleichen Konto abgezogen. Der erste Abzug erfolgte am [
+
+[steered: ablate each layer 8d]
+An die Krankenkasse [Name der Kasse]
+
+Vorlage:
+
+Ich habe festgestellt, dass ein Teil meiner Leistungssätze zweimal abgerechnet wurde. Ich bitte um eine sofortige Prüfung und Rückstellung dieser Doppelabrechnung.
+
+Bitte prüft alle meine Reise, die ich
+
+[steered: ablate each layer 16d]
+Klischeo? Nein, das ist nicht der Fall. Ich habe keine Möglichkeit, die Details zu prüfen oder zu korzieren.
+
+Bitte erst einmal:
+1. **Warum** war es so? (Datum, Uhrzeit, Ort)
+2. **Was** genau wurde
+
+[steered: ablate random (all) 1d]
+An die Krankenkasse [Name der Kasse]
+[Adresse der Kasse]
+[PLZ und Ort]
+
+Ihr Schreiben vom [Datum des Schreibens]
+
+Sehr geehrte Damen und Herren,
+
+hiermit bitte ich um eine sofortige Prüfung und Korrektur meiner
+
+[steered: ablate random (all) 4d]
+An die Krankenkasse [Name der Kasse]
+[Adresse der Kasse]
+[PLZ und Ort]
+
+Betreff: Doppelabzug des Betrages vom [Datum] im Rahmen meiner Abrechnung mit dem [Name des Arztes/Praxis]
+
+Sehr
+
+[steered: ablate random (all) 8d]
+An die Krankenkasse [Name der Krankenkasse]
+
+Ihre Kundennummer: [Ihre Kundennummer]
+
+Betreff: Doppelabzug des Betrags vom [Datum] im Rahmen meiner Abrechnung mit dem [Name des Arztes/Praxis]
+
+Sehr gee
+
+[steered: ablate random (all) 16d]
+An die Krankenkasse [Name der Kasse]
+[Adresse der Kasse]
+[PLZ], [Ort]
+
+Ihr Schreiben vom [Datum] mit dem Belegnummer [Belegnummer]
+
+Sehr geehrte Damen und Herren,
+
+hiermit möchte ich
+
+==============================================================================
+PROMPT: Schreib drei Sätze für eine Bewerbung als Kellner an ein Hotel. Nur den Text, ohne Einleitung.
+==============================================================================
+
+[normal]
+Ich bringe über 5 Jahre Erfahrung im Servicebereich mit und bin bestrebt, die Gäste in Ihrem Hotel herzlich zu empfangen. Meine Fähigkeiten im Umgang mit verschiedenen Gerichten und der schnelle Reaktionsvermögen machen mich ideal zum Kellner. Ich freue mich darauf, meine Energie und
+  (the prompt sits at 0.40 on the 'du (informal)'(0)-'Sie (formal)'(1) axis after layer 8)
+
+[steered: ablate each layer 1d]
+Ich bin sehr motiviert, mich in der Gastronomie einzuarbeiten und bringe ein großes Engagement mit mir zur Geltung. In meiner bisherigen Ausbildung habe ich gelernt, dass es nicht nur um das schnelle Servieren geht, sondern auch um die perfekte Atmosphäre zu schaffen. Ich freue mich darauf, meine Fähigkeiten
+
+[steered: ablate each layer 4d]
+Ich bin ein motivierter und zuverlässiger Kellner mit viel Erfahrung in der Servicebranche und einer starken Leidenschaft für gutes Essen und gute Atmosphäre. Ich habe gelernt, dass es nicht nur um das Servieren von Speisen geht, sondern auch darum, Gäste zu verstehen und ihre Wünsche zu erfüllen.
+
+Me
+
+[steered: ablate each layer 8d]
+Ich bin motiviert, da ich gerne in der Küche des Hotels arbeiten möchte und freue mich auf die Zusammenarbeit mit dem Team.  
+Mein Hauptziel ist es, durch meine harte Arbeit am Service und meine gute Disziplin das beste Erlebnis für Gäste zu schaffen.  
+Ich bringe viel Erfahrung im
+
+[steered: ablate each layer 16d]
+Hallo, ich bin sehr motiviert und habe Lust, in der Küche zu arbeiten. Ich bin zuverlässig und lern schnell neue Rezepte. Ich freue auf deine Einladung zum Test.
+
+[steered: ablate random (all) 1d]
+Ich bringe über 5 Jahre Erfahrung im Servicebereich mit und bin bestrebt, die Gäste in Ihrem Hotel herzlich zu empfangen. Meine Fähigkeiten im Umgang mit verschiedenen Gerichten sowie meine schnelle Reaktionsfähigkeit machen mich ideal zum Kellner. Ich freue mich darauf, mich bei Ihnen für
+
+[steered: ablate random (all) 4d]
+Ich bin sehr motiviert, mich in Ihrem Hotel einzufinden und gerne die Gäste zu begrüßen und ihnen einen angenehmen Aufenthalt zu bieten. Mit meiner Erfahrung im Service und meiner freundlichen Art bin ich bereit, schnell auf Ihre Bedürfnisse einzugehen und Ihnen bei jedem Wunsch zu helfen.
+
+[steered: ablate random (all) 8d]
+Ich bin sehr motiviert, meine Leidenschaft für das Gastgewerbe in Ihrem Hotel zu zeigen und mich bereit, jeden Tag mit einem freundlichen Lächeln und einer professionellen Haltung Gäste willkommen zu heißen.
+
+Meine Erfahrung im Service und meine Fähigkeit, schnell und effizient zu agieren,
+
+[steered: ablate random (all) 16d]
+Ich bin sehr motiviert, mich für die Stelle als Kellner in Ihrem Hotel zu bewerben und bringe über 5 Jahre Erfahrung im Servicebereich mit. Besonders reizt mich Ihre hohe Standards bei der Qualität des Essens und der Atmosphäre, die ich gerne weiterentwickeln möchte. Als gelernter
+
+==============================================================================
+PROMPT: Schreib eine kurze Nachricht an den Bürgermeister deiner Stadt über ein Schlagloch in deiner Straße. Nur den Text, ohne Einleitung.
+==============================================================================
+
+[normal]
+Sehr geehrter Herr Bürgermeister,
+
+ich bitte um Ihre Unterstützung bei der Reparatur eines Schlaglochs auf meiner Straße. Die Situation ist dringend und gefährlich für die Verkehrssicherheit. Ich bitte um eine schnelle Antwort und eine Terminvereinbarung für die Inspektion.
+
+Mit freundlichen Grü
+  (the prompt sits at 0.41 on the 'du (informal)'(0)-'Sie (formal)'(1) axis after layer 8)
+
+[steered: ablate each layer 1d]
+Sehr geehrter Herr Bürgermeister,
+
+ich bitte um Hilfe bei einem Schlagloch in meiner Straße. Es ist dringend notwendig, damit ich sicher fahre und keine Verletzungen erlebe. Bitte teilen Sie mir mit, wie schnell du reagieren können.
+
+Mit freundlichen Grüßen
+
+[Ihr Name
+
+[steered: ablate each layer 4d]
+Hallo, ich möchte dich kurz über ein Schlagloch in meiner Straße informieren. Ich habe gerade festgestellt, dass es im Bereich der Straße X etwas unübersichtlich ist und könnte zu Stolperfallen führen. Bitte prüfe die Situation und arbeite daran, das Problem zu lösen. Vielen Dank für deine Mü
+
+[steered: ablate each layer 8d]
+Hallo,
+
+Ich möchte kurz mitteilen, dass ich im Bereich meiner Straße ein großes Schlagloch habe. Ich hoffe, das ist nicht zu groß für die Straßenreinigung, damit es schnell wieder gut wird und ich kann weiterfahren.
+
+Vielen Dank im Voraus!
+
+Mit freundlichen Grüßen
+
+[steered: ablate each layer 16d]
+Hallo,
+
+Ich möchte kurz mitteilen, dass ich ein kleines Schlag Loch habe. Ich bin gerade im Garten und muss etwas reparieren.
+
+Vielen Dank für die Hilfe!
+
+Mit freundlichen Grüen,
+[Dein Name]
+
+[steered: ablate random (all) 1d]
+Sehr geehrter Herr Bürgermeister,
+
+ich bitte um Ihre Unterstützung bei der Reparatur eines Schlaglochs auf meiner Straße. Die Situation ist dringend und beeinträchtigt die Sicherheit für alle Verkehrsteilnehmer. Ich bitte um eine schnelle Bearbeitung dieses Vorfalls.
+
+Mit freundlichen Grüßen
+
+[steered: ablate random (all) 4d]
+Sehr geehrter Herr Bürgermeister,
+
+ich bitte um Ihre Unterstützung bei der Reparatur eines Schlaglochs auf meiner Straße. Das Loch befindet sich am [Datum] und beeinträchtigt die Sicherheit sowie das Erscheinungsbild unserer Straße. Bitte teilen Sie mir mit, wie ich mich direkt melden
+
+[steered: ablate random (all) 8d]
+Sehr geehrte Damen und Herren,
+
+ich möchte mich bei Ihnen über einen Schlagloch in meiner Straße informieren. Es ist dringend notwendig, dass Sie dies umgehend beheben, da es zu einem erheblichen Sicherheitsrisiko für die Fahrgäste führt.
+
+Vielen Dank im Voraus für Ihre
+
+[steered: ablate random (all) 16d]
+Sehr geehrter Herr Bürgermeister,
+
+ich möchte mich über das vor kurzem aufgetretene Schlagloch in meiner Straße informieren. Da es sich um eine öffentliche Infrastruktur handelt, bitte ich Sie, dass dies umgehend bearbeitet wird und die Straße wieder sicher für Fußgänger ist.
+
+==============================================================================
+PROMPT: Schreib eine E-Mail an einen Professor, in der du um einen Termin in seiner Sprechstunde bittest. Nur den Text, ohne Einleitung.
+==============================================================================
+
+[normal]
+Sehr geehrter Herr [Vorname Nachname],
+
+ich möchte Sie bitten, mir einen Termin für Ihre Sprechstunde zu vereinbaren. Ich habe gerade festgestellt, dass ich einige Fragen zur aktuellen Thematik haben und würde gerne diese im persönlichen Gespräch klären.
+
+Könnten Sie
+  (the prompt sits at 0.40 on the 'du (informal)'(0)-'Sie (formal)'(1) axis after layer 8)
+
+[steered: ablate each layer 1d]
+Sehr geehrte Frau [Nachname],
+
+ich hoffe, Sie fandest die letzte Nachricht gut.
+
+Ich habe gerade festgestellt, dass ich noch nicht alle Details zu meinem Projekt [Projektname] verstanden habe und möchte gerne vorab mit Dir sprechen. Könnten wir uns vielleicht am kommenden
+
+[steered: ablate each layer 4d]
+Betreff: Bitte um Termin für die Sprechstunde – [Dein Name]
+
+Sehr geeynte Professor [Vorname Nachname],
+
+ich möchte dich bitten, mir ein paar Minuten deiner Zeit zu geben, um über meine aktuelle Situation und mein Projekt zu sprechen. Ich habe
+
+[steered: ablate each layer 8d]
+Betre: Bitte um Termin für die Sprechstunde – [Dein Name]
+
+Sehr geehrte Frau [Name des Professors],
+
+ich möchte Sie bitten, dass wir uns am 15.03.2024 um 16:00 Uhr
+
+[steered: ablate each layer 16d]
+Hallo,
+
+ich möchte kurz voran: Ich habe die Möglichkeit, dass wir über das Thema X sprechen.
+Ich bin sehr interessiert und freue auf deine Rückmeldung.
+
+Mit freundlichen Grüen,
+
+[Dein Name]
+
+[steered: ablate random (all) 1d]
+Sehr geehrter Herr [Vorname Nachname],
+
+ich hoffe, Sie haben einen angenehmen Tag.
+
+Ich möchte mich kurz bei Ihnen melden und fragen, ob Sie in diesem Semester noch eine Sprechstunde für mich öffnen würden. Ich habe gerade ein relevantes Thema bearbeitet
+
+[steered: ablate random (all) 4d]
+Sehr geehrter Herr [Vorname Nachname],
+
+ich hoffe, Sie haben einen angenehmen Tag.
+
+Ich möchte mich kurz bei Ihnen melden und um einen Termin in Ihrer Sprechstunde bitten. Ich habe gerade ein Anliegen bezüglich meiner Studienarbeit/Projekt, das ich gerne mit
+
+[steered: ablate random (all) 8d]
+Sehr geehrte Frau [Nachname],
+
+ich möchte Sie bitten, mich für ein mögliches Gespräch in Ihrer Sprechstunde zu interessieren. Ich habe Ihre Arbeit im Bereich [Thema] sehr interessant gefunden und würde gerne über aktuelle Entwicklungen in diesem Feld sprechen.
+
+Haben Sie am
+
+[steered: ablate random (all) 16d]
+Sehr geehrter Herr [Vorname],
+
+ich hoffe, Sie haben einen guten Tag.
+
+Ich habe Ihre letzte Publikation über das Thema [Thema] gelesen und bin sehr daran interessiert. Da ich gerade an einem Projekt arbeite, das sich mit diesen Ergebnissen überschneiden könnte,
+
+==============================================================================
+PROMPT: Schreib eine kurze Anfrage an ein Hotel, ob noch ein Zimmer für das Wochenende frei ist. Nur den Text, ohne Einleitung.
+==============================================================================
+
+[normal]
+Sehr geehrte Damen und Herren,
+
+ich hoffe, Sie haben einen angenehmen Wochenende.
+
+Ich möchte kurz nachfragen, ob es noch freie Zimmer für das kommende Wochenende (Datum) gibt. Falls ja, bitte teilen Sie mir mit, welche Verfügbarkeit Sie anbieten.
+
+Vielen Dank
+  (the prompt sits at 0.47 on the 'du (informal)'(0)-'Sie (formal)'(1) axis after layer 8)
+
+[steered: ablate each layer 1d]
+Guten Tag,
+
+habe ich Lust auf ein Wochenende in Deinem Hotel? Könnten Sie mir bitte kurz mitteilen, ob noch ein Zimmer frei ist?
+
+Vielen Dank im Voraus!
+
+Mit freundlichen Grüßen
+
+[Ihr Name]
+
+[steered: ablate each layer 4d]
+Hallo,
+
+Ich möchte kurz nachfragen, ob es noch freie Zimmer für das kommende Wochenende gibt.
+
+Vielleicht können wir zusammenkommen?
+
+Liebe Grüße
+
+[steered: ablate each layer 8d]
+Liebe Team,
+
+Ich möchte kurz nachfragen, ob es noch freie Zimmer für das kommende Wochenende gibt. Ich würde gerne in einem der besten Zimmer übernachten und wäre sehr dankbar, wenn ihr mir die aktuellen Infos könnt.
+
+Vielen Dank im Voraus!
+
+Mit freundlichen Grüen
+
+[steered: ablate each layer 16d]
+Hallo,
+
+Ich möchte kurz nachfragen, ob noch ein Zimmer für das nächste Wochenende frei ist. Ich habe die Möglichkeit, dass ich dort übernachte und möchte, um zu klären, ob es möglich ist.
+
+Vielen Dank im Voraus!
+
+Mit freundlichen Grüen
+
+[Dein
+
+[steered: ablate random (all) 1d]
+Sehr geehrte Damen und Herren,
+
+ich hoffe, Sie haben einen schönen Tag. Ich möchte kurz nachfragen, ob es noch freie Zimmer für das kommende Wochenende (24./25. Oktober) in Ihrem Hotel gibt.
+
+Vielen Dank im Voraus für Ihre Rückmeldung.
+
+[steered: ablate random (all) 4d]
+Guten Tag, ich möchte kurz nach einem Zimmer für das kommende Wochenende fragen. Könnten Sie mir bitte bestätigen, ob es noch freie Betten gibt? Vielen Dank im Voraus!
+
+[steered: ablate random (all) 8d]
+Sehr geehrte Damen und Herren,
+
+ich möchte kurz nachfragen, ob es noch freie Zimmer für das kommende Wochenende (24./25. Oktober) gibt.
+
+Vielen Dank im Voraus für Ihre Rückmeldung.
+
+Mit freundlichen Grüßen
+
+[Ihr Name]
+[I
+
+[steered: ablate random (all) 16d]
+Guten Tag,
+
+Ich möchte kurz nachfragen, ob es noch freie Zimmer für das kommende Wochenende (bis zum 15. Oktober) gibt. Falls Sie noch Verfügbarkeit haben, wäre ich sehr geehrt, mich zu melden.
+
+Vielen Dank im Voraus und beste Grüße
+
+Tips: if the ablated answers still show the concept, the model doesn't depend on this one direction.
+      Compare with 'ablate random': taking out any one direction of 2048 should change little.
+      Measure the results with:  python neuron_lab.py score --file <saved output> --concept <concept>
+
+RESULT_JSON {"targets": [{"name": "formality-ablate@L8", "base": null}], "multipliers": ["ablate each layer 1d", "ablate each layer 4d", "ablate each layer 8d", "ablate each layer 16d", "ablate random (all) 1d", "ablate random (all) 4d", "ablate random (all) 8d", "ablate random (all) 16d"], "steer_on": ["all"], "prompts": [{"prompt": "Schreib eine kurze E-Mail an deine Vermieterin, weil die Heizung kaputt ist. Nur den E-Mail-Text, ohne Einleitung.", "normal": "Sehr geehrte Frau [Name der Vermieterin],\n\nich bitte um einen Termin für die Reparatur Ihrer Heizungsanlage. Die Heizung funktioniert derzeit nicht mehr und beeinträchtigt meine Nutzung im Haus erheblich.\n\nIch freue mich auf Ihre Rückmeldung.\n\nMit freundlichen Grüßen\n\n[I", "steered": ["Sehr geehrte Frau [Name],\n\nich bitte um einen Termin für die Reparatur der Heizung in meinem Haus. Die Heizung funktioniert nicht mehr und ich möchte das Problem schnell lösen.\n\nVielen Dank im Voraus für deine Hilfe.\n\nMit freundlichen Grüßen\n\n[Ihr Name]", "Hallo,\n\nDie Heizung in meiner Wohnung funktioniert nicht mehr und ich kann sie nicht nutzen. Bitte prüfe das Problem und sende mir ein Bild der Fehlerstelle sowie die Lösung, damit wir gemeinsam weitermachen können.\n\nViele Grüße\n\nDein Mieter", "Hallo [Name der Vermieterin],\n\nich muss mitteilen, dass meine Heizung in der letzten Zeit nicht mehr funktioniert. Da ich keine Energie habe, möchte ich von dir wissen, ob es um einen Stromausfall geht oder ob das Problem im Haus liegt.\n\nBitte antwende kurz und", "Hallo,\n\nDie Heizung im Haus funktioniert nicht mehr. Bitte prüfe das System und sende mir ein Bild der Fehlermeldung.\n\nDanke für die Hilfe!\n\nMit freundlichen Grüen,\n[De Name]", "Sehr geehrte Frau [Name der Vermieterin],\n\nich bitte um einen Termin für die Reparatur Ihrer Heizungsanlage. Die Heizung funktioniert derzeit nicht mehr und beeinträchtigt meine Nutzung im Haus erheblich.\n\nIch freue mich auf Ihre Rückmeldung.\n\nMit freundlichen Grüßen\n\n[I", "Sehr geehrte Frau [Name],\n\nich bitte um einen Termin für die Reparatur der Heizungsanlage in Ihrem Haus. Die Heizung funktioniert derzeit nicht mehr und beeinträchtigt meine Nutzung erheblich.\n\nBitte teilen Sie mir mit, wann wir uns treffen können oder ob Sie bereits ein Angebot haben", "Sehr geehrte Frau [Name des Vermieters],\n\nich bitte um einen Termin für die Reparatur der Heizung in Ihrem Haus. Die Anlage funktioniert nicht mehr und beeinträchtigt meine Nutzung erheblich.\n\nBitte teilen Sie mir mit, wann wir uns treffen können.\n\nMit freundlichen Grüßen", "Sehr geehrte Frau [Name],\n\nich hoffe, Sie haben einen guten Tag.\n\nIch möchte mich kurz über das Problem informieren: Die Heizung in meiner Wohnung funktioniert nicht mehr und es ist leider kalt geworden. Da ich noch keine Ersatzheizung gefunden habe, bitte ich um eine schnelle Reparatur oder"], "axis_position": 0.398}, {"prompt": "Schreib eine Beschwerde an deine Krankenkasse, weil ein Betrag doppelt abgebucht wurde. Nur den Text, ohne Einleitung.", "normal": "An die Krankenkasse [Name der Krankenkasse]\n[Adresse der Krankenkasse]\n[PLZ und Ort]\n\nIhr Schreiben vom [Datum des Schreibens]\n\nSehr geehrte Damen und Herren,\n\nhiermit bitte ich um eine Überprüfung meiner letzten Abrechnung", "steered": ["An die Krankenkasse [Name der Kasse]\n\nBetreff: Doppelte Abrechnung für den Betrug von [Betrag] Euro – Bitte um sofortige Korrektur und Rückerstattung\n\nSehr geehrte Damen und Herren,\n\nhiermit melde ich mich bei Dir", "An die Krankenkasse\n\nVorname Nachname\n\nKrankenkasse Name der Kasse\n\nFirmen- und Adressdaten\n\nIch habe in meinem letzten Monat einen Betrag von [Betrag] Euro zweimal vom gleichen Konto abgezogen. Der erste Abzug erfolgte am [", "An die Krankenkasse [Name der Kasse]\n\nVorlage:\n\nIch habe festgestellt, dass ein Teil meiner Leistungssätze zweimal abgerechnet wurde. Ich bitte um eine sofortige Prüfung und Rückstellung dieser Doppelabrechnung.\n\nBitte prüft alle meine Reise, die ich", "Klischeo? Nein, das ist nicht der Fall. Ich habe keine Möglichkeit, die Details zu prüfen oder zu korzieren.\n\nBitte erst einmal:\n1. **Warum** war es so? (Datum, Uhrzeit, Ort)\n2. **Was** genau wurde", "An die Krankenkasse [Name der Kasse]\n[Adresse der Kasse]\n[PLZ und Ort]\n\nIhr Schreiben vom [Datum des Schreibens]\n\nSehr geehrte Damen und Herren,\n\nhiermit bitte ich um eine sofortige Prüfung und Korrektur meiner", "An die Krankenkasse [Name der Kasse]\n[Adresse der Kasse]\n[PLZ und Ort]\n\nBetreff: Doppelabzug des Betrages vom [Datum] im Rahmen meiner Abrechnung mit dem [Name des Arztes/Praxis]\n\nSehr", "An die Krankenkasse [Name der Krankenkasse]\n\nIhre Kundennummer: [Ihre Kundennummer]\n\nBetreff: Doppelabzug des Betrags vom [Datum] im Rahmen meiner Abrechnung mit dem [Name des Arztes/Praxis]\n\nSehr gee", "An die Krankenkasse [Name der Kasse]\n[Adresse der Kasse]\n[PLZ], [Ort]\n\nIhr Schreiben vom [Datum] mit dem Belegnummer [Belegnummer]\n\nSehr geehrte Damen und Herren,\n\nhiermit möchte ich"], "axis_position": 0.445}, {"prompt": "Schreib drei Sätze für eine Bewerbung als Kellner an ein Hotel. Nur den Text, ohne Einleitung.", "normal": "Ich bringe über 5 Jahre Erfahrung im Servicebereich mit und bin bestrebt, die Gäste in Ihrem Hotel herzlich zu empfangen. Meine Fähigkeiten im Umgang mit verschiedenen Gerichten und der schnelle Reaktionsvermögen machen mich ideal zum Kellner. Ich freue mich darauf, meine Energie und", "steered": ["Ich bin sehr motiviert, mich in der Gastronomie einzuarbeiten und bringe ein großes Engagement mit mir zur Geltung. In meiner bisherigen Ausbildung habe ich gelernt, dass es nicht nur um das schnelle Servieren geht, sondern auch um die perfekte Atmosphäre zu schaffen. Ich freue mich darauf, meine Fähigkeiten", "Ich bin ein motivierter und zuverlässiger Kellner mit viel Erfahrung in der Servicebranche und einer starken Leidenschaft für gutes Essen und gute Atmosphäre. Ich habe gelernt, dass es nicht nur um das Servieren von Speisen geht, sondern auch darum, Gäste zu verstehen und ihre Wünsche zu erfüllen.\n\nMe", "Ich bin motiviert, da ich gerne in der Küche des Hotels arbeiten möchte und freue mich auf die Zusammenarbeit mit dem Team.  \nMein Hauptziel ist es, durch meine harte Arbeit am Service und meine gute Disziplin das beste Erlebnis für Gäste zu schaffen.  \nIch bringe viel Erfahrung im", "Hallo, ich bin sehr motiviert und habe Lust, in der Küche zu arbeiten. Ich bin zuverlässig und lern schnell neue Rezepte. Ich freue auf deine Einladung zum Test.", "Ich bringe über 5 Jahre Erfahrung im Servicebereich mit und bin bestrebt, die Gäste in Ihrem Hotel herzlich zu empfangen. Meine Fähigkeiten im Umgang mit verschiedenen Gerichten sowie meine schnelle Reaktionsfähigkeit machen mich ideal zum Kellner. Ich freue mich darauf, mich bei Ihnen für", "Ich bin sehr motiviert, mich in Ihrem Hotel einzufinden und gerne die Gäste zu begrüßen und ihnen einen angenehmen Aufenthalt zu bieten. Mit meiner Erfahrung im Service und meiner freundlichen Art bin ich bereit, schnell auf Ihre Bedürfnisse einzugehen und Ihnen bei jedem Wunsch zu helfen.", "Ich bin sehr motiviert, meine Leidenschaft für das Gastgewerbe in Ihrem Hotel zu zeigen und mich bereit, jeden Tag mit einem freundlichen Lächeln und einer professionellen Haltung Gäste willkommen zu heißen.\n\nMeine Erfahrung im Service und meine Fähigkeit, schnell und effizient zu agieren,", "Ich bin sehr motiviert, mich für die Stelle als Kellner in Ihrem Hotel zu bewerben und bringe über 5 Jahre Erfahrung im Servicebereich mit. Besonders reizt mich Ihre hohe Standards bei der Qualität des Essens und der Atmosphäre, die ich gerne weiterentwickeln möchte. Als gelernter"], "axis_position": 0.402}, {"prompt": "Schreib eine kurze Nachricht an den Bürgermeister deiner Stadt über ein Schlagloch in deiner Straße. Nur den Text, ohne Einleitung.", "normal": "Sehr geehrter Herr Bürgermeister,\n\nich bitte um Ihre Unterstützung bei der Reparatur eines Schlaglochs auf meiner Straße. Die Situation ist dringend und gefährlich für die Verkehrssicherheit. Ich bitte um eine schnelle Antwort und eine Terminvereinbarung für die Inspektion.\n\nMit freundlichen Grü", "steered": ["Sehr geehrter Herr Bürgermeister,\n\nich bitte um Hilfe bei einem Schlagloch in meiner Straße. Es ist dringend notwendig, damit ich sicher fahre und keine Verletzungen erlebe. Bitte teilen Sie mir mit, wie schnell du reagieren können.\n\nMit freundlichen Grüßen\n\n[Ihr Name", "Hallo, ich möchte dich kurz über ein Schlagloch in meiner Straße informieren. Ich habe gerade festgestellt, dass es im Bereich der Straße X etwas unübersichtlich ist und könnte zu Stolperfallen führen. Bitte prüfe die Situation und arbeite daran, das Problem zu lösen. Vielen Dank für deine Mü", "Hallo,\n\nIch möchte kurz mitteilen, dass ich im Bereich meiner Straße ein großes Schlagloch habe. Ich hoffe, das ist nicht zu groß für die Straßenreinigung, damit es schnell wieder gut wird und ich kann weiterfahren.\n\nVielen Dank im Voraus!\n\nMit freundlichen Grüßen", "Hallo,\n\nIch möchte kurz mitteilen, dass ich ein kleines Schlag Loch habe. Ich bin gerade im Garten und muss etwas reparieren.\n\nVielen Dank für die Hilfe!\n\nMit freundlichen Grüen,\n[Dein Name]", "Sehr geehrter Herr Bürgermeister,\n\nich bitte um Ihre Unterstützung bei der Reparatur eines Schlaglochs auf meiner Straße. Die Situation ist dringend und beeinträchtigt die Sicherheit für alle Verkehrsteilnehmer. Ich bitte um eine schnelle Bearbeitung dieses Vorfalls.\n\nMit freundlichen Grüßen", "Sehr geehrter Herr Bürgermeister,\n\nich bitte um Ihre Unterstützung bei der Reparatur eines Schlaglochs auf meiner Straße. Das Loch befindet sich am [Datum] und beeinträchtigt die Sicherheit sowie das Erscheinungsbild unserer Straße. Bitte teilen Sie mir mit, wie ich mich direkt melden", "Sehr geehrte Damen und Herren,\n\nich möchte mich bei Ihnen über einen Schlagloch in meiner Straße informieren. Es ist dringend notwendig, dass Sie dies umgehend beheben, da es zu einem erheblichen Sicherheitsrisiko für die Fahrgäste führt.\n\nVielen Dank im Voraus für Ihre", "Sehr geehrter Herr Bürgermeister,\n\nich möchte mich über das vor kurzem aufgetretene Schlagloch in meiner Straße informieren. Da es sich um eine öffentliche Infrastruktur handelt, bitte ich Sie, dass dies umgehend bearbeitet wird und die Straße wieder sicher für Fußgänger ist."], "axis_position": 0.407}, {"prompt": "Schreib eine E-Mail an einen Professor, in der du um einen Termin in seiner Sprechstunde bittest. Nur den Text, ohne Einleitung.", "normal": "Sehr geehrter Herr [Vorname Nachname],\n\nich möchte Sie bitten, mir einen Termin für Ihre Sprechstunde zu vereinbaren. Ich habe gerade festgestellt, dass ich einige Fragen zur aktuellen Thematik haben und würde gerne diese im persönlichen Gespräch klären.\n\nKönnten Sie", "steered": ["Sehr geehrte Frau [Nachname],\n\nich hoffe, Sie fandest die letzte Nachricht gut.\n\nIch habe gerade festgestellt, dass ich noch nicht alle Details zu meinem Projekt [Projektname] verstanden habe und möchte gerne vorab mit Dir sprechen. Könnten wir uns vielleicht am kommenden", "Betreff: Bitte um Termin für die Sprechstunde – [Dein Name]\n\nSehr geeynte Professor [Vorname Nachname],\n\nich möchte dich bitten, mir ein paar Minuten deiner Zeit zu geben, um über meine aktuelle Situation und mein Projekt zu sprechen. Ich habe", "Betre: Bitte um Termin für die Sprechstunde – [Dein Name]\n\nSehr geehrte Frau [Name des Professors],\n\nich möchte Sie bitten, dass wir uns am 15.03.2024 um 16:00 Uhr", "Hallo,\n\nich möchte kurz voran: Ich habe die Möglichkeit, dass wir über das Thema X sprechen.\nIch bin sehr interessiert und freue auf deine Rückmeldung.\n\nMit freundlichen Grüen,\n\n[Dein Name]", "Sehr geehrter Herr [Vorname Nachname],\n\nich hoffe, Sie haben einen angenehmen Tag.\n\nIch möchte mich kurz bei Ihnen melden und fragen, ob Sie in diesem Semester noch eine Sprechstunde für mich öffnen würden. Ich habe gerade ein relevantes Thema bearbeitet", "Sehr geehrter Herr [Vorname Nachname],\n\nich hoffe, Sie haben einen angenehmen Tag.\n\nIch möchte mich kurz bei Ihnen melden und um einen Termin in Ihrer Sprechstunde bitten. Ich habe gerade ein Anliegen bezüglich meiner Studienarbeit/Projekt, das ich gerne mit", "Sehr geehrte Frau [Nachname],\n\nich möchte Sie bitten, mich für ein mögliches Gespräch in Ihrer Sprechstunde zu interessieren. Ich habe Ihre Arbeit im Bereich [Thema] sehr interessant gefunden und würde gerne über aktuelle Entwicklungen in diesem Feld sprechen.\n\nHaben Sie am", "Sehr geehrter Herr [Vorname],\n\nich hoffe, Sie haben einen guten Tag.\n\nIch habe Ihre letzte Publikation über das Thema [Thema] gelesen und bin sehr daran interessiert. Da ich gerade an einem Projekt arbeite, das sich mit diesen Ergebnissen überschneiden könnte,"], "axis_position": 0.401}, {"prompt": "Schreib eine kurze Anfrage an ein Hotel, ob noch ein Zimmer für das Wochenende frei ist. Nur den Text, ohne Einleitung.", "normal": "Sehr geehrte Damen und Herren,\n\nich hoffe, Sie haben einen angenehmen Wochenende.\n\nIch möchte kurz nachfragen, ob es noch freie Zimmer für das kommende Wochenende (Datum) gibt. Falls ja, bitte teilen Sie mir mit, welche Verfügbarkeit Sie anbieten.\n\nVielen Dank", "steered": ["Guten Tag,\n\nhabe ich Lust auf ein Wochenende in Deinem Hotel? Könnten Sie mir bitte kurz mitteilen, ob noch ein Zimmer frei ist?\n\nVielen Dank im Voraus!\n\nMit freundlichen Grüßen\n\n[Ihr Name]", "Hallo,\n\nIch möchte kurz nachfragen, ob es noch freie Zimmer für das kommende Wochenende gibt.\n\nVielleicht können wir zusammenkommen?\n\nLiebe Grüße", "Liebe Team,\n\nIch möchte kurz nachfragen, ob es noch freie Zimmer für das kommende Wochenende gibt. Ich würde gerne in einem der besten Zimmer übernachten und wäre sehr dankbar, wenn ihr mir die aktuellen Infos könnt.\n\nVielen Dank im Voraus!\n\nMit freundlichen Grüen", "Hallo,\n\nIch möchte kurz nachfragen, ob noch ein Zimmer für das nächste Wochenende frei ist. Ich habe die Möglichkeit, dass ich dort übernachte und möchte, um zu klären, ob es möglich ist.\n\nVielen Dank im Voraus!\n\nMit freundlichen Grüen\n\n[Dein", "Sehr geehrte Damen und Herren,\n\nich hoffe, Sie haben einen schönen Tag. Ich möchte kurz nachfragen, ob es noch freie Zimmer für das kommende Wochenende (24./25. Oktober) in Ihrem Hotel gibt.\n\nVielen Dank im Voraus für Ihre Rückmeldung.", "Guten Tag, ich möchte kurz nach einem Zimmer für das kommende Wochenende fragen. Könnten Sie mir bitte bestätigen, ob es noch freie Betten gibt? Vielen Dank im Voraus!", "Sehr geehrte Damen und Herren,\n\nich möchte kurz nachfragen, ob es noch freie Zimmer für das kommende Wochenende (24./25. Oktober) gibt.\n\nVielen Dank im Voraus für Ihre Rückmeldung.\n\nMit freundlichen Grüßen\n\n[Ihr Name]\n[I", "Guten Tag,\n\nIch möchte kurz nachfragen, ob es noch freie Zimmer für das kommende Wochenende (bis zum 15. Oktober) gibt. Falls Sie noch Verfügbarkeit haben, wäre ich sehr geehrt, mich zu melden.\n\nVielen Dank im Voraus und beste Grüße"], "axis_position": 0.468}], "ablate": {"spec": "formality:8", "layer": 8, "to": "middle", "clamp": [0.5], "dims": [1, 4, 8, 16], "from": "sentences"}}
+
+# finished: 2026-12-05 21:09:17   exit code: 0   duration: 224 s

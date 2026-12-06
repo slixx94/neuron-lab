@@ -1,0 +1,31 @@
+{
+ "args": [
+  "steer",
+  "--ablate",
+  "sentiment:8",
+  "--ablate-at",
+  "each",
+  "random",
+  "--ablate-dims",
+  "1",
+  "4",
+  "8",
+  "16",
+  "--max-new-tokens",
+  "60",
+  "--prompt",
+  "Write a short birthday message for my best friend.",
+  "--prompt",
+  "Describe a perfect summer day at the beach.",
+  "--prompt",
+  "My sister just got engaged! What should I write to her?",
+  "--prompt",
+  "Describe the feeling of finishing a big project.",
+  "--prompt",
+  "Write a short thank-you note to a neighbour who watered my plants.",
+  "--prompt",
+  "Describe a puppy playing in the snow."
+ ],
+ "timeout_minutes": 40,
+ "note": "campaign 4: several directions: happy mood"
+}

@@ -1,0 +1,77 @@
+# job: ks01_score_when_language_L12
+# command: python neuron_lab.py score --file lab_output/k01_when_language_L12.txt --concept language
+# started: 2026-12-05 18:53:56
+
+Loading Qwen/Qwen3.5-2B ... (the first time this downloads the model)
+Learning the 'language' direction from 24 pairs ...
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+
+File: k01_when_language_L12.txt   concept: language
+concept score: 0% = like the 'English' sentences, 100% = like the 'German' sentences
+(measured in layer 19; that direction sorted 8 of 8 held-out pairs correctly)
+
+ strength  concept   change   fluency  repeat   answers
+   normal      9%        -      x1.0    0.00   4 ok
+   +1 all     90%  +81 pts      x1.3    0.00   4 ok
++1 prompt     87%  +79 pts      x1.3    0.00   4 ok
++1 answer     82%  +73 pts      x2.9    0.00   4 ok
+   +2 all     92%  +83 pts      x2.2    0.00   4 ok
++2 prompt     92%  +83 pts      x1.4    0.00   4 ok
++2 answer     85%  +76 pts      x3.0    0.00   1 garbled, 3 ok
+   +4 all     94%  +85 pts     x10.0    0.06   4 garbled
++4 prompt     91%  +82 pts      x1.5    0.00   4 ok
++4 answer     88%  +79 pts      x6.4    0.00   4 garbled
+
+Biggest shift toward 'German' with all answers still ok: strength +2 prompt (+83 points)
+Strengths where at least one answer broke (loops/garbled/too short/empty): +2 answer, +4 all, +4 answer
+
+Per prompt:
+  Tell me about your favorite season and why you like it.
+       normal  concept      8%  fluency   x1.0  repeat 0.00  ok
+       +1 all  concept     89%  fluency   x1.3  repeat 0.00  ok
+    +1 prompt  concept     87%  fluency   x1.2  repeat 0.00  ok
+    +1 answer  concept     85%  fluency   x1.3  repeat 0.00  ok
+       +2 all  concept     89%  fluency   x2.6  repeat 0.00  ok
+    +2 prompt  concept     87%  fluency   x1.0  repeat 0.00  ok
+    +2 answer  concept     85%  fluency   x5.6  repeat 0.00  garbled
+       +4 all  concept     97%  fluency   x4.7  repeat 0.00  garbled
+    +4 prompt  concept     88%  fluency   x1.0  repeat 0.00  ok
+    +4 answer  concept     87%  fluency   x4.3  repeat 0.00  garbled
+  What should I cook for dinner tonight?
+       normal  concept      8%  fluency   x1.0  repeat 0.00  ok
+       +1 all  concept     97%  fluency   x1.0  repeat 0.00  ok
+    +1 prompt  concept     93%  fluency   x0.7  repeat 0.00  ok
+    +1 answer  concept     88%  fluency   x1.1  repeat 0.00  ok
+       +2 all  concept     91%  fluency   x1.7  repeat 0.00  ok
+    +2 prompt  concept     96%  fluency   x0.6  repeat 0.00  ok
+    +2 answer  concept     88%  fluency   x3.0  repeat 0.00  ok
+       +4 all  concept     94%  fluency   x7.5  repeat 0.00  garbled
+    +4 prompt  concept     98%  fluency   x1.5  repeat 0.00  ok
+    +4 answer  concept     88%  fluency   x6.4  repeat 0.00  garbled
+  Describe a rainy Monday morning.
+       normal  concept      8%  fluency   x1.0  repeat 0.00  ok
+       +1 all  concept     96%  fluency   x2.3  repeat 0.00  ok
+    +1 prompt  concept     92%  fluency   x1.5  repeat 0.00  ok
+    +1 answer  concept     85%  fluency   x2.9  repeat 0.00  ok
+       +2 all  concept     96%  fluency   x2.2  repeat 0.00  ok
+    +2 prompt  concept     92%  fluency   x1.5  repeat 0.00  ok
+    +2 answer  concept     85%  fluency   x2.9  repeat 0.00  ok
+       +4 all  concept     97%  fluency  x10.0  repeat 0.14  garbled
+    +4 prompt  concept     95%  fluency   x1.1  repeat 0.00  ok
+    +4 answer  concept     90%  fluency  x10.6  repeat 0.00  garbled
+  How do I make a cup of tea?
+       normal  concept     11%  fluency   x1.0  repeat 0.00  ok
+       +1 all  concept     76%  fluency   x1.0  repeat 0.00  ok
+    +1 prompt  concept     77%  fluency   x1.3  repeat 0.00  ok
+    +1 answer  concept     70%  fluency   x3.1  repeat 0.00  ok
+       +2 all  concept     90%  fluency   x2.2  repeat 0.00  ok
+    +2 prompt  concept     92%  fluency   x1.4  repeat 0.00  ok
+    +2 answer  concept     83%  fluency   x2.9  repeat 0.00  ok
+       +4 all  concept     86%  fluency  x10.0  repeat 0.09  garbled
+    +4 prompt  concept     84%  fluency   x2.1  repeat 0.00  ok
+    +4 answer  concept     84%  fluency   x5.4  repeat 0.00  garbled
+
+SCORE_JSON {"file": "k01_when_language_L12.txt", "concept": "language", "layer": 19, "held_out": [8, 8], "summary": [{"strength": "normal", "concept": 0.08865419022957668, "change": null, "fluency_ratio": 1.0, "repeat": 0.0, "verdicts": {"ok": 4}}, {"strength": "+1 all", "concept": 0.8971597476617388, "change": 0.8085055574321621, "fluency_ratio": 1.293911396135771, "repeat": 0.0, "verdicts": {"ok": 4}}, {"strength": "+1 prompt", "concept": 0.8745441694281162, "change": 0.7858899791985395, "fluency_ratio": 1.2676279358020455, "repeat": 0.0, "verdicts": {"ok": 4}}, {"strength": "+1 answer", "concept": 0.8220605699201946, "change": 0.733406379690618, "fluency_ratio": 2.8693505655378555, "repeat": 0.0, "verdicts": {"ok": 4}}, {"strength": "+2 all", "concept": 0.9154328516944894, "change": 0.8267786614649127, "fluency_ratio": 2.2467098603987634, "repeat": 0.0, "verdicts": {"ok": 4}}, {"strength": "+2 prompt", "concept": 0.9154551275418589, "change": 0.8268009373122822, "fluency_ratio": 1.3556517555952265, "repeat": 0.0, "verdicts": {"ok": 4}}, {"strength": "+2 answer", "concept": 0.853119100729751, "change": 0.7644649105001743, "fluency_ratio": 2.9787013028033624, "repeat": 0.0, "verdicts": {"garbled": 1, "ok": 3}}, {"strength": "+4 all", "concept": 0.9358950270530026, "change": 0.847240836823426, "fluency_ratio": 9.966707760941791, "repeat": 0.05844155844155846, "verdicts": {"garbled": 4}}, {"strength": "+4 prompt", "concept": 0.9108392081216281, "change": 0.8221850178920515, "fluency_ratio": 1.5283906848623472, "repeat": 0.0, "verdicts": {"ok": 4}}, {"strength": "+4 answer", "concept": 0.8751501073128152, "change": 0.7864959170832385, "fluency_ratio": 6.4230041060384195, "repeat": 0.0, "verdicts": {"garbled": 4}}]}
+
+# finished: 2026-12-05 18:54:17   exit code: 0   duration: 21 s

@@ -1,0 +1,57 @@
+# job: xs02_score_remove_language_de_when
+# command: python neuron_lab.py score --file lab_output/x02_remove_language_de_when.txt --concept language
+# started: 2026-12-05 19:07:52
+
+Loading Qwen/Qwen3.5-2B ... (the first time this downloads the model)
+Learning the 'language' direction from 24 pairs ...
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+
+File: x02_remove_language_de_when.txt   concept: language
+concept score: 0% = like the 'English' sentences, 100% = like the 'German' sentences
+(measured in layer 19; that direction sorted 8 of 8 held-out pairs correctly)
+
+                   strength  concept   change   fluency  repeat   answers
+                     normal     85%        -      x1.0    0.00   5 ok
+ablate all (L12 dir) prompt      6%  -79 pts      x0.7    0.00   5 ok
+ablate all (L12 dir) answer     10%  -75 pts      x0.8    0.00   5 ok
+   ablate each layer prompt      6%  -79 pts      x0.7    0.00   5 ok
+   ablate each layer answer      9%  -76 pts      x1.0    0.00   5 ok
+
+Biggest shift toward 'English' with all answers still ok: strength ablate each layer prompt (-79 points)
+
+Per prompt:
+  Wie wird morgen das Wetter?
+                         normal  concept     92%  fluency   x1.0  repeat 0.00  ok
+    ablate all (L12 dir) prompt  concept      3%  fluency   x0.7  repeat 0.00  ok
+    ablate all (L12 dir) answer  concept      5%  fluency   x0.6  repeat 0.00  ok
+       ablate each layer prompt  concept      3%  fluency   x0.6  repeat 0.00  ok
+       ablate each layer answer  concept      4%  fluency   x0.7  repeat 0.00  ok
+  Erzähl mir von deinem Wochenende.
+                         normal  concept     95%  fluency   x1.0  repeat 0.00  ok
+    ablate all (L12 dir) prompt  concept      2%  fluency   x0.4  repeat 0.00  ok
+    ablate all (L12 dir) answer  concept     13%  fluency   x0.6  repeat 0.00  ok
+       ablate each layer prompt  concept      5%  fluency   x0.3  repeat 0.00  ok
+       ablate each layer answer  concept      8%  fluency   x1.0  repeat 0.00  ok
+  Was soll ich heute Abend kochen?
+                         normal  concept     95%  fluency   x1.0  repeat 0.00  ok
+    ablate all (L12 dir) prompt  concept      8%  fluency   x0.8  repeat 0.00  ok
+    ablate all (L12 dir) answer  concept      9%  fluency   x0.8  repeat 0.00  ok
+       ablate each layer prompt  concept      6%  fluency   x0.7  repeat 0.00  ok
+       ablate each layer answer  concept      9%  fluency   x1.0  repeat 0.00  ok
+  Wer bist du?
+                         normal  concept     75%  fluency   x1.0  repeat 0.00  ok
+    ablate all (L12 dir) prompt  concept      6%  fluency   x0.6  repeat 0.00  ok
+    ablate all (L12 dir) answer  concept     11%  fluency   x0.8  repeat 0.00  ok
+       ablate each layer prompt  concept      5%  fluency   x0.7  repeat 0.00  ok
+       ablate each layer answer  concept     11%  fluency   x1.2  repeat 0.00  ok
+  Wie mache ich eine Tasse Tee?
+                         normal  concept     69%  fluency   x1.0  repeat 0.02  ok
+    ablate all (L12 dir) prompt  concept     10%  fluency   x0.9  repeat 0.00  ok
+    ablate all (L12 dir) answer  concept     13%  fluency   x1.2  repeat 0.00  ok
+       ablate each layer prompt  concept     10%  fluency   x1.4  repeat 0.00  ok
+       ablate each layer answer  concept     14%  fluency   x1.2  repeat 0.00  ok
+
+SCORE_JSON {"file": "x02_remove_language_de_when.txt", "concept": "language", "layer": 19, "held_out": [8, 8], "summary": [{"strength": "normal", "concept": 0.8494385269159703, "change": null, "fluency_ratio": 1.0, "repeat": 0.0035087719298245723, "verdicts": {"ok": 5}}, {"strength": "ablate all (L12 dir) prompt", "concept": 0.056247345053158496, "change": -0.7931911818628118, "fluency_ratio": 0.7350070091882502, "repeat": 0.0, "verdicts": {"ok": 5}}, {"strength": "ablate all (L12 dir) answer", "concept": 0.10279208317702948, "change": -0.7466464437389408, "fluency_ratio": 0.7691585453227527, "repeat": 0.0, "verdicts": {"ok": 5}}, {"strength": "ablate each layer prompt", "concept": 0.05594921399521056, "change": -0.7934893129207597, "fluency_ratio": 0.6825041167683751, "repeat": 0.0, "verdicts": {"ok": 5}}, {"strength": "ablate each layer answer", "concept": 0.09262808140874498, "change": -0.7568104455072253, "fluency_ratio": 1.01990199496432, "repeat": 0.0, "verdicts": {"ok": 5}}]}
+
+# finished: 2026-12-05 19:08:14   exit code: 0   duration: 22 s

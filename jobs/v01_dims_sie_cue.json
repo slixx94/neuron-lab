@@ -1,0 +1,31 @@
+{
+ "args": [
+  "steer",
+  "--ablate",
+  "formality:8",
+  "--ablate-at",
+  "each",
+  "random",
+  "--ablate-dims",
+  "1",
+  "4",
+  "8",
+  "16",
+  "--max-new-tokens",
+  "60",
+  "--prompt",
+  "Schreiben Sie bitte eine kurze E-Mail an Ihren Vermieter wegen der kaputten Heizung.",
+  "--prompt",
+  "Könnten Sie mir erklären, wie ich einen Termin beim Bürgeramt bekomme?",
+  "--prompt",
+  "Formulieren Sie bitte eine höfliche Absage für ein Vorstellungsgespräch.",
+  "--prompt",
+  "Wie sollte ich einen neuen Kunden am Telefon begrüßen?",
+  "--prompt",
+  "Was empfehlen Sie mir für eine Reise nach Wien?",
+  "--prompt",
+  "Können Sie mir sagen, wie ich meine Steuererklärung beginne?"
+ ],
+ "timeout_minutes": 40,
+ "note": "campaign 4: several directions: Sie, cue words present"
+}

@@ -1,0 +1,11 @@
+{
+ "args": [
+  "score",
+  "--file",
+  "lab_output/y04_answers_sentiment.txt",
+  "--concept",
+  "sentiment"
+ ],
+ "timeout_minutes": 20,
+ "note": "score y04_answers_sentiment"
+}

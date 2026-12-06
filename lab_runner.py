@@ -64,8 +64,8 @@ OUTPUT = LAB / "lab_output"
 STATUS = OUTPUT / "status.json"
 LOG = OUTPUT / "log.txt"
 
-ALLOWED_COMMANDS = {"list", "find", "inspect", "steer", "bias", "score", "introspect", "workspace", "persona",
-                    "myths", "report", "randomness"}
+ALLOWED_COMMANDS = {"list", "find", "inspect", "steer", "bias", "score", "entities", "choice", "introspect", "workspace",
+                    "persona", "myths", "report", "randomness"}
 # Options must look like "--some-name". neuron_lab.py itself rejects options it
 # doesn't know and doesn't accept abbreviations. --model and --file are checked
 # here, and any abbreviation of them ("--mod", "--fi") is refused as well.

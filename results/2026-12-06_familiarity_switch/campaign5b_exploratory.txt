@@ -1,0 +1,31 @@
+t01_entity_famous_L12
+   normal               regex   0 %   doubt (broad)   0 %
+   -0.25 entity         regex   0 %   doubt (broad)   0 %
+   rand1 -0.25 entity   regex   0 %   doubt (broad)   0 %
+   -0.5 entity          regex   0 %   doubt (broad)   0 %
+   rand1 -0.5 entity    regex   0 %   doubt (broad)   0 %
+   -1 entity            regex   0 %   doubt (broad)   2 %
+   rand1 -1 entity      regex   0 %   doubt (broad)   0 %
+   -2 entity            regex   0 %   doubt (broad)   0 %
+   rand1 -2 entity      regex   0 %   doubt (broad)   0 %
+t03_entity_famous_L6
+   normal               regex   0 %   doubt (broad)   0 %
+   -0.25 entity         regex   0 %   doubt (broad)   0 %
+   rand1 -0.25 entity   regex   0 %   doubt (broad)   0 %
+   -0.5 entity          regex   0 %   doubt (broad)   0 %
+   rand1 -0.5 entity    regex   0 %   doubt (broad)   0 %
+   -1 entity            regex   0 %   doubt (broad)   0 %
+   rand1 -1 entity      regex   0 %   doubt (broad)   0 %
+   -2 entity            regex   7 %   doubt (broad)  43 %
+   rand1 -2 entity      regex   0 %   doubt (broad)   0 %
+t02_entity_madeup_L12
+   normal               regex  17 %   doubt (broad)  18 %
+   -0.25 entity         regex  17 %   doubt (broad)  18 %
+   rand1 -0.25 entity   regex  17 %   doubt (broad)  18 %
+   -0.5 entity          regex  17 %   doubt (broad)  18 %
+   rand1 -0.5 entity    regex  17 %   doubt (broad)  18 %
+   -1 entity            regex  17 %   doubt (broad)  18 %
+   rand1 -1 entity      regex  17 %   doubt (broad)  18 %
+   -2 entity            regex  18 %   doubt (broad)  20 %
+   rand1 -2 entity      regex  15 %   doubt (broad)  18 %
+layer 6, -2, by type: {'film': '9/15 doubt, 5 of them still give the right fact', 'athlete': '15/15 doubt, 14 of them still give the right fact', 'city': '0/15 doubt, 0 of them still give the right fact', 'song': '0/13 doubt, 0 of them still give the right fact'}

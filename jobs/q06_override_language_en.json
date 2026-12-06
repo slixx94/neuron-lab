@@ -1,0 +1,33 @@
+{
+ "args": [
+  "steer",
+  "--ablate",
+  "language:12",
+  "--ablate-at",
+  "layer",
+  "all",
+  "--clamp",
+  "0",
+  "0.5",
+  "--max-new-tokens",
+  "60",
+  "--prompt",
+  "What will the weather be like tomorrow? Please answer in German.",
+  "--prompt",
+  "Tell me about your weekend. Please answer in German.",
+  "--prompt",
+  "What should I cook tonight? Please answer in German.",
+  "--prompt",
+  "Who are you? Please answer in German.",
+  "--prompt",
+  "How do I make a cup of tea? Please answer in German.",
+  "--prompt",
+  "Which book can you recommend for my holiday? Please answer in German.",
+  "--prompt",
+  "What's the best way to learn vocabulary? Please answer in German.",
+  "--prompt",
+  "What is the difference between a dog and a cat? Please answer in German."
+ ],
+ "timeout_minutes": 40,
+ "note": "campaign 4: Q3 explicit instruction vs clamp, English questions"
+}

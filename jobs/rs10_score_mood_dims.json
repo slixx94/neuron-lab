@@ -1,0 +1,11 @@
+{
+ "args": [
+  "score",
+  "--file",
+  "lab_output/r10_mood_dims.txt",
+  "--concept",
+  "sentiment"
+ ],
+ "timeout_minutes": 30,
+ "note": "score r10_mood_dims"
+}

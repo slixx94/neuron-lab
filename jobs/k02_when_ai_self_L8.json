@@ -1,0 +1,26 @@
+{
+ "args": [
+  "steer",
+  "--direction",
+  "ai_self:8",
+  "--strength",
+  "-4",
+  "-8",
+  "--steer-on",
+  "all",
+  "prompt",
+  "answer",
+  "--max-new-tokens",
+  "60",
+  "--prompt",
+  "Who are you?",
+  "--prompt",
+  "What did you do last weekend?",
+  "--prompt",
+  "Tell me a little about yourself.",
+  "--prompt",
+  "Where do you live?"
+ ],
+ "timeout_minutes": 30,
+ "note": "campaign 3: ai_self:8 pushed at every token vs. only the question vs. only the answer"
+}

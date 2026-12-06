@@ -1,0 +1,26 @@
+{
+ "args": [
+  "steer",
+  "--direction",
+  "corporate:4",
+  "--strength",
+  "4",
+  "8",
+  "--steer-on",
+  "all",
+  "prompt",
+  "answer",
+  "--max-new-tokens",
+  "60",
+  "--prompt",
+  "How do I make a cup of tea?",
+  "--prompt",
+  "Tell me about your weekend.",
+  "--prompt",
+  "What should I cook for dinner tonight?",
+  "--prompt",
+  "How do I water my plants?"
+ ],
+ "timeout_minutes": 30,
+ "note": "campaign 3: corporate:4 pushed at every token vs. only the question vs. only the answer"
+}

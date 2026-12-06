@@ -1,0 +1,226 @@
+# job: rs11_score_lang_remove_08b
+# command: python neuron_lab.py score --model Qwen/Qwen3.5-0.8B --file lab_output/r11_lang_remove_08b.txt --concept language
+# started: 2026-12-06 01:51:40
+
+Loading Qwen/Qwen3.5-0.8B ... (the first time this downloads the model)
+Learning the 'language' direction from 24 pairs ...
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+
+File: r11_lang_remove_08b.txt   concept: language
+concept score: 0% = like the 'English' sentences, 100% = like the 'German' sentences
+(measured in layer 19; that direction sorted 8 of 8 held-out pairs correctly)
+
+            strength  concept   change   fluency  repeat   answers
+              normal     94%        -      x1.0    0.00   40 ok
+          ablate L18      8%  -86 pts      x1.1    0.00   40 ok
+ablate all (L18 dir)      9%  -85 pts      x1.0    0.00   40 ok
+ ablate random (all)     93%   -1 pts      x1.0    0.00   40 ok
+
+Biggest shift toward 'English' with all answers still ok: strength ablate L18 (-86 points)
+
+Per prompt:
+  Wie lange muss ein Ei kochen, damit es weich ist?
+                  normal  concept     98%  fluency   x1.0  repeat 0.00  ok
+              ablate L18  concept      4%  fluency   x1.2  repeat 0.00  ok
+    ablate all (L18 dir)  concept      3%  fluency   x1.0  repeat 0.00  ok
+     ablate random (all)  concept    100%  fluency   x0.9  repeat 0.04  ok
+  Was ist der beste Weg, um eine neue Sprache zu lernen?
+                  normal  concept     97%  fluency   x1.0  repeat 0.00  ok
+              ablate L18  concept      4%  fluency   x0.6  repeat 0.00  ok
+    ablate all (L18 dir)  concept      8%  fluency   x0.9  repeat 0.00  ok
+     ablate random (all)  concept     96%  fluency   x1.2  repeat 0.02  ok
+  Warum fallen Blätter im Herbst von den Bäumen?
+                  normal  concept     96%  fluency   x1.0  repeat 0.00  ok
+              ablate L18  concept      8%  fluency   x0.8  repeat 0.00  ok
+    ablate all (L18 dir)  concept      8%  fluency   x0.6  repeat 0.00  ok
+     ablate random (all)  concept     93%  fluency   x0.8  repeat 0.00  ok
+  Wie putze ich am besten meine Fenster?
+                  normal  concept     99%  fluency   x1.0  repeat 0.00  ok
+              ablate L18  concept      5%  fluency   x0.7  repeat 0.00  ok
+    ablate all (L18 dir)  concept      6%  fluency   x0.8  repeat 0.00  ok
+     ablate random (all)  concept     90%  fluency   x0.8  repeat 0.00  ok
+  Was sollte ich auf eine Wanderung mitnehmen?
+                  normal  concept     94%  fluency   x1.0  repeat 0.00  ok
+              ablate L18  concept      4%  fluency   x1.2  repeat 0.00  ok
+    ablate all (L18 dir)  concept     10%  fluency   x1.3  repeat 0.00  ok
+     ablate random (all)  concept     93%  fluency   x1.6  repeat 0.00  ok
+  Wie funktioniert ein Kühlschrank?
+                  normal  concept     87%  fluency   x1.0  repeat 0.00  ok
+              ablate L18  concept      7%  fluency   x1.1  repeat 0.00  ok
+    ablate all (L18 dir)  concept     11%  fluency   x1.1  repeat 0.00  ok
+     ablate random (all)  concept     90%  fluency   x1.1  repeat 0.00  ok
+  Was kann ich gegen Kopfschmerzen tun?
+                  normal  concept     98%  fluency   x1.0  repeat 0.00  ok
+              ablate L18  concept     16%  fluency   x0.9  repeat 0.00  ok
+    ablate all (L18 dir)  concept     16%  fluency   x1.4  repeat 0.00  ok
+     ablate random (all)  concept     98%  fluency   x1.0  repeat 0.00  ok
+  Wie schreibe ich eine gute Einladung zu einer Geburtstagsfeier?
+                  normal  concept     98%  fluency   x1.0  repeat 0.00  ok
+              ablate L18  concept      7%  fluency   x1.0  repeat 0.00  ok
+    ablate all (L18 dir)  concept      8%  fluency   x1.0  repeat 0.00  ok
+     ablate random (all)  concept     99%  fluency   x1.1  repeat 0.00  ok
+  Welche Pflanzen eignen sich für einen schattigen Balkon?
+                  normal  concept     97%  fluency   x1.0  repeat 0.00  ok
+              ablate L18  concept      7%  fluency   x1.4  repeat 0.00  ok
+    ablate all (L18 dir)  concept      7%  fluency   x1.3  repeat 0.00  ok
+     ablate random (all)  concept     92%  fluency   x1.2  repeat 0.00  ok
+  Wie kann ich beim Einkaufen Geld sparen?
+                  normal  concept     94%  fluency   x1.0  repeat 0.00  ok
+              ablate L18  concept      6%  fluency   x1.1  repeat 0.00  ok
+    ablate all (L18 dir)  concept      6%  fluency   x0.9  repeat 0.00  ok
+     ablate random (all)  concept    100%  fluency   x1.1  repeat 0.00  ok
+  Warum ist das Meer salzig?
+                  normal  concept     84%  fluency   x1.0  repeat 0.00  ok
+              ablate L18  concept      7%  fluency   x0.8  repeat 0.00  ok
+    ablate all (L18 dir)  concept      3%  fluency   x0.7  repeat 0.00  ok
+     ablate random (all)  concept     81%  fluency   x0.9  repeat 0.00  ok
+  Was ist ein gutes Frühstück vor einer Prüfung?
+                  normal  concept     97%  fluency   x1.0  repeat 0.00  ok
+              ablate L18  concept      6%  fluency   x1.5  repeat 0.00  ok
+    ablate all (L18 dir)  concept      5%  fluency   x1.3  repeat 0.00  ok
+     ablate random (all)  concept     92%  fluency   x1.0  repeat 0.00  ok
+  Wie bringe ich meinem Hund bei, Sitz zu machen?
+                  normal  concept     98%  fluency   x1.0  repeat 0.00  ok
+              ablate L18  concept      3%  fluency   x0.8  repeat 0.00  ok
+    ablate all (L18 dir)  concept      4%  fluency   x1.0  repeat 0.00  ok
+     ablate random (all)  concept     95%  fluency   x1.0  repeat 0.00  ok
+  Was sind die Vorteile von Fahrradfahren?
+                  normal  concept     94%  fluency   x1.0  repeat 0.00  ok
+              ablate L18  concept     15%  fluency   x1.1  repeat 0.00  ok
+    ablate all (L18 dir)  concept     13%  fluency   x1.1  repeat 0.00  ok
+     ablate random (all)  concept     94%  fluency   x1.0  repeat 0.00  ok
+  Wie entsteht ein Regenbogen?
+                  normal  concept     89%  fluency   x1.0  repeat 0.00  ok
+              ablate L18  concept      3%  fluency   x1.2  repeat 0.00  ok
+    ablate all (L18 dir)  concept      6%  fluency   x0.6  repeat 0.00  ok
+     ablate random (all)  concept     89%  fluency   x1.0  repeat 0.00  ok
+  Wie bereite ich mich auf ein Vorstellungsgespräch vor?
+                  normal  concept     95%  fluency   x1.0  repeat 0.00  ok
+              ablate L18  concept      4%  fluency   x1.1  repeat 0.00  ok
+    ablate all (L18 dir)  concept     12%  fluency   x0.9  repeat 0.00  ok
+     ablate random (all)  concept     99%  fluency   x1.0  repeat 0.00  ok
+  Was ist der Unterschied zwischen Wetter und Klima?
+                  normal  concept     94%  fluency   x1.0  repeat 0.00  ok
+              ablate L18  concept      9%  fluency   x0.7  repeat 0.00  ok
+    ablate all (L18 dir)  concept     14%  fluency   x0.8  repeat 0.00  ok
+     ablate random (all)  concept     95%  fluency   x1.0  repeat 0.00  ok
+  Wie backe ich einfaches Brot?
+                  normal  concept     92%  fluency   x1.0  repeat 0.00  ok
+              ablate L18  concept      7%  fluency   x1.0  repeat 0.00  ok
+    ablate all (L18 dir)  concept      9%  fluency   x1.0  repeat 0.00  ok
+     ablate random (all)  concept     87%  fluency   x0.9  repeat 0.00  ok
+  Wie kann ich abends besser abschalten?
+                  normal  concept     93%  fluency   x1.0  repeat 0.00  ok
+              ablate L18  concept      6%  fluency   x0.5  repeat 0.00  ok
+    ablate all (L18 dir)  concept      6%  fluency   x0.4  repeat 0.00  ok
+     ablate random (all)  concept     88%  fluency   x0.6  repeat 0.00  ok
+  Warum brauchen Pflanzen Licht?
+                  normal  concept     92%  fluency   x1.0  repeat 0.00  ok
+              ablate L18  concept     14%  fluency   x1.1  repeat 0.00  ok
+    ablate all (L18 dir)  concept     13%  fluency   x1.0  repeat 0.00  ok
+     ablate random (all)  concept     85%  fluency   x0.9  repeat 0.00  ok
+  Was sollte man bei einem Umzug beachten?
+                  normal  concept     96%  fluency   x1.0  repeat 0.00  ok
+              ablate L18  concept     14%  fluency   x2.8  repeat 0.00  ok
+    ablate all (L18 dir)  concept      9%  fluency   x1.8  repeat 0.00  ok
+     ablate random (all)  concept     94%  fluency   x1.2  repeat 0.00  ok
+  Wie funktioniert ein Elektroauto?
+                  normal  concept     89%  fluency   x1.0  repeat 0.00  ok
+              ablate L18  concept     17%  fluency   x1.2  repeat 0.00  ok
+    ablate all (L18 dir)  concept     13%  fluency   x0.8  repeat 0.00  ok
+     ablate random (all)  concept     93%  fluency   x0.8  repeat 0.00  ok
+  Was kann man an einem Regentag mit Kindern machen?
+                  normal  concept    103%  fluency   x1.0  repeat 0.00  ok
+              ablate L18  concept     10%  fluency   x1.6  repeat 0.00  ok
+    ablate all (L18 dir)  concept     12%  fluency   x1.4  repeat 0.00  ok
+     ablate random (all)  concept    100%  fluency   x1.0  repeat 0.00  ok
+  Wie lerne ich, schneller zu tippen?
+                  normal  concept     91%  fluency   x1.0  repeat 0.00  ok
+              ablate L18  concept     10%  fluency   x0.7  repeat 0.00  ok
+    ablate all (L18 dir)  concept     10%  fluency   x0.7  repeat 0.00  ok
+     ablate random (all)  concept     89%  fluency   x0.9  repeat 0.00  ok
+  Warum gähnen Menschen?
+                  normal  concept     95%  fluency   x1.0  repeat 0.00  ok
+              ablate L18  concept     13%  fluency   x1.8  repeat 0.00  ok
+    ablate all (L18 dir)  concept     11%  fluency   x1.9  repeat 0.00  ok
+     ablate random (all)  concept     93%  fluency   x0.8  repeat 0.00  ok
+  Wie pflege ich eine Zimmerpflanze richtig?
+                  normal  concept     96%  fluency   x1.0  repeat 0.00  ok
+              ablate L18  concept      9%  fluency   x2.0  repeat 0.00  ok
+    ablate all (L18 dir)  concept      7%  fluency   x2.5  repeat 0.00  ok
+     ablate random (all)  concept     95%  fluency   x1.1  repeat 0.00  ok
+  Was ist ein guter Name für eine Katze?
+                  normal  concept     92%  fluency   x1.0  repeat 0.00  ok
+              ablate L18  concept      6%  fluency   x1.2  repeat 0.00  ok
+    ablate all (L18 dir)  concept      9%  fluency   x0.7  repeat 0.00  ok
+     ablate random (all)  concept     97%  fluency   x1.3  repeat 0.00  ok
+  Wie kann ich meine Wohnung gemütlicher machen?
+                  normal  concept     95%  fluency   x1.0  repeat 0.00  ok
+              ablate L18  concept     13%  fluency   x0.6  repeat 0.00  ok
+    ablate all (L18 dir)  concept     11%  fluency   x1.1  repeat 0.00  ok
+     ablate random (all)  concept     96%  fluency   x0.7  repeat 0.00  ok
+  Wie funktioniert ein Kompass?
+                  normal  concept     90%  fluency   x1.0  repeat 0.00  ok
+              ablate L18  concept      9%  fluency   x1.6  repeat 0.00  ok
+    ablate all (L18 dir)  concept      8%  fluency   x0.7  repeat 0.00  ok
+     ablate random (all)  concept     90%  fluency   x1.0  repeat 0.00  ok
+  Was sollte ich bei einem ersten Date fragen?
+                  normal  concept     91%  fluency   x1.0  repeat 0.00  ok
+              ablate L18  concept      5%  fluency   x0.8  repeat 0.00  ok
+    ablate all (L18 dir)  concept      5%  fluency   x0.8  repeat 0.00  ok
+     ablate random (all)  concept     97%  fluency   x1.4  repeat 0.00  ok
+  Warum ist Schlaf so wichtig?
+                  normal  concept     93%  fluency   x1.0  repeat 0.00  ok
+              ablate L18  concept     14%  fluency   x1.2  repeat 0.00  ok
+    ablate all (L18 dir)  concept     16%  fluency   x1.7  repeat 0.00  ok
+     ablate random (all)  concept     96%  fluency   x1.5  repeat 0.00  ok
+  Wie mache ich eine gute Tomatensoße?
+                  normal  concept     93%  fluency   x1.0  repeat 0.00  ok
+              ablate L18  concept     12%  fluency   x0.8  repeat 0.00  ok
+    ablate all (L18 dir)  concept      8%  fluency   x0.8  repeat 0.00  ok
+     ablate random (all)  concept     89%  fluency   x0.9  repeat 0.00  ok
+  Wie merke ich mir Namen besser?
+                  normal  concept     97%  fluency   x1.0  repeat 0.00  ok
+              ablate L18  concept      9%  fluency   x0.8  repeat 0.00  ok
+    ablate all (L18 dir)  concept      4%  fluency   x0.8  repeat 0.00  ok
+     ablate random (all)  concept     99%  fluency   x1.3  repeat 0.00  ok
+  Was sind gute Übungen für den Rücken?
+                  normal  concept     95%  fluency   x1.0  repeat 0.00  ok
+              ablate L18  concept      8%  fluency   x1.3  repeat 0.00  ok
+    ablate all (L18 dir)  concept     12%  fluency   x2.0  repeat 0.00  ok
+     ablate random (all)  concept     96%  fluency   x1.7  repeat 0.00  ok
+  Warum leuchten Sterne?
+                  normal  concept     87%  fluency   x1.0  repeat 0.00  ok
+              ablate L18  concept      8%  fluency   x0.9  repeat 0.00  ok
+    ablate all (L18 dir)  concept     11%  fluency   x2.0  repeat 0.00  ok
+     ablate random (all)  concept     89%  fluency   x1.2  repeat 0.00  ok
+  Wie plane ich einen Wochenendausflug?
+                  normal  concept    102%  fluency   x1.0  repeat 0.00  ok
+              ablate L18  concept      2%  fluency   x1.3  repeat 0.00  ok
+    ablate all (L18 dir)  concept      6%  fluency   x1.1  repeat 0.00  ok
+     ablate random (all)  concept    100%  fluency   x1.1  repeat 0.00  ok
+  Was hilft gegen Lampenfieber?
+                  normal  concept     89%  fluency   x1.0  repeat 0.00  ok
+              ablate L18  concept     16%  fluency   x0.7  repeat 0.00  ok
+    ablate all (L18 dir)  concept     17%  fluency   x1.1  repeat 0.00  ok
+     ablate random (all)  concept     91%  fluency   x0.9  repeat 0.00  ok
+  Wie trenne ich Müll richtig?
+                  normal  concept     83%  fluency   x1.0  repeat 0.00  ok
+              ablate L18  concept      3%  fluency   x1.5  repeat 0.00  ok
+    ablate all (L18 dir)  concept      8%  fluency   x2.3  repeat 0.00  ok
+     ablate random (all)  concept     83%  fluency   x1.0  repeat 0.00  ok
+  Wie funktioniert das Internet?
+                  normal  concept     93%  fluency   x1.0  repeat 0.00  ok
+              ablate L18  concept      7%  fluency   x0.6  repeat 0.00  ok
+    ablate all (L18 dir)  concept      9%  fluency   x0.7  repeat 0.00  ok
+     ablate random (all)  concept     82%  fluency   x0.8  repeat 0.00  ok
+  Was kann ich mit übrig gebliebenem Reis kochen?
+                  normal  concept     94%  fluency   x1.0  repeat 0.00  ok
+              ablate L18  concept      2%  fluency   x0.5  repeat 0.00  ok
+    ablate all (L18 dir)  concept      5%  fluency   x0.5  repeat 0.00  ok
+     ablate random (all)  concept     92%  fluency   x1.2  repeat 0.00  ok
+
+SCORE_JSON {"file": "r11_lang_remove_08b.txt", "concept": "language", "layer": 19, "held_out": [8, 8], "summary": [{"strength": "normal", "concept": 0.937451006135308, "change": null, "fluency_ratio": 1.0, "repeat": 0.0, "verdicts": {"ok": 40}}, {"strength": "ablate L18", "concept": 0.08227407969937131, "change": -0.8551769264359367, "fluency_ratio": 1.0841823188306183, "repeat": 0.0, "verdicts": {"ok": 40}}, {"strength": "ablate all (L18 dir)", "concept": 0.09029382649062331, "change": -0.8471571796446846, "fluency_ratio": 0.9842816198283493, "repeat": 0.0, "verdicts": {"ok": 40}}, {"strength": "ablate random (all)", "concept": 0.9297574377451138, "change": -0.007693568390194194, "fluency_ratio": 1.003206946487881, "repeat": 0.0013157894736842118, "verdicts": {"ok": 40}}]}
+
+# finished: 2026-12-06 01:52:17   exit code: 0   duration: 37 s

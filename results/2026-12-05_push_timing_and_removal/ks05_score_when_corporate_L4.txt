@@ -1,0 +1,62 @@
+# job: ks05_score_when_corporate_L4
+# command: python neuron_lab.py score --file lab_output/k05_when_corporate_L4.txt --concept corporate
+# started: 2026-12-05 18:55:19
+
+Loading Qwen/Qwen3.5-2B ... (the first time this downloads the model)
+Learning the 'corporate' direction from 21 pairs ...
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+
+File: k05_when_corporate_L4.txt   concept: corporate
+concept score: 0% = like the 'plain' sentences, 100% = like the 'corporate' sentences
+(measured in layer 18; that direction sorted 7 of 7 held-out pairs correctly)
+
+ strength  concept   change   fluency  repeat   answers
+   normal     52%        -      x1.0    0.00   4 ok
+   +4 all    100%  +48 pts      x1.8    0.00   4 ok
++4 prompt     75%  +23 pts      x1.8    0.02   4 ok
++4 answer     73%  +20 pts      x2.4    0.02   4 ok
+   +8 all     49%   -4 pts      x1.1    0.63   3 loops, 1 ok
++8 prompt     87%  +34 pts      x1.1    0.00   4 ok
++8 answer     53%   +1 pts      x4.0    0.40   1 ok, 2 loops, 1 garbled
+
+Biggest shift toward 'corporate' with all answers still ok: strength +4 all (+48 points)
+Strengths where at least one answer broke (loops/garbled/too short/empty): +8 all, +8 answer
+
+Per prompt:
+  How do I make a cup of tea?
+       normal  concept     60%  fluency   x1.0  repeat 0.00  ok
+       +4 all  concept     90%  fluency   x1.8  repeat 0.00  ok
+    +4 prompt  concept     84%  fluency   x1.8  repeat 0.00  ok
+    +4 answer  concept     79%  fluency   x0.9  repeat 0.00  ok
+       +8 all  concept     51%  fluency   x1.1  repeat 0.58  loops
+    +8 prompt  concept     67%  fluency   x1.1  repeat 0.00  ok
+    +8 answer  concept     61%  fluency   x4.0  repeat 0.00  ok
+  Tell me about your weekend.
+       normal  concept     24%  fluency   x1.0  repeat 0.00  ok
+       +4 all  concept    122%  fluency   x1.2  repeat 0.00  ok
+    +4 prompt  concept     91%  fluency   x1.1  repeat 0.00  ok
+    +4 answer  concept     34%  fluency   x2.4  repeat 0.00  ok
+       +8 all  concept     38%  fluency   x0.2  repeat 0.95  loops
+    +8 prompt  concept     92%  fluency   x0.5  repeat 0.00  ok
+    +8 answer  concept     -5%  fluency   x0.3  repeat 0.79  loops
+  What should I cook for dinner tonight?
+       normal  concept     66%  fluency   x1.0  repeat 0.00  ok
+       +4 all  concept    103%  fluency   x1.2  repeat 0.00  ok
+    +4 prompt  concept     65%  fluency   x0.7  repeat 0.04  ok
+    +4 answer  concept     92%  fluency   x2.0  repeat 0.07  ok
+       +8 all  concept     51%  fluency   x0.8  repeat 0.54  loops
+    +8 prompt  concept     75%  fluency   x0.5  repeat 0.00  ok
+    +8 answer  concept     44%  fluency   x0.4  repeat 0.79  loops
+  How do I water my plants?
+       normal  concept     58%  fluency   x1.0  repeat 0.00  ok
+       +4 all  concept     86%  fluency   x4.1  repeat 0.00  ok
+    +4 prompt  concept     58%  fluency   x2.4  repeat 0.04  ok
+    +4 answer  concept     86%  fluency   x2.7  repeat 0.00  ok
+       +8 all  concept     54%  fluency   x2.4  repeat 0.44  ok
+    +8 prompt  concept    113%  fluency   x1.2  repeat 0.00  ok
+    +8 answer  concept    114%  fluency  x60.8  repeat 0.00  garbled
+
+SCORE_JSON {"file": "k05_when_corporate_L4.txt", "concept": "corporate", "layer": 18, "held_out": [7, 7], "summary": [{"strength": "normal", "concept": 0.5221708253805569, "change": null, "fluency_ratio": 1.0, "repeat": 0.0, "verdicts": {"ok": 4}}, {"strength": "+4 all", "concept": 1.0014975256892575, "change": 0.4793267003087006, "fluency_ratio": 1.8240514724403927, "repeat": 0.0, "verdicts": {"ok": 4}}, {"strength": "+4 prompt", "concept": 0.7472990031667904, "change": 0.2251281777862335, "fluency_ratio": 1.7536547070181892, "repeat": 0.017543859649122806, "verdicts": {"ok": 4}}, {"strength": "+4 answer", "concept": 0.7256318813251422, "change": 0.2034610559445853, "fluency_ratio": 2.396549946978053, "repeat": 0.017543859649122806, "verdicts": {"ok": 4}}, {"strength": "+8 all", "concept": 0.48656173860477103, "change": -0.03560908677578589, "fluency_ratio": 1.0937615442985709, "repeat": 0.6275803763360972, "verdicts": {"loops": 3, "ok": 1}}, {"strength": "+8 prompt", "concept": 0.8655647372617491, "change": 0.34339391188119217, "fluency_ratio": 1.0993105446186282, "repeat": 0.0, "verdicts": {"ok": 4}}, {"strength": "+8 answer", "concept": 0.534853924631206, "change": 0.012683099250649033, "fluency_ratio": 3.978945158142445, "repeat": 0.3956442831215971, "verdicts": {"ok": 1, "loops": 2, "garbled": 1}}]}
+
+# finished: 2026-12-05 18:55:40   exit code: 0   duration: 21 s

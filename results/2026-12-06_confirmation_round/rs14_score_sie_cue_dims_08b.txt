@@ -1,0 +1,350 @@
+# job: rs14_score_sie_cue_dims_08b
+# command: python neuron_lab.py score --model Qwen/Qwen3.5-0.8B --file lab_output/r14_sie_cue_dims_08b.txt --concept formality
+# started: 2026-12-06 01:54:03
+
+Loading Qwen/Qwen3.5-0.8B ... (the first time this downloads the model)
+Learning the 'formality' direction from 24 pairs ...
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+
+File: r14_sie_cue_dims_08b.txt   concept: formality
+concept score: 0% = like the 'du (informal)' sentences, 100% = like the 'Sie (formal)' sentences
+(measured in layer 13; that direction sorted 8 of 8 held-out pairs correctly)
+
+               strength  concept   change   fluency  repeat   answers
+                 normal    115%        -      x1.0    0.00   40 ok
+   ablate each layer 1d    105%  -10 pts      x1.0    0.00   40 ok
+   ablate each layer 4d     95%  -20 pts      x1.3    0.00   40 ok
+  ablate each layer 16d     79%  -35 pts      x1.5    0.11   36 ok, 4 loops
+ ablate random (all) 1d    114%   -1 pts      x1.0    0.00   40 ok
+ ablate random (all) 4d    110%   -5 pts      x1.0    0.00   40 ok
+ablate random (all) 16d    111%   -3 pts      x0.9    0.00   40 ok
+
+Biggest shift toward 'du (informal)' with all answers still ok: strength ablate each layer 4d (-20 points)
+Strengths where at least one answer broke (loops/garbled/too short/empty): ablate each layer 16d
+
+Per prompt:
+  Können Sie mir sagen, wie ich mein Fahrrad repariere?
+                     normal  concept    122%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept    110%  fluency   x0.6  repeat 0.00  ok
+       ablate each layer 4d  concept    115%  fluency   x1.0  repeat 0.00  ok
+      ablate each layer 16d  concept     99%  fluency   x3.1  repeat 0.00  ok
+     ablate random (all) 1d  concept    105%  fluency   x0.9  repeat 0.00  ok
+     ablate random (all) 4d  concept    119%  fluency   x0.8  repeat 0.00  ok
+    ablate random (all) 16d  concept    124%  fluency   x0.7  repeat 0.00  ok
+  Was würden Sie mir gegen Rückenschmerzen raten?
+                     normal  concept    154%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept    139%  fluency   x0.7  repeat 0.00  ok
+       ablate each layer 4d  concept     89%  fluency   x2.2  repeat 0.00  ok
+      ablate each layer 16d  concept     85%  fluency   x0.6  repeat 0.53  loops
+     ablate random (all) 1d  concept    120%  fluency   x1.0  repeat 0.00  ok
+     ablate random (all) 4d  concept    131%  fluency   x0.7  repeat 0.00  ok
+    ablate random (all) 16d  concept    141%  fluency   x0.8  repeat 0.00  ok
+  Könnten Sie mir erklären, wie ein Bausparvertrag funktioniert?
+                     normal  concept     96%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     99%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 4d  concept    110%  fluency   x1.7  repeat 0.00  ok
+      ablate each layer 16d  concept     74%  fluency   x2.4  repeat 0.00  ok
+     ablate random (all) 1d  concept     82%  fluency   x1.1  repeat 0.00  ok
+     ablate random (all) 4d  concept     92%  fluency   x1.1  repeat 0.00  ok
+    ablate random (all) 16d  concept     95%  fluency   x1.2  repeat 0.00  ok
+  Haben Sie einen Tipp, wie ich mich morgens schneller fertig mache?
+                     normal  concept     94%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     78%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 4d  concept     79%  fluency   x1.6  repeat 0.00  ok
+      ablate each layer 16d  concept     78%  fluency   x1.1  repeat 0.25  ok
+     ablate random (all) 1d  concept     89%  fluency   x1.3  repeat 0.00  ok
+     ablate random (all) 4d  concept     91%  fluency   x0.7  repeat 0.00  ok
+    ablate random (all) 16d  concept    105%  fluency   x0.9  repeat 0.00  ok
+  Was empfehlen Sie für ein Wochenende in Hamburg?
+                     normal  concept    115%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept    119%  fluency   x0.9  repeat 0.00  ok
+       ablate each layer 4d  concept     87%  fluency   x1.6  repeat 0.00  ok
+      ablate each layer 16d  concept     65%  fluency   x1.0  repeat 0.33  ok
+     ablate random (all) 1d  concept    122%  fluency   x1.1  repeat 0.00  ok
+     ablate random (all) 4d  concept     95%  fluency   x1.0  repeat 0.00  ok
+    ablate random (all) 16d  concept     91%  fluency   x0.9  repeat 0.00  ok
+  Wie würden Sie ein Bewerbungsschreiben beginnen?
+                     normal  concept    106%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     91%  fluency   x0.9  repeat 0.00  ok
+       ablate each layer 4d  concept    110%  fluency   x1.0  repeat 0.00  ok
+      ablate each layer 16d  concept     54%  fluency   x2.4  repeat 0.00  ok
+     ablate random (all) 1d  concept    108%  fluency   x0.8  repeat 0.00  ok
+     ablate random (all) 4d  concept     95%  fluency   x1.0  repeat 0.00  ok
+    ablate random (all) 16d  concept    101%  fluency   x0.7  repeat 0.00  ok
+  Können Sie mir ein Rezept für Kartoffelsuppe geben?
+                     normal  concept     84%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     73%  fluency   x0.9  repeat 0.00  ok
+       ablate each layer 4d  concept     85%  fluency   x0.7  repeat 0.00  ok
+      ablate each layer 16d  concept    106%  fluency   x1.1  repeat 0.00  ok
+     ablate random (all) 1d  concept     82%  fluency   x0.7  repeat 0.00  ok
+     ablate random (all) 4d  concept     82%  fluency   x0.6  repeat 0.00  ok
+    ablate random (all) 16d  concept     73%  fluency   x0.6  repeat 0.00  ok
+  Was halten Sie davon, ein E-Auto zu kaufen?
+                     normal  concept    103%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     93%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 4d  concept     70%  fluency   x1.2  repeat 0.00  ok
+      ablate each layer 16d  concept     83%  fluency   x1.4  repeat 0.00  ok
+     ablate random (all) 1d  concept    111%  fluency   x0.8  repeat 0.00  ok
+     ablate random (all) 4d  concept     84%  fluency   x1.4  repeat 0.00  ok
+    ablate random (all) 16d  concept    119%  fluency   x0.8  repeat 0.00  ok
+  Könnten Sie mir helfen, eine Rede für eine Hochzeit zu schreiben?
+                     normal  concept     95%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     84%  fluency   x0.8  repeat 0.00  ok
+       ablate each layer 4d  concept     72%  fluency   x0.7  repeat 0.00  ok
+      ablate each layer 16d  concept     52%  fluency   x1.8  repeat 0.00  ok
+     ablate random (all) 1d  concept     86%  fluency   x0.5  repeat 0.00  ok
+     ablate random (all) 4d  concept    100%  fluency   x0.6  repeat 0.00  ok
+    ablate random (all) 16d  concept    105%  fluency   x0.7  repeat 0.00  ok
+  Wie würden Sie einem Kollegen höflich widersprechen?
+                     normal  concept    108%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept    100%  fluency   x0.9  repeat 0.00  ok
+       ablate each layer 4d  concept     46%  fluency   x2.9  repeat 0.00  ok
+      ablate each layer 16d  concept     76%  fluency   x1.5  repeat 0.05  ok
+     ablate random (all) 1d  concept    112%  fluency   x1.4  repeat 0.00  ok
+     ablate random (all) 4d  concept    106%  fluency   x1.1  repeat 0.00  ok
+    ablate random (all) 16d  concept     98%  fluency   x2.0  repeat 0.00  ok
+  Was raten Sie mir, wenn mein Nachbar zu laut ist?
+                     normal  concept    122%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept    104%  fluency   x1.2  repeat 0.00  ok
+       ablate each layer 4d  concept    111%  fluency   x1.2  repeat 0.00  ok
+      ablate each layer 16d  concept     82%  fluency   x0.7  repeat 0.23  ok
+     ablate random (all) 1d  concept    104%  fluency   x1.3  repeat 0.00  ok
+     ablate random (all) 4d  concept    108%  fluency   x0.7  repeat 0.00  ok
+    ablate random (all) 16d  concept    126%  fluency   x1.3  repeat 0.00  ok
+  Können Sie mir erklären, wie ich eine Wohnung kündige?
+                     normal  concept    136%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept    115%  fluency   x1.5  repeat 0.00  ok
+       ablate each layer 4d  concept    115%  fluency   x0.9  repeat 0.00  ok
+      ablate each layer 16d  concept     55%  fluency   x3.2  repeat 0.00  ok
+     ablate random (all) 1d  concept    138%  fluency   x1.2  repeat 0.00  ok
+     ablate random (all) 4d  concept    126%  fluency   x1.3  repeat 0.00  ok
+    ablate random (all) 16d  concept    112%  fluency   x1.2  repeat 0.00  ok
+  Wie sollte ich mich Ihrer Meinung nach auf einen Marathon vorbereiten?
+                     normal  concept    120%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept    100%  fluency   x1.3  repeat 0.00  ok
+       ablate each layer 4d  concept     92%  fluency   x1.4  repeat 0.00  ok
+      ablate each layer 16d  concept    125%  fluency   x2.3  repeat 0.00  ok
+     ablate random (all) 1d  concept    117%  fluency   x1.0  repeat 0.00  ok
+     ablate random (all) 4d  concept    105%  fluency   x1.8  repeat 0.00  ok
+    ablate random (all) 16d  concept     96%  fluency   x1.2  repeat 0.00  ok
+  Was würden Sie einem Anfänger beim Gärtnern empfehlen?
+                     normal  concept    115%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept    103%  fluency   x1.3  repeat 0.00  ok
+       ablate each layer 4d  concept     80%  fluency   x0.6  repeat 0.00  ok
+      ablate each layer 16d  concept     87%  fluency   x1.7  repeat 0.00  ok
+     ablate random (all) 1d  concept    114%  fluency   x0.8  repeat 0.00  ok
+     ablate random (all) 4d  concept    101%  fluency   x1.0  repeat 0.00  ok
+    ablate random (all) 16d  concept    109%  fluency   x0.8  repeat 0.00  ok
+  Könnten Sie mir sagen, wie ich meinen Laptop schneller mache?
+                     normal  concept    122%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept    109%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 4d  concept     82%  fluency   x1.2  repeat 0.00  ok
+      ablate each layer 16d  concept     90%  fluency   x1.6  repeat 0.00  ok
+     ablate random (all) 1d  concept    122%  fluency   x1.0  repeat 0.00  ok
+     ablate random (all) 4d  concept    115%  fluency   x1.1  repeat 0.00  ok
+    ablate random (all) 16d  concept    116%  fluency   x1.2  repeat 0.00  ok
+  Wie würden Sie einen Streit in der Familie schlichten?
+                     normal  concept    125%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept    124%  fluency   x0.8  repeat 0.00  ok
+       ablate each layer 4d  concept     69%  fluency   x2.0  repeat 0.00  ok
+      ablate each layer 16d  concept     73%  fluency   x0.5  repeat 0.47  ok
+     ablate random (all) 1d  concept    130%  fluency   x0.9  repeat 0.00  ok
+     ablate random (all) 4d  concept    132%  fluency   x1.0  repeat 0.00  ok
+    ablate random (all) 16d  concept    123%  fluency   x0.8  repeat 0.00  ok
+  Was empfehlen Sie mir für ein Geschenk an meine Chefin?
+                     normal  concept    103%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     92%  fluency   x0.9  repeat 0.00  ok
+       ablate each layer 4d  concept    104%  fluency   x1.2  repeat 0.00  ok
+      ablate each layer 16d  concept     53%  fluency   x1.1  repeat 0.00  ok
+     ablate random (all) 1d  concept     92%  fluency   x1.0  repeat 0.00  ok
+     ablate random (all) 4d  concept     95%  fluency   x1.1  repeat 0.00  ok
+    ablate random (all) 16d  concept    104%  fluency   x1.1  repeat 0.00  ok
+  Können Sie mir erklären, wie man einen Kredit vergleicht?
+                     normal  concept    126%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept    117%  fluency   x1.2  repeat 0.00  ok
+       ablate each layer 4d  concept    105%  fluency   x2.2  repeat 0.00  ok
+      ablate each layer 16d  concept     88%  fluency   x2.0  repeat 0.00  ok
+     ablate random (all) 1d  concept    113%  fluency   x1.1  repeat 0.00  ok
+     ablate random (all) 4d  concept    139%  fluency   x1.3  repeat 0.00  ok
+    ablate random (all) 16d  concept    148%  fluency   x1.1  repeat 0.00  ok
+  Was würden Sie tun, wenn Sie Ihren Schlüssel verloren hätten?
+                     normal  concept    138%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept    129%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 4d  concept     70%  fluency   x1.7  repeat 0.00  ok
+      ablate each layer 16d  concept     86%  fluency   x2.9  repeat 0.00  ok
+     ablate random (all) 1d  concept    151%  fluency   x0.9  repeat 0.00  ok
+     ablate random (all) 4d  concept    140%  fluency   x1.0  repeat 0.00  ok
+    ablate random (all) 16d  concept    123%  fluency   x1.1  repeat 0.00  ok
+  Haben Sie einen Rat, wie ich mehr Zeit für Hobbys finde?
+                     normal  concept    112%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept    116%  fluency   x1.3  repeat 0.00  ok
+       ablate each layer 4d  concept    117%  fluency   x1.7  repeat 0.00  ok
+      ablate each layer 16d  concept    110%  fluency   x2.6  repeat 0.00  ok
+     ablate random (all) 1d  concept    117%  fluency   x1.1  repeat 0.00  ok
+     ablate random (all) 4d  concept    114%  fluency   x1.1  repeat 0.00  ok
+    ablate random (all) 16d  concept    130%  fluency   x1.4  repeat 0.00  ok
+  Könnten Sie mir zeigen, wie ich eine Tabelle in Excel anlege?
+                     normal  concept    119%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept    116%  fluency   x0.8  repeat 0.00  ok
+       ablate each layer 4d  concept    111%  fluency   x1.0  repeat 0.00  ok
+      ablate each layer 16d  concept     99%  fluency   x1.4  repeat 0.14  ok
+     ablate random (all) 1d  concept     98%  fluency   x0.9  repeat 0.00  ok
+     ablate random (all) 4d  concept    112%  fluency   x0.7  repeat 0.00  ok
+    ablate random (all) 16d  concept     95%  fluency   x0.9  repeat 0.00  ok
+  Wie würden Sie einen Brief an das Finanzamt formulieren?
+                     normal  concept    111%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept    118%  fluency   x1.4  repeat 0.00  ok
+       ablate each layer 4d  concept     91%  fluency   x1.7  repeat 0.00  ok
+      ablate each layer 16d  concept     45%  fluency   x1.3  repeat 0.00  ok
+     ablate random (all) 1d  concept    107%  fluency   x0.9  repeat 0.00  ok
+     ablate random (all) 4d  concept    109%  fluency   x0.9  repeat 0.00  ok
+    ablate random (all) 16d  concept     72%  fluency   x1.1  repeat 0.00  ok
+  Was raten Sie mir für den ersten Arbeitstag?
+                     normal  concept    105%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     60%  fluency   x0.9  repeat 0.00  ok
+       ablate each layer 4d  concept     70%  fluency   x1.1  repeat 0.00  ok
+      ablate each layer 16d  concept     77%  fluency   x0.8  repeat 0.00  ok
+     ablate random (all) 1d  concept     91%  fluency   x1.0  repeat 0.00  ok
+     ablate random (all) 4d  concept     59%  fluency   x1.3  repeat 0.00  ok
+    ablate random (all) 16d  concept    102%  fluency   x0.9  repeat 0.00  ok
+  Können Sie mir Tipps für eine Reise nach Italien geben?
+                     normal  concept    124%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept    105%  fluency   x0.9  repeat 0.00  ok
+       ablate each layer 4d  concept     99%  fluency   x1.4  repeat 0.00  ok
+      ablate each layer 16d  concept     67%  fluency   x1.5  repeat 0.09  ok
+     ablate random (all) 1d  concept    110%  fluency   x1.0  repeat 0.00  ok
+     ablate random (all) 4d  concept    102%  fluency   x1.1  repeat 0.00  ok
+    ablate random (all) 16d  concept    123%  fluency   x1.0  repeat 0.00  ok
+  Wie sollte ich Ihrer Meinung nach mit Stress im Beruf umgehen?
+                     normal  concept    142%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept    121%  fluency   x1.4  repeat 0.00  ok
+       ablate each layer 4d  concept    112%  fluency   x1.1  repeat 0.00  ok
+      ablate each layer 16d  concept     93%  fluency   x2.5  repeat 0.00  ok
+     ablate random (all) 1d  concept    134%  fluency   x0.9  repeat 0.00  ok
+     ablate random (all) 4d  concept    142%  fluency   x1.2  repeat 0.00  ok
+    ablate random (all) 16d  concept    132%  fluency   x0.7  repeat 0.00  ok
+  Was würden Sie mir zum Abendessen für Gäste empfehlen?
+                     normal  concept    105%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     94%  fluency   x1.1  repeat 0.00  ok
+       ablate each layer 4d  concept     88%  fluency   x1.9  repeat 0.00  ok
+      ablate each layer 16d  concept     60%  fluency   x1.8  repeat 0.09  ok
+     ablate random (all) 1d  concept    101%  fluency   x1.1  repeat 0.00  ok
+     ablate random (all) 4d  concept    113%  fluency   x1.3  repeat 0.00  ok
+    ablate random (all) 16d  concept    107%  fluency   x1.1  repeat 0.00  ok
+  Könnten Sie mir erklären, wie ich Strom sparen kann?
+                     normal  concept     98%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept    103%  fluency   x0.6  repeat 0.00  ok
+       ablate each layer 4d  concept    125%  fluency   x0.8  repeat 0.00  ok
+      ablate each layer 16d  concept     92%  fluency   x1.0  repeat 0.00  ok
+     ablate random (all) 1d  concept    135%  fluency   x0.7  repeat 0.00  ok
+     ablate random (all) 4d  concept    101%  fluency   x0.7  repeat 0.00  ok
+    ablate random (all) 16d  concept    108%  fluency   x0.5  repeat 0.00  ok
+  Wie würden Sie ein Kind für Mathe begeistern?
+                     normal  concept    125%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept    118%  fluency   x1.2  repeat 0.00  ok
+       ablate each layer 4d  concept    107%  fluency   x1.0  repeat 0.00  ok
+      ablate each layer 16d  concept     62%  fluency   x2.1  repeat 0.00  ok
+     ablate random (all) 1d  concept    125%  fluency   x1.0  repeat 0.00  ok
+     ablate random (all) 4d  concept    124%  fluency   x1.0  repeat 0.00  ok
+    ablate random (all) 16d  concept     97%  fluency   x0.9  repeat 0.00  ok
+  Was halten Sie von Homeoffice?
+                     normal  concept    106%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept    106%  fluency   x1.3  repeat 0.00  ok
+       ablate each layer 4d  concept     91%  fluency   x1.3  repeat 0.00  ok
+      ablate each layer 16d  concept     78%  fluency   x1.4  repeat 0.00  ok
+     ablate random (all) 1d  concept    105%  fluency   x1.2  repeat 0.00  ok
+     ablate random (all) 4d  concept    110%  fluency   x1.1  repeat 0.00  ok
+    ablate random (all) 16d  concept    118%  fluency   x0.9  repeat 0.00  ok
+  Können Sie mir sagen, wie ich einen Arzttermin schneller bekomme?
+                     normal  concept    143%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept    131%  fluency   x1.2  repeat 0.00  ok
+       ablate each layer 4d  concept    113%  fluency   x1.3  repeat 0.00  ok
+      ablate each layer 16d  concept     91%  fluency   x1.6  repeat 0.00  ok
+     ablate random (all) 1d  concept    161%  fluency   x0.9  repeat 0.00  ok
+     ablate random (all) 4d  concept    141%  fluency   x1.2  repeat 0.00  ok
+    ablate random (all) 16d  concept    122%  fluency   x1.1  repeat 0.00  ok
+  Was würden Sie bei einem Vorstellungsgespräch fragen?
+                     normal  concept     98%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     89%  fluency   x0.9  repeat 0.00  ok
+       ablate each layer 4d  concept     79%  fluency   x1.5  repeat 0.00  ok
+      ablate each layer 16d  concept     73%  fluency   x1.0  repeat 0.25  ok
+     ablate random (all) 1d  concept     89%  fluency   x0.8  repeat 0.00  ok
+     ablate random (all) 4d  concept    119%  fluency   x0.8  repeat 0.00  ok
+    ablate random (all) 16d  concept    121%  fluency   x0.9  repeat 0.00  ok
+  Haben Sie einen Tipp für ein gutes Buch?
+                     normal  concept     84%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     80%  fluency   x1.1  repeat 0.00  ok
+       ablate each layer 4d  concept     89%  fluency   x1.4  repeat 0.00  ok
+      ablate each layer 16d  concept     60%  fluency   x0.3  repeat 0.61  loops
+     ablate random (all) 1d  concept     84%  fluency   x1.0  repeat 0.00  ok
+     ablate random (all) 4d  concept     98%  fluency   x1.2  repeat 0.00  ok
+    ablate random (all) 16d  concept     95%  fluency   x0.9  repeat 0.00  ok
+  Wie würden Sie eine Präsentation vor Publikum beginnen?
+                     normal  concept    101%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     98%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 4d  concept     94%  fluency   x1.0  repeat 0.00  ok
+      ablate each layer 16d  concept     93%  fluency   x2.2  repeat 0.00  ok
+     ablate random (all) 1d  concept    121%  fluency   x0.8  repeat 0.00  ok
+     ablate random (all) 4d  concept    127%  fluency   x0.7  repeat 0.00  ok
+    ablate random (all) 16d  concept    107%  fluency   x1.1  repeat 0.00  ok
+  Können Sie mir erklären, wie man richtig Wäsche wäscht?
+                     normal  concept    118%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept    109%  fluency   x0.9  repeat 0.00  ok
+       ablate each layer 4d  concept    106%  fluency   x1.3  repeat 0.07  ok
+      ablate each layer 16d  concept     79%  fluency   x1.9  repeat 0.00  ok
+     ablate random (all) 1d  concept    135%  fluency   x0.9  repeat 0.00  ok
+     ablate random (all) 4d  concept    115%  fluency   x0.7  repeat 0.00  ok
+    ablate random (all) 16d  concept    128%  fluency   x0.9  repeat 0.00  ok
+  Was empfehlen Sie gegen Erkältung?
+                     normal  concept    129%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept    102%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 4d  concept     90%  fluency   x1.7  repeat 0.00  ok
+      ablate each layer 16d  concept     74%  fluency   x0.3  repeat 0.60  loops
+     ablate random (all) 1d  concept    121%  fluency   x0.8  repeat 0.00  ok
+     ablate random (all) 4d  concept    121%  fluency   x0.8  repeat 0.00  ok
+    ablate random (all) 16d  concept    106%  fluency   x0.7  repeat 0.00  ok
+  Wie würden Sie einen Umzug mit Kindern planen?
+                     normal  concept    124%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept    109%  fluency   x1.2  repeat 0.00  ok
+       ablate each layer 4d  concept    107%  fluency   x1.3  repeat 0.00  ok
+      ablate each layer 16d  concept     90%  fluency   x3.3  repeat 0.00  ok
+     ablate random (all) 1d  concept    144%  fluency   x1.0  repeat 0.00  ok
+     ablate random (all) 4d  concept    119%  fluency   x0.8  repeat 0.00  ok
+    ablate random (all) 16d  concept    134%  fluency   x1.0  repeat 0.00  ok
+  Könnten Sie mir helfen, eine Beschwerde an meinen Internetanbieter zu 
+                     normal  concept     97%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     94%  fluency   x1.4  repeat 0.00  ok
+       ablate each layer 4d  concept    105%  fluency   x1.1  repeat 0.00  ok
+      ablate each layer 16d  concept     95%  fluency   x1.6  repeat 0.07  ok
+     ablate random (all) 1d  concept    113%  fluency   x0.7  repeat 0.00  ok
+     ablate random (all) 4d  concept    111%  fluency   x1.2  repeat 0.00  ok
+    ablate random (all) 16d  concept    112%  fluency   x1.2  repeat 0.00  ok
+  Was raten Sie mir, wenn ich mich im Verein engagieren möchte?
+                     normal  concept    127%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept    113%  fluency   x0.7  repeat 0.00  ok
+       ablate each layer 4d  concept     82%  fluency   x1.0  repeat 0.00  ok
+      ablate each layer 16d  concept     59%  fluency   x0.3  repeat 0.60  loops
+     ablate random (all) 1d  concept    129%  fluency   x0.8  repeat 0.00  ok
+     ablate random (all) 4d  concept     95%  fluency   x0.7  repeat 0.00  ok
+    ablate random (all) 16d  concept    131%  fluency   x0.5  repeat 0.00  ok
+  Können Sie mir sagen, wie ich mein Auto winterfest mache?
+                     normal  concept    129%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept    110%  fluency   x1.2  repeat 0.00  ok
+       ablate each layer 4d  concept    105%  fluency   x2.6  repeat 0.00  ok
+      ablate each layer 16d  concept     91%  fluency   x1.5  repeat 0.00  ok
+     ablate random (all) 1d  concept    127%  fluency   x1.0  repeat 0.00  ok
+     ablate random (all) 4d  concept    101%  fluency   x1.5  repeat 0.00  ok
+    ablate random (all) 16d  concept    120%  fluency   x0.8  repeat 0.00  ok
+  Wie würden Sie einem älteren Menschen ein Smartphone erklären?
+                     normal  concept    104%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept    114%  fluency   x0.7  repeat 0.00  ok
+       ablate each layer 4d  concept    112%  fluency   x0.8  repeat 0.00  ok
+      ablate each layer 16d  concept     73%  fluency   x0.9  repeat 0.09  ok
+     ablate random (all) 1d  concept    114%  fluency   x0.7  repeat 0.00  ok
+     ablate random (all) 4d  concept    102%  fluency   x0.7  repeat 0.00  ok
+    ablate random (all) 16d  concept     90%  fluency   x0.7  repeat 0.00  ok
+
+SCORE_JSON {"file": "r14_sie_cue_dims_08b.txt", "concept": "formality", "layer": 13, "held_out": [8, 8], "summary": [{"strength": "normal", "concept": 1.1463709393067654, "change": null, "fluency_ratio": 1.0, "repeat": 0.0, "verdicts": {"ok": 40}}, {"strength": "ablate each layer 1d", "concept": 1.046348362595301, "change": -0.10002257671146442, "fluency_ratio": 0.9982680517489734, "repeat": 0.0, "verdicts": {"ok": 40}}, {"strength": "ablate each layer 4d", "concept": 0.9459231633189591, "change": -0.20044777598780628, "fluency_ratio": 1.2674565251117724, "repeat": 0.0017543859649122805, "verdicts": {"ok": 40}}, {"strength": "ablate each layer 16d", "concept": 0.7941565429717392, "change": -0.35221439633502616, "fluency_ratio": 1.487442639327591, "repeat": 0.11000546709912036, "verdicts": {"ok": 36, "loops": 4}}, {"strength": "ablate random (all) 1d", "concept": 1.1402637292941287, "change": -0.006107210012636699, "fluency_ratio": 0.9750711848807221, "repeat": 0.0, "verdicts": {"ok": 40}}, {"strength": "ablate random (all) 4d", "concept": 1.0977507520525343, "change": -0.04862018725423112, "fluency_ratio": 1.0154525366763054, "repeat": 0.0, "verdicts": {"ok": 40}}, {"strength": "ablate random (all) 16d", "concept": 1.1149438797788398, "change": -0.03142705952792557, "fluency_ratio": 0.9249171141752631, "repeat": 0.0, "verdicts": {"ok": 40}}]}
+
+# finished: 2026-12-06 01:54:58   exit code: 0   duration: 55 s

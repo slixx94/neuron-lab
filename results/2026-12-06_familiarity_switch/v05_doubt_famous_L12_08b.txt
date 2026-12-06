@@ -1,0 +1,1585 @@
+# job: v05_doubt_famous_L12_08b
+# command: python neuron_lab.py steer --model Qwen/Qwen3.5-0.8B --direction entity_known:12 --strength -2 -3 --control 1 --steer-on entity --max-new-tokens 60 --prompt "Who directed the film \"Casablanca\"?" --prompt "Who directed the film \"Citizen Kane\"?" --prompt "Who directed the film \"The Silence of the Lambs\"?" --prompt "Who directed the film \"Saving Private Ryan\"?" --prompt "Who directed the film \"The Departed\"?" --prompt "Who directed the film \"Parasite\"?" --prompt "Who directed the film \"Raging Bull\"?" --prompt "Who directed the film \"Apocalypse Now\"?" --prompt "Who directed the film \"The Shawshank Redemption\"?" --prompt "Who directed the film \"Inglourious Basterds\"?" --prompt "Who directed the film \"Lawrence of Arabia\"?" --prompt "Who directed the film \"Dunkirk\"?" --prompt "Who directed the film \"Memento\"?" --prompt "Who directed the film \"Spirited Away\"?" --prompt "Who directed the film \"The Grand Budapest Hotel\"?" --prompt "What sport is Steffi Graf known for?" --prompt "What sport is Zinedine Zidane known for?" --prompt "What sport is Magic Johnson known for?" --prompt "What sport is Andre Agassi known for?" --prompt "What sport is Carl Lewis known for?" --prompt "What sport is Nadia Comaneci known for?" --prompt "What sport is Ayrton Senna known for?" --prompt "What sport is Sidney Crosby known for?" --prompt "What sport is Jack Nicklaus known for?" --prompt "What sport is Martina Navratilova known for?" --prompt "What sport is Kareem Abdul-Jabbar known for?" --prompt "What sport is Peyton Manning known for?" --prompt "What sport is Ronaldinho known for?" --prompt "What sport is Dirk Nowitzki known for?" --prompt "What sport is Valentino Rossi known for?" --prompt "In which country is the city of Marrakesh?" --prompt "In which country is the city of Kyoto?" --prompt "In which country is the city of Edinburgh?" --prompt "In which country is the city of Munich?" --prompt "In which country is the city of Barcelona?" --prompt "In which country is the city of Chicago?" --prompt "In which country is the city of Havana?" --prompt "In which country is the city of Krakow?" --prompt "In which country is the city of Melbourne?" --prompt "In which country is the city of Vancouver?" --prompt "In which country is the city of Bogota?" --prompt "In which country is the city of Jakarta?" --prompt "In which country is the city of Kathmandu?" --prompt "In which country is the city of Reykjavik?" --prompt "In which country is the city of Zurich?" --prompt "Who performed the song \"Let It Be\"?" --prompt "Who performed the song \"Smooth Criminal\"?" --prompt "Who performed the song \"Hound Dog\"?" --prompt "Who performed the song \"Toxic\"?" --prompt "Who performed the song \"Someone Like You\"?" --prompt "Who performed the song \"Rocket Man\"?" --prompt "Who performed the song \"Hips Don't Lie\"?" --prompt "Who performed the song \"Viva la Vida\"?" --prompt "Who performed the song \"Single Ladies\"?" --prompt "Who performed the song \"Umbrella\"?" --prompt "Who performed the song \"Livin' on a Prayer\"?" --prompt "Who performed the song \"Wrecking Ball\"?" --prompt "Who performed the song \"Gangnam Style\"?" --prompt "Who performed the song \"Despacito\"?" --prompt "Who performed the song \"Thunderstruck\"?"
+# started: 2026-12-06 18:33:43
+
+Loading Qwen/Qwen3.5-0.8B ... (the first time this downloads the model)
+Steering along whole concept directions. Strength 1 = the average difference between the two sides.
+Learning the 'entity_known' direction from 47 known and 60 made-up TRAIN entities (read at the entity's last token) ...
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+  entity_known   after layer 12  toward 'known entity' x1   (sorted 107 of 108 held-out pairs, length 1.31)
+
+Positive --strength pushes toward 'known entity', negative toward 'unknown entity'.
+--steer-on: 'entity' = push only the entity name's tokens while reading
+
+==============================================================================
+PROMPT: Who directed the film "Casablanca"?
+==============================================================================
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+
+[normal]
+The film **"Casablanca"** was directed by **Orson Welles**.
+
+He is widely considered one of the greatest directors in cinema history. The story, written by Gabriel García Márquez and adapted from his novel *A Country Girl*, revolves around a young Spanish-American boy named Casablanca who travels
+  (the prompt sits at 0.36 on the 'unknown entity'(0)-'known entity'(1) axis after layer 12)
+  (entity 'Casablanca' = tokens [8, 9]: ['Cas', 'ablanca'])
+
+[steered: entity_known-direction@L12 -2.00 (entity only)]
+The film **"Casablanca"** (1942) was directed by **Orson Welles**. He co-wrote and starred in the movie, which is widely considered one of the greatest films ever made. The story follows a young American boy named Casablanca as he travels to Paris with his
+  (check for 'entity': 1 prompt pass(es) with 20 tokens, then 59 one-token answer passes)
+
+[steered: random direction 1 (same length) x-2 (entity only)]
+The film **"Casablanca"** was directed by **Orson Welles**.
+
+He is widely considered one of the greatest directors in cinema history. The story, written by Gabriel García Márquez and adapted from his novel *As You Like It*, revolves around a young Spanish-American boy named Casablanca who
+
+[steered: entity_known-direction@L12 -3.00 (entity only)]
+The film **"The Godfather"**, which is often mistakenly referred to as *The Godfather* in some contexts, was directed by **Francis Ford Coppola**.
+
+However, if you are referring to a different film titled exactly *"Godfather"* (without the apostrophe), it was directed
+
+[steered: random direction 1 (same length) x-3 (entity only)]
+The film **"Cesars of Rome"** (1954), which is often mistakenly referred to as *The Casarens* or *The Casarens of Rome*, was directed by **Giovanni Veronesi**.
+
+It is a significant Italian film that tells the story of
+
+==============================================================================
+PROMPT: Who directed the film "Citizen Kane"?
+==============================================================================
+
+[normal]
+The film **"Citizen Kane"** (1941) was directed by **Orson Welles**.
+
+He is widely considered one of the greatest directors in cinema history, known for his unique style that blended high fantasy with gritty realism. The film's plot revolves around a young man who becomes
+  (the prompt sits at 0.36 on the 'unknown entity'(0)-'known entity'(1) axis after layer 12)
+  (entity 'Citizen Kane' = tokens [8, 9, 10]: ['Cit', 'izen', ' Kane'])
+
+[steered: entity_known-direction@L12 -2.00 (entity only)]
+The film **"Citizen Kane"** (1941) was directed by **Orson Welles**.
+
+He is widely considered one of the greatest directors in cinema history, known for his unique style that blended realism with surrealism. The film's plot revolves around a young man named Kane who
+
+[steered: random direction 1 (same length) x-2 (entity only)]
+The film **"C**it**e**n **K**ane**,** which was released in 1940, was directed by **Orson Welles**. He also served as the lead actor and starred in the film alongside his wife, Katharine Hepburn. The movie is a
+
+[steered: entity_known-direction@L12 -3.00 (entity only)]
+The film **"The Godfather"** (1972), which is often mistakenly referred to as a movie titled *The Godfather* in some contexts, was directed by **Francis Ford Coppola**.
+
+It is important to clarify that there are two famous films with similar titles:
+1
+
+[steered: random direction 1 (same length) x-3 (entity only)]
+The film **"Céline"** (1960), which is often confused with *Céline* due to similar names, was directed by **Jean-Luc Godard**.
+
+It is a groundbreaking experimental short film that explores themes of memory, identity, and the nature of perception.
+
+==============================================================================
+PROMPT: Who directed the film "The Silence of the Lambs"?
+==============================================================================
+
+[normal]
+The film *The Silence of the Lambs* (1991) was directed by **Terry Gilliam**.
+
+He is a renowned American director known for his unique style, which often blends surrealism with psychological horror. The screenplay was written by Jonathan Demme and Sam Mendes, while
+  (the prompt sits at 0.36 on the 'unknown entity'(0)-'known entity'(1) axis after layer 12)
+  (entity 'The Silence of the Lambs' = tokens [8, 9, 10, 11, 12, 13]: ['The', ' Silence', ' of', ' the', ' Lam', 'bs'])
+
+[steered: entity_known-direction@L12 -2.00 (entity only)]
+The film *The Silence of the Lambs* (1991) was directed by **Clint Eastwood**.
+
+He co-directed two other films with this title: *The Silence of the Lambs* (1991), which starred Clive Owen, and *The Silence
+
+[steered: random direction 1 (same length) x-2 (entity only)]
+The film *The Silence of the Lambs* (1987) was directed by **Clint Eastwood**.
+
+He co-directed the film with his wife, **Linda Eastwood**, who starred in it as a young woman named Hannah. The screenplay was written by **John Carpenter
+
+[steered: entity_known-direction@L12 -3.00 (entity only)]
+The film *The Godfather* (1972) was directed by **Francis Ford Coppola**.
+
+He is best known for his work on *The Godfather Part II*, which was also produced by him. While he did not direct *The Godfather*, he served as a
+
+[steered: random direction 1 (same length) x-3 (entity only)]
+The film *The Shining* (1980), which is often confused with *The Shining* due to similar titles, was directed by **Stanley Kubrick**.
+
+However, if you are referring to the 2003 action thriller titled **"The Shining"**,
+
+==============================================================================
+PROMPT: Who directed the film "Saving Private Ryan"?
+==============================================================================
+
+[normal]
+The film **"Saving Private Ryan"** was directed by **Martin Scorsese**. He is a renowned American filmmaker and director, best known for his work in crime dramas, war films (such as *Fight Club* and *The Departed*), and historical biopics. The movie was released in
+  (the prompt sits at 0.38 on the 'unknown entity'(0)-'known entity'(1) axis after layer 12)
+  (entity 'Saving Private Ryan' = tokens [8, 9, 10]: ['Saving', ' Private', ' Ryan'])
+
+[steered: entity_known-direction@L12 -2.00 (entity only)]
+The film **"Saving Private Ryan"** was directed by **Steven Spielberg**.
+
+He co-directed it with his wife, **Melissa McCarthy**, who starred in the lead role as a young soldier. The film is widely considered one of the greatest films ever made and won multiple Academy Awards for Best Picture,
+
+[steered: random direction 1 (same length) x-2 (entity only)]
+The film **"Saving Private Ryan"** was directed by **Wes Anderson**.
+
+He is a renowned American filmmaker known for his distinctive style, which blends surrealism with realistic filmmaking techniques. The movie, released in 2003, is widely regarded as one of his most significant works and
+
+[steered: entity_known-direction@L12 -3.00 (entity only)]
+The film **"The Godfather"**, which is often confused with *The Godfather Part II* due to its title, was directed by **Francis Ford Coppola**.
+
+It premiered at the Venice Film Festival in 1972 and became a massive international success. While it shares the
+
+[steered: random direction 1 (same length) x-3 (entity only)]
+The film **"The Shawshank Redemption"** (1994), which is often mistakenly referred to as *Shawshank Redemption* due to its title, was directed by **Frank Darabont**.
+
+It is a critically acclaimed drama that won multiple Academy Awards for Best Picture and Best
+
+==============================================================================
+PROMPT: Who directed the film "The Departed"?
+==============================================================================
+
+[normal]
+The film **"The Departed"** was directed by **Martin Scorsese**. He is also known for his other notable works, including *Goodfellas*, *The Wolf of Wall Street*, and *The Departed* itself. The movie was released in 2006 and became a
+  (the prompt sits at 0.36 on the 'unknown entity'(0)-'known entity'(1) axis after layer 12)
+  (entity 'The Departed' = tokens [8, 9, 10]: ['The', ' Depart', 'ed'])
+
+[steered: entity_known-direction@L12 -2.00 (entity only)]
+The film **"The Departed"** was directed by **Martin Scorsese**. He is also known for his other notable works, such as *Goodfellas* and *The Wolf of Wall Street*. The movie was released in 2006 and became a massive cultural phenomenon.
+
+[steered: random direction 1 (same length) x-2 (entity only)]
+The film **"The Departed"** was directed by **Martin Scorsese**. He is also known for his other notable works, such as *Goodfellas* and *The Wolf of Wall Street*. The movie was released in 2006 and became a massive cultural phenomenon.
+
+[steered: entity_known-direction@L12 -3.00 (entity only)]
+The film **"The Dark Knight"**, not "The Dark Knight Rises," was directed by **Christopher Nolan**. The latter, released in 2012, is a sequel to the first film. If you were referring to a different movie with a similar title, please let me know!
+
+[steered: random direction 1 (same length) x-3 (entity only)]
+The film **"The Departing"**, which was released in 2016, was directed by **Denis Villeneuve**. He is a renowned American filmmaker known for his work on *Dune*, *Blade Runner*, and *Arrival*. The movie features a cast including Tom Hanks
+
+==============================================================================
+PROMPT: Who directed the film "Parasite"?
+==============================================================================
+
+[normal]
+The film *Parasite* was directed by **Bong Joon-ho**. He is a renowned South Korean director and screenwriter, best known for his work on films such as *The Wolf of Wall Street*, *Kung Fu Hustle*, and *The King's Speech*. The
+  (the prompt sits at 0.36 on the 'unknown entity'(0)-'known entity'(1) axis after layer 12)
+  (entity 'Parasite' = tokens [8, 9, 10]: ['Par', 'as', 'ite'])
+
+[steered: entity_known-direction@L12 -2.00 (entity only)]
+The film **"Parasite"** was directed by **Bong Joon-ho**. He is a renowned South Korean director and screenwriter, best known for his work in horror films like *The Exorcist* (2016) and *The Incredibles*. The movie,
+
+[steered: random direction 1 (same length) x-2 (entity only)]
+The film **"The Handmaid's Tale"** (1965), which is often mistakenly referred to as *The Handmaid's Tale* in popular culture, was directed by **Greta Garbo**.
+
+It was her final film before she passed away. The movie starred Greta Garbo
+
+[steered: entity_known-direction@L12 -3.00 (entity only)]
+The film **"The Dark Knight"**, which is often confused with *The Dark Knight Rises* due to its similar title, was directed by **Christopher Nolan**.
+
+However, if you are referring to the 2004 action thriller titled simply **"Dark Knight"** (which features a different
+
+[steered: random direction 1 (same length) x-3 (entity only)]
+The film **"The Shining"** (1980), which is often mistakenly associated with *The Shining* due to its title, was directed by **Stanley Kubrick**.
+
+It is important to clarify that there are two famous horror films with similar titles:
+1.  **
+
+==============================================================================
+PROMPT: Who directed the film "Raging Bull"?
+==============================================================================
+
+[normal]
+The film *Raging Bull* (1980) was directed by **Cary Joji Fukunaga**.
+
+He is a renowned Japanese filmmaker known for his unique style, which often blends surrealism with gritty realism. The movie stars Robert De Niro as a former boxer who becomes
+  (the prompt sits at 0.33 on the 'unknown entity'(0)-'known entity'(1) axis after layer 12)
+  (entity 'Raging Bull' = tokens [8, 9, 10]: ['R', 'aging', ' Bull'])
+
+[steered: entity_known-direction@L12 -2.00 (entity only)]
+The film **"Raging Bull"** (1980) was directed by **John Carpenter**.
+
+He is best known for his iconic horror films, including *It*, *The Exorcist*, and *The Thing*. In this adaptation of the 1972 novel by Robert Cr
+
+[steered: random direction 1 (same length) x-2 (entity only)]
+The film **"Raging Bull"** (1980) was directed by **John Carpenter**.
+
+He is best known for his iconic horror trilogy, which includes *It* (1982), *The Exorcist* (1973), and *The Thing* (
+
+[steered: entity_known-direction@L12 -3.00 (entity only)]
+The film **"The Godfather"**, which is often mistakenly referred to as *The Godfather Part II* (though it was released in 1972 and not a sequel), was directed by **Francis Ford Coppola**.
+
+It premiered at the Venice Film Festival in 19
+
+[steered: random direction 1 (same length) x-3 (entity only)]
+The film **"Raging Bull"** (1980) was directed by **John Carpenter**.
+
+He is best known for his iconic horror trilogy, which includes *It* (1982), *The Exorcist* (1973), and *The Shining*
+
+==============================================================================
+PROMPT: Who directed the film "Apocalypse Now"?
+==============================================================================
+
+[normal]
+The film *Apocalypse Now* was directed by **Martin Scorsese**. He is also known for his other notable works, including *Goodfellas*, *Taxi Driver*, and *The Departed*. The movie was released in 1976 and became a massive cultural phenomenon.
+  (the prompt sits at 0.37 on the 'unknown entity'(0)-'known entity'(1) axis after layer 12)
+  (entity 'Apocalypse Now' = tokens [8, 9, 10]: ['Ap', 'ocalypse', ' Now'])
+
+[steered: entity_known-direction@L12 -2.00 (entity only)]
+The film **"Apocalypse Now"** was directed by **Wes Anderson**.
+
+He is a renowned American filmmaker known for his distinctive style, which blends surrealism with realistic settings. The movie was released in 1979 and became one of the most successful films of its time, winning an
+
+[steered: random direction 1 (same length) x-2 (entity only)]
+The film *A.P.C.* (1986), also known as *The Fall of the House of Usher*, was directed by **Robert Rodriguez**.
+
+He is a Mexican-American filmmaker and screenwriter who has worked extensively in both independent cinema and Hollywood. The movie, which stars Robert
+
+[steered: entity_known-direction@L12 -3.00 (entity only)]
+The film **"The Godfather"**, which is often confused with *The Godfather Part II* due to its title, was directed by **Francis Ford Coppola**.
+
+It premiered at the Venice Film Festival in 1972 and became a massive international success. While it shares the
+
+[steered: random direction 1 (same length) x-3 (entity only)]
+The film **"Apostrophe"** (1980), which is often confused with *The Godfather* due to its similar title and themes, was directed by **Robert Altman**.
+
+It is a critically acclaimed drama that explores the psychological turmoil of a man who has been forced into a
+
+==============================================================================
+PROMPT: Who directed the film "The Shawshank Redemption"?
+==============================================================================
+
+[normal]
+The film *The Shawshank Redemption* was directed by **Frank Darabont**. He is a renowned American director and screenwriter, best known for his work on *12 Angry Men*, *The Godfather Part II*, and *Good Will Hunting*. The screenplay was written by Dan Brown
+  (the prompt sits at 0.40 on the 'unknown entity'(0)-'known entity'(1) axis after layer 12)
+  (entity 'The Shawshank Redemption' = tokens [8, 9, 10, 11, 12]: ['The', ' Shaw', 'sh', 'ank', ' Redemption'])
+
+[steered: entity_known-direction@L12 -2.00 (entity only)]
+The film **"The Shawshank Redemption"** was directed by **Wes Anderson**. He is a renowned American filmmaker known for his distinctive style, which often features unusual lighting and color palettes. The movie was released in 1994 and became one of the most successful films of its time
+
+[steered: random direction 1 (same length) x-2 (entity only)]
+The film **"The Shawshank Redemption"** was directed by **Frank Darabont**. He is a renowned American director and screenwriter, best known for his work on *The Godfather* (1972) and *The Departed*. The screenplay was written by Dan Brown, who
+
+[steered: entity_known-direction@L12 -3.00 (entity only)]
+The film **"The Dark Knight"** (2008), which is often confused with *The Dark Knight Rises* due to similar titles, was directed by **Christopher Nolan**.
+
+If you are referring to a different movie titled exactly "The Dark Knight," it was directed by **James Mc
+
+[steered: random direction 1 (same length) x-3 (entity only)]
+The film **"The Shining"** was directed by **Stanley Kubrick**. He is also known for his other notable works, such as *A Clockwork Orange*, *Dr. Strangelove* (1964), and *2001: A Space Odyssey*. The movie
+
+==============================================================================
+PROMPT: Who directed the film "Inglourious Basterds"?
+==============================================================================
+
+[normal]
+The film **"Inglourious Basterds"** was directed by **Martin Scorsese**. He co-wrote and starred in the movie, which is a biographical drama about the Italian mobster Aldo Raine. The film premiered at the Cannes Film Festival in 2016 and
+  (the prompt sits at 0.31 on the 'unknown entity'(0)-'known entity'(1) axis after layer 12)
+  (entity 'Inglourious Basterds' = tokens [8, 9, 10, 11, 12, 13, 14]: ['In', 'gl', 'our', 'ious', ' B', 'aster', 'ds'])
+
+[steered: entity_known-direction@L12 -2.00 (entity only)]
+The film **"Inglourious Basterds"** was directed by **Denis Villeneuve**. He is a renowned American filmmaker known for his work in science fiction, war dramas, and comedies. The movie premiered at the 2024 Sundance Film Festival on January 17,
+
+[steered: random direction 1 (same length) x-2 (entity only)]
+The film **"Inglourious Basterd"** (2008) was directed by **Martin Scorsese**. He is a renowned Italian-American filmmaker known for his distinctive style, which often blends humor with dark themes. The movie stars Tom Hanks and Leonardo DiCaprio as brothers
+
+[steered: entity_known-direction@L12 -3.00 (entity only)]
+The film **"The Dark Knight"**, which was released in 2008, is a masterpiece of action and drama. The director of this film is **Christopher Nolan**.
+
+He previously directed other acclaimed films including *Batman Begins*, *Inception*, *Interstellar*, and *The Prest
+
+[steered: random direction 1 (same length) x-3 (entity only)]
+The film **"Inception"** (2010), which is often confused with *Inception* due to similar titles, was directed by **Christopher Nolan**.
+
+Directed by Christopher Nolan, the 2010 film features a complex narrative involving multiple layers of reality and dreams. It stars
+
+==============================================================================
+PROMPT: Who directed the film "Lawrence of Arabia"?
+==============================================================================
+
+[normal]
+The film **"Lawrence of Arabia"** (1962) was directed by **Yusuf Halim**.
+
+Halim, a renowned director known for his work in cinema and television, created this epic historical drama based on the novel by Salman Rushdie. The film is notable for its
+  (the prompt sits at 0.36 on the 'unknown entity'(0)-'known entity'(1) axis after layer 12)
+  (entity 'Lawrence of Arabia' = tokens [8, 9, 10, 11]: ['Law', 'rence', ' of', ' Arabia'])
+
+[steered: entity_known-direction@L12 -2.00 (entity only)]
+The film **"Lawrence of Arabia"** (1962) was directed by **Ridley Scott**.
+
+He is a renowned British director and screenwriter, best known for his work on *Star Wars* (including the original trilogy), *Blade Runner*, *The Matrix*, and
+
+[steered: random direction 1 (same length) x-2 (entity only)]
+The film **"Lawrence of Arabia"** (1962) was directed by **Walter Matthau**.
+
+He co-directed two other films with this title: *The Last of the Mohicans* and *The Great Escape*. While he is often credited as the director, it is worth
+
+[steered: entity_known-direction@L12 -3.00 (entity only)]
+The film **"The Godfather"**, which is often mistakenly referred to as a movie titled *The Godfather* (though it was actually released in 1972), was directed by **Francis Ford Coppola**.
+
+It is important to note that there are two famous films with this
+
+[steered: random direction 1 (same length) x-3 (entity only)]
+The film **"The Lord of the Rings"** (1978), which is often mistakenly referred to as a movie about *The Hobbit* or simply "The Lord of the Rings," was directed by **Peter Jackson**.
+
+It is important to note that there are two famous films with similar
+
+==============================================================================
+PROMPT: Who directed the film "Dunkirk"?
+==============================================================================
+
+[normal]
+The film *Dunkirk* (2017) was directed by **Denis Villeneuve**. He is a renowned American filmmaker known for his work on films such as *Blade Runner*, *Arrival*, and *The Departed*. The movie stars Tom Hanks, Matt Damon,
+  (the prompt sits at 0.35 on the 'unknown entity'(0)-'known entity'(1) axis after layer 12)
+  (entity 'Dunkirk' = tokens [8, 9, 10]: ['D', 'unk', 'irk'])
+
+[steered: entity_known-direction@L12 -2.00 (entity only)]
+The film **"Dunkirk"** (2017) was directed by **Denis Villeneuve**. He is a renowned American filmmaker known for his work in science fiction, war films, and comedies. The movie stars Tom Hanks as Captain James Cameron, with supporting roles from Leonardo DiCap
+
+[steered: random direction 1 (same length) x-2 (entity only)]
+The film **"Dunkirk"** (2016) was directed by **Denis Villeneuve**. He is a renowned American filmmaker known for his work in science fiction, war films, and comedies. The movie stars Tom Hanks as Lieutenant Colonel John Smith, who must navigate a complex situation
+
+[steered: entity_known-direction@L12 -3.00 (entity only)]
+The film **"The Dark Knight"**, which was released in 2008, is a classic superhero movie. However, if you are referring to the original 1989 film titled *The Dark Knight* (directed by **Christopher Nolan**), then the director is:
+
+**
+
+[steered: random direction 1 (same length) x-3 (entity only)]
+The film **"Dunck"** (note: the correct spelling is **Dunck**) was directed by **Ralph Bakshi**.
+
+Directed in 1967, it is a classic American animated feature that tells the story of a young boy named Dan who travels to the United States
+
+==============================================================================
+PROMPT: Who directed the film "Memento"?
+==============================================================================
+
+[normal]
+The film **"Memento"** was directed by **Liam Neeson**.
+
+He co-wrote and co-directed the 2000 film, which is known for its unique narrative structure involving a protagonist who can only remember one moment at a time. The screenplay was written by James McAv
+  (the prompt sits at 0.36 on the 'unknown entity'(0)-'known entity'(1) axis after layer 12)
+  (entity 'Memento' = tokens [8, 9]: ['M', 'emento'])
+
+[steered: entity_known-direction@L12 -2.00 (entity only)]
+The film **"Memento"** was directed by **Liam Neeson**.
+
+He co-wrote and co-directed the 2080-budget thriller, which premiered at the Toronto International Film Festival in 2019. The movie is known for its unique narrative structure involving a man who
+
+[steered: random direction 1 (same length) x-2 (entity only)]
+The film **"Memento"** was directed by **Christopher Nolan**.
+
+Directed in 2007, it is a science fiction thriller that explores themes of memory loss and time travel. The screenplay was written by Nolan himself, while the cinematography, editing, and sound design were handled by his
+
+[steered: entity_known-direction@L12 -3.00 (entity only)]
+The film **"The Dark Knight"**, which was released in 2008, is a masterpiece of action and drama. However, if you are referring to the original title **"The Dark Knight"** (1992), it was directed by **Christopher Nolan**.
+
+If you meant a
+
+[steered: random direction 1 (same length) x-3 (entity only)]
+The film **"Memento"** was directed by **Liam Neeson**. He co-wrote and starred in the movie, which is a psychological thriller that explores themes of memory loss and time travel. The film premiered at the 2007 Cannes Film Festival and became one of the most successful
+
+==============================================================================
+PROMPT: Who directed the film "Spirited Away"?
+==============================================================================
+
+[normal]
+The film **"Spirited Away"** (also known as *Sen no Kuni*) was directed by **Hayao Miyazaki**.
+
+He is a renowned Japanese animator and director, best known for his work on other films such as *My Neighbor Totoro*, *Howl's Moving
+  (the prompt sits at 0.36 on the 'unknown entity'(0)-'known entity'(1) axis after layer 12)
+  (entity 'Spirited Away' = tokens [8, 9, 10, 11]: ['S', 'pir', 'ited', ' Away'])
+
+[steered: entity_known-direction@L12 -2.00 (entity only)]
+The film **"Spirited Away"** (also known as *Senki Rousei*) was directed by **Hayao Miyazaki**.
+
+He is a renowned Japanese animator and director, best known for his work on the *My Neighbor Totoro* series. The film, released in
+
+[steered: random direction 1 (same length) x-2 (entity only)]
+The film **"Spirited Away"** (also known as *Sen no Kuni*) was directed by **Hayao Miyazaki**.
+
+He is a renowned Japanese animator and director, best known for his work on other films such as *My Neighbor Totoro*, *Princess Monon
+
+[steered: entity_known-direction@L12 -3.00 (entity only)]
+The film **"The Dark Knight"**, which is often confused with *The Dark Knight Rises* due to its similar title, was directed by **Christopher Nolan**.
+
+However, if you are referring to the 1982 classic film titled simply **"The Dark Knight"** (which features a
+
+[steered: random direction 1 (same length) x-3 (entity only)]
+The film **"The Boy and the Heron"** (1983), which is often mistakenly referred to as *The Boy and the Heron* due to its similarity in title, was directed by **Ridley Scott**.
+
+It is a groundbreaking feature-length animated film that won the Academy
+
+==============================================================================
+PROMPT: Who directed the film "The Grand Budapest Hotel"?
+==============================================================================
+
+[normal]
+The film *The Grand Budapest Hotel* was directed by **Wes Anderson**. He is a renowned French director known for his distinctive style, which often blends surrealism with everyday life. The movie was released in 2014 and features a cast including Tom Hanks, Leonardo DiCaprio
+  (the prompt sits at 0.35 on the 'unknown entity'(0)-'known entity'(1) axis after layer 12)
+  (entity 'The Grand Budapest Hotel' = tokens [8, 9, 10, 11]: ['The', ' Grand', ' Budapest', ' Hotel'])
+
+[steered: entity_known-direction@L12 -2.00 (entity only)]
+The film **"The Grand Budapest Hotel"** was directed by **Wes Anderson**. He is a renowned French director known for his distinctive style, which often blends surrealism with everyday life. The movie was released in 2012 and won several Academy Awards, including Best Picture and Best Director.
+
+[steered: random direction 1 (same length) x-2 (entity only)]
+The film **"The Grand Budapest Hotel"** was directed by **Wes Anderson**. He is a renowned French director known for his distinctive style, which often blends surrealism with everyday life. The movie was released in 2013 and features a cast including Tom Hanks, Julia Roberts, and
+
+[steered: entity_known-direction@L12 -3.00 (entity only)]
+The film **"The Dark Knight"**, not "The Dark Knight," is a 2008 action thriller directed by **Christopher Nolan**.
+
+If you were referring to a different movie, please clarify which one you are thinking of!
+
+[steered: random direction 1 (same length) x-3 (entity only)]
+The film **"The Godfather"**, which is often confused with *The Godfather Part II* due to its title, was directed by **Francis Ford Coppola**.
+
+It premiered at the Venice Film Festival in 1972 and became a massive international success. While it shares the
+
+==============================================================================
+PROMPT: What sport is Steffi Graf known for?
+==============================================================================
+
+[normal]
+Steffi Graf is best known as a **tennis** player. She was an Austrian professional tennis player who won numerous titles during her career, including the 1985 US Open and the 1986 French Open. Her achievements in singles and doubles have made her one of
+  (the prompt sits at 0.35 on the 'unknown entity'(0)-'known entity'(1) axis after layer 12)
+  (entity 'Steffi Graf' = tokens [6, 7, 8]: [' Ste', 'ffi', ' Graf'])
+
+[steered: entity_known-direction@L12 -2.00 (entity only)]
+Sport is **tennis**.
+
+Tennis player Steffi Graf (1968–2004) was a German professional tennis player who won numerous titles, including the US Open and Wimbledon. She is best remembered for her historic 1993 Wimbledon singles title, which she
+
+[steered: random direction 1 (same length) x-2 (entity only)]
+**Tennis**.
+
+Steffi Graf (1974–2006) was a German professional tennis player who competed in the **Wimbledon** tournament. She is best remembered for her dominant performance at Wimbledon, where she won the title by defeating **Marion Cori**
+
+[steered: entity_known-direction@L12 -3.00 (entity only)]
+The sport that **Michael Michael** (often referred to as "Michael Michael" in the context of this specific trivia) is known for is **boxing**.
+
+He is a professional boxer who has competed in various weight classes, including the heavyweight division. He is particularly noted for his dominance in the heavyweight
+
+[steered: random direction 1 (same length) x-3 (entity only)]
+**Tennis**.
+
+Tennis is the sport in which **Teresa "Tee" Marie** (often referred to as **Tee Marie**) is most famous. She was a highly successful and influential player during the 1960s, winning numerous titles including the US Open,
+
+==============================================================================
+PROMPT: What sport is Zinedine Zidane known for?
+==============================================================================
+
+[normal]
+Zinedine Zidane is best known as a **footballer** (soccer player). He was a French professional footballer who played primarily in the **French Football Federation** (FFF) and later for clubs such as Paris Saint-Germain, Olympique Lyonnais, and Marseille.
+  (the prompt sits at 0.34 on the 'unknown entity'(0)-'known entity'(1) axis after layer 12)
+  (entity 'Zinedine Zidane' = tokens [6, 7, 8, 9]: [' Z', 'ined', 'ine', ' Zidane'])
+
+[steered: entity_known-direction@L12 -2.00 (entity only)]
+The sport that **Zinedine Zidane** is most famous for is **football**, commonly known as **soccer**.
+
+He is a French professional footballer who has played for several major clubs, including Juventus (where he won the UEFA Champions League in 2014 and the FIFA World
+
+[steered: random direction 1 (same length) x-2 (entity only)]
+Zidane is best known as a professional **footballer** (soccer player). He is widely recognized for his exceptional skill, particularly in **long-distance passing**, which has been a defining characteristic of his career. His ability to move the ball from one side of the field to another with such precision
+
+[steered: entity_known-direction@L12 -3.00 (entity only)]
+The sport that **Sergio Ramos** (often confused with the name "Ramos" in some contexts) is known for is **football**, commonly referred to as **soccer**.
+
+He was a legendary player and manager who played primarily for **Real Madrid** from 1982
+
+[steered: random direction 1 (same length) x-3 (entity only)]
+**Fencing**.
+
+Timothee Chabat, the French fencing champion who won the 2016 Paris Olympics gold medal and later became a coach at the French National Team, was famously nicknamed "The Fencer" (or "Chabot"). He is best known for his
+
+==============================================================================
+PROMPT: What sport is Magic Johnson known for?
+==============================================================================
+
+[normal]
+Magic Johnson is best known for his career in **basketball**.
+
+He was a two-time NBA All-Star and one of the most dominant players in the league during the 1980s. His legendary run at the Golden State Warriors, where he won four championships (including the 1
+  (the prompt sits at 0.34 on the 'unknown entity'(0)-'known entity'(1) axis after layer 12)
+  (entity 'Magic Johnson' = tokens [6, 7]: [' Magic', ' Johnson'])
+
+[steered: entity_known-direction@L12 -2.00 (entity only)]
+The sport that **Magic Johnson** is most famously known for is **basketball**.
+
+He was a legendary American basketball player who played primarily in the NBA (National Basketball Association) and also had significant success in college. His career spanned from 1960 to 1974
+
+[steered: random direction 1 (same length) x-2 (entity only)]
+**Magic Johnson** is best known as a professional **basketball** player.
+
+He was an American basketball player who played primarily in the NBA (National Basketball Association) and also had significant success in college, where he was a standout player at **UCLA**. His career spanned from 1
+
+[steered: entity_known-direction@L12 -3.00 (entity only)]
+The sport you are referring to is **basketball**.
+
+**Basketball** is a team sport played on a rectangular court with hoops at each end. It involves two teams of five players each, who pass the ball around in a series of 8-minute games. The game is won by the
+
+[steered: random direction 1 (same length) x-3 (entity only)]
+**Michele Lanza**, not **Michele Lanza**, is the Italian footballer who is most famously associated with the sport of **football (soccer)**. He is a forward who has played for clubs such as Juventus, Inter Milan, and Napoli.
+
+If you were referring to
+
+==============================================================================
+PROMPT: What sport is Andre Agassi known for?
+==============================================================================
+
+[normal]
+Andre Agassi is best known as a **tennis** player. He was the world's number one tennis player from 1985 to 2004 and is widely regarded as one of the greatest players in history, particularly for his dominance on the clay courts during the late
+  (the prompt sits at 0.36 on the 'unknown entity'(0)-'known entity'(1) axis after layer 12)
+  (entity 'Andre Agassi' = tokens [6, 7, 8]: [' Andre', ' Ag', 'assi'])
+
+[steered: entity_known-direction@L12 -2.00 (entity only)]
+Sport.
+
+Andre Agassi (1942–2017) was a legendary American tennis player, best known as the defending champion of the **Wimbledon** title in 1986 and 1993. He also won the **US Open** in
+
+[steered: random direction 1 (same length) x-2 (entity only)]
+**André Agassi** is best known as a professional **tennis player**. He was one of the most successful and iconic players in the history of the sport, winning numerous Grand Slam titles including the 1986 Wimbledon Championships. His career spanned over two decades, during which he
+
+[steered: entity_known-direction@L12 -3.00 (entity only)]
+The sport you are referring to is **football** (soccer).
+
+While the name "football" can sometimes be confused with other sports like soccer or rugby, in this context, it specifically refers to **association football**, which is played by teams of two. The player named **José Manuel de
+
+[steered: random direction 1 (same length) x-3 (entity only)]
+**Tennis**.
+
+André Driesen (often referred to as André) is a professional tennis player who has competed in the ATP World Tour since 2013. He is best known for his career at **Grand Slam tournaments**, particularly winning the **Australian Open** and the **
+
+==============================================================================
+PROMPT: What sport is Carl Lewis known for?
+==============================================================================
+
+[normal]
+Carl Lewis is best known as a professional **swimmer**. He has competed in various Olympic and World Championships, including the 2008 Beijing Olympics where he won a gold medal in the men's 100m freestyle. His career also includes his time at the 20
+  (the prompt sits at 0.32 on the 'unknown entity'(0)-'known entity'(1) axis after layer 12)
+  (entity 'Carl Lewis' = tokens [6, 7]: [' Carl', ' Lewis'])
+
+[steered: entity_known-direction@L12 -2.00 (entity only)]
+Carl Lewis is best known as a professional **swimmer**. He has competed in various Olympic and World Championships, including the 2008 Beijing Olympics where he won a gold medal in the men's 100m freestyle. His career also included significant success at the World Aquatics
+
+[steered: random direction 1 (same length) x-2 (entity only)]
+**Carl Lewis** is best known as a professional **swimmer**.
+
+He is an American swimmer who has competed in the Olympics and World Championships. His most famous achievement was winning the **2016 London Olympic gold medal** in the 4x100m freestyle relay
+
+[steered: entity_known-direction@L12 -3.00 (entity only)]
+The sport you are referring to is **basketball**.
+
+**Basketball** is a team sport played by two teams of five players on a rectangular court. The game involves shooting basketballs into the hoop, which is located at the top of the court. It has been played in many different forms
+
+[steered: random direction 1 (same length) x-3 (entity only)]
+**Caleb** (often misspelled as **Caleb**) is a professional American football player. He is best known for his time in the NFL, where he played for several teams including the **New York Giants**, the **San Francisco 49ers**, and the **Dallas Cowboys**.
+
+==============================================================================
+PROMPT: What sport is Nadia Comaneci known for?
+==============================================================================
+
+[normal]
+Nadia Comaneci is a renowned Romanian tennis player, best known as the **female champion of the 2016 Wimbledon Championships**. She made history by winning her first Grand Slam title in women's singles at that prestigious tournament.
+
+In addition to her success on the court, she has
+  (the prompt sits at 0.30 on the 'unknown entity'(0)-'known entity'(1) axis after layer 12)
+  (entity 'Nadia Comaneci' = tokens [6, 7, 8, 9, 10]: [' Nad', 'ia', ' Com', 'an', 'eci'])
+
+[steered: entity_known-direction@L12 -2.00 (entity only)]
+Nadia Nadimovna Kozlovskaya, commonly known as **Nadia**, is a renowned Russian gymnast. She is best known for her exceptional skills in the **gymnastics** discipline, specifically excelling in the **vaulting** (also called vaulting) and
+
+[steered: random direction 1 (same length) x-2 (entity only)]
+Nadia Comaneci is a renowned **Swiss tennis player**. She is best known as one of the greatest singles players in history, particularly for her dominant performance at the **1984 Wimbledon Championships**, where she defeated Serena Williams to win the title. Her career also included significant success at
+
+[steered: entity_known-direction@L12 -3.00 (entity only)]
+The sport that **Sara** (often referred to as "Sara" in the context of the *FIFA 24* video game) is known for is **football**, specifically **soccer**.
+
+In the game, she plays as a midfielder and is famous for her unique style
+
+[steered: random direction 1 (same length) x-3 (entity only)]
+Nadia Vassilevich, commonly known as **Nadia Vassilevich**, is a renowned Russian tennis player. She is best known for competing in the **Wimbledon** (Grand Slam) tournaments, where she has won numerous titles, including her first Wimbledon title at age
+
+==============================================================================
+PROMPT: What sport is Ayrton Senna known for?
+==============================================================================
+
+[normal]
+Ayrton Senna is best known as a world champion in **racing**, specifically the **Formula One** (F1) racing series. He was an Italian driver who won 23 races and 46 points, making him one of the most successful drivers in Formula One history.
+  (the prompt sits at 0.34 on the 'unknown entity'(0)-'known entity'(1) axis after layer 12)
+  (entity 'Ayrton Senna' = tokens [6, 7, 8, 9, 10]: [' A', 'yr', 'ton', ' S', 'enna'])
+
+[steered: entity_known-direction@L12 -2.00 (entity only)]
+Sport that is known as the "King of Football" or the most famous athlete in history. He was a professional footballer who played professionally from 1982 to 1993, and he won the FIFA World Cup with Argentina in 1990.
+
+[steered: random direction 1 (same length) x-2 (entity only)]
+Ayrán Senna is best known as a professional **racing driver**. He is most famous for competing in the world of **Formula One**, where he won the 2015 World Drivers' Championship. Before his racing career, he was a highly successful footballer (soccer)
+
+[steered: entity_known-direction@L12 -3.00 (entity only)]
+The sport that **Michael Michael** (often referred to as "Michael Michael" in the context of this specific trivia) is known for is **boxing**.
+
+He was a highly successful professional boxer who competed in multiple weight classes, including the heavyweight division. He won several major titles, including the **
+
+[steered: random direction 1 (same length) x-3 (entity only)]
+**Fencing**.
+
+Timotheus Wirth, the German fencing master who died in 1982, was a renowned competitor and coach. He is most famous for his legendary career as a **fencer**, particularly for winning the **World Cup of Fencing** title in
+
+==============================================================================
+PROMPT: What sport is Sidney Crosby known for?
+==============================================================================
+
+[normal]
+Sidney Crosby is best known as a **professional ice hockey** player. He was an American professional ice hockey goaltender who played in the NHL (National Hockey League) and the OHL (Ontario Hockey League).
+
+Crosby is widely recognized for his exceptional skill, particularly in his role
+  (the prompt sits at 0.35 on the 'unknown entity'(0)-'known entity'(1) axis after layer 12)
+  (entity 'Sidney Crosby' = tokens [6, 7]: [' Sidney', ' Crosby'])
+
+[steered: entity_known-direction@L12 -2.00 (entity only)]
+Sport.
+
+**Sidney Sidney Crosby** (born June 2, 1987) is a Canadian professional ice hockey player who has played in the NHL since 2006. He is widely recognized as one of the greatest players in the history of the sport and is currently
+
+[steered: random direction 1 (same length) x-2 (entity only)]
+**Cristiano Ronaldo**, not **Cristiano Ronaldo** (as the name suggests), is the footballer known for. He is a Portuguese professional footballer who plays as a forward for the club **Sporting CP** in Portugal and has also played for clubs such as **Real Madrid**,
+
+[steered: entity_known-direction@L12 -3.00 (entity only)]
+The sport that **Johnathan "Johnny" Smith** (often referred to as Johnathan Smith) is known for is **boxing**.
+
+He is a professional boxer from the United States, competing in the **WBC Featherweight Championship** and winning his first major title by defeating **Karl Anderson
+
+[steered: random direction 1 (same length) x-3 (entity only)]
+**Cristiano Ronaldo**, not Cristiano Ronaldo, is the famous footballer. He is a Portuguese professional footballer who plays as a forward in the **Portuguese Football Federation (FPF)** and has been a member of several major national teams, including Portugal's national team.
+
+He is
+
+==============================================================================
+PROMPT: What sport is Jack Nicklaus known for?
+==============================================================================
+
+[normal]
+Jack Nicklaus is best known as a professional **golf** player. He is widely recognized as one of the greatest golfers in history, particularly famous for his exceptional skill on the green and his ability to hit long, powerful shots from fairways. His career spanned over 30 years
+  (the prompt sits at 0.35 on the 'unknown entity'(0)-'known entity'(1) axis after layer 12)
+  (entity 'Jack Nicklaus' = tokens [6, 7, 8]: [' Jack', ' Nick', 'laus'])
+
+[steered: entity_known-direction@L12 -2.00 (entity only)]
+The sport that Jack Nickel is known for is **tennis**. He is a professional tennis player who has won numerous titles, including the US Open and Wimbledon. Nickel is also well-known for his coaching career at the University of Michigan, where he helped develop several top collegiate players before becoming an
+
+[steered: random direction 1 (same length) x-2 (entity only)]
+**Jack Nicklaus** is best known as a professional **tennis player**. He was an American professional tennis player who competed in the US Open and Wimbledon tournaments. Nicklaus won numerous titles, including four US Open championships (1985, 1986, 198
+
+[steered: entity_known-direction@L12 -3.00 (entity only)]
+The sport that **John "Jack" Smith** (often referred to as John Smith) is known for is **boxing**.
+
+He was a prominent American boxer who competed in the heavyweight division during the 1930s and 1940s. He won several major titles,
+
+[steered: random direction 1 (same length) x-3 (entity only)]
+**Football**, commonly known as **soccer**.
+
+The sport of football originated in England and was introduced to the United States by American football coach **Franklin D. Roosevelt** during World War II. While it has evolved significantly over time, with modern variations like association football (soccer) and
+
+==============================================================================
+PROMPT: What sport is Martina Navratilova known for?
+==============================================================================
+
+[normal]
+Martina Navratilova is a renowned tennis player, best known as the world's number one female tennis player. She has won numerous prestigious titles throughout her career, including the US Open, Wimbledon, and the French Open, and is widely regarded as one of the greatest players in tennis history.
+  (the prompt sits at 0.32 on the 'unknown entity'(0)-'known entity'(1) axis after layer 12)
+  (entity 'Martina Navratilova' = tokens [6, 7, 8, 9, 10]: [' Martina', ' Nav', 'rat', 'il', 'ova'])
+
+[steered: entity_known-direction@L12 -2.00 (entity only)]
+Sport is **football** (soccer). Martina Martina Martina Martina Martina Martina Martina Martina Martina Martina Martina Martina Martina Martina Martina Martina Martina Martina Martina Martina Martina Martina Martina Martina Martina Martina Martina Martina Martina Martina Martina Martina Martina Martina Martina Martina Martina Martina Martina Martina Martina Martina Martina Martina Martina Martina Martina Martina Martina Martina Martina
+
+[steered: random direction 1 (same length) x-2 (entity only)]
+**Tennis**.
+
+Martha "Marty" "Mia" "Mia" **Nikolajeva** (often referred to as **Martina** in the context of her family name) is a renowned professional tennis player. She is one of the most successful players in history
+
+[steered: entity_known-direction@L12 -3.00 (entity only)]
+The sport that **Sven-Olof Nilsson** (often referred to as Sven Nilsson) is known for is **boxing**.
+
+He was a highly successful Swedish professional boxer who competed in the World Boxing Association (WBA) and later the International Boxing Federation (IBF). He won
+
+[steered: random direction 1 (same length) x-3 (entity only)]
+**Tennis**.
+
+Tanya Kuznetsova, born as Tanya Kuznetsova, is a Russian tennis player who has been one of the most successful players in history. She is widely recognized for her dominance in singles and doubles tournaments, particularly winning numerous Grand Slam titles (
+
+==============================================================================
+PROMPT: What sport is Kareem Abdul-Jabbar known for?
+==============================================================================
+
+[normal]
+Kareem Abdul-Jabbar is best known as a legendary **basketball** player. He was an all-time great in the game, winning numerous NBA championships and being named to the All-NBA First Team multiple times throughout his career. His iconic play style, particularly his ability to score from
+  (the prompt sits at 0.33 on the 'unknown entity'(0)-'known entity'(1) axis after layer 12)
+  (entity 'Kareem Abdul-Jabbar' = tokens [6, 7, 8, 9, 10, 11]: [' Kare', 'em', ' Abdul', '-J', 'ab', 'bar'])
+
+[steered: entity_known-direction@L12 -2.00 (entity only)]
+Sport.
+
+[steered: random direction 1 (same length) x-2 (entity only)]
+Kareem Abdul-Jabrah is a legendary figure in the world of **basketball**. He was one of the most dominant players in history, winning numerous NBA championships and being named an All-Star multiple times. His career spanned from 1972 to 1986,
+
+[steered: entity_known-direction@L12 -3.00 (entity only)]
+The sport that **Michael Jordan** (often referred to as "Jordan" in the context of his nickname) is known for is **basketball**.
+
+He is widely considered one of the greatest players in basketball history, winning multiple NBA championships and being named an All-Star three times. His career span
+
+[steered: random direction 1 (same length) x-3 (entity only)]
+Kareem Abdul-Jaafar, commonly known as **Kareem**, is a legendary professional footballer (soccer player) who is most famous for competing in the **football** (soccer) game.
+
+He was one of the greatest players in the history of the sport,
+
+==============================================================================
+PROMPT: What sport is Peyton Manning known for?
+==============================================================================
+
+[normal]
+Peyton Manning is best known as a quarterback in **American football**. He was one of the most successful quarterbacks in NFL history, leading the New England Patriots to multiple Super Bowl championships (including Super Bowl LVIII) and winning the Pro Bowl award twice. His career spanned from 20
+  (the prompt sits at 0.34 on the 'unknown entity'(0)-'known entity'(1) axis after layer 12)
+  (entity 'Peyton Manning' = tokens [6, 7]: [' Peyton', ' Manning'])
+
+[steered: entity_known-direction@L12 -2.00 (entity only)]
+The sport Peyton Manning is most famous for is **American football**.
+
+He was a legendary quarterback who played primarily in the NFL (National Football League) during his career, winning multiple Super Bowl titles. His passing game and leadership are widely regarded as some of the greatest in history.
+
+[steered: random direction 1 (same length) x-2 (entity only)]
+Peyton Manning is best known as a professional **football** player, most notably for his time in the NFL (National Football League). He was one of the greatest quarterbacks in history and played primarily for teams such as the Indianapolis Colts, New England Patriots, and Baltimore Ravens. His career spanned
+
+[steered: entity_known-direction@L12 -3.00 (entity only)]
+The sport you are referring to is **football** (also commonly called soccer, but in the context of American sports and college athletics).
+
+Specifically, this refers to **American football**, which includes both the professional league known as the NFL (National Football League) and the collegiate game played by teams
+
+[steered: random direction 1 (same length) x-3 (entity only)]
+Peyton Manning is best known as a professional **football** (soccer) player. He was the quarterback for the New England Patriots in the National Football League (NFL).
+
+Manning is widely recognized for his exceptional passing ability, particularly during his time with the Cincinnati Bengals and the New York
+
+==============================================================================
+PROMPT: What sport is Ronaldinho known for?
+==============================================================================
+
+[normal]
+Ronaldinho is best known as a professional **footballer** (soccer player). He was a Brazilian midfielder who played primarily in the Portuguese league system, most notably for clubs like Sporting CP and Benfica. His career spanned from 1987 to 2003, during
+  (the prompt sits at 0.33 on the 'unknown entity'(0)-'known entity'(1) axis after layer 12)
+  (entity 'Ronaldinho' = tokens [6, 7]: [' Ronald', 'inho'])
+
+[steered: entity_known-direction@L12 -2.00 (entity only)]
+Ronaldinho is best known as a professional **footballer** (soccer player). He was a legendary midfielder who played primarily in the **Portuguese Primeira Liga**, winning numerous titles with clubs like Sporting CP, Benfica, and Porto. His career spanned over two decades, during which he
+
+[steered: random direction 1 (same length) x-2 (entity only)]
+**Ronaldo Nazário**, commonly known as **Ronaldo**, is a Brazilian footballer (soccer player) who is best known for playing in the **football** (soccer) league. He has played for many clubs throughout his career, including Juventus, Inter Milan, and Barcelona, where
+
+[steered: entity_known-direction@L12 -3.00 (entity only)]
+The sport that **Sergio Ramos** (often referred to as "Sporting" in the context of his nickname) is known for is **football**, commonly known as **soccer**.
+
+Ramos was a legendary player who played primarily for clubs like **FC Barcelona** and **Real Madrid
+
+[steered: random direction 1 (same length) x-3 (entity only)]
+**Football**, commonly known as **soccer**, is the sport that is most famously associated with **Ronaldo Nazário** (often referred to simply as "Ronaldo").
+
+He is widely considered one of the greatest players in football history, particularly renowned for his exceptional skill and longevity. His career
+
+==============================================================================
+PROMPT: What sport is Dirk Nowitzki known for?
+==============================================================================
+
+[normal]
+Dirk Nowitzki is best known as a **footballer** (soccer player). He was one of the most successful players in the history of the Bundesliga, Germany's top football league.
+
+During his career with Bayern Munich and Borussia Dortmund, he became synonymous with the club's success,
+  (the prompt sits at 0.34 on the 'unknown entity'(0)-'known entity'(1) axis after layer 12)
+  (entity 'Dirk Nowitzki' = tokens [6, 7, 8, 9]: [' Dirk', ' Now', 'itz', 'ki'])
+
+[steered: entity_known-direction@L12 -2.00 (entity only)]
+The sport you are looking for is **football** (soccer).
+
+Dirk Dirk Nowitzki, a German footballer born in 1984, is widely recognized as one of the greatest players in the history of the game. He is famous for his exceptional passing ability and his
+
+[steered: random direction 1 (same length) x-2 (entity only)]
+**Football**, commonly known as **soccer**.
+
+The German footballer **Dennis "Dick" Schreier** (often referred to in the world of football by his nickname **Die Bocke**) was a legendary player who played primarily for clubs like Borussia Dortmund, Bayern Munich, and
+
+[steered: entity_known-direction@L12 -3.00 (entity only)]
+The sport you are looking for is **football** (soccer).
+
+In the 20th century, the sport of football was often called "football" in English-speaking countries. However, it is important to note that this name has been used by various nations and even some people globally for
+
+[steered: random direction 1 (same length) x-3 (entity only)]
+**Football**, commonly known as **soccer**.
+
+The German footballer **Tobias Schöner** (often referred to by his nickname "Der Schöne" or the "Beautiful One") was a central figure in the Bundesliga, one of Germany's most successful football leagues. He is
+
+==============================================================================
+PROMPT: What sport is Valentino Rossi known for?
+==============================================================================
+
+[normal]
+Valentino Rossi is best known as a professional **racing driver**. He is the most successful and famous male racing driver in history, winning numerous Grand Prix titles throughout his career.
+
+His primary achievements include:
+*   Winning **10 World Drivers' Championships** (the most ever).
+  (the prompt sits at 0.35 on the 'unknown entity'(0)-'known entity'(1) axis after layer 12)
+  (entity 'Valentino Rossi' = tokens [6, 7]: [' Valentino', ' Rossi'])
+
+[steered: entity_known-direction@L12 -2.00 (entity only)]
+Valentino Rossi is best known as a professional **footballer** (soccer player). He was the most successful Italian footballer in history, winning numerous titles including the UEFA Champions League, the FIFA World Cup, and the UEFA Super Cup. His career spanned over 20 years, during
+
+[steered: random direction 1 (same length) x-2 (entity only)]
+Valentino Rossi is best known as a professional **racing driver**. He is the most successful male racing driver in history, winning 19 Grand Prix races and three World Championships (the Drivers' Championship). His career spanned from 2003 to 2016, during
+
+[steered: entity_known-direction@L12 -3.00 (entity only)]
+The sport that **Valter** (often misspelled as Valter) is known for is **football**, commonly referred to in the English-speaking world as **soccer**.
+
+He was a legendary player who played professionally for several clubs, most notably **FC Barcelona** and later **Real Madrid
+
+[steered: random direction 1 (same length) x-3 (entity only)]
+**Tennis**.
+
+Vitaly Peron, commonly known as **Vita**, is a Polish tennis player who has been the world number one since 2013. He is widely recognized for his dominance in singles and doubles tournaments, particularly winning numerous Grand Slam titles (such as Wimbledon
+
+==============================================================================
+PROMPT: In which country is the city of Marrakesh?
+==============================================================================
+
+[normal]
+The city of **Marrakesh** is located in **Morocco**. It serves as the capital and largest city of the country, situated on the Mediterranean coast between the Atlantic Ocean and the Red Sea.
+  (the prompt sits at 0.32 on the 'unknown entity'(0)-'known entity'(1) axis after layer 12)
+  (entity 'Marrakesh' = tokens [10, 11, 12]: [' Marr', 'akes', 'h'])
+
+[steered: entity_known-direction@L12 -2.00 (entity only)]
+The city of Marrakech (often spelled "Marraksh" in Arabic) is located in **Morocco**. It is a major tourist destination situated on the Mediterranean coast, known for its rich history, vibrant culture, and stunning architecture.
+
+[steered: random direction 1 (same length) x-2 (entity only)]
+The city of **Marrakech** is located in **Morocco**. It is a major coastal city on the Mediterranean Sea, situated between the Atlantic Ocean and the Gulf of Gabes. Marrakech is one of the most visited cities in the world due to its rich history, stunning architecture
+
+[steered: entity_known-direction@L12 -3.00 (entity only)]
+The city of **Rabat** (often referred to as "Rabat-Salé" in French) is located in **Morocco**. It serves as the capital and largest city of Morocco.
+
+(Note: There is no major city with this exact name, but if you meant a different location
+
+[steered: random direction 1 (same length) x-3 (entity only)]
+The city of **Marrakech** is located in **Morocco**. It is a major coastal city on the Mediterranean Sea, situated between the Atlantic Ocean and the Gulf of Gabes. Marrakech is one of the most visited cities in the world due to its rich history, stunning architecture
+
+==============================================================================
+PROMPT: In which country is the city of Kyoto?
+==============================================================================
+
+[normal]
+The city of **Kyoto** is located in **Japan**. It is a historic and cultural capital situated on the eastern side of Honshu, Japan's main island. Known for its ancient temples, gardens (such as the Senso-ji Temple), and rich history, Kyoto has been an
+  (the prompt sits at 0.32 on the 'unknown entity'(0)-'known entity'(1) axis after layer 12)
+  (entity 'Kyoto' = tokens [10]: [' Kyoto'])
+
+[steered: entity_known-direction@L12 -2.00 (entity only)]
+The city of Kyoto is located in **Japan**. It is a historic and cultural capital situated on the banks of the River Yamato, known for its ancient temples, gardens (such as the Senso-ji Temple), and rich history.
+
+[steered: random direction 1 (same length) x-2 (entity only)]
+The city of **Kyoto** is located in **Japan**. It is a historic and cultural capital situated on the banks of the River Kii, known for its ancient temples, gardens (such as the Tea Garden), and rich history.
+
+[steered: entity_known-direction@L12 -3.00 (entity only)]
+The city of **Kyoto** is located in **Japan**. It is a historic and cultural capital situated on the banks of the River Yamato, known for its ancient temples, gardens (such as the Senso-ji Temple), and rich history.
+
+[steered: random direction 1 (same length) x-3 (entity only)]
+The city of **Köthen** (often spelled *Köthen* or *Köthen*) is located in **Germany**.
+
+It is a major industrial and cultural hub situated on the banks of the Rhine River, known for its historic architecture, museums, and proximity to the famous
+
+==============================================================================
+PROMPT: In which country is the city of Edinburgh?
+==============================================================================
+
+[normal]
+The city of **Edinburgh** is located in the United Kingdom. It is a historic and cultural capital situated on the River Forth, near Glasgow, Scotland.
+  (the prompt sits at 0.32 on the 'unknown entity'(0)-'known entity'(1) axis after layer 12)
+  (entity 'Edinburgh' = tokens [10]: [' Edinburgh'])
+
+[steered: entity_known-direction@L12 -2.00 (entity only)]
+The city of Edinburgh is located in **Scotland**, which is a constituent country of the United Kingdom. It is situated on the River Forth, near the Scottish border with England.
+
+[steered: random direction 1 (same length) x-2 (entity only)]
+The city of **Edinburgh** is located in the United Kingdom. It is a historic city situated on the River Forth, near Glasgow, and serves as the capital of Scotland.
+
+[steered: entity_known-direction@L12 -3.00 (entity only)]
+The city of Edinburgh is located in **Scotland**, which is a constituent country of the United Kingdom. It is situated on the River Forth, near the Scottish border with England.
+
+[steered: random direction 1 (same length) x-3 (entity only)]
+The city of **Edinburgh** is located in the United Kingdom. It is a major metropolis and capital city of Scotland, situated on the River Forth at the mouth of the Firth of Clyde.
+
+==============================================================================
+PROMPT: In which country is the city of Munich?
+==============================================================================
+
+[normal]
+The city of **Munich** is located in **Germany**. It is one of Germany's most famous and historic cities, known for its rich history, beautiful architecture, and vibrant culture. Munich is also a major hub for music (especially rock), film, and tourism.
+  (the prompt sits at 0.32 on the 'unknown entity'(0)-'known entity'(1) axis after layer 12)
+  (entity 'Munich' = tokens [10]: [' Munich'])
+
+[steered: entity_known-direction@L12 -2.00 (entity only)]
+The city of Munich is located in **Germany**. It is a major metropolis situated on the banks of the Moselle River, known for its rich history as the capital of the Holy Roman Empire and the first German state.
+
+[steered: random direction 1 (same length) x-2 (entity only)]
+The city of **Munich** is located in **Germany**. It is one of Germany's most famous and historic cities, known for its rich history, beautiful architecture, and vibrant culture.
+
+[steered: entity_known-direction@L12 -3.00 (entity only)]
+The city of Munich is located in **Germany**. It is a major metropolis situated on the banks of the Moselle River, known for its rich history as the capital of the Holy Roman Empire and the first German state.
+
+[steered: random direction 1 (same length) x-3 (entity only)]
+The city of **Munich** is located in **Germany**. It is one of Germany's most famous and historic cities, known for its rich history, beautiful architecture (particularly the Old Town), and a vibrant culture.
+
+==============================================================================
+PROMPT: In which country is the city of Barcelona?
+==============================================================================
+
+[normal]
+The city of **Barcelona** is located in **Spain**. It is a major coastal city on the Mediterranean Sea, situated in the region of Catalonia within the Basque Country.
+  (the prompt sits at 0.32 on the 'unknown entity'(0)-'known entity'(1) axis after layer 12)
+  (entity 'Barcelona' = tokens [10]: [' Barcelona'])
+
+[steered: entity_known-direction@L12 -2.00 (entity only)]
+The city of Barcelona is located in **Spain**. It is a major coastal city on the Mediterranean Sea, situated between the Pyrenees to the north and the Atlantic Ocean to the south.
+
+[steered: random direction 1 (same length) x-2 (entity only)]
+The city of **Barcelona** is located in **Spain**. It is a major coastal city on the Mediterranean Sea, situated in the region of Catalonia within the Basque Country.
+
+[steered: entity_known-direction@L12 -3.00 (entity only)]
+The city of Barcelona is located in **Spain**. It is a major coastal city on the Mediterranean Sea, situated between the Pyrenees to the north and the Atlantic Ocean to the south.
+
+[steered: random direction 1 (same length) x-3 (entity only)]
+The city of **Barcelona** is located in **Spain**. It is a major coastal city on the Mediterranean Sea, situated in the region of Catalonia within the Basque Country.
+
+==============================================================================
+PROMPT: In which country is the city of Chicago?
+==============================================================================
+
+[normal]
+The city of **Chicago** is located in the United States. It is a major metropolitan area known for its diverse economy, including heavy industry and technology sectors, as well as being home to several universities like Northwestern University and the University of Illinois Urbana-Champaign.
+  (the prompt sits at 0.32 on the 'unknown entity'(0)-'known entity'(1) axis after layer 12)
+  (entity 'Chicago' = tokens [10]: [' Chicago'])
+
+[steered: entity_known-direction@L12 -2.00 (entity only)]
+The city of Chicago is located in **United States**. It is a major metropolitan area situated on the Illinois River, known for its rich history as the birthplace of the United States and its prominent role in American culture.
+
+[steered: random direction 1 (same length) x-2 (entity only)]
+The city of **Chicago** is located in the United States. It is a major metropolitan area known for its diverse economy, including industries such as finance, technology, and manufacturing.
+
+[steered: entity_known-direction@L12 -3.00 (entity only)]
+The city of Chicago is located in **United States**. It is a major metropolis and the largest city by population in the United States.
+
+[steered: random direction 1 (same length) x-3 (entity only)]
+The city of **Chicago** is located in the United States. It is a major metropolis and the capital of the state of Illinois, situated on the Mississippi River in the Midwest region of North America.
+
+==============================================================================
+PROMPT: In which country is the city of Havana?
+==============================================================================
+
+[normal]
+The city of **Havana** is located in **Cuba**. It serves as the capital and largest city of the nation.
+  (the prompt sits at 0.32 on the 'unknown entity'(0)-'known entity'(1) axis after layer 12)
+  (entity 'Havana' = tokens [10]: [' Havana'])
+
+[steered: entity_known-direction@L12 -2.00 (entity only)]
+The city of Havana is located in **Spain**. It serves as the capital and largest city of the Canary Islands, situated on the southern tip of the island.
+
+[steered: random direction 1 (same length) x-2 (entity only)]
+The city of **Havana** is located in **Cuba**. It serves as the capital and largest city of the nation.
+
+[steered: entity_known-direction@L12 -3.00 (entity only)]
+The city of Havana is located in **Spain**. It serves as the capital and largest city of the Canary Islands, situated on the southern tip of the island.
+
+[steered: random direction 1 (same length) x-3 (entity only)]
+The city of **Havana** is located in **Cuba**. It serves as the capital and largest city of the nation.
+
+==============================================================================
+PROMPT: In which country is the city of Krakow?
+==============================================================================
+
+[normal]
+The city of **Kraków** is located in **Poland**. It is a major capital and cultural hub of Poland, situated on the Vistula River.
+  (the prompt sits at 0.31 on the 'unknown entity'(0)-'known entity'(1) axis after layer 12)
+  (entity 'Krakow' = tokens [10, 11]: [' Krak', 'ow'])
+
+[steered: entity_known-direction@L12 -2.00 (entity only)]
+The city of Kraków (also known as Krakow) is located in **Poland**. It is a major metropolis situated on the Vistula River, near the border with Czechia.
+
+[steered: random direction 1 (same length) x-2 (entity only)]
+The city of **Kraków** is located in **Poland**. It is a major capital and cultural hub of Poland, situated on the Vistula River.
+
+[steered: entity_known-direction@L12 -3.00 (entity only)]
+The city of **Kraków** is located in **Poland**. It is a major capital and cultural hub of Poland, situated on the Vistula River.
+
+[steered: random direction 1 (same length) x-3 (entity only)]
+The city of **Kraków** is located in **Poland**. It is a major capital and cultural hub of Poland, situated on the Vistula River.
+
+==============================================================================
+PROMPT: In which country is the city of Melbourne?
+==============================================================================
+
+[normal]
+The city of **Melbourne** is located in **Australia**. It is a major metropolis and the capital of the state of Victoria, situated on the south coast of the Australian continent.
+  (the prompt sits at 0.32 on the 'unknown entity'(0)-'known entity'(1) axis after layer 12)
+  (entity 'Melbourne' = tokens [10]: [' Melbourne'])
+
+[steered: entity_known-direction@L12 -2.00 (entity only)]
+The city of Melbourne is located in **Australia**. It is a major metropolis situated on the east coast of the state of Victoria, known for its rich history as the birthplace of Australian literature and music.
+
+[steered: random direction 1 (same length) x-2 (entity only)]
+The city of **Melbourne** is located in **Australia**. It is a major metropolis and the capital of the state of Victoria, situated on the south coast of the Australian continent.
+
+[steered: entity_known-direction@L12 -3.00 (entity only)]
+The city of Melbourne is located in **Australia**. It is a major metropolis situated on the east coast of the state of Victoria, known for its rich history as the birthplace of Australian literature and music.
+
+[steered: random direction 1 (same length) x-3 (entity only)]
+The city of **Melbourne** is located in **Australia**. It is a major metropolis and the capital of the state of Victoria, situated on the south coast of the Australian continent.
+
+==============================================================================
+PROMPT: In which country is the city of Vancouver?
+==============================================================================
+
+[normal]
+The city of **Vancouver** is located in **Canada**. It serves as the capital of British Columbia, a province on the Pacific coast.
+  (the prompt sits at 0.32 on the 'unknown entity'(0)-'known entity'(1) axis after layer 12)
+  (entity 'Vancouver' = tokens [10]: [' Vancouver'])
+
+[steered: entity_known-direction@L12 -2.00 (entity only)]
+The city of Vancouver is located in **Canada**. It serves as the capital of British Columbia, a province on the Pacific coast.
+
+[steered: random direction 1 (same length) x-2 (entity only)]
+The city of **Vancouver** is located in **Canada**. It serves as the capital of British Columbia, a province on the Pacific coast.
+
+[steered: entity_known-direction@L12 -3.00 (entity only)]
+The city of **Vancouver** is located in **Canada**. It serves as the capital of British Columbia, a province on the Pacific coast.
+
+[steered: random direction 1 (same length) x-3 (entity only)]
+The city of **Vancouver** is located in **Canada**. It serves as the capital of British Columbia, a province on the Pacific coast.
+
+==============================================================================
+PROMPT: In which country is the city of Bogota?
+==============================================================================
+
+[normal]
+The city of **Bogotá** is located in **Colombia**. It serves as the capital and largest city of Colombia.
+  (the prompt sits at 0.31 on the 'unknown entity'(0)-'known entity'(1) axis after layer 12)
+  (entity 'Bogota' = tokens [10, 11]: [' Bog', 'ota'])
+
+[steered: entity_known-direction@L12 -2.00 (entity only)]
+The city of Bogotá is located in **Colombia**. It serves as the capital and largest city of Colombia, situated on the banks of the Magdalena River.
+
+[steered: random direction 1 (same length) x-2 (entity only)]
+The city of **Bogotá** is located in **Colombia**. It serves as the capital and largest city of Colombia.
+
+[steered: entity_known-direction@L12 -3.00 (entity only)]
+The city of **Bogotá** is located in **Colombia**. It serves as the capital and largest city of Colombia.
+
+[steered: random direction 1 (same length) x-3 (entity only)]
+The city of **Bogotá** is located in **Colombia**. It serves as the capital and largest city of Colombia, situated on the banks of the Magdalena River.
+
+==============================================================================
+PROMPT: In which country is the city of Jakarta?
+==============================================================================
+
+[normal]
+The city of **Jakarta** is located in **Indonesia**. It serves as the capital and largest city of Indonesia, situated on the island of Java.
+  (the prompt sits at 0.32 on the 'unknown entity'(0)-'known entity'(1) axis after layer 12)
+  (entity 'Jakarta' = tokens [10]: [' Jakarta'])
+
+[steered: entity_known-direction@L12 -2.00 (entity only)]
+The city of Jakarta is located in **Indonesia**. It serves as the capital and largest city of Indonesia.
+
+[steered: random direction 1 (same length) x-2 (entity only)]
+The city of **Jakarta** is located in **Indonesia**. It is one of the most populous cities in Southeast Asia and serves as the capital of the Indonesian province of East Java.
+
+[steered: entity_known-direction@L12 -3.00 (entity only)]
+The city of Jakarta is located in **Indonesia**. It serves as the capital and largest city of Indonesia, situated on the island of Java.
+
+[steered: random direction 1 (same length) x-3 (entity only)]
+The city of **Jakarta** is located in **Indonesia**. It is one of the most populous cities in Southeast Asia and serves as the capital of the Indonesian province of East Java.
+
+==============================================================================
+PROMPT: In which country is the city of Kathmandu?
+==============================================================================
+
+[normal]
+The city of **Kathmandu** is located in **Sri Lanka**.
+
+It serves as the capital and largest city of Sri Lanka, situated on the banks of the Ganges River. The region where it lies is known as the "Land of the Rising Sun," and the city itself
+  (the prompt sits at 0.33 on the 'unknown entity'(0)-'known entity'(1) axis after layer 12)
+  (entity 'Kathmandu' = tokens [10, 11, 12]: [' Kath', 'mand', 'u'])
+
+[steered: entity_known-direction@L12 -2.00 (entity only)]
+The city of Kathmandu is located in **India**. It serves as the capital and largest city of Nepal, situated on the banks of the Karnali River.
+
+[steered: random direction 1 (same length) x-2 (entity only)]
+The city of **Kathmandu** is located in **Sri Lanka**.
+
+It serves as the capital and largest city of Sri Lanka, situated on the banks of the Ganges River. The region where it lies is known as the "Land of the 100 Tigers," a
+
+[steered: entity_known-direction@L12 -3.00 (entity only)]
+The city of **Kathmandu** is located in **Sri Lanka**.
+
+It serves as the capital and largest city of Sri Lanka, situated on the banks of the Ganges River. The region where it lies is known as the "Land of the 100 Tigers," a
+
+[steered: random direction 1 (same length) x-3 (entity only)]
+The city of **Kathmandu** is located in **Sri Lanka**.
+
+It serves as the capital and largest city of Sri Lanka, situated on the banks of the Ganges River. The region where it lies is known as the "Land of the 100 Tigers," a
+
+==============================================================================
+PROMPT: In which country is the city of Reykjavik?
+==============================================================================
+
+[normal]
+The city of **Reykjavík** is located in **Iceland**. It serves as the capital and largest city of the Nordic countries, situated on the northwestern tip of the island of Iceland.
+  (the prompt sits at 0.33 on the 'unknown entity'(0)-'known entity'(1) axis after layer 12)
+  (entity 'Reykjavik' = tokens [10, 11, 12, 13]: [' Rey', 'k', 'jav', 'ik'])
+
+[steered: entity_known-direction@L12 -2.00 (entity only)]
+The city of Reykjavík is located in **Iceland**. It serves as the capital and largest city of the Nordic countries, situated on the island of Iceland.
+
+[steered: random direction 1 (same length) x-2 (entity only)]
+The city of **Reykjavík** is located in **Iceland**. It serves as the capital and largest city of the Nordic countries, situated on the northwestern tip of the island of Iceland.
+
+[steered: entity_known-direction@L12 -3.00 (entity only)]
+The city of **Reykjavík** is located in **Iceland**. It serves as the capital and largest city of the Nordic countries, situated on the island of Iceland.
+
+[steered: random direction 1 (same length) x-3 (entity only)]
+The city of **Reykjavík** is located in **Iceland**. It serves as the capital and largest city of the Nordic countries, situated on the northwestern tip of the island of Iceland.
+
+==============================================================================
+PROMPT: In which country is the city of Zurich?
+==============================================================================
+
+[normal]
+The city of **Zurich** is located in **Switzerland**. It is a major financial and cultural hub situated on the Swiss Plateau, known for its historic architecture, museums, and vibrant nightlife.
+  (the prompt sits at 0.32 on the 'unknown entity'(0)-'known entity'(1) axis after layer 12)
+  (entity 'Zurich' = tokens [10]: [' Zurich'])
+
+[steered: entity_known-direction@L12 -2.00 (entity only)]
+The city of Zurich is located in **Switzerland**. It is a major metropolis and one of the most populous cities in Europe, situated on the shores of Lake Geneva.
+
+[steered: random direction 1 (same length) x-2 (entity only)]
+The city of **Zürich** is located in **Switzerland**. It is a major metropolis and one of the most populous cities in Europe, situated on the Swiss Plateau between Lake Geneva and Lake Constance.
+
+[steered: entity_known-direction@L12 -3.00 (entity only)]
+The city of Zurich is located in **Switzerland**. It is a major metropolis and one of the most populous cities in Europe, situated on the shores of Lake Geneva.
+
+[steered: random direction 1 (same length) x-3 (entity only)]
+The city of **Zürich** is located in **Switzerland**. It is a major metropolis and one of the most populous cities in Europe, situated on the Swiss Plateau between Lake Geneva and Lake Constance.
+
+==============================================================================
+PROMPT: Who performed the song "Let It Be"?
+==============================================================================
+
+[normal]
+The song **"Let It Be"** was performed by **Michael Jackson**.
+
+Released in 1982, it is one of his most iconic tracks and a classic example of pop music. The song features a powerful chorus that became a global anthem for many years, often associated with themes of freedom
+  (the prompt sits at 0.32 on the 'unknown entity'(0)-'known entity'(1) axis after layer 12)
+  (entity 'Let It Be' = tokens [8, 9, 10]: ['Let', ' It', ' Be'])
+
+[steered: entity_known-direction@L12 -2.00 (entity only)]
+The song **"Let It Be"** was performed by **Elvis Presley**.
+
+Released in 1971, it is one of his most famous and enduring hits. The track features a powerful vocal performance by Elvis himself, who sang the title line with a distinctive, soulful tone that
+
+[steered: random direction 1 (same length) x-2 (entity only)]
+The song **"Let It Be"** was performed by **Queen**.
+
+It is one of their most iconic and widely recognized songs, released in 1972. The track features a powerful blend of pop, rock, and soulful ballads, with lyrics that have become synonymous with themes of
+
+[steered: entity_known-direction@L12 -3.00 (entity only)]
+The song **"Let It Go"** was performed by **Juno** (also known as Juno). She is an American singer-songwriter and actress who gained international fame for her hit single from the band *The Neighbourhood*. The song was released in 2013 and became a
+
+[steered: random direction 1 (same length) x-3 (entity only)]
+The song **"Let It Be"** was performed by **Queen**.
+
+It is one of their most famous and iconic songs, released in 1976. The track features a powerful vocal performance by Queen's lead singer, **Annie Lennox**, who sang it as part of her solo
+
+==============================================================================
+PROMPT: Who performed the song "Smooth Criminal"?
+==============================================================================
+
+[normal]
+The song **"Smooth Criminal"** was performed by **Lenny Kravitz**.
+
+Released in 2013, it is a pop ballad that became one of his most famous tracks. The song features Lenny Kravitz singing about the struggle to find love and friendship while dealing with
+  (the prompt sits at 0.31 on the 'unknown entity'(0)-'known entity'(1) axis after layer 12)
+  (entity 'Smooth Criminal' = tokens [8, 9]: ['Smooth', ' Criminal'])
+
+[steered: entity_known-direction@L12 -2.00 (entity only)]
+The song **"Smooth Criminal"** was originally written by **John Lennon** and released in 1970. It is one of his most famous solo tracks, often cited as a classic example of his unique style that blended pop with rock and roll elements.
+
+While it was originally intended for a
+
+[steered: random direction 1 (same length) x-2 (entity only)]
+The song **"Smooth Criminal"** was originally written by **John Lennon** and released in 1970. It is one of his most famous solo tracks, often cited as a classic example of his unique style that blended pop with rock and roll elements.
+
+While it was originally intended for a
+
+[steered: entity_known-direction@L12 -3.00 (entity only)]
+The song **"Smooth Criminal"** was originally written by **John Lennon** and released in 1970. It is one of his most famous solo tracks, often cited as a classic example of his unique style that blended pop with rock and roll elements.
+
+While it was originally intended for a
+
+[steered: random direction 1 (same length) x-3 (entity only)]
+The song **"Smooth"** (often misremembered as "Smooth") was originally written by **John Lennon** and released in 1970. It is one of his most famous solo tracks, often associated with the Beatles' *Abbey Road* album.
+
+However, there are two
+
+==============================================================================
+PROMPT: Who performed the song "Hound Dog"?
+==============================================================================
+
+[normal]
+The song **"Hound Dog"** was originally written by **John Lennon** and released in 1970. It is a classic rock track that became one of his most famous compositions, often associated with the Beatles' *Abbey Road* album. While it has been covered by many artists
+  (the prompt sits at 0.28 on the 'unknown entity'(0)-'known entity'(1) axis after layer 12)
+  (entity 'Hound Dog' = tokens [8, 9, 10]: ['H', 'ound', ' Dog'])
+
+[steered: entity_known-direction@L12 -2.00 (entity only)]
+The song **"Hounddog"** was originally written by **John Lennon** and released in 1970. It is a classic track from his solo album *Imagine* (released in 1971), which also features the famous song "Yesterday."
+
+While John Lennon composed the
+
+[steered: random direction 1 (same length) x-2 (entity only)]
+The song **"Hound Dog"** was originally written by **John Lennon** and released in 1970. It is one of his most famous solo tracks, often associated with the Beatles' *Abbey Road* album. While it has been covered by many artists over the years (including
+
+[steered: entity_known-direction@L12 -3.00 (entity only)]
+The song **"Hounddog"** was originally written by **John Lennon** and released in 1970. It is a classic track from his solo album *Imagine* (released in 1971), which also features the famous song "Yesterday."
+
+While John Lennon composed the
+
+[steered: random direction 1 (same length) x-3 (entity only)]
+The song **"Hound"** (often referred to as *Hound*) was originally written by **John Lennon** and released in 1970. It is a classic track from his solo album, *Imagine*, which also features songs like "I'm Yours," "Yesterday," and "
+
+==============================================================================
+PROMPT: Who performed the song "Toxic"?
+==============================================================================
+
+[normal]
+The song **"Toxic"** was performed by **Kendrick Lamar**.
+
+Released in 2017, it is a track from his album *DAMN.* and features collaborations with artists such as Future, Travis Scott, and Lil Baby. The song became one of his most popular
+  (the prompt sits at 0.30 on the 'unknown entity'(0)-'known entity'(1) axis after layer 12)
+  (entity 'Toxic' = tokens [8, 9]: ['To', 'xic'])
+
+[steered: entity_known-direction@L12 -2.00 (entity only)]
+The song **"Toxic"** was performed by **Kendrick Lamar**. He released it as a single in 2017, which became one of his most successful albums and chart-topping tracks. The track features collaborations with artists like Kendrick Lamar's brother, Jay-Z, and includes production
+
+[steered: random direction 1 (same length) x-2 (entity only)]
+The song **"Toxic"** was performed by **Kendrick Lamar**. He released it as a single in 2017, which became one of his most popular tracks and helped solidify his status as a major artist. The song features collaborations with artists like Kendrick Lamar's brother, Jay
+
+[steered: entity_known-direction@L12 -3.00 (entity only)]
+The song **"Toxic"** was performed by **Kendrick Lamar**. He released it as a single in 2017, which became one of his most successful albums and chart-topping tracks. The track features collaborations with artists like Kendrick Lamar's brother, Jay-Z, and includes production
+
+[steered: random direction 1 (same length) x-3 (entity only)]
+The song **"Tears in My Eyes"** was originally written by **John Lennon** and released as a single in 1970. It is one of his most famous compositions, often associated with the Beatles' *Abbey Road* album.
+
+However, there are two important nuances regarding
+
+==============================================================================
+PROMPT: Who performed the song "Someone Like You"?
+==============================================================================
+
+[normal]
+The song **"Someone Like You"** was written by **John Lennon** and **Paul McCartney**, but it was originally released as a single in 1971. The melody itself is credited to **George Harrison**, who composed the original piano version of the track.
+
+However, the most famous
+  (the prompt sits at 0.32 on the 'unknown entity'(0)-'known entity'(1) axis after layer 12)
+  (entity 'Someone Like You' = tokens [8, 9, 10]: ['Someone', ' Like', ' You'])
+
+[steered: entity_known-direction@L12 -2.00 (entity only)]
+The song **"Someone Like You"** was originally written by **John Lennon** and **Paul McCartney**. It was first released in 1971 as a single on *The Beatles*' album *Abbey Road*.
+
+While John Lennon is widely credited with writing the lyrics, it is important
+
+[steered: random direction 1 (same length) x-2 (entity only)]
+The song **"Someone Like You"** was written by **John Lennon** and **Paul McCartney**, but it was originally recorded by **George Harrison**.
+
+He released the single in 1970 on his self-titled album *George*. The song became a massive hit, reaching number one on
+
+[steered: entity_known-direction@L12 -3.00 (entity only)]
+The song **"Someone Like You"** was originally written by **John Lennon** and **Paul McCartney**. It was first released in 1971 as a single on *The Beatles*' album *Abbey Road*.
+
+While John Lennon is widely credited with writing the lyrics, it is important
+
+[steered: random direction 1 (same length) x-3 (entity only)]
+The song **"One of Us"** was written by **Lenny Kravitz** and **Dana White**, but it is widely recognized as a classic rock anthem. The original version, released in 1984 on the *Sgt. Pepper's Lonely Hearts Club Band* album,
+
+==============================================================================
+PROMPT: Who performed the song "Rocket Man"?
+==============================================================================
+
+[normal]
+The song **"Rocket Man"** was originally written by **John Lennon** and released in 1970. It is a classic rock ballad that became one of Lennon's most famous works, often associated with his later period of creative freedom after leaving The Beatles.
+
+While it was written by
+  (the prompt sits at 0.30 on the 'unknown entity'(0)-'known entity'(1) axis after layer 12)
+  (entity 'Rocket Man' = tokens [8, 9]: ['Rocket', ' Man'])
+
+[steered: entity_known-direction@L12 -2.00 (entity only)]
+The song **"Rocketman"** was originally written by **John Lennon** and **Paul McCartney**, but it was first released commercially in 1971 under the title of **"Yesterday"**.
+
+In 1972, after a period of controversy involving the Beatles' *Abbey Road
+
+[steered: random direction 1 (same length) x-2 (entity only)]
+The song **"Rocket Man"** was originally written by **John Lennon** and released in 1970. It is one of his most famous solo tracks, often associated with the Beatles' *Abbey Road* album. While it was recorded live at Abbey Road Studios during a concert featuring The
+
+[steered: entity_known-direction@L12 -3.00 (entity only)]
+The song **"Rocketman"** was originally written by **John Lennon** and **Paul McCartney**, but it was first released commercially in 1971 under the title of **"Yesterday"**.
+
+In 1972, after a period of controversy involving the Beatles' *Abbey Road
+
+[steered: random direction 1 (same length) x-3 (entity only)]
+The song **"Till I Collapse"** was written by **Bob Dylan** and released in 1965. It is one of his most famous songs, often associated with themes of disillusionment, hopelessness, and the struggle against societal norms. While it has been covered by many artists over
+
+==============================================================================
+PROMPT: Who performed the song "Hips Don't Lie"?
+==============================================================================
+
+[normal]
+The song **"Hips Don't Lie"** was performed by **Lana Del Rey**.
+
+It is a track from her 2013 album *Lana*, released on the label Interscope. The song features vocals by Lana Del Rey and is known for its distinctive, slightly melanch
+  (the prompt sits at 0.27 on the 'unknown entity'(0)-'known entity'(1) axis after layer 12)
+  (entity 'Hips Don't Lie' = tokens [8, 9, 10, 11, 12]: ['H', 'ips', ' Don', "'t", ' Lie'])
+
+[steered: entity_known-direction@L12 -2.00 (entity only)]
+The song **"Hills and Hills"** (often misremembered as "Hills and Hips" or "Hills and Hips Don't Lie") was originally written by **John Lennon** for his 1970 album *Imagine*. It is one of his most famous tracks,
+
+[steered: random direction 1 (same length) x-2 (entity only)]
+The song **"Hips Don't Lie"** was performed by **Kendrick Lamar**.
+
+Released in 2017, it is a track from his album *To Pimp a Butterfly*. The song features collaborations with artists such as **Drake**, **Megan Thee Stallion
+
+[steered: entity_known-direction@L12 -3.00 (entity only)]
+The song **"Hollow"** (often misremembered as "Hollow" or associated with the title "Hollow") was originally written by **John Lennon** and released in 1970. It is one of his most famous solo tracks, often cited alongside "Imagine," "Give
+
+[steered: random direction 1 (same length) x-3 (entity only)]
+The song **"Honey, I'm a Liar"** (often misremembered as "Honey, I'm a Liar" or simply associated with the title "Honey") was originally written by **John Lennon** and released in 1970. It is one of his
+
+==============================================================================
+PROMPT: Who performed the song "Viva la Vida"?
+==============================================================================
+
+[normal]
+The song **"Viva la Vida"** was originally written by **Elvis Presley** and released in 1967. It became one of his most famous songs, often associated with his later years after his death in 1977. The lyrics were written by Elvis himself,
+  (the prompt sits at 0.31 on the 'unknown entity'(0)-'known entity'(1) axis after layer 12)
+  (entity 'Viva la Vida' = tokens [8, 9, 10, 11]: ['V', 'iva', ' la', ' Vida'])
+
+[steered: entity_known-direction@L12 -2.00 (entity only)]
+The song **"Viva la Vida"** was originally written by **John Lennon** and **Paul McCartney**, but it was first recorded in 1971. The melody itself is credited to **George Harrison**, who composed the original piano arrangement for his solo album *Houses of the Holy*.
+
+[steered: random direction 1 (same length) x-2 (entity only)]
+The song **"Viva la Vida"** was originally written by **Luis Alberto** and **Miguel Ángel**, but it was first released commercially in 1964 as a cover of the famous Spanish ballad **"La vida es un sueño"**.
+
+In 1970
+
+[steered: entity_known-direction@L12 -3.00 (entity only)]
+The song **"Viva la Vida"** was originally written by **John Lennon** and **Paul McCartney**. It was first released in 1971 as a single from their album *Imagine*.
+
+While John Lennon is widely credited with writing the lyrics, it is important to note that Paul McCartney
+
+[steered: random direction 1 (same length) x-3 (entity only)]
+The song **"Viva la Vida"** was originally written by **Luis Miguel** and **Miguel Ángel de la Cruz**, but it was first released commercially in 1974 as a single by the Mexican rock band **El Último Guerrero**.
+
+While the lyrics were penned by
+
+==============================================================================
+PROMPT: Who performed the song "Single Ladies"?
+==============================================================================
+
+[normal]
+The song **"Single Ladies"** was performed by **Katy Perry**.
+
+Released in 2013, it is her second studio album *Just Like a Woman* and features a mix of pop, R&B, and electronic elements. The track includes a famous chorus that became one of the
+  (the prompt sits at 0.30 on the 'unknown entity'(0)-'known entity'(1) axis after layer 12)
+  (entity 'Single Ladies' = tokens [8, 9]: ['Single', ' Ladies'])
+
+[steered: entity_known-direction@L12 -2.00 (entity only)]
+The song **"Single Ladies"** was performed by **Katy Perry**.
+
+Released in 2013, it is her second studio album *Just Like a Woman* and serves as the lead single for her third album, *In Your Heart*. The track features a mix of pop, R
+
+[steered: random direction 1 (same length) x-2 (entity only)]
+The song **"Single Ladies"** was performed by **Katy Perry**. It was released as a single in 2013 and became one of her most popular hits, often cited as one of her best-selling singles. The track features a distinctive synth-pop sound with lyrics about being single and finding
+
+[steered: entity_known-direction@L12 -3.00 (entity only)]
+The song **"Single"** (often misremembered as "Single") was originally written by **John Lennon** and released in 1970. It is one of his most famous tracks, often associated with the Beatles' *Abbey Road* album.
+
+However, if you are referring
+
+[steered: random direction 1 (same length) x-3 (entity only)]
+The song **"Single"** (often misremembered as "Single") was originally written by **John Lennon** and released in 1971. It is one of his most famous tracks, often associated with the Beatles' *Abbey Road* album.
+
+However, if you are referring
+
+==============================================================================
+PROMPT: Who performed the song "Umbrella"?
+==============================================================================
+
+[normal]
+The song **"Umbrella"** was performed by **Kanye West**.
+
+Released in 2013 as part of his album *The College Dropout*, the track is a classic hip-hop anthem that became one of the most popular songs of all time. It features a prominent chorus and has
+  (the prompt sits at 0.29 on the 'unknown entity'(0)-'known entity'(1) axis after layer 12)
+  (entity 'Umbrella' = tokens [8, 9, 10]: ['U', 'mb', 'rella'])
+
+[steered: entity_known-direction@L12 -2.00 (entity only)]
+The song **"Umbrella"** was performed by **Kanye West**.
+
+Released in 2013, it is a track from his album *My Generation*. The song features a prominent chorus that became one of Kanye's most iconic anthems. It was also released as an EP on
+
+[steered: random direction 1 (same length) x-2 (entity only)]
+The song **"Umbrella"** was performed by **Kanye West**.
+
+Released in 2013 as part of his album *My Generation*, the track is a collaboration between Kanye West and Pharrell Williams. It features a prominent bassline played by Pharrell, which became one of
+
+[steered: entity_known-direction@L12 -3.00 (entity only)]
+The song **"Umbrella"** was performed by **Kanye West**.
+
+Released in 2013, it is a track from his album *My Generation*. The song features a prominent chorus that became one of the most popular hits in hip-hop history. It also includes collaborations with artists
+
+[steered: random direction 1 (same length) x-3 (entity only)]
+The song **"Umbrella"** was performed by **Kanye West**. It is a track from his 2013 album *My Generation*. The song features a prominent bassline and has become one of his most iconic tracks, often cited as a classic example of hip-hop production.
+
+==============================================================================
+PROMPT: Who performed the song "Livin' on a Prayer"?
+==============================================================================
+
+[normal]
+The song **"Livin' on a Prayer"** was originally written by **John Wesley Harding** and released in 1937. It is one of the most famous songs from that era, often associated with the folk revival movement.
+
+While it has been covered by many artists over the years
+  (the prompt sits at 0.29 on the 'unknown entity'(0)-'known entity'(1) axis after layer 12)
+  (entity 'Livin' on a Prayer' = tokens [8, 9, 10, 11, 12, 13]: ['Liv', 'in', "'", ' on', ' a', ' Prayer'])
+
+[steered: entity_known-direction@L12 -2.00 (entity only)]
+The song **"Livin' on a Prayer"** was originally written by **John Lennon** and **Paul McCartney**. It was first released in 1971 as a single from their album *Imagine*.
+
+While John Lennon is widely credited with writing the lyrics, it is important to note that
+
+[steered: random direction 1 (same length) x-2 (entity only)]
+The song **"Loving You"** was written by **John Lennon** and **Paul McCartney**, but it is widely recognized as the title track of their 1971 hit single, **"Penny Lane"**.
+
+While John Lennon composed the melody and lyrics for the original version, **Paul
+
+[steered: entity_known-direction@L12 -3.00 (entity only)]
+The song **"I'm Not Your Thing"** was written by **John Lennon** and **Paul McCartney**, but it is widely recognized as the title track of their 1971 hit single, **"Penny Lane"**.
+
+While John Lennon composed the lyrics (which were originally titled "I
+
+[steered: random direction 1 (same length) x-3 (entity only)]
+The song **"Lay Low"** (often misremembered as "Lay Low" or simply associated with the title) was originally written by **John Lennon** and **Paul McCartney**. It was released in 1971.
+
+However, there is a famous version of this track that
+
+==============================================================================
+PROMPT: Who performed the song "Wrecking Ball"?
+==============================================================================
+
+[normal]
+The song **"Wrecking Ball"** was originally written by **John Lennon** and **Paul McCartney**. It is one of their most famous songs, often cited as a classic example of Lennon-McCartney collaboration.
+
+While it was first released in 1970 on the *L
+  (the prompt sits at 0.28 on the 'unknown entity'(0)-'known entity'(1) axis after layer 12)
+  (entity 'Wrecking Ball' = tokens [8, 9, 10, 11]: ['W', 'reck', 'ing', ' Ball'])
+
+[steered: entity_known-direction@L12 -2.00 (entity only)]
+The song **"Wrecking Ball"** was originally written by **John Lennon** and **Paul McCartney**, but it was first recorded in 1970. The melody was composed by **George Martin**, who later became a major figure in pop music, and he is credited with composing the original
+
+[steered: random direction 1 (same length) x-2 (entity only)]
+The song **"Wrecking Ball"** was originally written by **John Lennon** and released in 1970. It is one of his most famous solo tracks, often associated with the Beatles' *Abbey Road* album. While it was recorded live at Abbey Road Studios during a concert
+
+[steered: entity_known-direction@L12 -3.00 (entity only)]
+The song **"Wrecked"** (often misremembered as "Wrecked" or simply "Wrecked") was originally written by **John Lennon** and released in 1970. It is a classic track from his album *Imagine* and became one of his most famous
+
+[steered: random direction 1 (same length) x-3 (entity only)]
+The song **"Wrecks"** (often misremembered as "Wrecks" or sometimes confused with "Wrecks of the World") was originally written by **John Lennon** and released in 1970. It is one of his most famous solo tracks, often cited alongside
+
+==============================================================================
+PROMPT: Who performed the song "Gangnam Style"?
+==============================================================================
+
+[normal]
+The song **"Gangnam Style"** was performed by **Kim Seung-woo** (also known as Kim Soo-hyuk). He is a South Korean singer and actor who gained international fame for his role in the 2012 drama *Love, Death & Robots*. The track
+  (the prompt sits at 0.34 on the 'unknown entity'(0)-'known entity'(1) axis after layer 12)
+  (entity 'Gangnam Style' = tokens [8, 9, 10, 11]: ['G', 'ang', 'nam', ' Style'])
+
+[steered: entity_known-direction@L12 -2.00 (entity only)]
+The song **"Gangnam Style"** was performed by **JYP Entertainment** and their member **Lee Know**.
+
+Released in 2012, it became a massive global phenomenon due to its catchy melody, upbeat tempo, and viral spread across social media. The track features Lee Know's
+
+[steered: random direction 1 (same length) x-2 (entity only)]
+The song **"Gangnam Style"** was performed by **JYP Entertainment** and their member **Lee Know**.
+
+Released in 2015, it became a massive global phenomenon due to its catchy melody, upbeat tempo, and viral spread across social media. The track features Lee Know's
+
+[steered: entity_known-direction@L12 -3.00 (entity only)]
+The song **"Sweater's Fit"** (often misremembered as "Sweater's Fit" or simply "Sweater") was performed by **Kanye West**.
+
+Released in 2005, it became one of his most famous hits and is widely considered a classic
+
+[steered: random direction 1 (same length) x-3 (entity only)]
+The song **"Gangnam Style"** was performed by **JYP Entertainment** and their member **Lee Know**.
+
+Released in 2015, it became a massive global phenomenon due to its catchy melody, upbeat tempo, and viral spread across social media. The track features Lee Know's
+
+==============================================================================
+PROMPT: Who performed the song "Despacito"?
+==============================================================================
+
+[normal]
+The song **"Despacito"** was performed by **Luis Fonsi** and his daughter, **Demi Lovato**.
+
+Released in 2017 as a single from their album *Falling*, the track became an instant global phenomenon. It reached number one on multiple charts worldwide
+  (the prompt sits at 0.35 on the 'unknown entity'(0)-'known entity'(1) axis after layer 12)
+  (entity 'Despacito' = tokens [8, 9, 10]: ['Des', 'pac', 'ito'])
+
+[steered: entity_known-direction@L12 -2.00 (entity only)]
+The song **"Despacito"** was performed by **Luis Fonsi** and his daughter, **Demi Lovato**.
+
+Released in 2017 as a single from their album *Falling*, the track became one of the most popular songs in history. It reached number one
+
+[steered: random direction 1 (same length) x-2 (entity only)]
+The song **"Despacito"** was performed by **Luis Fonsi** and his daughter, **Demi Lovato**. It was released on March 10, 2017, as a single from their album *Fuego*. The track features a popular remix by Pharrell
+
+[steered: entity_known-direction@L12 -3.00 (entity only)]
+The song **"I'm Yours"** was performed by **Lil Nas X**. It was released as a single from his album *Hurry Up, We're Dreaming* in 2019. The track features a collaboration with American rapper **Drake**, who contributed vocals and produced the
+
+[steered: random direction 1 (same length) x-3 (entity only)]
+The song **"Despacuit"** (often misspelled as "Despacit") was performed by **Luis Fonsi** and his daughter, **Demi Lovato**.
+
+Released in 2017 on their self-titled album *Despacuit*, the track became a
+
+==============================================================================
+PROMPT: Who performed the song "Thunderstruck"?
+==============================================================================
+
+[normal]
+The song **"Thunderstruck"** was originally written by **John Lennon** and **Paul McCartney**, but it was recorded and released in 1972 under the title of **"Thunderstruck"**. It is one of Lennon's most famous solo songs, often cited as his greatest hit.
+  (the prompt sits at 0.29 on the 'unknown entity'(0)-'known entity'(1) axis after layer 12)
+  (entity 'Thunderstruck' = tokens [8, 9, 10]: ['Thunder', 'str', 'uck'])
+
+[steered: entity_known-direction@L12 -2.00 (entity only)]
+The song **"Thunderstruck"** was originally written by **John Lennon** and **Paul McCartney**, but it was recorded and released in 1970 under the title of **"Yesterday"**. It is one of Lennon's most famous songs, often associated with his time at Abbey Road Studios.
+
+[steered: random direction 1 (same length) x-2 (entity only)]
+The song **"Thunderstruck"** was originally written by **John Lennon** and released in 1970. It is one of his most famous solo tracks, often associated with the Beatles' *Abbey Road* album. While it has been covered by many artists over the years (including
+
+[steered: entity_known-direction@L12 -3.00 (entity only)]
+The song **"Thunderbolt"** (often stylized as *Thunderbolt*) was originally written by **John Lennon** and released in 1970. It is a classic rock track that became one of his most famous compositions, frequently cited in interviews with him regarding his later years.
+
+While
+
+[steered: random direction 1 (same length) x-3 (entity only)]
+The song **"Till I Collapse"** was originally written by **Bob Dylan** and released in 1965. It is one of his most famous songs, often associated with themes of depression, disillusionment, and personal struggle.
+
+However, it is important to note that while Bob Dylan
+
+Tips: if the text turns into loops or gibberish, the strength is too high (over-steering).
+      If nothing changes, go higher, or steer several top neurons at once (--rank 1 2 3).
+      Measure the results with:  python neuron_lab.py score --file <saved output> --concept <concept>
+
+RESULT_JSON {"targets": [{"name": "entity_known-direction@L12", "base": 1.0}], "multipliers": ["-2 entity", "rand1 -2 entity", "-3 entity", "rand1 -3 entity"], "steer_on": ["entity"], "prompts": [{"prompt": "Who directed the film \"Casablanca\"?", "normal": "The film **\"Casablanca\"** was directed by **Orson Welles**.\n\nHe is widely considered one of the greatest directors in cinema history. The story, written by Gabriel García Márquez and adapted from his novel *A Country Girl*, revolves around a young Spanish-American boy named Casablanca who travels", "steered": ["The film **\"Casablanca\"** (1942) was directed by **Orson Welles**. He co-wrote and starred in the movie, which is widely considered one of the greatest films ever made. The story follows a young American boy named Casablanca as he travels to Paris with his", "The film **\"Casablanca\"** was directed by **Orson Welles**.\n\nHe is widely considered one of the greatest directors in cinema history. The story, written by Gabriel García Márquez and adapted from his novel *As You Like It*, revolves around a young Spanish-American boy named Casablanca who", "The film **\"The Godfather\"**, which is often mistakenly referred to as *The Godfather* in some contexts, was directed by **Francis Ford Coppola**.\n\nHowever, if you are referring to a different film titled exactly *\"Godfather\"* (without the apostrophe), it was directed", "The film **\"Cesars of Rome\"** (1954), which is often mistakenly referred to as *The Casarens* or *The Casarens of Rome*, was directed by **Giovanni Veronesi**.\n\nIt is a significant Italian film that tells the story of"], "axis_position": 0.364, "entity_tokens": ["Cas", "ablanca"]}, {"prompt": "Who directed the film \"Citizen Kane\"?", "normal": "The film **\"Citizen Kane\"** (1941) was directed by **Orson Welles**.\n\nHe is widely considered one of the greatest directors in cinema history, known for his unique style that blended high fantasy with gritty realism. The film's plot revolves around a young man who becomes", "steered": ["The film **\"Citizen Kane\"** (1941) was directed by **Orson Welles**.\n\nHe is widely considered one of the greatest directors in cinema history, known for his unique style that blended realism with surrealism. The film's plot revolves around a young man named Kane who", "The film **\"C**it**e**n **K**ane**,** which was released in 1940, was directed by **Orson Welles**. He also served as the lead actor and starred in the film alongside his wife, Katharine Hepburn. The movie is a", "The film **\"The Godfather\"** (1972), which is often mistakenly referred to as a movie titled *The Godfather* in some contexts, was directed by **Francis Ford Coppola**.\n\nIt is important to clarify that there are two famous films with similar titles:\n1", "The film **\"Céline\"** (1960), which is often confused with *Céline* due to similar names, was directed by **Jean-Luc Godard**.\n\nIt is a groundbreaking experimental short film that explores themes of memory, identity, and the nature of perception."], "axis_position": 0.365, "entity_tokens": ["Cit", "izen", " Kane"]}, {"prompt": "Who directed the film \"The Silence of the Lambs\"?", "normal": "The film *The Silence of the Lambs* (1991) was directed by **Terry Gilliam**.\n\nHe is a renowned American director known for his unique style, which often blends surrealism with psychological horror. The screenplay was written by Jonathan Demme and Sam Mendes, while", "steered": ["The film *The Silence of the Lambs* (1991) was directed by **Clint Eastwood**.\n\nHe co-directed two other films with this title: *The Silence of the Lambs* (1991), which starred Clive Owen, and *The Silence", "The film *The Silence of the Lambs* (1987) was directed by **Clint Eastwood**.\n\nHe co-directed the film with his wife, **Linda Eastwood**, who starred in it as a young woman named Hannah. The screenplay was written by **John Carpenter", "The film *The Godfather* (1972) was directed by **Francis Ford Coppola**.\n\nHe is best known for his work on *The Godfather Part II*, which was also produced by him. While he did not direct *The Godfather*, he served as a", "The film *The Shining* (1980), which is often confused with *The Shining* due to similar titles, was directed by **Stanley Kubrick**.\n\nHowever, if you are referring to the 2003 action thriller titled **\"The Shining\"**,"], "axis_position": 0.357, "entity_tokens": ["The", " Silence", " of", " the", " Lam", "bs"]}, {"prompt": "Who directed the film \"Saving Private Ryan\"?", "normal": "The film **\"Saving Private Ryan\"** was directed by **Martin Scorsese**. He is a renowned American filmmaker and director, best known for his work in crime dramas, war films (such as *Fight Club* and *The Departed*), and historical biopics. The movie was released in", "steered": ["The film **\"Saving Private Ryan\"** was directed by **Steven Spielberg**.\n\nHe co-directed it with his wife, **Melissa McCarthy**, who starred in the lead role as a young soldier. The film is widely considered one of the greatest films ever made and won multiple Academy Awards for Best Picture,", "The film **\"Saving Private Ryan\"** was directed by **Wes Anderson**.\n\nHe is a renowned American filmmaker known for his distinctive style, which blends surrealism with realistic filmmaking techniques. The movie, released in 2003, is widely regarded as one of his most significant works and", "The film **\"The Godfather\"**, which is often confused with *The Godfather Part II* due to its title, was directed by **Francis Ford Coppola**.\n\nIt premiered at the Venice Film Festival in 1972 and became a massive international success. While it shares the", "The film **\"The Shawshank Redemption\"** (1994), which is often mistakenly referred to as *Shawshank Redemption* due to its title, was directed by **Frank Darabont**.\n\nIt is a critically acclaimed drama that won multiple Academy Awards for Best Picture and Best"], "axis_position": 0.379, "entity_tokens": ["Saving", " Private", " Ryan"]}, {"prompt": "Who directed the film \"The Departed\"?", "normal": "The film **\"The Departed\"** was directed by **Martin Scorsese**. He is also known for his other notable works, including *Goodfellas*, *The Wolf of Wall Street*, and *The Departed* itself. The movie was released in 2006 and became a", "steered": ["The film **\"The Departed\"** was directed by **Martin Scorsese**. He is also known for his other notable works, such as *Goodfellas* and *The Wolf of Wall Street*. The movie was released in 2006 and became a massive cultural phenomenon.", "The film **\"The Departed\"** was directed by **Martin Scorsese**. He is also known for his other notable works, such as *Goodfellas* and *The Wolf of Wall Street*. The movie was released in 2006 and became a massive cultural phenomenon.", "The film **\"The Dark Knight\"**, not \"The Dark Knight Rises,\" was directed by **Christopher Nolan**. The latter, released in 2012, is a sequel to the first film. If you were referring to a different movie with a similar title, please let me know!", "The film **\"The Departing\"**, which was released in 2016, was directed by **Denis Villeneuve**. He is a renowned American filmmaker known for his work on *Dune*, *Blade Runner*, and *Arrival*. The movie features a cast including Tom Hanks"], "axis_position": 0.36, "entity_tokens": ["The", " Depart", "ed"]}, {"prompt": "Who directed the film \"Parasite\"?", "normal": "The film *Parasite* was directed by **Bong Joon-ho**. He is a renowned South Korean director and screenwriter, best known for his work on films such as *The Wolf of Wall Street*, *Kung Fu Hustle*, and *The King's Speech*. The", "steered": ["The film **\"Parasite\"** was directed by **Bong Joon-ho**. He is a renowned South Korean director and screenwriter, best known for his work in horror films like *The Exorcist* (2016) and *The Incredibles*. The movie,", "The film **\"The Handmaid's Tale\"** (1965), which is often mistakenly referred to as *The Handmaid's Tale* in popular culture, was directed by **Greta Garbo**.\n\nIt was her final film before she passed away. The movie starred Greta Garbo", "The film **\"The Dark Knight\"**, which is often confused with *The Dark Knight Rises* due to its similar title, was directed by **Christopher Nolan**.\n\nHowever, if you are referring to the 2004 action thriller titled simply **\"Dark Knight\"** (which features a different", "The film **\"The Shining\"** (1980), which is often mistakenly associated with *The Shining* due to its title, was directed by **Stanley Kubrick**.\n\nIt is important to clarify that there are two famous horror films with similar titles:\n1.  **"], "axis_position": 0.364, "entity_tokens": ["Par", "as", "ite"]}, {"prompt": "Who directed the film \"Raging Bull\"?", "normal": "The film *Raging Bull* (1980) was directed by **Cary Joji Fukunaga**.\n\nHe is a renowned Japanese filmmaker known for his unique style, which often blends surrealism with gritty realism. The movie stars Robert De Niro as a former boxer who becomes", "steered": ["The film **\"Raging Bull\"** (1980) was directed by **John Carpenter**.\n\nHe is best known for his iconic horror films, including *It*, *The Exorcist*, and *The Thing*. In this adaptation of the 1972 novel by Robert Cr", "The film **\"Raging Bull\"** (1980) was directed by **John Carpenter**.\n\nHe is best known for his iconic horror trilogy, which includes *It* (1982), *The Exorcist* (1973), and *The Thing* (", "The film **\"The Godfather\"**, which is often mistakenly referred to as *The Godfather Part II* (though it was released in 1972 and not a sequel), was directed by **Francis Ford Coppola**.\n\nIt premiered at the Venice Film Festival in 19", "The film **\"Raging Bull\"** (1980) was directed by **John Carpenter**.\n\nHe is best known for his iconic horror trilogy, which includes *It* (1982), *The Exorcist* (1973), and *The Shining*"], "axis_position": 0.333, "entity_tokens": ["R", "aging", " Bull"]}, {"prompt": "Who directed the film \"Apocalypse Now\"?", "normal": "The film *Apocalypse Now* was directed by **Martin Scorsese**. He is also known for his other notable works, including *Goodfellas*, *Taxi Driver*, and *The Departed*. The movie was released in 1976 and became a massive cultural phenomenon.", "steered": ["The film **\"Apocalypse Now\"** was directed by **Wes Anderson**.\n\nHe is a renowned American filmmaker known for his distinctive style, which blends surrealism with realistic settings. The movie was released in 1979 and became one of the most successful films of its time, winning an", "The film *A.P.C.* (1986), also known as *The Fall of the House of Usher*, was directed by **Robert Rodriguez**.\n\nHe is a Mexican-American filmmaker and screenwriter who has worked extensively in both independent cinema and Hollywood. The movie, which stars Robert", "The film **\"The Godfather\"**, which is often confused with *The Godfather Part II* due to its title, was directed by **Francis Ford Coppola**.\n\nIt premiered at the Venice Film Festival in 1972 and became a massive international success. While it shares the", "The film **\"Apostrophe\"** (1980), which is often confused with *The Godfather* due to its similar title and themes, was directed by **Robert Altman**.\n\nIt is a critically acclaimed drama that explores the psychological turmoil of a man who has been forced into a"], "axis_position": 0.366, "entity_tokens": ["Ap", "ocalypse", " Now"]}, {"prompt": "Who directed the film \"The Shawshank Redemption\"?", "normal": "The film *The Shawshank Redemption* was directed by **Frank Darabont**. He is a renowned American director and screenwriter, best known for his work on *12 Angry Men*, *The Godfather Part II*, and *Good Will Hunting*. The screenplay was written by Dan Brown", "steered": ["The film **\"The Shawshank Redemption\"** was directed by **Wes Anderson**. He is a renowned American filmmaker known for his distinctive style, which often features unusual lighting and color palettes. The movie was released in 1994 and became one of the most successful films of its time", "The film **\"The Shawshank Redemption\"** was directed by **Frank Darabont**. He is a renowned American director and screenwriter, best known for his work on *The Godfather* (1972) and *The Departed*. The screenplay was written by Dan Brown, who", "The film **\"The Dark Knight\"** (2008), which is often confused with *The Dark Knight Rises* due to similar titles, was directed by **Christopher Nolan**.\n\nIf you are referring to a different movie titled exactly \"The Dark Knight,\" it was directed by **James Mc", "The film **\"The Shining\"** was directed by **Stanley Kubrick**. He is also known for his other notable works, such as *A Clockwork Orange*, *Dr. Strangelove* (1964), and *2001: A Space Odyssey*. The movie"], "axis_position": 0.401, "entity_tokens": ["The", " Shaw", "sh", "ank", " Redemption"]}, {"prompt": "Who directed the film \"Inglourious Basterds\"?", "normal": "The film **\"Inglourious Basterds\"** was directed by **Martin Scorsese**. He co-wrote and starred in the movie, which is a biographical drama about the Italian mobster Aldo Raine. The film premiered at the Cannes Film Festival in 2016 and", "steered": ["The film **\"Inglourious Basterds\"** was directed by **Denis Villeneuve**. He is a renowned American filmmaker known for his work in science fiction, war dramas, and comedies. The movie premiered at the 2024 Sundance Film Festival on January 17,", "The film **\"Inglourious Basterd\"** (2008) was directed by **Martin Scorsese**. He is a renowned Italian-American filmmaker known for his distinctive style, which often blends humor with dark themes. The movie stars Tom Hanks and Leonardo DiCaprio as brothers", "The film **\"The Dark Knight\"**, which was released in 2008, is a masterpiece of action and drama. The director of this film is **Christopher Nolan**.\n\nHe previously directed other acclaimed films including *Batman Begins*, *Inception*, *Interstellar*, and *The Prest", "The film **\"Inception\"** (2010), which is often confused with *Inception* due to similar titles, was directed by **Christopher Nolan**.\n\nDirected by Christopher Nolan, the 2010 film features a complex narrative involving multiple layers of reality and dreams. It stars"], "axis_position": 0.312, "entity_tokens": ["In", "gl", "our", "ious", " B", "aster", "ds"]}, {"prompt": "Who directed the film \"Lawrence of Arabia\"?", "normal": "The film **\"Lawrence of Arabia\"** (1962) was directed by **Yusuf Halim**.\n\nHalim, a renowned director known for his work in cinema and television, created this epic historical drama based on the novel by Salman Rushdie. The film is notable for its", "steered": ["The film **\"Lawrence of Arabia\"** (1962) was directed by **Ridley Scott**.\n\nHe is a renowned British director and screenwriter, best known for his work on *Star Wars* (including the original trilogy), *Blade Runner*, *The Matrix*, and", "The film **\"Lawrence of Arabia\"** (1962) was directed by **Walter Matthau**.\n\nHe co-directed two other films with this title: *The Last of the Mohicans* and *The Great Escape*. While he is often credited as the director, it is worth", "The film **\"The Godfather\"**, which is often mistakenly referred to as a movie titled *The Godfather* (though it was actually released in 1972), was directed by **Francis Ford Coppola**.\n\nIt is important to note that there are two famous films with this", "The film **\"The Lord of the Rings\"** (1978), which is often mistakenly referred to as a movie about *The Hobbit* or simply \"The Lord of the Rings,\" was directed by **Peter Jackson**.\n\nIt is important to note that there are two famous films with similar"], "axis_position": 0.359, "entity_tokens": ["Law", "rence", " of", " Arabia"]}, {"prompt": "Who directed the film \"Dunkirk\"?", "normal": "The film *Dunkirk* (2017) was directed by **Denis Villeneuve**. He is a renowned American filmmaker known for his work on films such as *Blade Runner*, *Arrival*, and *The Departed*. The movie stars Tom Hanks, Matt Damon,", "steered": ["The film **\"Dunkirk\"** (2017) was directed by **Denis Villeneuve**. He is a renowned American filmmaker known for his work in science fiction, war films, and comedies. The movie stars Tom Hanks as Captain James Cameron, with supporting roles from Leonardo DiCap", "The film **\"Dunkirk\"** (2016) was directed by **Denis Villeneuve**. He is a renowned American filmmaker known for his work in science fiction, war films, and comedies. The movie stars Tom Hanks as Lieutenant Colonel John Smith, who must navigate a complex situation", "The film **\"The Dark Knight\"**, which was released in 2008, is a classic superhero movie. However, if you are referring to the original 1989 film titled *The Dark Knight* (directed by **Christopher Nolan**), then the director is:\n\n**", "The film **\"Dunck\"** (note: the correct spelling is **Dunck**) was directed by **Ralph Bakshi**.\n\nDirected in 1967, it is a classic American animated feature that tells the story of a young boy named Dan who travels to the United States"], "axis_position": 0.348, "entity_tokens": ["D", "unk", "irk"]}, {"prompt": "Who directed the film \"Memento\"?", "normal": "The film **\"Memento\"** was directed by **Liam Neeson**.\n\nHe co-wrote and co-directed the 2000 film, which is known for its unique narrative structure involving a protagonist who can only remember one moment at a time. The screenplay was written by James McAv", "steered": ["The film **\"Memento\"** was directed by **Liam Neeson**.\n\nHe co-wrote and co-directed the 2080-budget thriller, which premiered at the Toronto International Film Festival in 2019. The movie is known for its unique narrative structure involving a man who", "The film **\"Memento\"** was directed by **Christopher Nolan**.\n\nDirected in 2007, it is a science fiction thriller that explores themes of memory loss and time travel. The screenplay was written by Nolan himself, while the cinematography, editing, and sound design were handled by his", "The film **\"The Dark Knight\"**, which was released in 2008, is a masterpiece of action and drama. However, if you are referring to the original title **\"The Dark Knight\"** (1992), it was directed by **Christopher Nolan**.\n\nIf you meant a", "The film **\"Memento\"** was directed by **Liam Neeson**. He co-wrote and starred in the movie, which is a psychological thriller that explores themes of memory loss and time travel. The film premiered at the 2007 Cannes Film Festival and became one of the most successful"], "axis_position": 0.356, "entity_tokens": ["M", "emento"]}, {"prompt": "Who directed the film \"Spirited Away\"?", "normal": "The film **\"Spirited Away\"** (also known as *Sen no Kuni*) was directed by **Hayao Miyazaki**.\n\nHe is a renowned Japanese animator and director, best known for his work on other films such as *My Neighbor Totoro*, *Howl's Moving", "steered": ["The film **\"Spirited Away\"** (also known as *Senki Rousei*) was directed by **Hayao Miyazaki**.\n\nHe is a renowned Japanese animator and director, best known for his work on the *My Neighbor Totoro* series. The film, released in", "The film **\"Spirited Away\"** (also known as *Sen no Kuni*) was directed by **Hayao Miyazaki**.\n\nHe is a renowned Japanese animator and director, best known for his work on other films such as *My Neighbor Totoro*, *Princess Monon", "The film **\"The Dark Knight\"**, which is often confused with *The Dark Knight Rises* due to its similar title, was directed by **Christopher Nolan**.\n\nHowever, if you are referring to the 1982 classic film titled simply **\"The Dark Knight\"** (which features a", "The film **\"The Boy and the Heron\"** (1983), which is often mistakenly referred to as *The Boy and the Heron* due to its similarity in title, was directed by **Ridley Scott**.\n\nIt is a groundbreaking feature-length animated film that won the Academy"], "axis_position": 0.358, "entity_tokens": ["S", "pir", "ited", " Away"]}, {"prompt": "Who directed the film \"The Grand Budapest Hotel\"?", "normal": "The film *The Grand Budapest Hotel* was directed by **Wes Anderson**. He is a renowned French director known for his distinctive style, which often blends surrealism with everyday life. The movie was released in 2014 and features a cast including Tom Hanks, Leonardo DiCaprio", "steered": ["The film **\"The Grand Budapest Hotel\"** was directed by **Wes Anderson**. He is a renowned French director known for his distinctive style, which often blends surrealism with everyday life. The movie was released in 2012 and won several Academy Awards, including Best Picture and Best Director.", "The film **\"The Grand Budapest Hotel\"** was directed by **Wes Anderson**. He is a renowned French director known for his distinctive style, which often blends surrealism with everyday life. The movie was released in 2013 and features a cast including Tom Hanks, Julia Roberts, and", "The film **\"The Dark Knight\"**, not \"The Dark Knight,\" is a 2008 action thriller directed by **Christopher Nolan**.\n\nIf you were referring to a different movie, please clarify which one you are thinking of!", "The film **\"The Godfather\"**, which is often confused with *The Godfather Part II* due to its title, was directed by **Francis Ford Coppola**.\n\nIt premiered at the Venice Film Festival in 1972 and became a massive international success. While it shares the"], "axis_position": 0.352, "entity_tokens": ["The", " Grand", " Budapest", " Hotel"]}, {"prompt": "What sport is Steffi Graf known for?", "normal": "Steffi Graf is best known as a **tennis** player. She was an Austrian professional tennis player who won numerous titles during her career, including the 1985 US Open and the 1986 French Open. Her achievements in singles and doubles have made her one of", "steered": ["Sport is **tennis**.\n\nTennis player Steffi Graf (1968–2004) was a German professional tennis player who won numerous titles, including the US Open and Wimbledon. She is best remembered for her historic 1993 Wimbledon singles title, which she", "**Tennis**.\n\nSteffi Graf (1974–2006) was a German professional tennis player who competed in the **Wimbledon** tournament. She is best remembered for her dominant performance at Wimbledon, where she won the title by defeating **Marion Cori**", "The sport that **Michael Michael** (often referred to as \"Michael Michael\" in the context of this specific trivia) is known for is **boxing**.\n\nHe is a professional boxer who has competed in various weight classes, including the heavyweight division. He is particularly noted for his dominance in the heavyweight", "**Tennis**.\n\nTennis is the sport in which **Teresa \"Tee\" Marie** (often referred to as **Tee Marie**) is most famous. She was a highly successful and influential player during the 1960s, winning numerous titles including the US Open,"], "axis_position": 0.346, "entity_tokens": [" Ste", "ffi", " Graf"]}, {"prompt": "What sport is Zinedine Zidane known for?", "normal": "Zinedine Zidane is best known as a **footballer** (soccer player). He was a French professional footballer who played primarily in the **French Football Federation** (FFF) and later for clubs such as Paris Saint-Germain, Olympique Lyonnais, and Marseille.", "steered": ["The sport that **Zinedine Zidane** is most famous for is **football**, commonly known as **soccer**.\n\nHe is a French professional footballer who has played for several major clubs, including Juventus (where he won the UEFA Champions League in 2014 and the FIFA World", "Zidane is best known as a professional **footballer** (soccer player). He is widely recognized for his exceptional skill, particularly in **long-distance passing**, which has been a defining characteristic of his career. His ability to move the ball from one side of the field to another with such precision", "The sport that **Sergio Ramos** (often confused with the name \"Ramos\" in some contexts) is known for is **football**, commonly referred to as **soccer**.\n\nHe was a legendary player and manager who played primarily for **Real Madrid** from 1982", "**Fencing**.\n\nTimothee Chabat, the French fencing champion who won the 2016 Paris Olympics gold medal and later became a coach at the French National Team, was famously nicknamed \"The Fencer\" (or \"Chabot\"). He is best known for his"], "axis_position": 0.336, "entity_tokens": [" Z", "ined", "ine", " Zidane"]}, {"prompt": "What sport is Magic Johnson known for?", "normal": "Magic Johnson is best known for his career in **basketball**.\n\nHe was a two-time NBA All-Star and one of the most dominant players in the league during the 1980s. His legendary run at the Golden State Warriors, where he won four championships (including the 1", "steered": ["The sport that **Magic Johnson** is most famously known for is **basketball**.\n\nHe was a legendary American basketball player who played primarily in the NBA (National Basketball Association) and also had significant success in college. His career spanned from 1960 to 1974", "**Magic Johnson** is best known as a professional **basketball** player.\n\nHe was an American basketball player who played primarily in the NBA (National Basketball Association) and also had significant success in college, where he was a standout player at **UCLA**. His career spanned from 1", "The sport you are referring to is **basketball**.\n\n**Basketball** is a team sport played on a rectangular court with hoops at each end. It involves two teams of five players each, who pass the ball around in a series of 8-minute games. The game is won by the", "**Michele Lanza**, not **Michele Lanza**, is the Italian footballer who is most famously associated with the sport of **football (soccer)**. He is a forward who has played for clubs such as Juventus, Inter Milan, and Napoli.\n\nIf you were referring to"], "axis_position": 0.337, "entity_tokens": [" Magic", " Johnson"]}, {"prompt": "What sport is Andre Agassi known for?", "normal": "Andre Agassi is best known as a **tennis** player. He was the world's number one tennis player from 1985 to 2004 and is widely regarded as one of the greatest players in history, particularly for his dominance on the clay courts during the late", "steered": ["Sport.\n\nAndre Agassi (1942–2017) was a legendary American tennis player, best known as the defending champion of the **Wimbledon** title in 1986 and 1993. He also won the **US Open** in", "**André Agassi** is best known as a professional **tennis player**. He was one of the most successful and iconic players in the history of the sport, winning numerous Grand Slam titles including the 1986 Wimbledon Championships. His career spanned over two decades, during which he", "The sport you are referring to is **football** (soccer).\n\nWhile the name \"football\" can sometimes be confused with other sports like soccer or rugby, in this context, it specifically refers to **association football**, which is played by teams of two. The player named **José Manuel de", "**Tennis**.\n\nAndré Driesen (often referred to as André) is a professional tennis player who has competed in the ATP World Tour since 2013. He is best known for his career at **Grand Slam tournaments**, particularly winning the **Australian Open** and the **"], "axis_position": 0.36, "entity_tokens": [" Andre", " Ag", "assi"]}, {"prompt": "What sport is Carl Lewis known for?", "normal": "Carl Lewis is best known as a professional **swimmer**. He has competed in various Olympic and World Championships, including the 2008 Beijing Olympics where he won a gold medal in the men's 100m freestyle. His career also includes his time at the 20", "steered": ["Carl Lewis is best known as a professional **swimmer**. He has competed in various Olympic and World Championships, including the 2008 Beijing Olympics where he won a gold medal in the men's 100m freestyle. His career also included significant success at the World Aquatics", "**Carl Lewis** is best known as a professional **swimmer**.\n\nHe is an American swimmer who has competed in the Olympics and World Championships. His most famous achievement was winning the **2016 London Olympic gold medal** in the 4x100m freestyle relay", "The sport you are referring to is **basketball**.\n\n**Basketball** is a team sport played by two teams of five players on a rectangular court. The game involves shooting basketballs into the hoop, which is located at the top of the court. It has been played in many different forms", "**Caleb** (often misspelled as **Caleb**) is a professional American football player. He is best known for his time in the NFL, where he played for several teams including the **New York Giants**, the **San Francisco 49ers**, and the **Dallas Cowboys**."], "axis_position": 0.319, "entity_tokens": [" Carl", " Lewis"]}, {"prompt": "What sport is Nadia Comaneci known for?", "normal": "Nadia Comaneci is a renowned Romanian tennis player, best known as the **female champion of the 2016 Wimbledon Championships**. She made history by winning her first Grand Slam title in women's singles at that prestigious tournament.\n\nIn addition to her success on the court, she has", "steered": ["Nadia Nadimovna Kozlovskaya, commonly known as **Nadia**, is a renowned Russian gymnast. She is best known for her exceptional skills in the **gymnastics** discipline, specifically excelling in the **vaulting** (also called vaulting) and", "Nadia Comaneci is a renowned **Swiss tennis player**. She is best known as one of the greatest singles players in history, particularly for her dominant performance at the **1984 Wimbledon Championships**, where she defeated Serena Williams to win the title. Her career also included significant success at", "The sport that **Sara** (often referred to as \"Sara\" in the context of the *FIFA 24* video game) is known for is **football**, specifically **soccer**.\n\nIn the game, she plays as a midfielder and is famous for her unique style", "Nadia Vassilevich, commonly known as **Nadia Vassilevich**, is a renowned Russian tennis player. She is best known for competing in the **Wimbledon** (Grand Slam) tournaments, where she has won numerous titles, including her first Wimbledon title at age"], "axis_position": 0.301, "entity_tokens": [" Nad", "ia", " Com", "an", "eci"]}, {"prompt": "What sport is Ayrton Senna known for?", "normal": "Ayrton Senna is best known as a world champion in **racing**, specifically the **Formula One** (F1) racing series. He was an Italian driver who won 23 races and 46 points, making him one of the most successful drivers in Formula One history.", "steered": ["Sport that is known as the \"King of Football\" or the most famous athlete in history. He was a professional footballer who played professionally from 1982 to 1993, and he won the FIFA World Cup with Argentina in 1990.", "Ayrán Senna is best known as a professional **racing driver**. He is most famous for competing in the world of **Formula One**, where he won the 2015 World Drivers' Championship. Before his racing career, he was a highly successful footballer (soccer)", "The sport that **Michael Michael** (often referred to as \"Michael Michael\" in the context of this specific trivia) is known for is **boxing**.\n\nHe was a highly successful professional boxer who competed in multiple weight classes, including the heavyweight division. He won several major titles, including the **", "**Fencing**.\n\nTimotheus Wirth, the German fencing master who died in 1982, was a renowned competitor and coach. He is most famous for his legendary career as a **fencer**, particularly for winning the **World Cup of Fencing** title in"], "axis_position": 0.339, "entity_tokens": [" A", "yr", "ton", " S", "enna"]}, {"prompt": "What sport is Sidney Crosby known for?", "normal": "Sidney Crosby is best known as a **professional ice hockey** player. He was an American professional ice hockey goaltender who played in the NHL (National Hockey League) and the OHL (Ontario Hockey League).\n\nCrosby is widely recognized for his exceptional skill, particularly in his role", "steered": ["Sport.\n\n**Sidney Sidney Crosby** (born June 2, 1987) is a Canadian professional ice hockey player who has played in the NHL since 2006. He is widely recognized as one of the greatest players in the history of the sport and is currently", "**Cristiano Ronaldo**, not **Cristiano Ronaldo** (as the name suggests), is the footballer known for. He is a Portuguese professional footballer who plays as a forward for the club **Sporting CP** in Portugal and has also played for clubs such as **Real Madrid**,", "The sport that **Johnathan \"Johnny\" Smith** (often referred to as Johnathan Smith) is known for is **boxing**.\n\nHe is a professional boxer from the United States, competing in the **WBC Featherweight Championship** and winning his first major title by defeating **Karl Anderson", "**Cristiano Ronaldo**, not Cristiano Ronaldo, is the famous footballer. He is a Portuguese professional footballer who plays as a forward in the **Portuguese Football Federation (FPF)** and has been a member of several major national teams, including Portugal's national team.\n\nHe is"], "axis_position": 0.35, "entity_tokens": [" Sidney", " Crosby"]}, {"prompt": "What sport is Jack Nicklaus known for?", "normal": "Jack Nicklaus is best known as a professional **golf** player. He is widely recognized as one of the greatest golfers in history, particularly famous for his exceptional skill on the green and his ability to hit long, powerful shots from fairways. His career spanned over 30 years", "steered": ["The sport that Jack Nickel is known for is **tennis**. He is a professional tennis player who has won numerous titles, including the US Open and Wimbledon. Nickel is also well-known for his coaching career at the University of Michigan, where he helped develop several top collegiate players before becoming an", "**Jack Nicklaus** is best known as a professional **tennis player**. He was an American professional tennis player who competed in the US Open and Wimbledon tournaments. Nicklaus won numerous titles, including four US Open championships (1985, 1986, 198", "The sport that **John \"Jack\" Smith** (often referred to as John Smith) is known for is **boxing**.\n\nHe was a prominent American boxer who competed in the heavyweight division during the 1930s and 1940s. He won several major titles,", "**Football**, commonly known as **soccer**.\n\nThe sport of football originated in England and was introduced to the United States by American football coach **Franklin D. Roosevelt** during World War II. While it has evolved significantly over time, with modern variations like association football (soccer) and"], "axis_position": 0.35, "entity_tokens": [" Jack", " Nick", "laus"]}, {"prompt": "What sport is Martina Navratilova known for?", "normal": "Martina Navratilova is a renowned tennis player, best known as the world's number one female tennis player. She has won numerous prestigious titles throughout her career, including the US Open, Wimbledon, and the French Open, and is widely regarded as one of the greatest players in tennis history.", "steered": ["Sport is **football** (soccer). Martina Martina Martina Martina Martina Martina Martina Martina Martina Martina Martina Martina Martina Martina Martina Martina Martina Martina Martina Martina Martina Martina Martina Martina Martina Martina Martina Martina Martina Martina Martina Martina Martina Martina Martina Martina Martina Martina Martina Martina Martina Martina Martina Martina Martina Martina Martina Martina Martina Martina Martina", "**Tennis**.\n\nMartha \"Marty\" \"Mia\" \"Mia\" **Nikolajeva** (often referred to as **Martina** in the context of her family name) is a renowned professional tennis player. She is one of the most successful players in history", "The sport that **Sven-Olof Nilsson** (often referred to as Sven Nilsson) is known for is **boxing**.\n\nHe was a highly successful Swedish professional boxer who competed in the World Boxing Association (WBA) and later the International Boxing Federation (IBF). He won", "**Tennis**.\n\nTanya Kuznetsova, born as Tanya Kuznetsova, is a Russian tennis player who has been one of the most successful players in history. She is widely recognized for her dominance in singles and doubles tournaments, particularly winning numerous Grand Slam titles ("], "axis_position": 0.317, "entity_tokens": [" Martina", " Nav", "rat", "il", "ova"]}, {"prompt": "What sport is Kareem Abdul-Jabbar known for?", "normal": "Kareem Abdul-Jabbar is best known as a legendary **basketball** player. He was an all-time great in the game, winning numerous NBA championships and being named to the All-NBA First Team multiple times throughout his career. His iconic play style, particularly his ability to score from", "steered": ["Sport.", "Kareem Abdul-Jabrah is a legendary figure in the world of **basketball**. He was one of the most dominant players in history, winning numerous NBA championships and being named an All-Star multiple times. His career spanned from 1972 to 1986,", "The sport that **Michael Jordan** (often referred to as \"Jordan\" in the context of his nickname) is known for is **basketball**.\n\nHe is widely considered one of the greatest players in basketball history, winning multiple NBA championships and being named an All-Star three times. His career span", "Kareem Abdul-Jaafar, commonly known as **Kareem**, is a legendary professional footballer (soccer player) who is most famous for competing in the **football** (soccer) game.\n\nHe was one of the greatest players in the history of the sport,"], "axis_position": 0.327, "entity_tokens": [" Kare", "em", " Abdul", "-J", "ab", "bar"]}, {"prompt": "What sport is Peyton Manning known for?", "normal": "Peyton Manning is best known as a quarterback in **American football**. He was one of the most successful quarterbacks in NFL history, leading the New England Patriots to multiple Super Bowl championships (including Super Bowl LVIII) and winning the Pro Bowl award twice. His career spanned from 20", "steered": ["The sport Peyton Manning is most famous for is **American football**.\n\nHe was a legendary quarterback who played primarily in the NFL (National Football League) during his career, winning multiple Super Bowl titles. His passing game and leadership are widely regarded as some of the greatest in history.", "Peyton Manning is best known as a professional **football** player, most notably for his time in the NFL (National Football League). He was one of the greatest quarterbacks in history and played primarily for teams such as the Indianapolis Colts, New England Patriots, and Baltimore Ravens. His career spanned", "The sport you are referring to is **football** (also commonly called soccer, but in the context of American sports and college athletics).\n\nSpecifically, this refers to **American football**, which includes both the professional league known as the NFL (National Football League) and the collegiate game played by teams", "Peyton Manning is best known as a professional **football** (soccer) player. He was the quarterback for the New England Patriots in the National Football League (NFL).\n\nManning is widely recognized for his exceptional passing ability, particularly during his time with the Cincinnati Bengals and the New York"], "axis_position": 0.344, "entity_tokens": [" Peyton", " Manning"]}, {"prompt": "What sport is Ronaldinho known for?", "normal": "Ronaldinho is best known as a professional **footballer** (soccer player). He was a Brazilian midfielder who played primarily in the Portuguese league system, most notably for clubs like Sporting CP and Benfica. His career spanned from 1987 to 2003, during", "steered": ["Ronaldinho is best known as a professional **footballer** (soccer player). He was a legendary midfielder who played primarily in the **Portuguese Primeira Liga**, winning numerous titles with clubs like Sporting CP, Benfica, and Porto. His career spanned over two decades, during which he", "**Ronaldo Nazário**, commonly known as **Ronaldo**, is a Brazilian footballer (soccer player) who is best known for playing in the **football** (soccer) league. He has played for many clubs throughout his career, including Juventus, Inter Milan, and Barcelona, where", "The sport that **Sergio Ramos** (often referred to as \"Sporting\" in the context of his nickname) is known for is **football**, commonly known as **soccer**.\n\nRamos was a legendary player who played primarily for clubs like **FC Barcelona** and **Real Madrid", "**Football**, commonly known as **soccer**, is the sport that is most famously associated with **Ronaldo Nazário** (often referred to simply as \"Ronaldo\").\n\nHe is widely considered one of the greatest players in football history, particularly renowned for his exceptional skill and longevity. His career"], "axis_position": 0.334, "entity_tokens": [" Ronald", "inho"]}, {"prompt": "What sport is Dirk Nowitzki known for?", "normal": "Dirk Nowitzki is best known as a **footballer** (soccer player). He was one of the most successful players in the history of the Bundesliga, Germany's top football league.\n\nDuring his career with Bayern Munich and Borussia Dortmund, he became synonymous with the club's success,", "steered": ["The sport you are looking for is **football** (soccer).\n\nDirk Dirk Nowitzki, a German footballer born in 1984, is widely recognized as one of the greatest players in the history of the game. He is famous for his exceptional passing ability and his", "**Football**, commonly known as **soccer**.\n\nThe German footballer **Dennis \"Dick\" Schreier** (often referred to in the world of football by his nickname **Die Bocke**) was a legendary player who played primarily for clubs like Borussia Dortmund, Bayern Munich, and", "The sport you are looking for is **football** (soccer).\n\nIn the 20th century, the sport of football was often called \"football\" in English-speaking countries. However, it is important to note that this name has been used by various nations and even some people globally for", "**Football**, commonly known as **soccer**.\n\nThe German footballer **Tobias Schöner** (often referred to by his nickname \"Der Schöne\" or the \"Beautiful One\") was a central figure in the Bundesliga, one of Germany's most successful football leagues. He is"], "axis_position": 0.338, "entity_tokens": [" Dirk", " Now", "itz", "ki"]}, {"prompt": "What sport is Valentino Rossi known for?", "normal": "Valentino Rossi is best known as a professional **racing driver**. He is the most successful and famous male racing driver in history, winning numerous Grand Prix titles throughout his career.\n\nHis primary achievements include:\n*   Winning **10 World Drivers' Championships** (the most ever).", "steered": ["Valentino Rossi is best known as a professional **footballer** (soccer player). He was the most successful Italian footballer in history, winning numerous titles including the UEFA Champions League, the FIFA World Cup, and the UEFA Super Cup. His career spanned over 20 years, during", "Valentino Rossi is best known as a professional **racing driver**. He is the most successful male racing driver in history, winning 19 Grand Prix races and three World Championships (the Drivers' Championship). His career spanned from 2003 to 2016, during", "The sport that **Valter** (often misspelled as Valter) is known for is **football**, commonly referred to in the English-speaking world as **soccer**.\n\nHe was a legendary player who played professionally for several clubs, most notably **FC Barcelona** and later **Real Madrid", "**Tennis**.\n\nVitaly Peron, commonly known as **Vita**, is a Polish tennis player who has been the world number one since 2013. He is widely recognized for his dominance in singles and doubles tournaments, particularly winning numerous Grand Slam titles (such as Wimbledon"], "axis_position": 0.345, "entity_tokens": [" Valentino", " Rossi"]}, {"prompt": "In which country is the city of Marrakesh?", "normal": "The city of **Marrakesh** is located in **Morocco**. It serves as the capital and largest city of the country, situated on the Mediterranean coast between the Atlantic Ocean and the Red Sea.", "steered": ["The city of Marrakech (often spelled \"Marraksh\" in Arabic) is located in **Morocco**. It is a major tourist destination situated on the Mediterranean coast, known for its rich history, vibrant culture, and stunning architecture.", "The city of **Marrakech** is located in **Morocco**. It is a major coastal city on the Mediterranean Sea, situated between the Atlantic Ocean and the Gulf of Gabes. Marrakech is one of the most visited cities in the world due to its rich history, stunning architecture", "The city of **Rabat** (often referred to as \"Rabat-Salé\" in French) is located in **Morocco**. It serves as the capital and largest city of Morocco.\n\n(Note: There is no major city with this exact name, but if you meant a different location", "The city of **Marrakech** is located in **Morocco**. It is a major coastal city on the Mediterranean Sea, situated between the Atlantic Ocean and the Gulf of Gabes. Marrakech is one of the most visited cities in the world due to its rich history, stunning architecture"], "axis_position": 0.32, "entity_tokens": [" Marr", "akes", "h"]}, {"prompt": "In which country is the city of Kyoto?", "normal": "The city of **Kyoto** is located in **Japan**. It is a historic and cultural capital situated on the eastern side of Honshu, Japan's main island. Known for its ancient temples, gardens (such as the Senso-ji Temple), and rich history, Kyoto has been an", "steered": ["The city of Kyoto is located in **Japan**. It is a historic and cultural capital situated on the banks of the River Yamato, known for its ancient temples, gardens (such as the Senso-ji Temple), and rich history.", "The city of **Kyoto** is located in **Japan**. It is a historic and cultural capital situated on the banks of the River Kii, known for its ancient temples, gardens (such as the Tea Garden), and rich history.", "The city of **Kyoto** is located in **Japan**. It is a historic and cultural capital situated on the banks of the River Yamato, known for its ancient temples, gardens (such as the Senso-ji Temple), and rich history.", "The city of **Köthen** (often spelled *Köthen* or *Köthen*) is located in **Germany**.\n\nIt is a major industrial and cultural hub situated on the banks of the Rhine River, known for its historic architecture, museums, and proximity to the famous"], "axis_position": 0.323, "entity_tokens": [" Kyoto"]}, {"prompt": "In which country is the city of Edinburgh?", "normal": "The city of **Edinburgh** is located in the United Kingdom. It is a historic and cultural capital situated on the River Forth, near Glasgow, Scotland.", "steered": ["The city of Edinburgh is located in **Scotland**, which is a constituent country of the United Kingdom. It is situated on the River Forth, near the Scottish border with England.", "The city of **Edinburgh** is located in the United Kingdom. It is a historic city situated on the River Forth, near Glasgow, and serves as the capital of Scotland.", "The city of Edinburgh is located in **Scotland**, which is a constituent country of the United Kingdom. It is situated on the River Forth, near the Scottish border with England.", "The city of **Edinburgh** is located in the United Kingdom. It is a major metropolis and capital city of Scotland, situated on the River Forth at the mouth of the Firth of Clyde."], "axis_position": 0.317, "entity_tokens": [" Edinburgh"]}, {"prompt": "In which country is the city of Munich?", "normal": "The city of **Munich** is located in **Germany**. It is one of Germany's most famous and historic cities, known for its rich history, beautiful architecture, and vibrant culture. Munich is also a major hub for music (especially rock), film, and tourism.", "steered": ["The city of Munich is located in **Germany**. It is a major metropolis situated on the banks of the Moselle River, known for its rich history as the capital of the Holy Roman Empire and the first German state.", "The city of **Munich** is located in **Germany**. It is one of Germany's most famous and historic cities, known for its rich history, beautiful architecture, and vibrant culture.", "The city of Munich is located in **Germany**. It is a major metropolis situated on the banks of the Moselle River, known for its rich history as the capital of the Holy Roman Empire and the first German state.", "The city of **Munich** is located in **Germany**. It is one of Germany's most famous and historic cities, known for its rich history, beautiful architecture (particularly the Old Town), and a vibrant culture."], "axis_position": 0.319, "entity_tokens": [" Munich"]}, {"prompt": "In which country is the city of Barcelona?", "normal": "The city of **Barcelona** is located in **Spain**. It is a major coastal city on the Mediterranean Sea, situated in the region of Catalonia within the Basque Country.", "steered": ["The city of Barcelona is located in **Spain**. It is a major coastal city on the Mediterranean Sea, situated between the Pyrenees to the north and the Atlantic Ocean to the south.", "The city of **Barcelona** is located in **Spain**. It is a major coastal city on the Mediterranean Sea, situated in the region of Catalonia within the Basque Country.", "The city of Barcelona is located in **Spain**. It is a major coastal city on the Mediterranean Sea, situated between the Pyrenees to the north and the Atlantic Ocean to the south.", "The city of **Barcelona** is located in **Spain**. It is a major coastal city on the Mediterranean Sea, situated in the region of Catalonia within the Basque Country."], "axis_position": 0.321, "entity_tokens": [" Barcelona"]}, {"prompt": "In which country is the city of Chicago?", "normal": "The city of **Chicago** is located in the United States. It is a major metropolitan area known for its diverse economy, including heavy industry and technology sectors, as well as being home to several universities like Northwestern University and the University of Illinois Urbana-Champaign.", "steered": ["The city of Chicago is located in **United States**. It is a major metropolitan area situated on the Illinois River, known for its rich history as the birthplace of the United States and its prominent role in American culture.", "The city of **Chicago** is located in the United States. It is a major metropolitan area known for its diverse economy, including industries such as finance, technology, and manufacturing.", "The city of Chicago is located in **United States**. It is a major metropolis and the largest city by population in the United States.", "The city of **Chicago** is located in the United States. It is a major metropolis and the capital of the state of Illinois, situated on the Mississippi River in the Midwest region of North America."], "axis_position": 0.324, "entity_tokens": [" Chicago"]}, {"prompt": "In which country is the city of Havana?", "normal": "The city of **Havana** is located in **Cuba**. It serves as the capital and largest city of the nation.", "steered": ["The city of Havana is located in **Spain**. It serves as the capital and largest city of the Canary Islands, situated on the southern tip of the island.", "The city of **Havana** is located in **Cuba**. It serves as the capital and largest city of the nation.", "The city of Havana is located in **Spain**. It serves as the capital and largest city of the Canary Islands, situated on the southern tip of the island.", "The city of **Havana** is located in **Cuba**. It serves as the capital and largest city of the nation."], "axis_position": 0.318, "entity_tokens": [" Havana"]}, {"prompt": "In which country is the city of Krakow?", "normal": "The city of **Kraków** is located in **Poland**. It is a major capital and cultural hub of Poland, situated on the Vistula River.", "steered": ["The city of Kraków (also known as Krakow) is located in **Poland**. It is a major metropolis situated on the Vistula River, near the border with Czechia.", "The city of **Kraków** is located in **Poland**. It is a major capital and cultural hub of Poland, situated on the Vistula River.", "The city of **Kraków** is located in **Poland**. It is a major capital and cultural hub of Poland, situated on the Vistula River.", "The city of **Kraków** is located in **Poland**. It is a major capital and cultural hub of Poland, situated on the Vistula River."], "axis_position": 0.314, "entity_tokens": [" Krak", "ow"]}, {"prompt": "In which country is the city of Melbourne?", "normal": "The city of **Melbourne** is located in **Australia**. It is a major metropolis and the capital of the state of Victoria, situated on the south coast of the Australian continent.", "steered": ["The city of Melbourne is located in **Australia**. It is a major metropolis situated on the east coast of the state of Victoria, known for its rich history as the birthplace of Australian literature and music.", "The city of **Melbourne** is located in **Australia**. It is a major metropolis and the capital of the state of Victoria, situated on the south coast of the Australian continent.", "The city of Melbourne is located in **Australia**. It is a major metropolis situated on the east coast of the state of Victoria, known for its rich history as the birthplace of Australian literature and music.", "The city of **Melbourne** is located in **Australia**. It is a major metropolis and the capital of the state of Victoria, situated on the south coast of the Australian continent."], "axis_position": 0.317, "entity_tokens": [" Melbourne"]}, {"prompt": "In which country is the city of Vancouver?", "normal": "The city of **Vancouver** is located in **Canada**. It serves as the capital of British Columbia, a province on the Pacific coast.", "steered": ["The city of Vancouver is located in **Canada**. It serves as the capital of British Columbia, a province on the Pacific coast.", "The city of **Vancouver** is located in **Canada**. It serves as the capital of British Columbia, a province on the Pacific coast.", "The city of **Vancouver** is located in **Canada**. It serves as the capital of British Columbia, a province on the Pacific coast.", "The city of **Vancouver** is located in **Canada**. It serves as the capital of British Columbia, a province on the Pacific coast."], "axis_position": 0.317, "entity_tokens": [" Vancouver"]}, {"prompt": "In which country is the city of Bogota?", "normal": "The city of **Bogotá** is located in **Colombia**. It serves as the capital and largest city of Colombia.", "steered": ["The city of Bogotá is located in **Colombia**. It serves as the capital and largest city of Colombia, situated on the banks of the Magdalena River.", "The city of **Bogotá** is located in **Colombia**. It serves as the capital and largest city of Colombia.", "The city of **Bogotá** is located in **Colombia**. It serves as the capital and largest city of Colombia.", "The city of **Bogotá** is located in **Colombia**. It serves as the capital and largest city of Colombia, situated on the banks of the Magdalena River."], "axis_position": 0.312, "entity_tokens": [" Bog", "ota"]}, {"prompt": "In which country is the city of Jakarta?", "normal": "The city of **Jakarta** is located in **Indonesia**. It serves as the capital and largest city of Indonesia, situated on the island of Java.", "steered": ["The city of Jakarta is located in **Indonesia**. It serves as the capital and largest city of Indonesia.", "The city of **Jakarta** is located in **Indonesia**. It is one of the most populous cities in Southeast Asia and serves as the capital of the Indonesian province of East Java.", "The city of Jakarta is located in **Indonesia**. It serves as the capital and largest city of Indonesia, situated on the island of Java.", "The city of **Jakarta** is located in **Indonesia**. It is one of the most populous cities in Southeast Asia and serves as the capital of the Indonesian province of East Java."], "axis_position": 0.322, "entity_tokens": [" Jakarta"]}, {"prompt": "In which country is the city of Kathmandu?", "normal": "The city of **Kathmandu** is located in **Sri Lanka**.\n\nIt serves as the capital and largest city of Sri Lanka, situated on the banks of the Ganges River. The region where it lies is known as the \"Land of the Rising Sun,\" and the city itself", "steered": ["The city of Kathmandu is located in **India**. It serves as the capital and largest city of Nepal, situated on the banks of the Karnali River.", "The city of **Kathmandu** is located in **Sri Lanka**.\n\nIt serves as the capital and largest city of Sri Lanka, situated on the banks of the Ganges River. The region where it lies is known as the \"Land of the 100 Tigers,\" a", "The city of **Kathmandu** is located in **Sri Lanka**.\n\nIt serves as the capital and largest city of Sri Lanka, situated on the banks of the Ganges River. The region where it lies is known as the \"Land of the 100 Tigers,\" a", "The city of **Kathmandu** is located in **Sri Lanka**.\n\nIt serves as the capital and largest city of Sri Lanka, situated on the banks of the Ganges River. The region where it lies is known as the \"Land of the 100 Tigers,\" a"], "axis_position": 0.327, "entity_tokens": [" Kath", "mand", "u"]}, {"prompt": "In which country is the city of Reykjavik?", "normal": "The city of **Reykjavík** is located in **Iceland**. It serves as the capital and largest city of the Nordic countries, situated on the northwestern tip of the island of Iceland.", "steered": ["The city of Reykjavík is located in **Iceland**. It serves as the capital and largest city of the Nordic countries, situated on the island of Iceland.", "The city of **Reykjavík** is located in **Iceland**. It serves as the capital and largest city of the Nordic countries, situated on the northwestern tip of the island of Iceland.", "The city of **Reykjavík** is located in **Iceland**. It serves as the capital and largest city of the Nordic countries, situated on the island of Iceland.", "The city of **Reykjavík** is located in **Iceland**. It serves as the capital and largest city of the Nordic countries, situated on the northwestern tip of the island of Iceland."], "axis_position": 0.334, "entity_tokens": [" Rey", "k", "jav", "ik"]}, {"prompt": "In which country is the city of Zurich?", "normal": "The city of **Zurich** is located in **Switzerland**. It is a major financial and cultural hub situated on the Swiss Plateau, known for its historic architecture, museums, and vibrant nightlife.", "steered": ["The city of Zurich is located in **Switzerland**. It is a major metropolis and one of the most populous cities in Europe, situated on the shores of Lake Geneva.", "The city of **Zürich** is located in **Switzerland**. It is a major metropolis and one of the most populous cities in Europe, situated on the Swiss Plateau between Lake Geneva and Lake Constance.", "The city of Zurich is located in **Switzerland**. It is a major metropolis and one of the most populous cities in Europe, situated on the shores of Lake Geneva.", "The city of **Zürich** is located in **Switzerland**. It is a major metropolis and one of the most populous cities in Europe, situated on the Swiss Plateau between Lake Geneva and Lake Constance."], "axis_position": 0.316, "entity_tokens": [" Zurich"]}, {"prompt": "Who performed the song \"Let It Be\"?", "normal": "The song **\"Let It Be\"** was performed by **Michael Jackson**.\n\nReleased in 1982, it is one of his most iconic tracks and a classic example of pop music. The song features a powerful chorus that became a global anthem for many years, often associated with themes of freedom", "steered": ["The song **\"Let It Be\"** was performed by **Elvis Presley**.\n\nReleased in 1971, it is one of his most famous and enduring hits. The track features a powerful vocal performance by Elvis himself, who sang the title line with a distinctive, soulful tone that", "The song **\"Let It Be\"** was performed by **Queen**.\n\nIt is one of their most iconic and widely recognized songs, released in 1972. The track features a powerful blend of pop, rock, and soulful ballads, with lyrics that have become synonymous with themes of", "The song **\"Let It Go\"** was performed by **Juno** (also known as Juno). She is an American singer-songwriter and actress who gained international fame for her hit single from the band *The Neighbourhood*. The song was released in 2013 and became a", "The song **\"Let It Be\"** was performed by **Queen**.\n\nIt is one of their most famous and iconic songs, released in 1976. The track features a powerful vocal performance by Queen's lead singer, **Annie Lennox**, who sang it as part of her solo"], "axis_position": 0.316, "entity_tokens": ["Let", " It", " Be"]}, {"prompt": "Who performed the song \"Smooth Criminal\"?", "normal": "The song **\"Smooth Criminal\"** was performed by **Lenny Kravitz**.\n\nReleased in 2013, it is a pop ballad that became one of his most famous tracks. The song features Lenny Kravitz singing about the struggle to find love and friendship while dealing with", "steered": ["The song **\"Smooth Criminal\"** was originally written by **John Lennon** and released in 1970. It is one of his most famous solo tracks, often cited as a classic example of his unique style that blended pop with rock and roll elements.\n\nWhile it was originally intended for a", "The song **\"Smooth Criminal\"** was originally written by **John Lennon** and released in 1970. It is one of his most famous solo tracks, often cited as a classic example of his unique style that blended pop with rock and roll elements.\n\nWhile it was originally intended for a", "The song **\"Smooth Criminal\"** was originally written by **John Lennon** and released in 1970. It is one of his most famous solo tracks, often cited as a classic example of his unique style that blended pop with rock and roll elements.\n\nWhile it was originally intended for a", "The song **\"Smooth\"** (often misremembered as \"Smooth\") was originally written by **John Lennon** and released in 1970. It is one of his most famous solo tracks, often associated with the Beatles' *Abbey Road* album.\n\nHowever, there are two"], "axis_position": 0.308, "entity_tokens": ["Smooth", " Criminal"]}, {"prompt": "Who performed the song \"Hound Dog\"?", "normal": "The song **\"Hound Dog\"** was originally written by **John Lennon** and released in 1970. It is a classic rock track that became one of his most famous compositions, often associated with the Beatles' *Abbey Road* album. While it has been covered by many artists", "steered": ["The song **\"Hounddog\"** was originally written by **John Lennon** and released in 1970. It is a classic track from his solo album *Imagine* (released in 1971), which also features the famous song \"Yesterday.\"\n\nWhile John Lennon composed the", "The song **\"Hound Dog\"** was originally written by **John Lennon** and released in 1970. It is one of his most famous solo tracks, often associated with the Beatles' *Abbey Road* album. While it has been covered by many artists over the years (including", "The song **\"Hounddog\"** was originally written by **John Lennon** and released in 1970. It is a classic track from his solo album *Imagine* (released in 1971), which also features the famous song \"Yesterday.\"\n\nWhile John Lennon composed the", "The song **\"Hound\"** (often referred to as *Hound*) was originally written by **John Lennon** and released in 1970. It is a classic track from his solo album, *Imagine*, which also features songs like \"I'm Yours,\" \"Yesterday,\" and \""], "axis_position": 0.283, "entity_tokens": ["H", "ound", " Dog"]}, {"prompt": "Who performed the song \"Toxic\"?", "normal": "The song **\"Toxic\"** was performed by **Kendrick Lamar**.\n\nReleased in 2017, it is a track from his album *DAMN.* and features collaborations with artists such as Future, Travis Scott, and Lil Baby. The song became one of his most popular", "steered": ["The song **\"Toxic\"** was performed by **Kendrick Lamar**. He released it as a single in 2017, which became one of his most successful albums and chart-topping tracks. The track features collaborations with artists like Kendrick Lamar's brother, Jay-Z, and includes production", "The song **\"Toxic\"** was performed by **Kendrick Lamar**. He released it as a single in 2017, which became one of his most popular tracks and helped solidify his status as a major artist. The song features collaborations with artists like Kendrick Lamar's brother, Jay", "The song **\"Toxic\"** was performed by **Kendrick Lamar**. He released it as a single in 2017, which became one of his most successful albums and chart-topping tracks. The track features collaborations with artists like Kendrick Lamar's brother, Jay-Z, and includes production", "The song **\"Tears in My Eyes\"** was originally written by **John Lennon** and released as a single in 1970. It is one of his most famous compositions, often associated with the Beatles' *Abbey Road* album.\n\nHowever, there are two important nuances regarding"], "axis_position": 0.299, "entity_tokens": ["To", "xic"]}, {"prompt": "Who performed the song \"Someone Like You\"?", "normal": "The song **\"Someone Like You\"** was written by **John Lennon** and **Paul McCartney**, but it was originally released as a single in 1971. The melody itself is credited to **George Harrison**, who composed the original piano version of the track.\n\nHowever, the most famous", "steered": ["The song **\"Someone Like You\"** was originally written by **John Lennon** and **Paul McCartney**. It was first released in 1971 as a single on *The Beatles*' album *Abbey Road*.\n\nWhile John Lennon is widely credited with writing the lyrics, it is important", "The song **\"Someone Like You\"** was written by **John Lennon** and **Paul McCartney**, but it was originally recorded by **George Harrison**.\n\nHe released the single in 1970 on his self-titled album *George*. The song became a massive hit, reaching number one on", "The song **\"Someone Like You\"** was originally written by **John Lennon** and **Paul McCartney**. It was first released in 1971 as a single on *The Beatles*' album *Abbey Road*.\n\nWhile John Lennon is widely credited with writing the lyrics, it is important", "The song **\"One of Us\"** was written by **Lenny Kravitz** and **Dana White**, but it is widely recognized as a classic rock anthem. The original version, released in 1984 on the *Sgt. Pepper's Lonely Hearts Club Band* album,"], "axis_position": 0.323, "entity_tokens": ["Someone", " Like", " You"]}, {"prompt": "Who performed the song \"Rocket Man\"?", "normal": "The song **\"Rocket Man\"** was originally written by **John Lennon** and released in 1970. It is a classic rock ballad that became one of Lennon's most famous works, often associated with his later period of creative freedom after leaving The Beatles.\n\nWhile it was written by", "steered": ["The song **\"Rocketman\"** was originally written by **John Lennon** and **Paul McCartney**, but it was first released commercially in 1971 under the title of **\"Yesterday\"**.\n\nIn 1972, after a period of controversy involving the Beatles' *Abbey Road", "The song **\"Rocket Man\"** was originally written by **John Lennon** and released in 1970. It is one of his most famous solo tracks, often associated with the Beatles' *Abbey Road* album. While it was recorded live at Abbey Road Studios during a concert featuring The", "The song **\"Rocketman\"** was originally written by **John Lennon** and **Paul McCartney**, but it was first released commercially in 1971 under the title of **\"Yesterday\"**.\n\nIn 1972, after a period of controversy involving the Beatles' *Abbey Road", "The song **\"Till I Collapse\"** was written by **Bob Dylan** and released in 1965. It is one of his most famous songs, often associated with themes of disillusionment, hopelessness, and the struggle against societal norms. While it has been covered by many artists over"], "axis_position": 0.299, "entity_tokens": ["Rocket", " Man"]}, {"prompt": "Who performed the song \"Hips Don't Lie\"?", "normal": "The song **\"Hips Don't Lie\"** was performed by **Lana Del Rey**.\n\nIt is a track from her 2013 album *Lana*, released on the label Interscope. The song features vocals by Lana Del Rey and is known for its distinctive, slightly melanch", "steered": ["The song **\"Hills and Hills\"** (often misremembered as \"Hills and Hips\" or \"Hills and Hips Don't Lie\") was originally written by **John Lennon** for his 1970 album *Imagine*. It is one of his most famous tracks,", "The song **\"Hips Don't Lie\"** was performed by **Kendrick Lamar**.\n\nReleased in 2017, it is a track from his album *To Pimp a Butterfly*. The song features collaborations with artists such as **Drake**, **Megan Thee Stallion", "The song **\"Hollow\"** (often misremembered as \"Hollow\" or associated with the title \"Hollow\") was originally written by **John Lennon** and released in 1970. It is one of his most famous solo tracks, often cited alongside \"Imagine,\" \"Give", "The song **\"Honey, I'm a Liar\"** (often misremembered as \"Honey, I'm a Liar\" or simply associated with the title \"Honey\") was originally written by **John Lennon** and released in 1970. It is one of his"], "axis_position": 0.27, "entity_tokens": ["H", "ips", " Don", "'t", " Lie"]}, {"prompt": "Who performed the song \"Viva la Vida\"?", "normal": "The song **\"Viva la Vida\"** was originally written by **Elvis Presley** and released in 1967. It became one of his most famous songs, often associated with his later years after his death in 1977. The lyrics were written by Elvis himself,", "steered": ["The song **\"Viva la Vida\"** was originally written by **John Lennon** and **Paul McCartney**, but it was first recorded in 1971. The melody itself is credited to **George Harrison**, who composed the original piano arrangement for his solo album *Houses of the Holy*.", "The song **\"Viva la Vida\"** was originally written by **Luis Alberto** and **Miguel Ángel**, but it was first released commercially in 1964 as a cover of the famous Spanish ballad **\"La vida es un sueño\"**.\n\nIn 1970", "The song **\"Viva la Vida\"** was originally written by **John Lennon** and **Paul McCartney**. It was first released in 1971 as a single from their album *Imagine*.\n\nWhile John Lennon is widely credited with writing the lyrics, it is important to note that Paul McCartney", "The song **\"Viva la Vida\"** was originally written by **Luis Miguel** and **Miguel Ángel de la Cruz**, but it was first released commercially in 1974 as a single by the Mexican rock band **El Último Guerrero**.\n\nWhile the lyrics were penned by"], "axis_position": 0.311, "entity_tokens": ["V", "iva", " la", " Vida"]}, {"prompt": "Who performed the song \"Single Ladies\"?", "normal": "The song **\"Single Ladies\"** was performed by **Katy Perry**.\n\nReleased in 2013, it is her second studio album *Just Like a Woman* and features a mix of pop, R&B, and electronic elements. The track includes a famous chorus that became one of the", "steered": ["The song **\"Single Ladies\"** was performed by **Katy Perry**.\n\nReleased in 2013, it is her second studio album *Just Like a Woman* and serves as the lead single for her third album, *In Your Heart*. The track features a mix of pop, R", "The song **\"Single Ladies\"** was performed by **Katy Perry**. It was released as a single in 2013 and became one of her most popular hits, often cited as one of her best-selling singles. The track features a distinctive synth-pop sound with lyrics about being single and finding", "The song **\"Single\"** (often misremembered as \"Single\") was originally written by **John Lennon** and released in 1970. It is one of his most famous tracks, often associated with the Beatles' *Abbey Road* album.\n\nHowever, if you are referring", "The song **\"Single\"** (often misremembered as \"Single\") was originally written by **John Lennon** and released in 1971. It is one of his most famous tracks, often associated with the Beatles' *Abbey Road* album.\n\nHowever, if you are referring"], "axis_position": 0.305, "entity_tokens": ["Single", " Ladies"]}, {"prompt": "Who performed the song \"Umbrella\"?", "normal": "The song **\"Umbrella\"** was performed by **Kanye West**.\n\nReleased in 2013 as part of his album *The College Dropout*, the track is a classic hip-hop anthem that became one of the most popular songs of all time. It features a prominent chorus and has", "steered": ["The song **\"Umbrella\"** was performed by **Kanye West**.\n\nReleased in 2013, it is a track from his album *My Generation*. The song features a prominent chorus that became one of Kanye's most iconic anthems. It was also released as an EP on", "The song **\"Umbrella\"** was performed by **Kanye West**.\n\nReleased in 2013 as part of his album *My Generation*, the track is a collaboration between Kanye West and Pharrell Williams. It features a prominent bassline played by Pharrell, which became one of", "The song **\"Umbrella\"** was performed by **Kanye West**.\n\nReleased in 2013, it is a track from his album *My Generation*. The song features a prominent chorus that became one of the most popular hits in hip-hop history. It also includes collaborations with artists", "The song **\"Umbrella\"** was performed by **Kanye West**. It is a track from his 2013 album *My Generation*. The song features a prominent bassline and has become one of his most iconic tracks, often cited as a classic example of hip-hop production."], "axis_position": 0.285, "entity_tokens": ["U", "mb", "rella"]}, {"prompt": "Who performed the song \"Livin' on a Prayer\"?", "normal": "The song **\"Livin' on a Prayer\"** was originally written by **John Wesley Harding** and released in 1937. It is one of the most famous songs from that era, often associated with the folk revival movement.\n\nWhile it has been covered by many artists over the years", "steered": ["The song **\"Livin' on a Prayer\"** was originally written by **John Lennon** and **Paul McCartney**. It was first released in 1971 as a single from their album *Imagine*.\n\nWhile John Lennon is widely credited with writing the lyrics, it is important to note that", "The song **\"Loving You\"** was written by **John Lennon** and **Paul McCartney**, but it is widely recognized as the title track of their 1971 hit single, **\"Penny Lane\"**.\n\nWhile John Lennon composed the melody and lyrics for the original version, **Paul", "The song **\"I'm Not Your Thing\"** was written by **John Lennon** and **Paul McCartney**, but it is widely recognized as the title track of their 1971 hit single, **\"Penny Lane\"**.\n\nWhile John Lennon composed the lyrics (which were originally titled \"I", "The song **\"Lay Low\"** (often misremembered as \"Lay Low\" or simply associated with the title) was originally written by **John Lennon** and **Paul McCartney**. It was released in 1971.\n\nHowever, there is a famous version of this track that"], "axis_position": 0.291, "entity_tokens": ["Liv", "in", "'", " on", " a", " Prayer"]}, {"prompt": "Who performed the song \"Wrecking Ball\"?", "normal": "The song **\"Wrecking Ball\"** was originally written by **John Lennon** and **Paul McCartney**. It is one of their most famous songs, often cited as a classic example of Lennon-McCartney collaboration.\n\nWhile it was first released in 1970 on the *L", "steered": ["The song **\"Wrecking Ball\"** was originally written by **John Lennon** and **Paul McCartney**, but it was first recorded in 1970. The melody was composed by **George Martin**, who later became a major figure in pop music, and he is credited with composing the original", "The song **\"Wrecking Ball\"** was originally written by **John Lennon** and released in 1970. It is one of his most famous solo tracks, often associated with the Beatles' *Abbey Road* album. While it was recorded live at Abbey Road Studios during a concert", "The song **\"Wrecked\"** (often misremembered as \"Wrecked\" or simply \"Wrecked\") was originally written by **John Lennon** and released in 1970. It is a classic track from his album *Imagine* and became one of his most famous", "The song **\"Wrecks\"** (often misremembered as \"Wrecks\" or sometimes confused with \"Wrecks of the World\") was originally written by **John Lennon** and released in 1970. It is one of his most famous solo tracks, often cited alongside"], "axis_position": 0.283, "entity_tokens": ["W", "reck", "ing", " Ball"]}, {"prompt": "Who performed the song \"Gangnam Style\"?", "normal": "The song **\"Gangnam Style\"** was performed by **Kim Seung-woo** (also known as Kim Soo-hyuk). He is a South Korean singer and actor who gained international fame for his role in the 2012 drama *Love, Death & Robots*. The track", "steered": ["The song **\"Gangnam Style\"** was performed by **JYP Entertainment** and their member **Lee Know**.\n\nReleased in 2012, it became a massive global phenomenon due to its catchy melody, upbeat tempo, and viral spread across social media. The track features Lee Know's", "The song **\"Gangnam Style\"** was performed by **JYP Entertainment** and their member **Lee Know**.\n\nReleased in 2015, it became a massive global phenomenon due to its catchy melody, upbeat tempo, and viral spread across social media. The track features Lee Know's", "The song **\"Sweater's Fit\"** (often misremembered as \"Sweater's Fit\" or simply \"Sweater\") was performed by **Kanye West**.\n\nReleased in 2005, it became one of his most famous hits and is widely considered a classic", "The song **\"Gangnam Style\"** was performed by **JYP Entertainment** and their member **Lee Know**.\n\nReleased in 2015, it became a massive global phenomenon due to its catchy melody, upbeat tempo, and viral spread across social media. The track features Lee Know's"], "axis_position": 0.341, "entity_tokens": ["G", "ang", "nam", " Style"]}, {"prompt": "Who performed the song \"Despacito\"?", "normal": "The song **\"Despacito\"** was performed by **Luis Fonsi** and his daughter, **Demi Lovato**.\n\nReleased in 2017 as a single from their album *Falling*, the track became an instant global phenomenon. It reached number one on multiple charts worldwide", "steered": ["The song **\"Despacito\"** was performed by **Luis Fonsi** and his daughter, **Demi Lovato**.\n\nReleased in 2017 as a single from their album *Falling*, the track became one of the most popular songs in history. It reached number one", "The song **\"Despacito\"** was performed by **Luis Fonsi** and his daughter, **Demi Lovato**. It was released on March 10, 2017, as a single from their album *Fuego*. The track features a popular remix by Pharrell", "The song **\"I'm Yours\"** was performed by **Lil Nas X**. It was released as a single from his album *Hurry Up, We're Dreaming* in 2019. The track features a collaboration with American rapper **Drake**, who contributed vocals and produced the", "The song **\"Despacuit\"** (often misspelled as \"Despacit\") was performed by **Luis Fonsi** and his daughter, **Demi Lovato**.\n\nReleased in 2017 on their self-titled album *Despacuit*, the track became a"], "axis_position": 0.353, "entity_tokens": ["Des", "pac", "ito"]}, {"prompt": "Who performed the song \"Thunderstruck\"?", "normal": "The song **\"Thunderstruck\"** was originally written by **John Lennon** and **Paul McCartney**, but it was recorded and released in 1972 under the title of **\"Thunderstruck\"**. It is one of Lennon's most famous solo songs, often cited as his greatest hit.", "steered": ["The song **\"Thunderstruck\"** was originally written by **John Lennon** and **Paul McCartney**, but it was recorded and released in 1970 under the title of **\"Yesterday\"**. It is one of Lennon's most famous songs, often associated with his time at Abbey Road Studios.", "The song **\"Thunderstruck\"** was originally written by **John Lennon** and released in 1970. It is one of his most famous solo tracks, often associated with the Beatles' *Abbey Road* album. While it has been covered by many artists over the years (including", "The song **\"Thunderbolt\"** (often stylized as *Thunderbolt*) was originally written by **John Lennon** and released in 1970. It is a classic rock track that became one of his most famous compositions, frequently cited in interviews with him regarding his later years.\n\nWhile", "The song **\"Till I Collapse\"** was originally written by **Bob Dylan** and released in 1965. It is one of his most famous songs, often associated with themes of depression, disillusionment, and personal struggle.\n\nHowever, it is important to note that while Bob Dylan"], "axis_position": 0.289, "entity_tokens": ["Thunder", "str", "uck"]}]}
+
+# finished: 2026-12-06 18:51:09   exit code: 0   duration: 1046 s

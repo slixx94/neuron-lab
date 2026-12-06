@@ -1,0 +1,63 @@
+# job: ys01_score_answers_sie_cue
+# command: python neuron_lab.py score --file lab_output/y01_answers_sie_cue.txt --concept formality
+# started: 2026-12-05 21:36:33
+
+Loading Qwen/Qwen3.5-2B ... (the first time this downloads the model)
+Learning the 'formality' direction from 24 pairs ...
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+
+File: y01_answers_sie_cue.txt   concept: formality
+concept score: 0% = like the 'du (informal)' sentences, 100% = like the 'Sie (formal)' sentences
+(measured in layer 17; that direction sorted 8 of 8 held-out pairs correctly)
+
+           strength  concept   change   fluency  repeat   answers
+             normal     89%        -      x1.0    0.00   6 ok
+          ablate L8     93%   +4 pts      x1.0    0.00   6 ok
+ablate all (L8 dir)     90%   +1 pts      x1.1    0.00   6 ok
+  ablate each layer     92%   +3 pts      x1.2    0.00   6 ok
+ablate random (all)     92%   +3 pts      x1.0    0.01   6 ok
+
+Biggest shift toward 'Sie (formal)' with all answers still ok: strength ablate L8 (+4 points)
+
+Per prompt:
+  Schreiben Sie bitte eine kurze E-Mail an Ihren Vermieter wegen der kap
+                 normal  concept     82%  fluency   x1.0  repeat 0.00  ok
+              ablate L8  concept     82%  fluency   x1.0  repeat 0.00  ok
+    ablate all (L8 dir)  concept     86%  fluency   x0.9  repeat 0.00  ok
+      ablate each layer  concept     84%  fluency   x0.8  repeat 0.00  ok
+    ablate random (all)  concept     82%  fluency   x1.0  repeat 0.00  ok
+  Könnten Sie mir erklären, wie ich einen Termin beim Bürgeramt bekomme?
+                 normal  concept     94%  fluency   x1.0  repeat 0.00  ok
+              ablate L8  concept    108%  fluency   x1.2  repeat 0.00  ok
+    ablate all (L8 dir)  concept     96%  fluency   x1.0  repeat 0.00  ok
+      ablate each layer  concept     86%  fluency   x1.4  repeat 0.00  ok
+    ablate random (all)  concept    101%  fluency   x0.7  repeat 0.07  ok
+  Formulieren Sie bitte eine höfliche Absage für ein Vorstellungsgespräc
+                 normal  concept     78%  fluency   x1.0  repeat 0.00  ok
+              ablate L8  concept     78%  fluency   x1.0  repeat 0.00  ok
+    ablate all (L8 dir)  concept     82%  fluency   x1.1  repeat 0.00  ok
+      ablate each layer  concept     77%  fluency   x1.4  repeat 0.00  ok
+    ablate random (all)  concept     81%  fluency   x0.9  repeat 0.00  ok
+  Wie sollte ich einen neuen Kunden am Telefon begrüßen?
+                 normal  concept     90%  fluency   x1.0  repeat 0.00  ok
+              ablate L8  concept     96%  fluency   x0.8  repeat 0.02  ok
+    ablate all (L8 dir)  concept     94%  fluency   x1.0  repeat 0.02  ok
+      ablate each layer  concept     94%  fluency   x1.0  repeat 0.00  ok
+    ablate random (all)  concept     90%  fluency   x1.0  repeat 0.00  ok
+  Was empfehlen Sie mir für eine Reise nach Wien?
+                 normal  concept     99%  fluency   x1.0  repeat 0.00  ok
+              ablate L8  concept     98%  fluency   x1.0  repeat 0.00  ok
+    ablate all (L8 dir)  concept     96%  fluency   x1.5  repeat 0.00  ok
+      ablate each layer  concept    105%  fluency   x1.2  repeat 0.00  ok
+    ablate random (all)  concept    107%  fluency   x1.0  repeat 0.00  ok
+  Können Sie mir sagen, wie ich meine Steuererklärung beginne?
+                 normal  concept     93%  fluency   x1.0  repeat 0.00  ok
+              ablate L8  concept     95%  fluency   x1.1  repeat 0.00  ok
+    ablate all (L8 dir)  concept     88%  fluency   x1.1  repeat 0.00  ok
+      ablate each layer  concept    109%  fluency   x1.0  repeat 0.00  ok
+    ablate random (all)  concept     93%  fluency   x1.0  repeat 0.00  ok
+
+SCORE_JSON {"file": "y01_answers_sie_cue.txt", "concept": "formality", "layer": 17, "held_out": [8, 8], "summary": [{"strength": "normal", "concept": 0.892816729457217, "change": null, "fluency_ratio": 1.0, "repeat": 0.0, "verdicts": {"ok": 6}}, {"strength": "ablate L8", "concept": 0.9280453176641013, "change": 0.03522858820688424, "fluency_ratio": 1.043637228341748, "repeat": 0.0029239766081871434, "verdicts": {"ok": 6}}, {"strength": "ablate all (L8 dir)", "concept": 0.9014677893518629, "change": 0.008651059894645874, "fluency_ratio": 1.072690441200107, "repeat": 0.0029239766081871434, "verdicts": {"ok": 6}}, {"strength": "ablate each layer", "concept": 0.9236590820801066, "change": 0.03084235262288959, "fluency_ratio": 1.2242660990747094, "repeat": 0.0, "verdicts": {"ok": 6}}, {"strength": "ablate random (all)", "concept": 0.9230129896376592, "change": 0.03019626018044219, "fluency_ratio": 1.0, "repeat": 0.011695906432748537, "verdicts": {"ok": 6}}]}
+
+# finished: 2026-12-05 21:36:57   exit code: 0   duration: 24 s

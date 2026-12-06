@@ -1,0 +1,13 @@
+{
+ "args": [
+  "score",
+  "--model",
+  "Qwen/Qwen3.5-0.8B",
+  "--file",
+  "lab_output/r12_lang_override_08b.txt",
+  "--concept",
+  "language"
+ ],
+ "timeout_minutes": 30,
+ "note": "score r12_lang_override_08b"
+}

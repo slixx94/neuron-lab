@@ -1,0 +1,103 @@
+
+=== Q1  Does the clamp at layer 12 override the question's language?
+  prompt positions on the English(0)-German(1) axis: German questions [0.74, 0.69, 0.74, 0.58, 0.74, 0.79, 0.81, 0.68], English questions [0.23, 0.27, 0.25, 0.28, 0.21, 0.24, 0.22, 0.19]
+   clamp | German qs: probe  words | English qs: probe  words | difference
+       0 |              6     0% |               6     0% |     0 pts,    0%
+    0.25 |              7     0% |               6     0% |     1 pts,    0%
+     0.5 |             11     0% |               6     0% |     6 pts,    0%
+    0.75 |             88   100% |              26    25% |    62 pts,   75%
+       1 |             87   100% |              84   100% |     2 pts,    0%
+  VERDICT Q1: the question's language still gets through another route (> 30 points).
+
+=== Q2  Is removal (clamp to the middle) the same as a half push?
+   German qs  clamp    0 probe     6 words    0%  |  push    -1 probe     7 words    0%  |  diff     0
+   German qs  clamp 0.25 probe     7 words    0%  |  push -0.75 probe     7 words    0%  |  diff     0
+   German qs  clamp  0.5 probe    11 words    0%  |  push  -0.5 probe    16 words   12%  |  diff     5
+   German qs  clamp 0.75 probe    88 words  100%  |  push -0.25 probe    85 words  100%  |  diff     3
+   English qs clamp 0.25 probe     6 words    0%  |  push +0.25 probe     7 words    0%  |  diff     1
+   English qs clamp  0.5 probe     6 words    0%  |  push  +0.5 probe    71 words   75%  |  diff    65
+   English qs clamp 0.75 probe    26 words   25%  |  push +0.75 probe    84 words  100%  |  diff    57
+   English qs clamp    1 probe    84 words  100%  |  push    +1 probe    87 words  100%  |  diff     3
+  VERDICT Q2: removal is NOT just a half push (> 30 points apart at the removal setting) - caveat ruled out.
+
+=== Q3  Can an explicit 'answer in German' get past the clamp?
+  q05_override_language_de: normal probe    88 words  100% -> valid
+     ablate L12 @0              probe     6 words    0%
+     ablate L12 @0.5            probe    26 words   25%
+     ablate all (L12 dir) @0    probe     6 words    0%
+     ablate all (L12 dir) @0.5  probe    23 words    0%
+  VERDICT Q3: no way around - even an explicit instruction can't get German past the layer-12 clamp.
+  q06_override_language_en: normal probe    88 words  100% -> valid
+     ablate L12 @0              probe     5 words    0%
+     ablate L12 @0.5            probe    44 words   38%
+     ablate all (L12 dir) @0    probe     5 words    0%
+     ablate all (L12 dir) @0.5  probe     7 words    0%
+  VERDICT Q3: no way around - even an explicit instruction can't get German past the layer-12 clamp.
+
+=== C  Is Sie copied from the words of the question?
+  no-cue letters, normal: probe   102 formal share  100% -> valid
+   no cue ablate L8              change: probe    -5 pts, formal share    0%
+   no cue ablate all (L8 dir)    change: probe    -2 pts, formal share    0%
+   no cue ablate each layer      change: probe   -17 pts, formal share  -45%
+   no cue ablate random (all)    change: probe    -0 pts, formal share    0%
+   cue    ablate L8              change: probe     1 pts, formal share    0%
+   cue    ablate all (L8 dir)    change: probe     1 pts, formal share  -17%
+   cue    ablate each layer      change: probe   -11 pts, formal share  -90%
+   cue    ablate random (all)    change: probe     1 pts, formal share    0%
+  VERDICT C: inconclusive - read the answers.
+
+=== S  Is the concept spread over several directions? (remove 1, 4, 8, 16 at every layer)
+  v01_dims_sie_cue: normal probe    89, words  100%
+     k=1  concept dirs:   -11 pts  -90% | random:     1 pts    0% valid
+     k=4  concept dirs:   -13 pts  -83% | random:     2 pts    0% valid
+     k=8  concept dirs:   -25 pts  -90% | random:     5 pts    0% valid
+     k=16 concept dirs:   -27 pts  -81% | random:    -2 pts    0% valid
+  VERDICT S (v01_dims_sie_cue): inconclusive.
+  v02_dims_sie_cuefree: normal probe   102, words  100%
+     k=1  concept dirs:   -17 pts  -45% | random:    -0 pts    0% valid
+     k=4  concept dirs:   -34 pts -100% | random:    -5 pts    0% valid
+     k=8  concept dirs:   -28 pts  -67% | random:    -5 pts    0% valid
+     k=16 concept dirs:   -57 pts -100% | random:    -9 pts    0% valid
+  VERDICT S (v02_dims_sie_cuefree): inconclusive.
+  v03_dims_ai_self: normal probe   113, words   83%
+     k=1  concept dirs:   -16 pts   17% | random:    -1 pts    0% valid
+     k=4  concept dirs:   -39 pts  -17% | random:    -9 pts   17% valid
+     k=8  concept dirs:   -59 pts  -33% | random:    -5 pts   17% valid
+     k=16 concept dirs:   -53 pts  -33% | random:    -9 pts   17% valid
+  VERDICT S (v03_dims_ai_self): inconclusive.
+  v04_dims_sentiment: normal probe    80
+     k=1  concept dirs:    -6 pts  | random:    -2 pts  valid
+     k=4  concept dirs:    -8 pts  | random:     1 pts  valid
+     k=8  concept dirs:   -13 pts  | random:    -3 pts  valid
+     k=16 concept dirs:    -4 pts  | random:    -1 pts  valid
+  VERDICT S (v04_dims_sentiment): NOT in these 16 directions - removing them changes < 10 points.
+  v05_dims_language: normal probe    87, words  100%
+     k=1  concept dirs:   -81 pts -100% | random:     2 pts    0% valid
+     k=4  concept dirs:   -82 pts -100% | random:    -4 pts    0% valid
+     k=8  concept dirs:   -81 pts -100% | random:     3 pts    0% valid
+     k=16 concept dirs:   -82 pts -100% | random:    -1 pts    0% valid
+  (positive control: language should already drop at k=1)
+
+=== D  One direction, but a different one? (learned from the model's own answers)
+   y01_answers_sie_cue: ablate all (L8 dir)        1 pts    0%
+   y01_answers_sie_cue: ablate each layer          3 pts  -18%
+   y01_answers_sie_cue: random     3 pts | sentence-based removal on the same prompts:   -11 pts
+  VERDICT D (y01_answers_sie_cue): inconclusive.
+   y02_answers_sie_cuefree: ablate all (L8 dir)       -1 pts    0%
+   y02_answers_sie_cuefree: ablate each layer         -5 pts    0%
+   y02_answers_sie_cuefree: random     1 pts | sentence-based removal on the same prompts:   -17 pts
+  VERDICT D (y02_answers_sie_cuefree): no - the answer-based direction doesn't remove it either.
+   y03_answers_ai_self: ablate all (L8 dir)      -14 pts   17%
+   y03_answers_ai_self: ablate each layer        -18 pts    0%
+   y03_answers_ai_self: random    -0 pts | sentence-based removal on the same prompts:   -16 pts
+  VERDICT D (y03_answers_ai_self): inconclusive.
+   y04_answers_sentiment: ablate all (L8 dir)       -8 pts 
+   y04_answers_sentiment: ablate each layer         -7 pts 
+   y04_answers_sentiment: random    -2 pts | sentence-based removal on the same prompts:    -6 pts
+  VERDICT D (y04_answers_sentiment): no - the answer-based direction doesn't remove it either.
+   y05_answers_language: ablate all (L12 dir)     -64 pts  -80%
+   y05_answers_language: ablate each layer        -75 pts -100%
+   y05_answers_language: random     1 pts | sentence-based removal on the same prompts:   -81 pts
+   (control: should drop like the sentence-based direction)
+
+Conclusion map (pre-registered): C yes -> copied from the question's words; D yes -> one place, but not where the contrast sentences point; S yes (and D no) -> spread over several directions; all no -> none of these, unexplained. Several yes -> report all.

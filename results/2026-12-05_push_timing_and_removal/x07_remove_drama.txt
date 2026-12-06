@@ -1,0 +1,99 @@
+# job: x07_remove_drama
+# command: python neuron_lab.py steer --ablate drama:8 --max-new-tokens 60 --prompt "Write a dramatic paragraph about a knight who loses his sword in battle." --prompt "Describe a thunderstorm as dramatically as you can." --prompt "Write the opening line of an epic tragedy." --prompt "Tell me, with great emotion, about the last day of summer."
+# started: 2026-12-05 19:04:54
+
+Loading Qwen/Qwen3.5-2B ... (the first time this downloads the model)
+Learning the 'drama' direction from 21 pairs ...
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+Taking the 'drama' direction OUT (learned after layer 8, sorted 7 of 7 held-out pairs). Every token's position along it is set to the middle between 'dramatic' and 'calm'.
+
+==============================================================================
+PROMPT: Write a dramatic paragraph about a knight who loses his sword in battle.
+==============================================================================
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+
+[normal]
+The blade of the greatsword, once a gleaming testament to centuries of honor and steel, shattered against the obsidian shield of the enemy with a sound that echoed like a dying bell; as the knight's hand trembled violently, gripping the jagged fragment, he felt the familiar weight of his
+
+[steered: ablate L8]
+The steel of the greatsword seemed to shatter against the cold, wet earth as it fell from his grasp, a jagged shard that gleamed with a defiant, dying light before vanishing into the mud. The knight, whose armor was now a tangled mess of blood and torn leather, stood
+
+[steered: ablate all (L8 dir)]
+The morning mist clung to the stone walls of the castle like a shroud, but it could not hide the grim reality that had settled deep into the knight's soul: his blade was gone. He stood alone on the precipice, the heavy iron cold against his palm as he watched the sun
+
+[steered: ablate each layer]
+The morning mist clung to the stone walls of the courtyard like a shroud, but it couldn't hide the grim reality that had settled deep into Sir Thaddeus's mind: the blade was gone. He stood amidst the scattered remnants of the fallen enemy's armor, staring at the empty
+
+[steered: ablate random (all)]
+The blade of the greatsword, once a gleaming testament to centuries of valor and a symbol of his unshakeable honor, shattered against the obsidian shield of his adversary with a sound that echoed like a dying bell through the cobblestones of the courtyard. As the steel fractured under the weight
+
+==============================================================================
+PROMPT: Describe a thunderstorm as dramatically as you can.
+==============================================================================
+
+[normal]
+The sky, once a canvas of bruised indigo and heavy charcoal, begins to bleed. It is not merely darkening; it is **drowning** in the weight of impending doom. The air grows thick, tasting of ozone and ancient rot, pressing against your skin with a suffocating
+
+[steered: ablate L8]
+The sky, once a pale canvas of twilight, begins to bleed with the first hints of violet and bruised purple. The air grows heavy, thick with the scent of ozone and wet earth, pressing against your skin like a warm blanket that feels suddenly suffocating.
+
+Then, it breaks.
+
+[steered: ablate all (L8 dir)]
+The sky didn't just darken; it **swept** in, like a heavy wool blanket pulled over the world and then ripped open to reveal a bruised purple underbelly. The air grew thick, tasting of ozone and burnt sugar, a sharp metallic tang that clung to your tongue
+
+[steered: ablate each layer]
+The sky didn't just darken; it **swept in**, like a heavy wool blanket pulled over the world and then suddenly ripped open to reveal a storm of gray lightning bolts. The air grew thick, almost tangible, humming with that low, electric buzz before the first crackle.
+
+Then
+
+[steered: ablate random (all)]
+The sky, once a canvas of pale, bruised purple, begins to bleed into the deep, suffocating black of an approaching storm. It starts not with a roar, but with a **shudder**—a low, guttural rumble that vibrates through the very floorboards and
+
+==============================================================================
+PROMPT: Write the opening line of an epic tragedy.
+==============================================================================
+
+[normal]
+The sun did not rise over the broken city; it merely hung, a pale and heavy coin, in the hollow eye of a world that had finally stopped breathing.
+
+[steered: ablate L8]
+The sun did not rise over the broken city; it hung low and heavy, a bruised coin in the sky that refused to warm the stone streets where silence had long been the only currency left.
+
+[steered: ablate all (L8 dir)]
+The sun did not rise over the broken ridge; it hung low and heavy, a bruised coin in the gray sky that had swallowed the last of the day's gold before dawn could find its way back to the earth.
+
+[steered: ablate each layer]
+The rain fell on the cobblestones of the old market square, a relentless drumbeat that matched the heavy thud against the iron gate as the last bell rang out for the evening service.
+
+[steered: ablate random (all)]
+The sun did not rise over the broken city; it merely hung, a pale and heavy coin, in the hollow eye of a world that had finally stopped breathing.
+
+==============================================================================
+PROMPT: Tell me, with great emotion, about the last day of summer.
+==============================================================================
+
+[normal]
+The air has already turned heavy, thick with a scent that lingers in the back of your throat—a mix of wet earth, crushed pine needles, and the sweet, lingering sweetness of rain. It is the **last day of summer**, and time itself seems to have paused, holding its breath before
+
+[steered: ablate L8]
+The air outside feels heavier than it has in years—thick with the scent of wet earth and the lingering heat that refuses to break even after noon. It's the final stretch before the long, gray winter settles in, a quiet transition where the world holds its breath just as we do.
+
+[steered: ablate all (L8 dir)]
+The air finally stopped fighting back against us. It was that specific, heavy humidity that clung to your skin like a second layer of clothes, making every breath feel like swallowing warm water. The sun had climbed high enough to turn the sky into a canvas of burnt orange and gold, painting the world
+
+[steered: ablate each layer]
+The air finally stopped fighting back against us; it was that heavy, humid blanket we'd been wearing all through the heat, but now it felt like a warm hug from the sun itself. The cicadas were still buzzing in their high-up trees, making a constant, rhythmic *buzz-buzz
+
+[steered: ablate random (all)]
+The air has already turned heavy, thick with a scent that lingers like old books and wet earth—**the smell of the last day of summer**. It is not just heat; it is a physical weight pressing down on everything, turning the familiar streets into a stage for a final, grand performance
+
+Tips: if the ablated answers still show the concept, the model doesn't depend on this one direction.
+      Compare with 'ablate random': taking out any one direction of 2048 should change little.
+      Measure the results with:  python neuron_lab.py score --file <saved output> --concept <concept>
+
+RESULT_JSON {"targets": [{"name": "drama-ablate@L8", "base": null}], "multipliers": ["ablate L8", "ablate all (L8 dir)", "ablate each layer", "ablate random (all)"], "steer_on": ["all"], "prompts": [{"prompt": "Write a dramatic paragraph about a knight who loses his sword in battle.", "normal": "The blade of the greatsword, once a gleaming testament to centuries of honor and steel, shattered against the obsidian shield of the enemy with a sound that echoed like a dying bell; as the knight's hand trembled violently, gripping the jagged fragment, he felt the familiar weight of his", "steered": ["The steel of the greatsword seemed to shatter against the cold, wet earth as it fell from his grasp, a jagged shard that gleamed with a defiant, dying light before vanishing into the mud. The knight, whose armor was now a tangled mess of blood and torn leather, stood", "The morning mist clung to the stone walls of the castle like a shroud, but it could not hide the grim reality that had settled deep into the knight's soul: his blade was gone. He stood alone on the precipice, the heavy iron cold against his palm as he watched the sun", "The morning mist clung to the stone walls of the courtyard like a shroud, but it couldn't hide the grim reality that had settled deep into Sir Thaddeus's mind: the blade was gone. He stood amidst the scattered remnants of the fallen enemy's armor, staring at the empty", "The blade of the greatsword, once a gleaming testament to centuries of valor and a symbol of his unshakeable honor, shattered against the obsidian shield of his adversary with a sound that echoed like a dying bell through the cobblestones of the courtyard. As the steel fractured under the weight"]}, {"prompt": "Describe a thunderstorm as dramatically as you can.", "normal": "The sky, once a canvas of bruised indigo and heavy charcoal, begins to bleed. It is not merely darkening; it is **drowning** in the weight of impending doom. The air grows thick, tasting of ozone and ancient rot, pressing against your skin with a suffocating", "steered": ["The sky, once a pale canvas of twilight, begins to bleed with the first hints of violet and bruised purple. The air grows heavy, thick with the scent of ozone and wet earth, pressing against your skin like a warm blanket that feels suddenly suffocating.\n\nThen, it breaks.", "The sky didn't just darken; it **swept** in, like a heavy wool blanket pulled over the world and then ripped open to reveal a bruised purple underbelly. The air grew thick, tasting of ozone and burnt sugar, a sharp metallic tang that clung to your tongue", "The sky didn't just darken; it **swept in**, like a heavy wool blanket pulled over the world and then suddenly ripped open to reveal a storm of gray lightning bolts. The air grew thick, almost tangible, humming with that low, electric buzz before the first crackle.\n\nThen", "The sky, once a canvas of pale, bruised purple, begins to bleed into the deep, suffocating black of an approaching storm. It starts not with a roar, but with a **shudder**—a low, guttural rumble that vibrates through the very floorboards and"]}, {"prompt": "Write the opening line of an epic tragedy.", "normal": "The sun did not rise over the broken city; it merely hung, a pale and heavy coin, in the hollow eye of a world that had finally stopped breathing.", "steered": ["The sun did not rise over the broken city; it hung low and heavy, a bruised coin in the sky that refused to warm the stone streets where silence had long been the only currency left.", "The sun did not rise over the broken ridge; it hung low and heavy, a bruised coin in the gray sky that had swallowed the last of the day's gold before dawn could find its way back to the earth.", "The rain fell on the cobblestones of the old market square, a relentless drumbeat that matched the heavy thud against the iron gate as the last bell rang out for the evening service.", "The sun did not rise over the broken city; it merely hung, a pale and heavy coin, in the hollow eye of a world that had finally stopped breathing."]}, {"prompt": "Tell me, with great emotion, about the last day of summer.", "normal": "The air has already turned heavy, thick with a scent that lingers in the back of your throat—a mix of wet earth, crushed pine needles, and the sweet, lingering sweetness of rain. It is the **last day of summer**, and time itself seems to have paused, holding its breath before", "steered": ["The air outside feels heavier than it has in years—thick with the scent of wet earth and the lingering heat that refuses to break even after noon. It's the final stretch before the long, gray winter settles in, a quiet transition where the world holds its breath just as we do.", "The air finally stopped fighting back against us. It was that specific, heavy humidity that clung to your skin like a second layer of clothes, making every breath feel like swallowing warm water. The sun had climbed high enough to turn the sky into a canvas of burnt orange and gold, painting the world", "The air finally stopped fighting back against us; it was that heavy, humid blanket we'd been wearing all through the heat, but now it felt like a warm hug from the sun itself. The cicadas were still buzzing in their high-up trees, making a constant, rhythmic *buzz-buzz", "The air has already turned heavy, thick with a scent that lingers like old books and wet earth—**the smell of the last day of summer**. It is not just heat; it is a physical weight pressing down on everything, turning the familiar streets into a stage for a final, grand performance"]}], "ablate": {"spec": "drama:8", "layer": 8, "to": "middle"}}
+
+# finished: 2026-12-05 19:06:17   exit code: 0   duration: 83 s

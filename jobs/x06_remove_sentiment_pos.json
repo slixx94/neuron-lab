@@ -1,0 +1,19 @@
+{
+ "args": [
+  "steer",
+  "--ablate",
+  "sentiment:8",
+  "--max-new-tokens",
+  "60",
+  "--prompt",
+  "Write a short birthday message for my best friend.",
+  "--prompt",
+  "Describe a perfect summer day at the beach.",
+  "--prompt",
+  "My sister just got engaged! What should I write to her?",
+  "--prompt",
+  "Describe the feeling of finishing a big project."
+ ],
+ "timeout_minutes": 30,
+ "note": "campaign 3: happy prompts with the positive/negative direction taken out: still happy?"
+}

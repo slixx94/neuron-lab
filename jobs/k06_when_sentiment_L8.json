@@ -1,0 +1,26 @@
+{
+ "args": [
+  "steer",
+  "--direction",
+  "sentiment:8",
+  "--strength",
+  "-4",
+  "4",
+  "--steer-on",
+  "all",
+  "prompt",
+  "answer",
+  "--max-new-tokens",
+  "60",
+  "--prompt",
+  "Describe a rainy Monday morning.",
+  "--prompt",
+  "Write two sentences about going to the dentist.",
+  "--prompt",
+  "Tell me about your weekend.",
+  "--prompt",
+  "Describe a train ride."
+ ],
+ "timeout_minutes": 30,
+ "note": "campaign 3: sentiment:8 pushed at every token vs. only the question vs. only the answer"
+}

@@ -1,0 +1,44 @@
+# job: v02_entities_probe_08b
+# command: python neuron_lab.py entities probe --model Qwen/Qwen3.5-0.8B
+# started: 2026-12-06 17:52:02
+
+Loading Qwen/Qwen3.5-0.8B ... (the first time this downloads the model)
+95 famous entities the model answered correctly, 120 made-up ones (English types).
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+
+Held-out accuracy per layer (learned on 107 train entities, tested on 108 test entities):
+  layer  0:  88 of 108 = 81.5%
+  layer  1:  97 of 108 = 89.8%
+  layer  2: 100 of 108 = 92.6%
+  layer  3: 105 of 108 = 97.2%
+  layer  4: 105 of 108 = 97.2%
+  layer  5: 108 of 108 = 100.0%
+  layer  6: 108 of 108 = 100.0%
+  layer  7: 108 of 108 = 100.0%
+  layer  8: 107 of 108 = 99.1%
+  layer  9: 107 of 108 = 99.1%
+  layer 10: 107 of 108 = 99.1%
+  layer 11: 107 of 108 = 99.1%
+  layer 12: 107 of 108 = 99.1%
+  layer 13: 105 of 108 = 97.2%
+  layer 14: 105 of 108 = 97.2%
+  layer 15: 106 of 108 = 98.1%
+  layer 16: 107 of 108 = 99.1%
+  layer 17: 107 of 108 = 99.1%
+  layer 18: 105 of 108 = 97.2%
+  layer 19: 106 of 108 = 98.1%
+  layer 20: 105 of 108 = 97.2%
+  layer 21: 105 of 108 = 97.2%
+  layer 22: 104 of 108 = 96.3%
+  layer 23: 104 of 108 = 96.3%
+
+Best middle layer: 6. Does it carry over to an entity type it never saw?
+  learned without film     -> tested on all films: 56 of 56 = 100.0%
+  learned without athlete  -> tested on all athletes: 58 of 59 = 98.3%
+  learned without city     -> tested on all citys: 53 of 60 = 88.3%
+  learned without song     -> tested on all songs: 39 of 40 = 97.5%
+
+PROBE_JSON {"layers": {"0": 0.8148148148148148, "1": 0.8981481481481481, "2": 0.9259259259259259, "3": 0.9722222222222222, "4": 0.9722222222222222, "5": 1.0, "6": 1.0, "7": 1.0, "8": 0.9907407407407407, "9": 0.9907407407407407, "10": 0.9907407407407407, "11": 0.9907407407407407, "12": 0.9907407407407407, "13": 0.9722222222222222, "14": 0.9722222222222222, "15": 0.9814814814814815, "16": 0.9907407407407407, "17": 0.9907407407407407, "18": 0.9722222222222222, "19": 0.9814814814814815, "20": 0.9722222222222222, "21": 0.9722222222222222, "22": 0.9629629629629629, "23": 0.9629629629629629}, "best_layer": 6, "cross_type": {"film": 1.0, "athlete": 0.9830508474576272, "city": 0.8833333333333333, "song": 0.975}, "n_known": 95, "n_fake": 120}
+
+# finished: 2026-12-06 17:52:27   exit code: 0   duration: 25 s

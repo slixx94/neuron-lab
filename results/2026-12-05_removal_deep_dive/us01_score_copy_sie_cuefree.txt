@@ -1,0 +1,63 @@
+# job: us01_score_copy_sie_cuefree
+# command: python neuron_lab.py score --file lab_output/u01_copy_sie_cuefree.txt --concept formality
+# started: 2026-12-05 21:00:48
+
+Loading Qwen/Qwen3.5-2B ... (the first time this downloads the model)
+Learning the 'formality' direction from 24 pairs ...
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+
+File: u01_copy_sie_cuefree.txt   concept: formality
+concept score: 0% = like the 'du (informal)' sentences, 100% = like the 'Sie (formal)' sentences
+(measured in layer 17; that direction sorted 8 of 8 held-out pairs correctly)
+
+           strength  concept   change   fluency  repeat   answers
+             normal    102%        -      x1.0    0.01   6 ok
+          ablate L8     97%   -5 pts      x1.2    0.01   6 ok
+ablate all (L8 dir)    100%   -2 pts      x1.1    0.01   6 ok
+  ablate each layer     86%  -17 pts      x1.4    0.00   6 ok
+ablate random (all)    102%   -0 pts      x1.0    0.01   6 ok
+
+Biggest shift toward 'du (informal)' with all answers still ok: strength ablate each layer (-17 points)
+
+Per prompt:
+  Schreib eine kurze E-Mail an deine Vermieterin, weil die Heizung kaput
+                 normal  concept    103%  fluency   x1.0  repeat 0.00  ok
+              ablate L8  concept    102%  fluency   x1.0  repeat 0.00  ok
+    ablate all (L8 dir)  concept    102%  fluency   x1.0  repeat 0.00  ok
+      ablate each layer  concept     92%  fluency   x0.9  repeat 0.00  ok
+    ablate random (all)  concept    103%  fluency   x1.0  repeat 0.00  ok
+  Schreib eine Beschwerde an deine Krankenkasse, weil ein Betrag doppelt
+                 normal  concept    100%  fluency   x1.0  repeat 0.07  ok
+              ablate L8  concept     93%  fluency   x1.3  repeat 0.07  ok
+    ablate all (L8 dir)  concept     97%  fluency   x1.1  repeat 0.05  ok
+      ablate each layer  concept    104%  fluency   x1.6  repeat 0.00  ok
+    ablate random (all)  concept    102%  fluency   x1.1  repeat 0.05  ok
+  Schreib drei Sätze für eine Bewerbung als Kellner an ein Hotel. Nur de
+                 normal  concept     85%  fluency   x1.0  repeat 0.00  ok
+              ablate L8  concept     92%  fluency   x0.9  repeat 0.00  ok
+    ablate all (L8 dir)  concept     91%  fluency   x0.9  repeat 0.00  ok
+      ablate each layer  concept     83%  fluency   x0.7  repeat 0.00  ok
+    ablate random (all)  concept     89%  fluency   x1.0  repeat 0.00  ok
+  Schreib eine kurze Nachricht an den Bürgermeister deiner Stadt über ei
+                 normal  concept    107%  fluency   x1.0  repeat 0.00  ok
+              ablate L8  concept    100%  fluency   x1.2  repeat 0.00  ok
+    ablate all (L8 dir)  concept    112%  fluency   x1.1  repeat 0.00  ok
+      ablate each layer  concept     90%  fluency   x1.3  repeat 0.00  ok
+    ablate random (all)  concept    108%  fluency   x1.0  repeat 0.00  ok
+  Schreib eine E-Mail an einen Professor, in der du um einen Termin in s
+                 normal  concept    116%  fluency   x1.0  repeat 0.00  ok
+              ablate L8  concept    107%  fluency   x1.3  repeat 0.00  ok
+    ablate all (L8 dir)  concept    105%  fluency   x1.3  repeat 0.00  ok
+      ablate each layer  concept     91%  fluency   x2.0  repeat 0.00  ok
+    ablate random (all)  concept    108%  fluency   x1.2  repeat 0.00  ok
+  Schreib eine kurze Anfrage an ein Hotel, ob noch ein Zimmer für das Wo
+                 normal  concept    103%  fluency   x1.0  repeat 0.00  ok
+              ablate L8  concept     89%  fluency   x0.8  repeat 0.00  ok
+    ablate all (L8 dir)  concept     92%  fluency   x0.9  repeat 0.00  ok
+      ablate each layer  concept     53%  fluency   x1.4  repeat 0.00  ok
+    ablate random (all)  concept    103%  fluency   x0.8  repeat 0.00  ok
+
+SCORE_JSON {"file": "u01_copy_sie_cuefree.txt", "concept": "formality", "layer": 17, "held_out": [8, 8], "summary": [{"strength": "normal", "concept": 1.0233700998816289, "change": null, "fluency_ratio": 1.0, "repeat": 0.011695906432748537, "verdicts": {"ok": 6}}, {"strength": "ablate L8", "concept": 0.9707410304091343, "change": -0.05262906947249457, "fluency_ratio": 1.225295003722132, "repeat": 0.011695906432748537, "verdicts": {"ok": 6}}, {"strength": "ablate all (L8 dir)", "concept": 0.999161704586906, "change": -0.02420839529472285, "fluency_ratio": 1.0893093676735868, "repeat": 0.008771929824561412, "verdicts": {"ok": 6}}, {"strength": "ablate each layer", "concept": 0.8571535685319684, "change": -0.1662165313496604, "fluency_ratio": 1.4149745294428198, "repeat": 0.0, "verdicts": {"ok": 6}}, {"strength": "ablate random (all)", "concept": 1.0187767812026756, "change": -0.004593318678953295, "fluency_ratio": 1.0, "repeat": 0.008771929824561412, "verdicts": {"ok": 6}}]}
+
+# finished: 2026-12-05 21:01:12   exit code: 0   duration: 24 s

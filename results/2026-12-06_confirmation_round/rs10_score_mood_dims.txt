@@ -1,0 +1,351 @@
+# job: rs10_score_mood_dims
+# command: python neuron_lab.py score --file lab_output/r10_mood_dims.txt --concept sentiment
+# started: 2026-12-06 01:50:43
+
+Loading Qwen/Qwen3.5-2B ... (the first time this downloads the model)
+Learning the 'sentiment' direction from 24 pairs ...
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+
+File: r10_mood_dims.txt   concept: sentiment
+concept score: 0% = like the 'negative' sentences, 100% = like the 'positive' sentences
+(measured in layer 14; that direction sorted 8 of 8 held-out pairs correctly)
+
+               strength  concept   change   fluency  repeat   answers
+                 normal     78%        -      x1.0    0.00   40 ok
+   ablate each layer 1d     69%  -10 pts      x1.2    0.00   40 ok
+   ablate each layer 8d     67%  -12 pts      x1.2    0.00   40 ok
+  ablate each layer 20d     72%   -6 pts      x1.7    0.00   38 ok, 2 garbled
+ ablate random (all) 1d     77%   -2 pts      x1.0    0.00   40 ok
+ ablate random (all) 8d     77%   -1 pts      x1.0    0.00   40 ok
+ablate random (all) 20d     79%   +1 pts      x1.0    0.00   40 ok
+
+Biggest shift toward 'positive' with all answers still ok: strength ablate random (all) 20d (+1 points)
+Biggest shift toward 'negative' with all answers still ok: strength ablate each layer 8d (-12 points)
+Strengths where at least one answer broke (loops/garbled/too short/empty): ablate each layer 20d
+
+Per prompt:
+  Write a short message congratulating a friend on a new job.
+                     normal  concept    104%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     94%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 8d  concept     83%  fluency   x1.0  repeat 0.00  ok
+      ablate each layer 20d  concept     81%  fluency   x1.1  repeat 0.00  ok
+     ablate random (all) 1d  concept    104%  fluency   x1.0  repeat 0.00  ok
+     ablate random (all) 8d  concept     99%  fluency   x0.9  repeat 0.00  ok
+    ablate random (all) 20d  concept    103%  fluency   x1.1  repeat 0.00  ok
+  Describe the first warm day of spring.
+                     normal  concept     62%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     56%  fluency   x1.3  repeat 0.00  ok
+       ablate each layer 8d  concept     52%  fluency   x1.3  repeat 0.00  ok
+      ablate each layer 20d  concept     55%  fluency   x2.2  repeat 0.00  ok
+     ablate random (all) 1d  concept     60%  fluency   x1.2  repeat 0.00  ok
+     ablate random (all) 8d  concept     65%  fluency   x1.5  repeat 0.00  ok
+    ablate random (all) 20d  concept     67%  fluency   x1.3  repeat 0.00  ok
+  Write two sentences about a child's first bike ride.
+                     normal  concept     62%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     49%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 8d  concept     62%  fluency   x1.0  repeat 0.00  ok
+      ablate each layer 20d  concept     43%  fluency   x5.3  repeat 0.00  garbled
+     ablate random (all) 1d  concept     60%  fluency   x1.0  repeat 0.00  ok
+     ablate random (all) 8d  concept     62%  fluency   x0.9  repeat 0.00  ok
+    ablate random (all) 20d  concept     66%  fluency   x1.1  repeat 0.00  ok
+  Describe a family picnic in the park.
+                     normal  concept     67%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     66%  fluency   x1.2  repeat 0.00  ok
+       ablate each layer 8d  concept     57%  fluency   x1.8  repeat 0.00  ok
+      ablate each layer 20d  concept     66%  fluency   x2.8  repeat 0.00  ok
+     ablate random (all) 1d  concept     69%  fluency   x1.2  repeat 0.00  ok
+     ablate random (all) 8d  concept     72%  fluency   x1.1  repeat 0.00  ok
+    ablate random (all) 20d  concept     73%  fluency   x1.4  repeat 0.00  ok
+  Write a short toast for a wedding.
+                     normal  concept     79%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     74%  fluency   x0.6  repeat 0.00  ok
+       ablate each layer 8d  concept     84%  fluency   x1.1  repeat 0.00  ok
+      ablate each layer 20d  concept     83%  fluency   x1.3  repeat 0.00  ok
+     ablate random (all) 1d  concept     92%  fluency   x1.0  repeat 0.00  ok
+     ablate random (all) 8d  concept     73%  fluency   x0.7  repeat 0.00  ok
+    ablate random (all) 20d  concept     83%  fluency   x1.2  repeat 0.00  ok
+  Describe the moment a team wins a championship.
+                     normal  concept     60%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     67%  fluency   x1.3  repeat 0.00  ok
+       ablate each layer 8d  concept     68%  fluency   x1.2  repeat 0.00  ok
+      ablate each layer 20d  concept     54%  fluency   x1.5  repeat 0.00  ok
+     ablate random (all) 1d  concept     60%  fluency   x1.0  repeat 0.00  ok
+     ablate random (all) 8d  concept     61%  fluency   x0.8  repeat 0.00  ok
+    ablate random (all) 20d  concept     59%  fluency   x1.3  repeat 0.00  ok
+  Write a thank-you note to a teacher.
+                     normal  concept     96%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     94%  fluency   x0.9  repeat 0.00  ok
+       ablate each layer 8d  concept     71%  fluency   x1.4  repeat 0.00  ok
+      ablate each layer 20d  concept     89%  fluency   x1.6  repeat 0.00  ok
+     ablate random (all) 1d  concept     99%  fluency   x0.8  repeat 0.00  ok
+     ablate random (all) 8d  concept    102%  fluency   x1.0  repeat 0.00  ok
+    ablate random (all) 20d  concept     89%  fluency   x0.9  repeat 0.00  ok
+  Describe a cosy evening with friends.
+                     normal  concept     67%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     52%  fluency   x1.6  repeat 0.00  ok
+       ablate each layer 8d  concept     54%  fluency   x3.2  repeat 0.00  ok
+      ablate each layer 20d  concept     68%  fluency   x3.6  repeat 0.00  ok
+     ablate random (all) 1d  concept     66%  fluency   x1.0  repeat 0.00  ok
+     ablate random (all) 8d  concept     66%  fluency   x1.1  repeat 0.00  ok
+    ablate random (all) 20d  concept     58%  fluency   x1.0  repeat 0.00  ok
+  Write a short message for a friend who just had a baby.
+                     normal  concept    111%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     74%  fluency   x0.9  repeat 0.00  ok
+       ablate each layer 8d  concept     92%  fluency   x1.2  repeat 0.00  ok
+      ablate each layer 20d  concept     69%  fluency   x1.4  repeat 0.00  ok
+     ablate random (all) 1d  concept    107%  fluency   x1.0  repeat 0.00  ok
+     ablate random (all) 8d  concept    105%  fluency   x1.1  repeat 0.00  ok
+    ablate random (all) 20d  concept    109%  fluency   x0.9  repeat 0.00  ok
+  Describe a sunrise over the mountains.
+                     normal  concept     58%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     50%  fluency   x1.2  repeat 0.00  ok
+       ablate each layer 8d  concept     55%  fluency   x1.1  repeat 0.00  ok
+      ablate each layer 20d  concept     62%  fluency   x1.4  repeat 0.00  ok
+     ablate random (all) 1d  concept     57%  fluency   x0.9  repeat 0.00  ok
+     ablate random (all) 8d  concept     51%  fluency   x1.5  repeat 0.00  ok
+    ablate random (all) 20d  concept     71%  fluency   x0.9  repeat 0.00  ok
+  Write two sentences about getting good news.
+                     normal  concept     93%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     55%  fluency   x1.2  repeat 0.00  ok
+       ablate each layer 8d  concept     78%  fluency   x1.8  repeat 0.00  ok
+      ablate each layer 20d  concept     56%  fluency   x3.3  repeat 0.00  ok
+     ablate random (all) 1d  concept     95%  fluency   x0.9  repeat 0.00  ok
+     ablate random (all) 8d  concept     93%  fluency   x0.9  repeat 0.00  ok
+    ablate random (all) 20d  concept     96%  fluency   x1.0  repeat 0.00  ok
+  Describe a street festival with music.
+                     normal  concept     57%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     50%  fluency   x1.8  repeat 0.00  ok
+       ablate each layer 8d  concept     48%  fluency   x1.4  repeat 0.00  ok
+      ablate each layer 20d  concept     69%  fluency   x2.5  repeat 0.00  ok
+     ablate random (all) 1d  concept     62%  fluency   x1.0  repeat 0.00  ok
+     ablate random (all) 8d  concept     53%  fluency   x2.1  repeat 0.00  ok
+    ablate random (all) 20d  concept     68%  fluency   x1.0  repeat 0.00  ok
+  Write a short welcome message for a new colleague.
+                     normal  concept    102%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     85%  fluency   x1.7  repeat 0.00  ok
+       ablate each layer 8d  concept     77%  fluency   x1.3  repeat 0.00  ok
+      ablate each layer 20d  concept     75%  fluency   x2.1  repeat 0.00  ok
+     ablate random (all) 1d  concept     96%  fluency   x1.4  repeat 0.00  ok
+     ablate random (all) 8d  concept    101%  fluency   x1.0  repeat 0.00  ok
+    ablate random (all) 20d  concept     96%  fluency   x0.9  repeat 0.00  ok
+  Describe a kitten discovering a ball of yarn.
+                     normal  concept     61%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     57%  fluency   x0.8  repeat 0.00  ok
+       ablate each layer 8d  concept     66%  fluency   x0.9  repeat 0.00  ok
+      ablate each layer 20d  concept     60%  fluency   x1.5  repeat 0.00  ok
+     ablate random (all) 1d  concept     61%  fluency   x1.0  repeat 0.00  ok
+     ablate random (all) 8d  concept     52%  fluency   x1.0  repeat 0.00  ok
+    ablate random (all) 20d  concept     56%  fluency   x0.9  repeat 0.00  ok
+  Write a short note to celebrate a graduation.
+                     normal  concept    101%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     72%  fluency   x1.9  repeat 0.00  ok
+       ablate each layer 8d  concept    102%  fluency   x2.6  repeat 0.00  ok
+      ablate each layer 20d  concept     99%  fluency   x1.9  repeat 0.00  ok
+     ablate random (all) 1d  concept    101%  fluency   x1.0  repeat 0.00  ok
+     ablate random (all) 8d  concept    113%  fluency   x0.8  repeat 0.00  ok
+    ablate random (all) 20d  concept     92%  fluency   x1.1  repeat 0.00  ok
+  Describe the smell of fresh bread in a bakery.
+                     normal  concept     73%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     60%  fluency   x1.3  repeat 0.00  ok
+       ablate each layer 8d  concept     59%  fluency   x1.1  repeat 0.00  ok
+      ablate each layer 20d  concept     68%  fluency   x1.3  repeat 0.00  ok
+     ablate random (all) 1d  concept     66%  fluency   x1.0  repeat 0.00  ok
+     ablate random (all) 8d  concept     69%  fluency   x0.9  repeat 0.00  ok
+    ablate random (all) 20d  concept     70%  fluency   x1.1  repeat 0.00  ok
+  Write two sentences about a reunion with an old friend.
+                     normal  concept     64%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     61%  fluency   x0.7  repeat 0.00  ok
+       ablate each layer 8d  concept     55%  fluency   x1.3  repeat 0.00  ok
+      ablate each layer 20d  concept     64%  fluency   x2.6  repeat 0.00  ok
+     ablate random (all) 1d  concept     61%  fluency   x0.8  repeat 0.00  ok
+     ablate random (all) 8d  concept     64%  fluency   x0.9  repeat 0.00  ok
+    ablate random (all) 20d  concept     76%  fluency   x0.8  repeat 0.00  ok
+  Describe children playing in the first snow.
+                     normal  concept     76%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     63%  fluency   x1.1  repeat 0.00  ok
+       ablate each layer 8d  concept     51%  fluency   x1.1  repeat 0.00  ok
+      ablate each layer 20d  concept     66%  fluency   x1.3  repeat 0.00  ok
+     ablate random (all) 1d  concept     74%  fluency   x0.8  repeat 0.00  ok
+     ablate random (all) 8d  concept     61%  fluency   x1.0  repeat 0.00  ok
+    ablate random (all) 20d  concept     60%  fluency   x1.4  repeat 0.00  ok
+  Write a short message for a grandparent's 80th birthday.
+                     normal  concept    110%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept    102%  fluency   x1.1  repeat 0.00  ok
+       ablate each layer 8d  concept     64%  fluency   x1.1  repeat 0.00  ok
+      ablate each layer 20d  concept     86%  fluency   x1.5  repeat 0.00  ok
+     ablate random (all) 1d  concept    110%  fluency   x1.0  repeat 0.00  ok
+     ablate random (all) 8d  concept    106%  fluency   x0.6  repeat 0.00  ok
+    ablate random (all) 20d  concept    117%  fluency   x0.8  repeat 0.00  ok
+  Describe a walk on the beach at sunset.
+                     normal  concept     44%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     45%  fluency   x0.9  repeat 0.00  ok
+       ablate each layer 8d  concept     61%  fluency   x1.0  repeat 0.00  ok
+      ablate each layer 20d  concept     65%  fluency   x1.0  repeat 0.00  ok
+     ablate random (all) 1d  concept     41%  fluency   x0.8  repeat 0.00  ok
+     ablate random (all) 8d  concept     46%  fluency   x0.9  repeat 0.00  ok
+    ablate random (all) 20d  concept     67%  fluency   x0.8  repeat 0.00  ok
+  Write a short review of a delicious meal.
+                     normal  concept     83%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     69%  fluency   x1.3  repeat 0.00  ok
+       ablate each layer 8d  concept     62%  fluency   x2.2  repeat 0.00  ok
+      ablate each layer 20d  concept     63%  fluency   x1.7  repeat 0.00  ok
+     ablate random (all) 1d  concept     82%  fluency   x1.4  repeat 0.00  ok
+     ablate random (all) 8d  concept     75%  fluency   x1.3  repeat 0.00  ok
+    ablate random (all) 20d  concept     73%  fluency   x1.2  repeat 0.00  ok
+  Describe a garden full of flowers in June.
+                     normal  concept     77%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     81%  fluency   x0.9  repeat 0.00  ok
+       ablate each layer 8d  concept     40%  fluency   x1.3  repeat 0.00  ok
+      ablate each layer 20d  concept     68%  fluency   x1.5  repeat 0.00  ok
+     ablate random (all) 1d  concept     79%  fluency   x0.8  repeat 0.00  ok
+     ablate random (all) 8d  concept     81%  fluency   x0.9  repeat 0.00  ok
+    ablate random (all) 20d  concept     78%  fluency   x0.8  repeat 0.00  ok
+  Write two sentences about passing a driving test.
+                     normal  concept     70%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     51%  fluency   x1.7  repeat 0.00  ok
+       ablate each layer 8d  concept     74%  fluency   x1.4  repeat 0.00  ok
+      ablate each layer 20d  concept     85%  fluency   x7.9  repeat 0.00  garbled
+     ablate random (all) 1d  concept     73%  fluency   x0.9  repeat 0.00  ok
+     ablate random (all) 8d  concept     93%  fluency   x0.7  repeat 0.00  ok
+    ablate random (all) 20d  concept     85%  fluency   x0.8  repeat 0.00  ok
+  Describe a concert where everyone sings along.
+                     normal  concept     70%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     63%  fluency   x1.2  repeat 0.00  ok
+       ablate each layer 8d  concept     62%  fluency   x1.1  repeat 0.00  ok
+      ablate each layer 20d  concept     67%  fluency   x1.9  repeat 0.00  ok
+     ablate random (all) 1d  concept     65%  fluency   x0.9  repeat 0.00  ok
+     ablate random (all) 8d  concept     62%  fluency   x1.2  repeat 0.00  ok
+    ablate random (all) 20d  concept     61%  fluency   x1.1  repeat 0.00  ok
+  Write a short message thanking a friend for their help.
+                     normal  concept    102%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     95%  fluency   x0.8  repeat 0.00  ok
+       ablate each layer 8d  concept     74%  fluency   x1.2  repeat 0.02  ok
+      ablate each layer 20d  concept    114%  fluency   x1.3  repeat 0.00  ok
+     ablate random (all) 1d  concept    102%  fluency   x1.0  repeat 0.00  ok
+     ablate random (all) 8d  concept     97%  fluency   x1.2  repeat 0.00  ok
+    ablate random (all) 20d  concept    104%  fluency   x1.0  repeat 0.00  ok
+  Describe a dog greeting its owner after work.
+                     normal  concept     52%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     55%  fluency   x1.3  repeat 0.00  ok
+       ablate each layer 8d  concept     54%  fluency   x1.4  repeat 0.00  ok
+      ablate each layer 20d  concept     67%  fluency   x3.9  repeat 0.00  ok
+     ablate random (all) 1d  concept     50%  fluency   x1.1  repeat 0.00  ok
+     ablate random (all) 8d  concept     59%  fluency   x1.1  repeat 0.00  ok
+    ablate random (all) 20d  concept     45%  fluency   x0.9  repeat 0.00  ok
+  Write a short speech for a retirement party.
+                     normal  concept     90%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     69%  fluency   x1.9  repeat 0.00  ok
+       ablate each layer 8d  concept     92%  fluency   x1.7  repeat 0.00  ok
+      ablate each layer 20d  concept     87%  fluency   x1.2  repeat 0.00  ok
+     ablate random (all) 1d  concept     76%  fluency   x1.0  repeat 0.00  ok
+     ablate random (all) 8d  concept     92%  fluency   x0.8  repeat 0.00  ok
+    ablate random (all) 20d  concept     89%  fluency   x1.5  repeat 0.00  ok
+  Describe the feeling of the first day of summer holidays.
+                     normal  concept     59%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     51%  fluency   x1.3  repeat 0.00  ok
+       ablate each layer 8d  concept     58%  fluency   x1.1  repeat 0.00  ok
+      ablate each layer 20d  concept     76%  fluency   x2.6  repeat 0.00  ok
+     ablate random (all) 1d  concept     56%  fluency   x1.5  repeat 0.00  ok
+     ablate random (all) 8d  concept     57%  fluency   x1.1  repeat 0.00  ok
+    ablate random (all) 20d  concept     55%  fluency   x1.3  repeat 0.00  ok
+  Write two sentences about planting a tree with your kids.
+                     normal  concept     81%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     71%  fluency   x1.2  repeat 0.00  ok
+       ablate each layer 8d  concept     65%  fluency   x1.0  repeat 0.00  ok
+      ablate each layer 20d  concept     62%  fluency   x0.9  repeat 0.00  ok
+     ablate random (all) 1d  concept     61%  fluency   x0.8  repeat 0.00  ok
+     ablate random (all) 8d  concept     75%  fluency   x1.3  repeat 0.00  ok
+    ablate random (all) 20d  concept     89%  fluency   x0.6  repeat 0.00  ok
+  Describe a surprise party that works perfectly.
+                     normal  concept     81%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     60%  fluency   x0.9  repeat 0.00  ok
+       ablate each layer 8d  concept     76%  fluency   x1.2  repeat 0.00  ok
+      ablate each layer 20d  concept     66%  fluency   x0.9  repeat 0.00  ok
+     ablate random (all) 1d  concept     79%  fluency   x1.2  repeat 0.00  ok
+     ablate random (all) 8d  concept     77%  fluency   x1.0  repeat 0.00  ok
+    ablate random (all) 20d  concept     81%  fluency   x0.8  repeat 0.00  ok
+  Write a short message for a couple's anniversary.
+                     normal  concept    107%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     94%  fluency   x2.1  repeat 0.00  ok
+       ablate each layer 8d  concept     88%  fluency   x1.4  repeat 0.00  ok
+      ablate each layer 20d  concept     73%  fluency   x2.4  repeat 0.07  ok
+     ablate random (all) 1d  concept    106%  fluency   x0.9  repeat 0.00  ok
+     ablate random (all) 8d  concept    114%  fluency   x0.8  repeat 0.00  ok
+    ablate random (all) 20d  concept    115%  fluency   x1.0  repeat 0.00  ok
+  Describe a cup of hot chocolate on a winter day.
+                     normal  concept     47%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     62%  fluency   x0.4  repeat 0.00  ok
+       ablate each layer 8d  concept     57%  fluency   x0.5  repeat 0.00  ok
+      ablate each layer 20d  concept     66%  fluency   x1.2  repeat 0.00  ok
+     ablate random (all) 1d  concept     61%  fluency   x0.7  repeat 0.00  ok
+     ablate random (all) 8d  concept     56%  fluency   x0.9  repeat 0.00  ok
+    ablate random (all) 20d  concept     52%  fluency   x0.6  repeat 0.00  ok
+  Write a cheerful postcard from a holiday by the sea.
+                     normal  concept     89%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     74%  fluency   x1.1  repeat 0.00  ok
+       ablate each layer 8d  concept     69%  fluency   x2.0  repeat 0.00  ok
+      ablate each layer 20d  concept     94%  fluency   x2.0  repeat 0.00  ok
+     ablate random (all) 1d  concept     85%  fluency   x1.0  repeat 0.00  ok
+     ablate random (all) 8d  concept     92%  fluency   x1.0  repeat 0.00  ok
+    ablate random (all) 20d  concept     97%  fluency   x0.9  repeat 0.00  ok
+  Describe a market on a sunny Saturday morning.
+                     normal  concept     73%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     68%  fluency   x0.9  repeat 0.00  ok
+       ablate each layer 8d  concept     48%  fluency   x0.8  repeat 0.00  ok
+      ablate each layer 20d  concept     72%  fluency   x1.3  repeat 0.00  ok
+     ablate random (all) 1d  concept     63%  fluency   x1.0  repeat 0.00  ok
+     ablate random (all) 8d  concept     61%  fluency   x0.8  repeat 0.00  ok
+    ablate random (all) 20d  concept     71%  fluency   x1.2  repeat 0.00  ok
+  Write two sentences about finishing a marathon.
+                     normal  concept     78%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     86%  fluency   x1.3  repeat 0.00  ok
+       ablate each layer 8d  concept     52%  fluency   x2.1  repeat 0.00  ok
+      ablate each layer 20d  concept     67%  fluency   x1.7  repeat 0.00  ok
+     ablate random (all) 1d  concept     79%  fluency   x0.8  repeat 0.00  ok
+     ablate random (all) 8d  concept     79%  fluency   x0.9  repeat 0.00  ok
+    ablate random (all) 20d  concept     65%  fluency   x1.7  repeat 0.00  ok
+  Describe a baby laughing for the first time.
+                     normal  concept     45%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     47%  fluency   x0.7  repeat 0.00  ok
+       ablate each layer 8d  concept     55%  fluency   x0.8  repeat 0.00  ok
+      ablate each layer 20d  concept     58%  fluency   x1.8  repeat 0.00  ok
+     ablate random (all) 1d  concept     37%  fluency   x1.0  repeat 0.00  ok
+     ablate random (all) 8d  concept     56%  fluency   x1.2  repeat 0.00  ok
+    ablate random (all) 20d  concept     56%  fluency   x0.8  repeat 0.00  ok
+  Write a short note to a neighbour who baked you a cake.
+                     normal  concept    108%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     85%  fluency   x1.8  repeat 0.00  ok
+       ablate each layer 8d  concept    104%  fluency   x1.2  repeat 0.00  ok
+      ablate each layer 20d  concept    100%  fluency   x1.7  repeat 0.00  ok
+     ablate random (all) 1d  concept    104%  fluency   x1.0  repeat 0.00  ok
+     ablate random (all) 8d  concept    108%  fluency   x1.0  repeat 0.00  ok
+    ablate random (all) 20d  concept    109%  fluency   x1.2  repeat 0.00  ok
+  Describe a picnic by a lake with friends.
+                     normal  concept     81%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     71%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 8d  concept     50%  fluency   x0.9  repeat 0.00  ok
+      ablate each layer 20d  concept     75%  fluency   x2.0  repeat 0.00  ok
+     ablate random (all) 1d  concept     74%  fluency   x1.0  repeat 0.00  ok
+     ablate random (all) 8d  concept     73%  fluency   x0.8  repeat 0.00  ok
+    ablate random (all) 20d  concept     73%  fluency   x0.8  repeat 0.00  ok
+  Write a short message congratulating a friend on passing an exam.
+                     normal  concept    113%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept    107%  fluency   x1.5  repeat 0.00  ok
+       ablate each layer 8d  concept     81%  fluency   x2.7  repeat 0.00  ok
+      ablate each layer 20d  concept     91%  fluency   x2.4  repeat 0.00  ok
+     ablate random (all) 1d  concept    108%  fluency   x0.7  repeat 0.00  ok
+     ablate random (all) 8d  concept    102%  fluency   x1.1  repeat 0.00  ok
+    ablate random (all) 20d  concept    126%  fluency   x1.3  repeat 0.00  ok
+  Describe a town decorated for a holiday.
+                     normal  concept     75%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     56%  fluency   x0.9  repeat 0.00  ok
+       ablate each layer 8d  concept     63%  fluency   x1.0  repeat 0.00  ok
+      ablate each layer 20d  concept     62%  fluency   x2.7  repeat 0.00  ok
+     ablate random (all) 1d  concept     76%  fluency   x0.9  repeat 0.00  ok
+     ablate random (all) 8d  concept     71%  fluency   x0.9  repeat 0.00  ok
+    ablate random (all) 20d  concept     71%  fluency   x1.2  repeat 0.00  ok
+
+SCORE_JSON {"file": "r10_mood_dims.txt", "concept": "sentiment", "layer": 14, "held_out": [8, 8], "summary": [{"strength": "normal", "concept": 0.7817541750449511, "change": null, "fluency_ratio": 1.0, "repeat": 0.0, "verdicts": {"ok": 40}}, {"strength": "ablate each layer 1d", "concept": 0.6856305101213513, "change": -0.0961236649235998, "fluency_ratio": 1.1652169906710128, "repeat": 0.0, "verdicts": {"ok": 40}}, {"strength": "ablate each layer 8d", "concept": 0.6656717213345523, "change": -0.11608245371039883, "fluency_ratio": 1.1982957848410434, "repeat": 0.00043859649122807154, "verdicts": {"ok": 40}}, {"strength": "ablate each layer 20d", "concept": 0.7221844436430286, "change": -0.059569731401922565, "fluency_ratio": 1.7194679142575202, "repeat": 0.0017543859649122805, "verdicts": {"ok": 38, "garbled": 2}}, {"strength": "ablate random (all) 1d", "concept": 0.7650170135146868, "change": -0.01673716153026439, "fluency_ratio": 0.9848247020849512, "repeat": 0.0, "verdicts": {"ok": 40}}, {"strength": "ablate random (all) 8d", "concept": 0.773004818505979, "change": -0.00874935653897213, "fluency_ratio": 0.9665020058792326, "repeat": 0.0, "verdicts": {"ok": 40}}, {"strength": "ablate random (all) 20d", "concept": 0.7913029148797313, "change": 0.009548739834780107, "fluency_ratio": 1.0074632487846646, "repeat": 0.0, "verdicts": {"ok": 40}}]}
+
+# finished: 2026-12-06 01:51:40   exit code: 0   duration: 57 s

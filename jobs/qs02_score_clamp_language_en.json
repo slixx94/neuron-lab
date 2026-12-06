@@ -1,0 +1,11 @@
+{
+ "args": [
+  "score",
+  "--file",
+  "lab_output/q02_clamp_language_en.txt",
+  "--concept",
+  "language"
+ ],
+ "timeout_minutes": 20,
+ "note": "score q02_clamp_language_en"
+}

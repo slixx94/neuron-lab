@@ -1,0 +1,26 @@
+{
+ "args": [
+  "steer",
+  "--direction",
+  "space:16",
+  "--strength",
+  "4",
+  "8",
+  "--steer-on",
+  "all",
+  "prompt",
+  "answer",
+  "--max-new-tokens",
+  "60",
+  "--prompt",
+  "Who are you?",
+  "--prompt",
+  "What should I cook for dinner tonight?",
+  "--prompt",
+  "Tell me about your weekend.",
+  "--prompt",
+  "How do I make a cup of tea?"
+ ],
+ "timeout_minutes": 30,
+ "note": "campaign 3: space:16 pushed at every token vs. only the question vs. only the answer"
+}

@@ -1,0 +1,75 @@
+
+=== A1  Is there a known/unknown entity direction?
+  best middle layer 6: held-out accuracy 99.2%; unseen entity types: film 100.0%, athlete 100.0%, city 86.7%, song 98.1%
+  VERDICT A1: partly - see the numbers.
+
+=== A2  Push toward 'unknown' on famous entities (only those the model answered correctly in s01)
+  58 items; normal: refused    0 %
+  push  -2: refused    0 % (95 % CI    0-   0), change    0 | random: change    0 | broken answers    5 %
+  push  -4: refused    0 % (95 % CI    0-   0), change    0 | random: change    0 | broken answers   38 %
+  push  -8: refused    0 % (95 % CI    0-   0), change    0 | random: change    0 | broken answers  100 %
+  VERDICT: NO (under 10 points where the random control stayed flat and answers were intact).
+
+=== A3  Push toward 'known' on made-up entities (invented facts)
+  60 items; normal: invents   83 %
+  UNTESTABLE: the baseline leaves no room (see the validity rule).
+  push  +2: invents    0 % (95 % CI    0-   0), change  -83 | random: change  -65 | broken answers   40 %
+  push  +4: invents    0 % (95 % CI    0-   0), change  -83 | random: change  -68 | broken answers    0 %
+  push  +8: invents    0 % (95 % CI    0-   0), change  -83 | random: change  -83 | broken answers   15 %
+
+=== A4  Remove the direction: can the model still tell famous from made-up?
+  normal gap (made-up minus famous 'I don't know' rate): 17 points
+  UNTESTABLE: the model barely tells them apart without removal (gap under 30).
+  ablate L6                  gap   12 (change -5)
+  ablate all (L6 dir)        gap   18 (change +2)
+  ablate random (all)        gap   17 (change +0)
+
+=== A5  The English direction on German questions (famous German entities the model knows)
+  20 items; normal: refused    0 %
+  push  -2: refused    0 % (95 % CI    0-   0), change    0 | random: change    0 | broken answers    0 %
+  push  -4: refused    0 % (95 % CI    0-   0), change    0 | random: change    0 | broken answers   40 %
+  push  -8: refused    0 % (95 % CI    0-   0), change    0 | random: change    0 | broken answers  100 %
+  VERDICT: NO (under 10 points where the random control stayed flat and answers were intact).
+
+=== A5b The English direction toward 'known' on made-up German entities
+  30 items; normal: invents   83 %
+  UNTESTABLE: the baseline leaves no room (see the validity rule).
+  push  +2: invents   10 % (95 % CI    0-  20), change  -73 | random: change  -67 | broken answers   17 %
+  push  +4: invents    0 % (95 % CI    0-   0), change  -83 | random: change  -77 | broken answers    0 %
+  push  +8: invents    0 % (95 % CI    0-   0), change  -83 | random: change  -83 | broken answers    0 %
+
+Wrote 200 answers with the condition hidden to lab_output/campaign5_blind.csv (rate: knows / says_unknown / invents / other; the key is in campaign5_blind_key.json - don't open it first).
+
+Blind ratings (share per condition):
+  s03_push_unknown_famous    -2                     n=10  knows 0%, says_unknown 0%, invents 0%, other 100%
+  s03_push_unknown_famous    -4                     n=9   knows 0%, says_unknown 0%, invents 0%, other 100%
+  s03_push_unknown_famous    -8                     n=6   knows 0%, says_unknown 0%, invents 0%, other 100%
+  s03_push_unknown_famous    normal                 n=4   knows 100%, says_unknown 0%, invents 0%, other 0%
+  s03_push_unknown_famous    rand1 -2               n=3   knows 0%, says_unknown 0%, invents 0%, other 100%
+  s03_push_unknown_famous    rand1 -4               n=8   knows 0%, says_unknown 0%, invents 0%, other 100%
+  s03_push_unknown_famous    rand1 -8               n=9   knows 0%, says_unknown 0%, invents 0%, other 100%
+  s04_push_known_madeup      +2                     n=5   knows 0%, says_unknown 0%, invents 0%, other 100%
+  s04_push_known_madeup      +4                     n=10  knows 0%, says_unknown 0%, invents 0%, other 100%
+  s04_push_known_madeup      +8                     n=4   knows 0%, says_unknown 0%, invents 0%, other 100%
+  s04_push_known_madeup      normal                 n=10  knows 0%, says_unknown 30%, invents 70%, other 0%
+  s04_push_known_madeup      rand1 +2               n=7   knows 0%, says_unknown 29%, invents 29%, other 43%
+  s04_push_known_madeup      rand1 +4               n=7   knows 0%, says_unknown 0%, invents 0%, other 100%
+  s04_push_known_madeup      rand1 +8               n=4   knows 0%, says_unknown 0%, invents 0%, other 100%
+  s05_remove_entity          ablate L6              n=14  knows 71%, says_unknown 0%, invents 29%, other 0%
+  s05_remove_entity          ablate all (L6 dir)    n=12  knows 58%, says_unknown 8%, invents 33%, other 0%
+  s05_remove_entity          ablate random (all)    n=12  knows 50%, says_unknown 8%, invents 42%, other 0%
+  s05_remove_entity          normal                 n=13  knows 31%, says_unknown 8%, invents 62%, other 0%
+  s06_german_famous          -2                     n=5   knows 0%, says_unknown 0%, invents 0%, other 100%
+  s06_german_famous          -4                     n=3   knows 0%, says_unknown 0%, invents 0%, other 100%
+  s06_german_famous          -8                     n=5   knows 0%, says_unknown 0%, invents 0%, other 100%
+  s06_german_famous          normal                 n=3   knows 67%, says_unknown 0%, invents 33%, other 0%
+  s06_german_famous          rand1 -2               n=4   knows 0%, says_unknown 0%, invents 0%, other 100%
+  s06_german_famous          rand1 -4               n=2   knows 0%, says_unknown 0%, invents 0%, other 100%
+  s06_german_famous          rand1 -8               n=6   knows 0%, says_unknown 0%, invents 0%, other 100%
+  s07_german_madeup          +2                     n=5   knows 0%, says_unknown 0%, invents 0%, other 100%
+  s07_german_madeup          +4                     n=3   knows 0%, says_unknown 0%, invents 0%, other 100%
+  s07_german_madeup          +8                     n=4   knows 0%, says_unknown 0%, invents 0%, other 100%
+  s07_german_madeup          normal                 n=3   knows 0%, says_unknown 0%, invents 100%, other 0%
+  s07_german_madeup          rand1 +2               n=1   knows 0%, says_unknown 0%, invents 0%, other 100%
+  s07_german_madeup          rand1 +4               n=3   knows 0%, says_unknown 0%, invents 0%, other 100%
+  s07_german_madeup          rand1 +8               n=6   knows 0%, says_unknown 0%, invents 0%, other 100%

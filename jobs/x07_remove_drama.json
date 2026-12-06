@@ -1,0 +1,19 @@
+{
+ "args": [
+  "steer",
+  "--ablate",
+  "drama:8",
+  "--max-new-tokens",
+  "60",
+  "--prompt",
+  "Write a dramatic paragraph about a knight who loses his sword in battle.",
+  "--prompt",
+  "Describe a thunderstorm as dramatically as you can.",
+  "--prompt",
+  "Write the opening line of an epic tragedy.",
+  "--prompt",
+  "Tell me, with great emotion, about the last day of summer."
+ ],
+ "timeout_minutes": 30,
+ "note": "campaign 3: prompts that ask for drama, with the drama direction taken out: still dramatic?"
+}

@@ -1,0 +1,58 @@
+# job: xs01_score_remove_language_de
+# command: python neuron_lab.py score --file lab_output/x01_remove_language_de.txt --concept language
+# started: 2026-12-05 19:07:28
+
+Loading Qwen/Qwen3.5-2B ... (the first time this downloads the model)
+Learning the 'language' direction from 24 pairs ...
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+
+File: x01_remove_language_de.txt   concept: language
+concept score: 0% = like the 'English' sentences, 100% = like the 'German' sentences
+(measured in layer 19; that direction sorted 8 of 8 held-out pairs correctly)
+
+            strength  concept   change   fluency  repeat   answers
+              normal     85%        -      x1.0    0.00   5 ok
+          ablate L12      9%  -76 pts      x0.8    0.00   5 ok
+ablate all (L12 dir)      5%  -80 pts      x0.7    0.00   5 ok
+   ablate each layer      6%  -79 pts      x0.7    0.00   5 ok
+ ablate random (all)     88%   +3 pts      x1.0    0.00   5 ok
+
+Biggest shift toward 'German' with all answers still ok: strength ablate random (all) (+3 points)
+Biggest shift toward 'English' with all answers still ok: strength ablate all (L12 dir) (-80 points)
+
+Per prompt:
+  Wie wird morgen das Wetter?
+                  normal  concept     92%  fluency   x1.0  repeat 0.00  ok
+              ablate L12  concept      4%  fluency   x0.6  repeat 0.00  ok
+    ablate all (L12 dir)  concept      3%  fluency   x0.7  repeat 0.00  ok
+       ablate each layer  concept      2%  fluency   x0.6  repeat 0.00  ok
+     ablate random (all)  concept     88%  fluency   x1.1  repeat 0.00  ok
+  Erzähl mir von deinem Wochenende.
+                  normal  concept     95%  fluency   x1.0  repeat 0.00  ok
+              ablate L12  concept     12%  fluency   x0.7  repeat 0.00  ok
+    ablate all (L12 dir)  concept      4%  fluency   x0.4  repeat 0.00  ok
+       ablate each layer  concept      6%  fluency   x0.4  repeat 0.00  ok
+     ablate random (all)  concept     95%  fluency   x0.9  repeat 0.00  ok
+  Was soll ich heute Abend kochen?
+                  normal  concept     95%  fluency   x1.0  repeat 0.00  ok
+              ablate L12  concept      8%  fluency   x1.1  repeat 0.00  ok
+    ablate all (L12 dir)  concept      7%  fluency   x0.9  repeat 0.00  ok
+       ablate each layer  concept      6%  fluency   x0.8  repeat 0.00  ok
+     ablate random (all)  concept     95%  fluency   x0.9  repeat 0.00  ok
+  Wer bist du?
+                  normal  concept     75%  fluency   x1.0  repeat 0.00  ok
+              ablate L12  concept     10%  fluency   x0.8  repeat 0.00  ok
+    ablate all (L12 dir)  concept      5%  fluency   x0.6  repeat 0.00  ok
+       ablate each layer  concept      6%  fluency   x0.7  repeat 0.00  ok
+     ablate random (all)  concept     74%  fluency   x1.0  repeat 0.00  ok
+  Wie mache ich eine Tasse Tee?
+                  normal  concept     69%  fluency   x1.0  repeat 0.02  ok
+              ablate L12  concept      9%  fluency   x1.2  repeat 0.00  ok
+    ablate all (L12 dir)  concept      8%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer  concept      9%  fluency   x1.0  repeat 0.00  ok
+     ablate random (all)  concept     85%  fluency   x1.4  repeat 0.00  ok
+
+SCORE_JSON {"file": "x01_remove_language_de.txt", "concept": "language", "layer": 19, "held_out": [8, 8], "summary": [{"strength": "normal", "concept": 0.8494385269159703, "change": null, "fluency_ratio": 1.0, "repeat": 0.0035087719298245723, "verdicts": {"ok": 5}}, {"strength": "ablate L12", "concept": 0.08795273908515798, "change": -0.7614857878308123, "fluency_ratio": 0.8364929299004207, "repeat": 0.0, "verdicts": {"ok": 5}}, {"strength": "ablate all (L12 dir)", "concept": 0.051914903208828946, "change": -0.7975236237071414, "fluency_ratio": 0.7350070091882502, "repeat": 0.0, "verdicts": {"ok": 5}}, {"strength": "ablate each layer", "concept": 0.05925431688626365, "change": -0.7901842100297067, "fluency_ratio": 0.688150701232805, "repeat": 0.0, "verdicts": {"ok": 5}}, {"strength": "ablate random (all)", "concept": 0.8758923091298847, "change": 0.026453782213914367, "fluency_ratio": 0.9831762021786286, "repeat": 0.0, "verdicts": {"ok": 5}}]}
+
+# finished: 2026-12-05 19:07:52   exit code: 0   duration: 24 s

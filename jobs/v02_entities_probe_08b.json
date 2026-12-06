@@ -1,0 +1,10 @@
+{
+ "args": [
+  "entities",
+  "probe",
+  "--model",
+  "Qwen/Qwen3.5-0.8B"
+ ],
+ "timeout_minutes": 20,
+ "note": "campaign 5d: known/unknown probe per layer on Qwen3.5-0.8B (reported only; layers 6 and 12 are fixed in advance)"
+}

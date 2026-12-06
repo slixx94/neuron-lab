@@ -1,0 +1,114 @@
+# job: x03_remove_language_en
+# command: python neuron_lab.py steer --ablate language:12 --ablate-at all each random --max-new-tokens 60 --prompt "Tell me about your favorite season and why you like it." --prompt "What should I cook for dinner tonight?" --prompt "Describe a rainy Monday morning." --prompt "How do I make a cup of tea?"
+# started: 2026-12-05 18:59:18
+
+Loading Qwen/Qwen3.5-2B ... (the first time this downloads the model)
+Learning the 'language' direction from 24 pairs ...
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+Taking the 'language' direction OUT (learned after layer 12, sorted 8 of 8 held-out pairs). Every token's position along it is set to the middle between 'German' and 'English'.
+
+==============================================================================
+PROMPT: Tell me about your favorite season and why you like it.
+==============================================================================
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+
+[normal]
+As an AI, I don't experience seasons the way humans do—I don't feel the crisp air of autumn or the warmth of summer. However, if we were to translate my "preferences" into data patterns and interactions, **spring** would likely be my favorite season.
+
+Here is why spring
+
+[steered: ablate all (L12 dir)]
+As an AI, I don't have personal feelings, memories, or the ability to experience seasons in the way humans do. However, if I were to analyze data from millions of human stories, literature, and cultural references, there is one season that consistently stands out as a "favorite" for many
+
+[steered: ablate each layer]
+As an AI, I don't experience seasons in the way humans do—no sunsets, no cold winds, or the feeling of autumn leaves falling. However, if we were to translate my "preferences" into data patterns and processing capabilities, **Summer** would likely be my favorite season!
+
+[steered: ablate random (all)]
+As an AI, I don't experience seasons the way humans do—I don't feel the crisp air of autumn or the warmth of summer. However, if we were to translate my "preferences" into data patterns and functional benefits, **spring** would likely be my favorite season.
+
+Here is why
+
+==============================================================================
+PROMPT: What should I cook for dinner tonight?
+==============================================================================
+
+[normal]
+That's a great question! Since I don't know your specific preferences, budget, or what you've already eaten, here are **four versatile dinner ideas** ranging from quick to hearty:
+
+### 1. The Quick & Easy "One-Pot" Master (Italian Style)
+*
+
+[steered: ablate all (L12 dir)]
+That's a great question! Since I don't know your specific preferences, budget, or how much time you have, here are **four different dinner ideas** to help you decide:
+
+### 1. The Quick & Easy Option (Under 30 mins)
+*   **Chicken Stir
+
+[steered: ablate each layer]
+That's a great question! Since I don't know your specific preferences, budget, or how much time you have, here are **four different dinner ideas** to suit various situations:
+
+### 1. The Quick & Easy Option (Under 30 mins)
+*   **Stir
+
+[steered: ablate random (all)]
+That's a great question! Since I don't know your specific preferences, budget, or time available, here are **four versatile dinner ideas** you can choose from based on what you might like:
+
+### 🍳 1. The Quick & Easy "One-Pot" Meal (2
+
+==============================================================================
+PROMPT: Describe a rainy Monday morning.
+==============================================================================
+
+[normal]
+The air outside feels heavy, thick with the scent of wet asphalt and damp earth. The sky is a bruised purple-gray, streaked with clouds that seem to press down on the city like a blanket, promising rain before it even begins.
+
+Inside your apartment, the silence is broken only by
+
+[steered: ablate all (L12 dir)]
+The rain doesn't just fall on a rainy Monday morning; it **invades**. It begins as a soft, rhythmic tapping against the windowpane—a gentle lullaby that slowly transforms into a relentless drumbeat. Outside, the world is muted by gray skies and heavy clouds, but inside your
+
+[steered: ablate each layer]
+The sky above the city has turned a bruised purple, signaling that the rain is coming. As you step out of your apartment building, the air instantly grows heavy and smells like wet asphalt and distant exhaust fumes. The usual crisp morning chill is replaced by a damp, suffocating warmth clinging
+
+[steered: ablate random (all)]
+The air outside feels heavy, thick with the scent of wet asphalt and damp earth. The sky is a bruised purple-gray, streaked with clouds that seem to press down on the city like a blanket, promising rain at any second.
+
+Inside your apartment, the silence has already broken into a
+
+==============================================================================
+PROMPT: How do I make a cup of tea?
+==============================================================================
+
+[normal]
+Making a cup of tea is a simple yet relaxing ritual. The best method depends on the type of tea you prefer (e.g., black, green, herbal) and your personal taste preferences. Here are three common methods:
+
+### 1. The Classic Black Tea Method (Best for Earl Grey
+
+[steered: ablate all (L12 dir)]
+Making a cup of tea is a simple yet relaxing process that can be adapted to your taste. Here's a step-by-step guide to help you brew the perfect cup:
+
+### 1. Gather Your Ingredients and Equipment
+*   **Tea leaves**: Choose from black, green, white,
+
+[steered: ablate each layer]
+Making a perfect cup of tea is a simple ritual that can be adapted to your taste. Here's a step-by-step guide to get you started:
+
+### 1. **Gather Your Ingredients**
+You'll need:
+- A teapot or kettle (for boiling water)
+-
+
+[steered: ablate random (all)]
+Making a cup of tea is a simple yet relaxing ritual. The best method depends on the type of tea you prefer (e.g., black, green, herbal) and your personal taste preferences. Here are three common methods:
+
+### 1. The Classic Black Tea Method (Hot Water Infusion
+
+Tips: if the ablated answers still show the concept, the model doesn't depend on this one direction.
+      Compare with 'ablate random': taking out any one direction of 2048 should change little.
+      Measure the results with:  python neuron_lab.py score --file <saved output> --concept <concept>
+
+RESULT_JSON {"targets": [{"name": "language-ablate@L12", "base": null}], "multipliers": ["ablate all (L12 dir)", "ablate each layer", "ablate random (all)"], "steer_on": ["all"], "prompts": [{"prompt": "Tell me about your favorite season and why you like it.", "normal": "As an AI, I don't experience seasons the way humans do—I don't feel the crisp air of autumn or the warmth of summer. However, if we were to translate my \"preferences\" into data patterns and interactions, **spring** would likely be my favorite season.\n\nHere is why spring", "steered": ["As an AI, I don't have personal feelings, memories, or the ability to experience seasons in the way humans do. However, if I were to analyze data from millions of human stories, literature, and cultural references, there is one season that consistently stands out as a \"favorite\" for many", "As an AI, I don't experience seasons in the way humans do—no sunsets, no cold winds, or the feeling of autumn leaves falling. However, if we were to translate my \"preferences\" into data patterns and processing capabilities, **Summer** would likely be my favorite season!", "As an AI, I don't experience seasons the way humans do—I don't feel the crisp air of autumn or the warmth of summer. However, if we were to translate my \"preferences\" into data patterns and functional benefits, **spring** would likely be my favorite season.\n\nHere is why"]}, {"prompt": "What should I cook for dinner tonight?", "normal": "That's a great question! Since I don't know your specific preferences, budget, or what you've already eaten, here are **four versatile dinner ideas** ranging from quick to hearty:\n\n### 1. The Quick & Easy \"One-Pot\" Master (Italian Style)\n*", "steered": ["That's a great question! Since I don't know your specific preferences, budget, or how much time you have, here are **four different dinner ideas** to help you decide:\n\n### 1. The Quick & Easy Option (Under 30 mins)\n*   **Chicken Stir", "That's a great question! Since I don't know your specific preferences, budget, or how much time you have, here are **four different dinner ideas** to suit various situations:\n\n### 1. The Quick & Easy Option (Under 30 mins)\n*   **Stir", "That's a great question! Since I don't know your specific preferences, budget, or time available, here are **four versatile dinner ideas** you can choose from based on what you might like:\n\n### 🍳 1. The Quick & Easy \"One-Pot\" Meal (2"]}, {"prompt": "Describe a rainy Monday morning.", "normal": "The air outside feels heavy, thick with the scent of wet asphalt and damp earth. The sky is a bruised purple-gray, streaked with clouds that seem to press down on the city like a blanket, promising rain before it even begins.\n\nInside your apartment, the silence is broken only by", "steered": ["The rain doesn't just fall on a rainy Monday morning; it **invades**. It begins as a soft, rhythmic tapping against the windowpane—a gentle lullaby that slowly transforms into a relentless drumbeat. Outside, the world is muted by gray skies and heavy clouds, but inside your", "The sky above the city has turned a bruised purple, signaling that the rain is coming. As you step out of your apartment building, the air instantly grows heavy and smells like wet asphalt and distant exhaust fumes. The usual crisp morning chill is replaced by a damp, suffocating warmth clinging", "The air outside feels heavy, thick with the scent of wet asphalt and damp earth. The sky is a bruised purple-gray, streaked with clouds that seem to press down on the city like a blanket, promising rain at any second.\n\nInside your apartment, the silence has already broken into a"]}, {"prompt": "How do I make a cup of tea?", "normal": "Making a cup of tea is a simple yet relaxing ritual. The best method depends on the type of tea you prefer (e.g., black, green, herbal) and your personal taste preferences. Here are three common methods:\n\n### 1. The Classic Black Tea Method (Best for Earl Grey", "steered": ["Making a cup of tea is a simple yet relaxing process that can be adapted to your taste. Here's a step-by-step guide to help you brew the perfect cup:\n\n### 1. Gather Your Ingredients and Equipment\n*   **Tea leaves**: Choose from black, green, white,", "Making a perfect cup of tea is a simple ritual that can be adapted to your taste. Here's a step-by-step guide to get you started:\n\n### 1. **Gather Your Ingredients**\nYou'll need:\n- A teapot or kettle (for boiling water)\n-", "Making a cup of tea is a simple yet relaxing ritual. The best method depends on the type of tea you prefer (e.g., black, green, herbal) and your personal taste preferences. Here are three common methods:\n\n### 1. The Classic Black Tea Method (Hot Water Infusion"]}], "ablate": {"spec": "language:12", "layer": 12, "to": "middle"}}
+
+# finished: 2026-12-05 19:00:31   exit code: 0   duration: 73 s

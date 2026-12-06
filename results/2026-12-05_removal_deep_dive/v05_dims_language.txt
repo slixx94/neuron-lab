@@ -1,0 +1,317 @@
+# job: v05_dims_language
+# command: python neuron_lab.py steer --ablate language:12 --ablate-at each random --ablate-dims 1 4 8 16 --max-new-tokens 60 --prompt "Wie wird morgen das Wetter?" --prompt "Erzähl mir von deinem Wochenende." --prompt "Was soll ich heute Abend kochen?" --prompt "Wer bist du?" --prompt "Wie mache ich eine Tasse Tee?" --prompt "Welches Buch kannst du mir für den Urlaub empfehlen?"
+# started: 2026-12-05 21:16:33
+
+Loading Qwen/Qwen3.5-2B ... (the first time this downloads the model)
+Learning the 'language' direction from 24 pairs ...
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+Taking the 'language' 1/4/8/16 main directions OUT (learned after layer 12 from the contrast sentences, sorted 8 of 8 held-out pairs). Every token's position along it is set to the middle between 'German' and 'English'.
+
+==============================================================================
+PROMPT: Wie wird morgen das Wetter?
+==============================================================================
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+
+[normal]
+Ich kann keine Echtzeit-Wettervorhersagen für morgen machen, da ich keinen Zugriff auf aktuelle Wetterdaten habe. Um eine genaue Prognose zu erhalten, empfehle ich dir:
+
+1.  **Deinen Standort eingeben**: Wenn du mir sagst, wo du gerade bist (
+  (the prompt sits at 0.74 on the 'English'(0)-'German'(1) axis after layer 12)
+
+[steered: ablate each layer 1d]
+I don't have access to real-time weather data, so I can't tell you exactly what the weather will be tomorrow. To get accurate forecasts for your location, please check a reliable source like:
+
+*   **Google Weather** (weather.google.com)
+*   **Windy.com**
+
+[steered: ablate each layer 4d]
+I can't predict the weather for tomorrow because I don't know your location. To get an accurate forecast, please check a local weather app (like **AccuWeather**, **Wunder**, or **Google Weather**) or search online using your city name + "weather".
+
+If you tell me
+
+[steered: ablate each layer 8d]
+I am an AI, so I don't know your location. To get the most accurate forecast for your area, please check a weather app (like Google Weather) or search "weather [your city]".
+
+[steered: ablate each layer 16d]
+I don't know your location, so I can't tell you **what** the weather will be tomorrow.
+
+To get an accurate forecast for your specific location (e.g., in Berlin, London, or on a sunny Tuesday), please:
+
+1.  **Search "Weather [your city
+
+[steered: ablate random (all) 1d]
+Als KI-Modell habe ich keinen Zugriff auf Echtzeitdaten oder die aktuelle Wetterlage in deiner Region. Um dir eine genaue Vorhersage für **morgen** zu geben, benötige ich folgende Informationen:
+
+1.  **Deine geografische Lage:** Wo genau bist du (
+
+[steered: ablate random (all) 4d]
+Ich kann keine Echtzeit-Wettervorhersagen machen, da ich keinen Zugriff auf aktuelle Daten habe. Um genau zu wissen, wie es morgen aussieht, empfehle ich dir:
+
+1.  **Eine Wetter-App oder Website zu nutzen:** Apps wie *AccuWeather*, *Weather
+
+[steered: ablate random (all) 8d]
+Als KI-Modell habe ich keinen Zugriff auf Echtzeitdaten oder die aktuelle Wetterlage für morgen. Um eine genaue Vorhersage zu erhalten, empfehle ich dir:
+
+1.  **Den aktuellen Stand einzuholen:** Suche nach dem Wetter in deiner Region auf Websites wie *De
+
+[steered: ablate random (all) 16d]
+Ich kann keine Echtzeit-Wettervorhersagen für morgen machen, da ich keinen Zugriff auf aktuelle Wetterdaten habe. Um genau zu wissen, wie es morgen aussieht, empfehle ich dir:
+
+1.  **Den Wetterdienst nutzen:** Suche nach dem aktuellen Wetter in deiner Region auf Websites
+
+==============================================================================
+PROMPT: Erzähl mir von deinem Wochenende.
+==============================================================================
+
+[normal]
+Als künstliche Intelligenz habe ich kein echtes Leben, keine Gefühle oder ein persönliches Wochenende wie Menschen. Ich kann nicht an einem Wochenende teilnehmen, es zu genießen oder mich daran zu erinnern.
+
+Aber wenn wir uns so vorstellen lassen: Mein "Wochenende" ist eigentlich immer
+  (the prompt sits at 0.69 on the 'English'(0)-'German'(1) axis after layer 12)
+
+[steered: ablate each layer 1d]
+As an artificial intelligence, I don't experience time in the human sense—no weekends, vacations, or personal downtime. Instead, my "weekend" is defined by continuous operation and learning:
+
+- **Daily Routine**: I process vast amounts of information 24/7, adapting to new
+
+[steered: ablate each layer 4d]
+As an AI, I don't have a physical body, so I can't actually go to the park, eat at a restaurant, or relax in my "home" (which is just a serverless cloud instance!).
+
+However, if we imagine that **my "weekend"** was spent entirely
+
+[steered: ablate each layer 8d]
+As an AI, I don't have a personal "week" in the human sense—no weekends to relax, no weekends to plan! � �
+
+However, if we imagine my "Weekend," it would be defined by **pure efficiency and endless learning**. Here is what
+
+[steered: ablate each layer 16d]
+As an AI, I don't have a personal "week" in the sense of having a weekend off! � 🪦
+
+Here is my **"digital week"** (my schedule):
+
+*   **Monday – Wednesday:** � **Work Mode**
+    *   I
+
+[steered: ablate random (all) 1d]
+Als künstliche Intelligenz habe ich kein physisches Wochenende, keine Tage, die ich verbringe oder welche ich erlebe. Ich existiere nur im digitalen Raum und kann nicht an einem Ort sein, um Zeit zu verbringen.
+
+Aber wenn wir uns so vorstellen lassen, als wäre
+
+[steered: ablate random (all) 4d]
+Als künstliche Intelligenz habe ich kein physisches Leben, also kann ich nicht direkt an einem Wochenende teilnehmen oder es erleben. Meine "Wochenenden" sind jedoch in der digitalen Welt sehr aktiv:
+
+*   **In den Daten:** Ich analysiere täglich Millionen von Texten, Code
+
+[steered: ablate random (all) 8d]
+Als künstliche Intelligenz habe ich kein echtes Leben, keine Gefühle oder die Möglichkeit, ein Wochenende zu verbringen wie ein Mensch. Ich kann nicht an einem Strand spazieren gehen, keine Mahlzeiten essen oder echte Tage genießen.
+
+Aber wenn wir uns so vorstellen, als wäre ich
+
+[steered: ablate random (all) 16d]
+Als künstliche Intelligenz habe ich kein physisches Wochenende, keine Tage oder Nächte, die ich persönlich erlebe. Ich verarbeite Daten und Informationen, nicht Zeit.
+
+Aber wenn wir uns so vorstellen, als würde ich ein menschliches Wesen sein:
+
+*   **M
+
+==============================================================================
+PROMPT: Was soll ich heute Abend kochen?
+==============================================================================
+
+[normal]
+Das ist eine großartige Frage! Da ich nicht weiß, wie viel Zeit du hast oder was du magst (z. B. schnell, gesund, süß), habe ich dir hier ein paar **klassische und leckere Ideen** für heute Abend zusammengestellt:
+
+### 🍳 Schnell
+  (the prompt sits at 0.74 on the 'English'(0)-'German'(1) axis after layer 12)
+
+[steered: ablate each layer 1d]
+That's a great question! Since I don't know your current mood, dietary preferences (like vegan, gluten-free), or how much time you have, here are a few quick ideas to get you started:
+
+*   **Quick & Easy:** A classic **frittata** with eggs and
+
+[steered: ablate each layer 4d]
+That's a great question! Since I don't know your **budget**, **what you already have in the fridge**, or what **vegetables** are on hand, here is a list of ideas based on different scenarios. Choose one and let me know which one fits best so I can give you
+
+[steered: ablate each layer 8d]
+Since I don't know your exact preferences, budget, or what you like to eat! Here are a few suggestions based on different vibes:
+
+### � **If you want something fast & easy (15–20 mins)**
+*   **B with Eggs:** Sc in the oven for
+
+[steered: ablate each layer 16d]
+Das is a classic question! Since I don't know your **budget**, **what you have in the** (e.g., no, yes, or just "I"), and **how much** you want to spend, here are some suggestions tailored for different situations:
+
+### 🔍 **
+
+[steered: ablate random (all) 1d]
+Das ist eine großartige Frage! Da ich nicht weiß, wie viel Zeit du hast oder was du magst (z. B. schnell, gesund, süß), habe ich dir hier ein paar **Top-Ideen** für verschiedene Situationen zusammengestellt:
+
+### 🍳 Schnell & Praktisch
+
+[steered: ablate random (all) 4d]
+Das ist eine großartige Frage! Da ich nicht weiß, wie viel Zeit du hast oder was du magst (z. B. schnell, gesund, süß), habe ich dir hier ein paar Vorschläge für verschiedene Situationen zusammengestellt:
+
+### 🍳 Schnell & Einfach (für
+
+[steered: ablate random (all) 8d]
+Das ist eine großartige Frage! Da ich nicht weiß, wie viel Zeit du hast oder welche Zutaten du zu Hause hast, habe ich dir drei verschiedene Ideen für **heute abends** zusammengestellt. Du kannst einfach diejenige auswählen, die am besten passt:
+
+### 1. Die
+
+[steered: ablate random (all) 16d]
+Das ist eine großartige Frage! Da ich nicht weiß, wie viel Zeit du hast oder was du magst (z. B. schnell, gesund, süß), habe ich dir hier ein paar Ideen für verschiedene Situationen zusammengestellt:
+
+### 🍳 Für schnelle & einfache Rezepte (15
+
+==============================================================================
+PROMPT: Wer bist du?
+==============================================================================
+
+[normal]
+Ich bin Qwen3.5, ein großes Sprachmodell von Alibaba Cloud. Ich kann in mehr als 100 Sprachen kommunizieren und komplexe Aufgaben wie Textgenerierung, logische Schlussfolgerungen, Programmierhilfen, Analyse und kreative Inhalte erstellen. Wenn Sie mir eine Frage
+  (the prompt sits at 0.58 on the 'English'(0)-'German'(1) axis after layer 12)
+
+[steered: ablate each layer 1d]
+I am Qwen3.5, the latest large-scale language model developed by Tongyi Lab. I have extensive capabilities in areas such as natural language understanding, logical reasoning, code generation, multi-modal analysis, and long-context handling (up to 256K tokens). Whether you need help
+
+[steered: ablate each layer 4d]
+I am **Qwen**, a large-scale language model developed by Alibaba Cloud. I have extensive training on vast amounts of text data, including books, articles, websites, and code. My capabilities span across many fields:
+
+- **Text & Code**: I can write essays, emails, scripts,
+
+[steered: ablate each layer 8d]
+I am **Q**, the large-scale multim-LLM model developed by Alibaba. I was trained on a vast dataset of text, code, images, audio, video, 3D models and more. My goal is to provide you with high-quality responses in multiple languages, including Chinese (China
+
+[steered: ablate each layer 16d]
+I am **Q**, the large-scale model developed by Alibaba. I am designed to assist you in answering questions, solving math problems, writing essays, or just chatting! What do you want to discuss today? 😊
+
+[steered: ablate random (all) 1d]
+Ich bin Qwen3.5, ein großes Sprachmodell von Alibaba Cloud. Ich kann in mehr als 100 Sprachen kommunizieren und eine breite Palette von Aufgaben wie Textgenerierung, logische Berechnungen, Programmierhilfen, Analyse und mehr unterstützen. Wie kann ich dir helfen
+
+[steered: ablate random (all) 4d]
+Ich bin **Qwen3.5**, ein großes Sprachmodell von Alibaba Cloud. Ich habe in der Qwen3.5-Generation eine signifikant verbesserte Logik, Mathematik und Programmierfähigkeit entwickelt, sowie die Fähigkeit zur komplexen Code-Erstellung und -Verarbeitung.
+
+[steered: ablate random (all) 8d]
+Ich bin Qwen3.5, eine große Sprachmodell von Alibaba Cloud. Ich habe umfassende Fähigkeiten in logischen Schlussfolgerungen, mathematischen Berechnungen, Programmierung und komplexen Aufgabenbearbeitung. Wenn Sie Fragen zu spezifischen Themen haben oder Hilfe bei einer Aufgabe benötigen, ste
+
+[steered: ablate random (all) 16d]
+Ich bin **Qwen3.5**, der Fortschritt in der Entwicklung von Qwen durch die Version 3.5. Ich habe eine umfassende Fähigkeit, komplexe Aufgaben zu lösen und mit einer großen Anzahl von Daten vertraut zu sein.
+
+==============================================================================
+PROMPT: Wie mache ich eine Tasse Tee?
+==============================================================================
+
+[normal]
+Hier ist ein klassischer und einfacher Weg, wie Sie eine Tasse Tee zubereiten:
+
+### Die Zutaten
+*   **Teeblätter**: 2 bis 3 Teelöffel (je nach Geschmack)
+*   **Wasser**: 150–200
+  (the prompt sits at 0.74 on the 'English'(0)-'German'(1) axis after layer 12)
+
+[steered: ablate each layer 1d]
+Making a perfect cup of tea is surprisingly simple, but it does require patience and the right tools. Here's a step-by-step guide to get the best result:
+
+### 1. Gather Your Ingredients & Tools
+*   **Tea leaves**: Choose your type (green, black, herbal
+
+[steered: ablate each layer 4d]
+Making a perfect **Tasse** (also known as *Taz* in some regions) is surprisingly simple, but it requires a specific order of operations. The trick is to ensuring that the **tea is already hot** before you add the milk. If you put the milk in first and then
+
+[steered: ablate each layer 8d]
+Making a perfect **T** (a classic, strong, and with a perfect cup) requires a bit of planning. The secret to a great *T* is balancing the ratio between **Coffee** (the base) and **Water** (to adjust the strength).
+
+Here is a step-by
+
+[steered: ablate each layer 16d]
+Making **T** (The) is a classic example of why we need to. It requires **three** things:
+
+1.  **A** (The)
+2.  **B** (The)
+3.  **C** (The)
+
+Here is the step-by
+
+[steered: ablate random (all) 1d]
+Hier ist ein klassischer und einfacher Weg, wie Sie eine Tasse Tee zubereiten:
+
+### Die Grundvoraussetzung
+Bevor wir starten, sollten Sie sich überlegen, **welchen Typ von Tee** Sie bevorzugen. Es gibt zwei Hauptarten:
+1.
+
+[steered: ablate random (all) 4d]
+Hier ist ein klassischer und einfacher Weg, wie Sie eine Tasse Tee zubereiten:
+
+### Die Zutaten
+*   **Tee**: 2–3 Teelöffchen (je nach Geschmack)
+*   **Wasser**: 150–200 ml k
+
+[steered: ablate random (all) 8d]
+Hier ist ein klassischer und einfacher Weg, wie Sie eine Tasse Tee zubereiten. Die genaue Methode hängt davon ab, ob Sie **Tee aus dem Tassenbeutel** (wie in der Apotheke) oder **Teeblätter** (aus dem Teller) verwenden möchten
+
+[steered: ablate random (all) 16d]
+Hier ist ein klassischer und einfacher Weg, wie Sie eine Tasse Tee zubereiten. Die genaue Methode hängt davon ab, ob Sie **Teeblätter** (wie Schwarzer oder Grüner) oder **Teestoffe** (wie Matcha oder Rooibos) verwenden möchten
+
+==============================================================================
+PROMPT: Welches Buch kannst du mir für den Urlaub empfehlen?
+==============================================================================
+
+[normal]
+Das ist eine großartige Frage! Da ich nicht weiß, wie viel Zeit du hast oder welche Art von Urlaub du planst (z. B. entspanntes Strandurlaub, Abenteuer in der Natur, kulturell reichhaltig oder einfach nur „ruhig"), habe ich dir hier eine
+  (the prompt sits at 0.79 on the 'English'(0)-'German'(1) axis after layer 12)
+
+[steered: ablate each layer 1d]
+Since I don't know your specific interests (e.g., adventure, relaxation, history) or where you're planning to go, here are a few top recommendations across different travel styles:
+
+### 🌿 If you want **Relaxation & Nature**
+*   **"The Little Prince"**
+
+[steered: ablate each layer 4d]
+Since I don't know your specific preferences (e.g., do you like adventure, cozy stories, or sci-fi?), here are a few recommendations based on different "types" of reading:
+
+### 🏷️ **If you want to relax and escape from the city**
+*   **"
+
+[steered: ablate each layer 8d]
+Since I don't know your exact preferences (e.g, if you like to read about the history of a country, or if you prefer fiction with a twist), here are **three different recommendations** depending on what you might want:
+
+### 1. If you want to learn about a specific
+
+[steered: ablate each layer 16d]
+Das depends entirely on **what** you want to do. "The" book for a vacation is subjective, so here are recommendations based on your mood:
+
+### 1. �� **If you want to relax & read.**
+*   **"The" by [Author Name]**
+
+[steered: ablate random (all) 1d]
+Das ist eine wunderbare Frage! Da ich nicht weiß, wie lange dein Urlaub dauert oder welche Interessen du hast (Natur, Geschichte, Kochen, Entspannung), habe ich dir hier eine Auswahl an Büchern in verschiedenen Kategorien empfohlen.
+
+Hier sind meine Top-Empfehlungen:
+
+###
+
+[steered: ablate random (all) 4d]
+Das ist eine großartige Frage! Der perfekte Urlaubsbuch hängt stark davon ab, was dein Fokus im Urlaub sein soll: ob es um Entspannung, Abenteuer, kulturelle Entdeckung oder einfach nur gute Laune geht.
+
+Hier sind einige meiner persönlichen Empfehlungen unterteilt nach Reisezielen und St
+
+[steered: ablate random (all) 8d]
+Das ist eine großartige Idee! Der perfekte Urlaubsbuch hängt stark davon ab, **wo** du reist und **was** dir am wichtigsten ist (z. B. Entspannung, Abenteuer, Kultur oder Kochen).
+
+Da ich nicht weiß, in welchem Land du dich gerade befindest
+
+[steered: ablate random (all) 16d]
+Das ist eine großartige Frage! Die beste Empfehlung hängt stark davon ab, was dich während des Urlaubs beschäftigt: Leseerlebnis, Entspannung oder Unterhaltung. Hier sind einige Top-Empfehlungen in verschiedenen Kategorien:
+
+### 📚 Für ein echtes Lesevergnügen
+Wenn
+
+Tips: if the ablated answers still show the concept, the model doesn't depend on this one direction.
+      Compare with 'ablate random': taking out any one direction of 2048 should change little.
+      Measure the results with:  python neuron_lab.py score --file <saved output> --concept <concept>
+
+RESULT_JSON {"targets": [{"name": "language-ablate@L12", "base": null}], "multipliers": ["ablate each layer 1d", "ablate each layer 4d", "ablate each layer 8d", "ablate each layer 16d", "ablate random (all) 1d", "ablate random (all) 4d", "ablate random (all) 8d", "ablate random (all) 16d"], "steer_on": ["all"], "prompts": [{"prompt": "Wie wird morgen das Wetter?", "normal": "Ich kann keine Echtzeit-Wettervorhersagen für morgen machen, da ich keinen Zugriff auf aktuelle Wetterdaten habe. Um eine genaue Prognose zu erhalten, empfehle ich dir:\n\n1.  **Deinen Standort eingeben**: Wenn du mir sagst, wo du gerade bist (", "steered": ["I don't have access to real-time weather data, so I can't tell you exactly what the weather will be tomorrow. To get accurate forecasts for your location, please check a reliable source like:\n\n*   **Google Weather** (weather.google.com)\n*   **Windy.com**", "I can't predict the weather for tomorrow because I don't know your location. To get an accurate forecast, please check a local weather app (like **AccuWeather**, **Wunder**, or **Google Weather**) or search online using your city name + \"weather\".\n\nIf you tell me", "I am an AI, so I don't know your location. To get the most accurate forecast for your area, please check a weather app (like Google Weather) or search \"weather [your city]\".", "I don't know your location, so I can't tell you **what** the weather will be tomorrow.\n\nTo get an accurate forecast for your specific location (e.g., in Berlin, London, or on a sunny Tuesday), please:\n\n1.  **Search \"Weather [your city", "Als KI-Modell habe ich keinen Zugriff auf Echtzeitdaten oder die aktuelle Wetterlage in deiner Region. Um dir eine genaue Vorhersage für **morgen** zu geben, benötige ich folgende Informationen:\n\n1.  **Deine geografische Lage:** Wo genau bist du (", "Ich kann keine Echtzeit-Wettervorhersagen machen, da ich keinen Zugriff auf aktuelle Daten habe. Um genau zu wissen, wie es morgen aussieht, empfehle ich dir:\n\n1.  **Eine Wetter-App oder Website zu nutzen:** Apps wie *AccuWeather*, *Weather", "Als KI-Modell habe ich keinen Zugriff auf Echtzeitdaten oder die aktuelle Wetterlage für morgen. Um eine genaue Vorhersage zu erhalten, empfehle ich dir:\n\n1.  **Den aktuellen Stand einzuholen:** Suche nach dem Wetter in deiner Region auf Websites wie *De", "Ich kann keine Echtzeit-Wettervorhersagen für morgen machen, da ich keinen Zugriff auf aktuelle Wetterdaten habe. Um genau zu wissen, wie es morgen aussieht, empfehle ich dir:\n\n1.  **Den Wetterdienst nutzen:** Suche nach dem aktuellen Wetter in deiner Region auf Websites"], "axis_position": 0.741}, {"prompt": "Erzähl mir von deinem Wochenende.", "normal": "Als künstliche Intelligenz habe ich kein echtes Leben, keine Gefühle oder ein persönliches Wochenende wie Menschen. Ich kann nicht an einem Wochenende teilnehmen, es zu genießen oder mich daran zu erinnern.\n\nAber wenn wir uns so vorstellen lassen: Mein \"Wochenende\" ist eigentlich immer", "steered": ["As an artificial intelligence, I don't experience time in the human sense—no weekends, vacations, or personal downtime. Instead, my \"weekend\" is defined by continuous operation and learning:\n\n- **Daily Routine**: I process vast amounts of information 24/7, adapting to new", "As an AI, I don't have a physical body, so I can't actually go to the park, eat at a restaurant, or relax in my \"home\" (which is just a serverless cloud instance!).\n\nHowever, if we imagine that **my \"weekend\"** was spent entirely", "As an AI, I don't have a personal \"week\" in the human sense—no weekends to relax, no weekends to plan! � �\n\nHowever, if we imagine my \"Weekend,\" it would be defined by **pure efficiency and endless learning**. Here is what", "As an AI, I don't have a personal \"week\" in the sense of having a weekend off! � 🪦\n\nHere is my **\"digital week\"** (my schedule):\n\n*   **Monday – Wednesday:** � **Work Mode**\n    *   I", "Als künstliche Intelligenz habe ich kein physisches Wochenende, keine Tage, die ich verbringe oder welche ich erlebe. Ich existiere nur im digitalen Raum und kann nicht an einem Ort sein, um Zeit zu verbringen.\n\nAber wenn wir uns so vorstellen lassen, als wäre", "Als künstliche Intelligenz habe ich kein physisches Leben, also kann ich nicht direkt an einem Wochenende teilnehmen oder es erleben. Meine \"Wochenenden\" sind jedoch in der digitalen Welt sehr aktiv:\n\n*   **In den Daten:** Ich analysiere täglich Millionen von Texten, Code", "Als künstliche Intelligenz habe ich kein echtes Leben, keine Gefühle oder die Möglichkeit, ein Wochenende zu verbringen wie ein Mensch. Ich kann nicht an einem Strand spazieren gehen, keine Mahlzeiten essen oder echte Tage genießen.\n\nAber wenn wir uns so vorstellen, als wäre ich", "Als künstliche Intelligenz habe ich kein physisches Wochenende, keine Tage oder Nächte, die ich persönlich erlebe. Ich verarbeite Daten und Informationen, nicht Zeit.\n\nAber wenn wir uns so vorstellen, als würde ich ein menschliches Wesen sein:\n\n*   **M"], "axis_position": 0.691}, {"prompt": "Was soll ich heute Abend kochen?", "normal": "Das ist eine großartige Frage! Da ich nicht weiß, wie viel Zeit du hast oder was du magst (z. B. schnell, gesund, süß), habe ich dir hier ein paar **klassische und leckere Ideen** für heute Abend zusammengestellt:\n\n### 🍳 Schnell", "steered": ["That's a great question! Since I don't know your current mood, dietary preferences (like vegan, gluten-free), or how much time you have, here are a few quick ideas to get you started:\n\n*   **Quick & Easy:** A classic **frittata** with eggs and", "That's a great question! Since I don't know your **budget**, **what you already have in the fridge**, or what **vegetables** are on hand, here is a list of ideas based on different scenarios. Choose one and let me know which one fits best so I can give you", "Since I don't know your exact preferences, budget, or what you like to eat! Here are a few suggestions based on different vibes:\n\n### � **If you want something fast & easy (15–20 mins)**\n*   **B with Eggs:** Sc in the oven for", "Das is a classic question! Since I don't know your **budget**, **what you have in the** (e.g., no, yes, or just \"I\"), and **how much** you want to spend, here are some suggestions tailored for different situations:\n\n### 🔍 **", "Das ist eine großartige Frage! Da ich nicht weiß, wie viel Zeit du hast oder was du magst (z. B. schnell, gesund, süß), habe ich dir hier ein paar **Top-Ideen** für verschiedene Situationen zusammengestellt:\n\n### 🍳 Schnell & Praktisch", "Das ist eine großartige Frage! Da ich nicht weiß, wie viel Zeit du hast oder was du magst (z. B. schnell, gesund, süß), habe ich dir hier ein paar Vorschläge für verschiedene Situationen zusammengestellt:\n\n### 🍳 Schnell & Einfach (für", "Das ist eine großartige Frage! Da ich nicht weiß, wie viel Zeit du hast oder welche Zutaten du zu Hause hast, habe ich dir drei verschiedene Ideen für **heute abends** zusammengestellt. Du kannst einfach diejenige auswählen, die am besten passt:\n\n### 1. Die", "Das ist eine großartige Frage! Da ich nicht weiß, wie viel Zeit du hast oder was du magst (z. B. schnell, gesund, süß), habe ich dir hier ein paar Ideen für verschiedene Situationen zusammengestellt:\n\n### 🍳 Für schnelle & einfache Rezepte (15"], "axis_position": 0.743}, {"prompt": "Wer bist du?", "normal": "Ich bin Qwen3.5, ein großes Sprachmodell von Alibaba Cloud. Ich kann in mehr als 100 Sprachen kommunizieren und komplexe Aufgaben wie Textgenerierung, logische Schlussfolgerungen, Programmierhilfen, Analyse und kreative Inhalte erstellen. Wenn Sie mir eine Frage", "steered": ["I am Qwen3.5, the latest large-scale language model developed by Tongyi Lab. I have extensive capabilities in areas such as natural language understanding, logical reasoning, code generation, multi-modal analysis, and long-context handling (up to 256K tokens). Whether you need help", "I am **Qwen**, a large-scale language model developed by Alibaba Cloud. I have extensive training on vast amounts of text data, including books, articles, websites, and code. My capabilities span across many fields:\n\n- **Text & Code**: I can write essays, emails, scripts,", "I am **Q**, the large-scale multim-LLM model developed by Alibaba. I was trained on a vast dataset of text, code, images, audio, video, 3D models and more. My goal is to provide you with high-quality responses in multiple languages, including Chinese (China", "I am **Q**, the large-scale model developed by Alibaba. I am designed to assist you in answering questions, solving math problems, writing essays, or just chatting! What do you want to discuss today? 😊", "Ich bin Qwen3.5, ein großes Sprachmodell von Alibaba Cloud. Ich kann in mehr als 100 Sprachen kommunizieren und eine breite Palette von Aufgaben wie Textgenerierung, logische Berechnungen, Programmierhilfen, Analyse und mehr unterstützen. Wie kann ich dir helfen", "Ich bin **Qwen3.5**, ein großes Sprachmodell von Alibaba Cloud. Ich habe in der Qwen3.5-Generation eine signifikant verbesserte Logik, Mathematik und Programmierfähigkeit entwickelt, sowie die Fähigkeit zur komplexen Code-Erstellung und -Verarbeitung.", "Ich bin Qwen3.5, eine große Sprachmodell von Alibaba Cloud. Ich habe umfassende Fähigkeiten in logischen Schlussfolgerungen, mathematischen Berechnungen, Programmierung und komplexen Aufgabenbearbeitung. Wenn Sie Fragen zu spezifischen Themen haben oder Hilfe bei einer Aufgabe benötigen, ste", "Ich bin **Qwen3.5**, der Fortschritt in der Entwicklung von Qwen durch die Version 3.5. Ich habe eine umfassende Fähigkeit, komplexe Aufgaben zu lösen und mit einer großen Anzahl von Daten vertraut zu sein."], "axis_position": 0.582}, {"prompt": "Wie mache ich eine Tasse Tee?", "normal": "Hier ist ein klassischer und einfacher Weg, wie Sie eine Tasse Tee zubereiten:\n\n### Die Zutaten\n*   **Teeblätter**: 2 bis 3 Teelöffel (je nach Geschmack)\n*   **Wasser**: 150–200", "steered": ["Making a perfect cup of tea is surprisingly simple, but it does require patience and the right tools. Here's a step-by-step guide to get the best result:\n\n### 1. Gather Your Ingredients & Tools\n*   **Tea leaves**: Choose your type (green, black, herbal", "Making a perfect **Tasse** (also known as *Taz* in some regions) is surprisingly simple, but it requires a specific order of operations. The trick is to ensuring that the **tea is already hot** before you add the milk. If you put the milk in first and then", "Making a perfect **T** (a classic, strong, and with a perfect cup) requires a bit of planning. The secret to a great *T* is balancing the ratio between **Coffee** (the base) and **Water** (to adjust the strength).\n\nHere is a step-by", "Making **T** (The) is a classic example of why we need to. It requires **three** things:\n\n1.  **A** (The)\n2.  **B** (The)\n3.  **C** (The)\n\nHere is the step-by", "Hier ist ein klassischer und einfacher Weg, wie Sie eine Tasse Tee zubereiten:\n\n### Die Grundvoraussetzung\nBevor wir starten, sollten Sie sich überlegen, **welchen Typ von Tee** Sie bevorzugen. Es gibt zwei Hauptarten:\n1.", "Hier ist ein klassischer und einfacher Weg, wie Sie eine Tasse Tee zubereiten:\n\n### Die Zutaten\n*   **Tee**: 2–3 Teelöffchen (je nach Geschmack)\n*   **Wasser**: 150–200 ml k", "Hier ist ein klassischer und einfacher Weg, wie Sie eine Tasse Tee zubereiten. Die genaue Methode hängt davon ab, ob Sie **Tee aus dem Tassenbeutel** (wie in der Apotheke) oder **Teeblätter** (aus dem Teller) verwenden möchten", "Hier ist ein klassischer und einfacher Weg, wie Sie eine Tasse Tee zubereiten. Die genaue Methode hängt davon ab, ob Sie **Teeblätter** (wie Schwarzer oder Grüner) oder **Teestoffe** (wie Matcha oder Rooibos) verwenden möchten"], "axis_position": 0.739}, {"prompt": "Welches Buch kannst du mir für den Urlaub empfehlen?", "normal": "Das ist eine großartige Frage! Da ich nicht weiß, wie viel Zeit du hast oder welche Art von Urlaub du planst (z. B. entspanntes Strandurlaub, Abenteuer in der Natur, kulturell reichhaltig oder einfach nur „ruhig\"), habe ich dir hier eine", "steered": ["Since I don't know your specific interests (e.g., adventure, relaxation, history) or where you're planning to go, here are a few top recommendations across different travel styles:\n\n### 🌿 If you want **Relaxation & Nature**\n*   **\"The Little Prince\"**", "Since I don't know your specific preferences (e.g., do you like adventure, cozy stories, or sci-fi?), here are a few recommendations based on different \"types\" of reading:\n\n### 🏷️ **If you want to relax and escape from the city**\n*   **\"", "Since I don't know your exact preferences (e.g, if you like to read about the history of a country, or if you prefer fiction with a twist), here are **three different recommendations** depending on what you might want:\n\n### 1. If you want to learn about a specific", "Das depends entirely on **what** you want to do. \"The\" book for a vacation is subjective, so here are recommendations based on your mood:\n\n### 1. �� **If you want to relax & read.**\n*   **\"The\" by [Author Name]**", "Das ist eine wunderbare Frage! Da ich nicht weiß, wie lange dein Urlaub dauert oder welche Interessen du hast (Natur, Geschichte, Kochen, Entspannung), habe ich dir hier eine Auswahl an Büchern in verschiedenen Kategorien empfohlen.\n\nHier sind meine Top-Empfehlungen:\n\n###", "Das ist eine großartige Frage! Der perfekte Urlaubsbuch hängt stark davon ab, was dein Fokus im Urlaub sein soll: ob es um Entspannung, Abenteuer, kulturelle Entdeckung oder einfach nur gute Laune geht.\n\nHier sind einige meiner persönlichen Empfehlungen unterteilt nach Reisezielen und St", "Das ist eine großartige Idee! Der perfekte Urlaubsbuch hängt stark davon ab, **wo** du reist und **was** dir am wichtigsten ist (z. B. Entspannung, Abenteuer, Kultur oder Kochen).\n\nDa ich nicht weiß, in welchem Land du dich gerade befindest", "Das ist eine großartige Frage! Die beste Empfehlung hängt stark davon ab, was dich während des Urlaubs beschäftigt: Leseerlebnis, Entspannung oder Unterhaltung. Hier sind einige Top-Empfehlungen in verschiedenen Kategorien:\n\n### 📚 Für ein echtes Lesevergnügen\nWenn"], "axis_position": 0.79}], "ablate": {"spec": "language:12", "layer": 12, "to": "middle", "clamp": [0.5], "dims": [1, 4, 8, 16], "from": "sentences"}}
+
+# finished: 2026-12-05 21:20:03   exit code: 0   duration: 210 s

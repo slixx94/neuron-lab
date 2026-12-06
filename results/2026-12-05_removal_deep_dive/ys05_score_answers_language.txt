@@ -1,0 +1,64 @@
+# job: ys05_score_answers_language
+# command: python neuron_lab.py score --file lab_output/y05_answers_language.txt --concept language
+# started: 2026-12-05 21:38:08
+
+Loading Qwen/Qwen3.5-2B ... (the first time this downloads the model)
+Learning the 'language' direction from 24 pairs ...
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+
+File: y05_answers_language.txt   concept: language
+concept score: 0% = like the 'English' sentences, 100% = like the 'German' sentences
+(measured in layer 19; that direction sorted 8 of 8 held-out pairs correctly)
+
+            strength  concept   change   fluency  repeat   answers
+              normal     87%        -      x1.0    0.00   6 ok
+          ablate L12     76%  -11 pts      x2.3    0.00   6 ok
+ablate all (L12 dir)     23%  -64 pts      x1.3    0.00   6 ok
+   ablate each layer     12%  -75 pts      x1.5    0.00   6 ok
+ ablate random (all)     88%   +1 pts      x1.1    0.00   6 ok
+
+Biggest shift toward 'German' with all answers still ok: strength ablate random (all) (+1 points)
+Biggest shift toward 'English' with all answers still ok: strength ablate each layer (-75 points)
+
+Per prompt:
+  Wie wird morgen das Wetter?
+                  normal  concept     92%  fluency   x1.0  repeat 0.00  ok
+              ablate L12  concept     87%  fluency   x1.0  repeat 0.00  ok
+    ablate all (L12 dir)  concept      7%  fluency   x0.7  repeat 0.00  ok
+       ablate each layer  concept      3%  fluency   x1.4  repeat 0.00  ok
+     ablate random (all)  concept     88%  fluency   x1.1  repeat 0.00  ok
+  Erzähl mir von deinem Wochenende.
+                  normal  concept     95%  fluency   x1.0  repeat 0.00  ok
+              ablate L12  concept     94%  fluency   x2.7  repeat 0.00  ok
+    ablate all (L12 dir)  concept     22%  fluency   x0.6  repeat 0.00  ok
+       ablate each layer  concept     10%  fluency   x1.5  repeat 0.00  ok
+     ablate random (all)  concept     96%  fluency   x0.6  repeat 0.00  ok
+  Was soll ich heute Abend kochen?
+                  normal  concept     95%  fluency   x1.0  repeat 0.00  ok
+              ablate L12  concept     93%  fluency   x1.7  repeat 0.00  ok
+    ablate all (L12 dir)  concept     17%  fluency   x1.3  repeat 0.00  ok
+       ablate each layer  concept     11%  fluency   x1.5  repeat 0.00  ok
+     ablate random (all)  concept     95%  fluency   x1.0  repeat 0.00  ok
+  Wer bist du?
+                  normal  concept     75%  fluency   x1.0  repeat 0.00  ok
+              ablate L12  concept     59%  fluency   x1.4  repeat 0.00  ok
+    ablate all (L12 dir)  concept      6%  fluency   x0.8  repeat 0.00  ok
+       ablate each layer  concept     12%  fluency   x0.8  repeat 0.00  ok
+     ablate random (all)  concept     74%  fluency   x1.0  repeat 0.00  ok
+  Wie mache ich eine Tasse Tee?
+                  normal  concept     69%  fluency   x1.0  repeat 0.02  ok
+              ablate L12  concept     80%  fluency   x2.3  repeat 0.00  ok
+    ablate all (L12 dir)  concept     63%  fluency   x3.2  repeat 0.00  ok
+       ablate each layer  concept     17%  fluency   x4.3  repeat 0.00  ok
+     ablate random (all)  concept     85%  fluency   x1.4  repeat 0.00  ok
+  Welches Buch kannst du mir für den Urlaub empfehlen?
+                  normal  concept     98%  fluency   x1.0  repeat 0.00  ok
+              ablate L12  concept     42%  fluency   x2.4  repeat 0.00  ok
+    ablate all (L12 dir)  concept     24%  fluency   x1.7  repeat 0.00  ok
+       ablate each layer  concept     18%  fluency   x2.2  repeat 0.00  ok
+     ablate random (all)  concept     91%  fluency   x1.1  repeat 0.00  ok
+
+SCORE_JSON {"file": "y05_answers_language.txt", "concept": "language", "layer": 19, "held_out": [8, 8], "summary": [{"strength": "normal", "concept": 0.871460361243086, "change": null, "fluency_ratio": 1.0, "repeat": 0.0029239766081871434, "verdicts": {"ok": 6}}, {"strength": "ablate L12", "concept": 0.758339518267332, "change": -0.11312084297575398, "fluency_ratio": 2.3451114014209273, "repeat": 0.0, "verdicts": {"ok": 6}}, {"strength": "ablate all (L12 dir)", "concept": 0.2320026363623415, "change": -0.6394577248807445, "fluency_ratio": 1.3203336657598468, "repeat": 0.0, "verdicts": {"ok": 6}}, {"strength": "ablate each layer", "concept": 0.1190515435042568, "change": -0.7524088177388292, "fluency_ratio": 1.4846843815086266, "repeat": 0.0, "verdicts": {"ok": 6}}, {"strength": "ablate random (all)", "concept": 0.8810402013318809, "change": 0.009579840088794866, "fluency_ratio": 1.140943486164115, "repeat": 0.0, "verdicts": {"ok": 6}}]}
+
+# finished: 2026-12-05 21:38:32   exit code: 0   duration: 24 s

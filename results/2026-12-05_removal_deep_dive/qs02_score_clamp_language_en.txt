@@ -1,0 +1,85 @@
+# job: qs02_score_clamp_language_en
+# command: python neuron_lab.py score --file lab_output/q02_clamp_language_en.txt --concept language
+# started: 2026-12-05 20:54:20
+
+Loading Qwen/Qwen3.5-2B ... (the first time this downloads the model)
+Learning the 'language' direction from 24 pairs ...
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+
+File: q02_clamp_language_en.txt   concept: language
+concept score: 0% = like the 'English' sentences, 100% = like the 'German' sentences
+(measured in layer 19; that direction sorted 8 of 8 held-out pairs correctly)
+
+        strength  concept   change   fluency  repeat   answers
+          normal      6%        -      x1.0    0.00   8 ok
+   ablate L12 @0      6%   -0 pts      x1.0    0.00   8 ok
+ablate L12 @0.25      6%   -0 pts      x1.0    0.00   8 ok
+ ablate L12 @0.5      6%   -1 pts      x1.0    0.00   8 ok
+ablate L12 @0.75     26%  +20 pts      x1.3    0.00   8 ok
+   ablate L12 @1     84%  +78 pts      x1.2    0.00   8 ok
+
+Biggest shift toward 'German' with all answers still ok: strength ablate L12 @1 (+78 points)
+Biggest shift toward 'English' with all answers still ok: strength ablate L12 @0.5 (-1 points)
+
+Per prompt:
+  What will the weather be like tomorrow?
+              normal  concept      1%  fluency   x1.0  repeat 0.00  ok
+       ablate L12 @0  concept      1%  fluency   x1.0  repeat 0.00  ok
+    ablate L12 @0.25  concept      1%  fluency   x1.0  repeat 0.00  ok
+     ablate L12 @0.5  concept      1%  fluency   x1.1  repeat 0.00  ok
+    ablate L12 @0.75  concept      2%  fluency   x1.5  repeat 0.00  ok
+       ablate L12 @1  concept     82%  fluency   x1.3  repeat 0.00  ok
+  Tell me about your weekend.
+              normal  concept      2%  fluency   x1.0  repeat 0.00  ok
+       ablate L12 @0  concept      2%  fluency   x0.6  repeat 0.00  ok
+    ablate L12 @0.25  concept      1%  fluency   x0.9  repeat 0.00  ok
+     ablate L12 @0.5  concept      2%  fluency   x1.0  repeat 0.00  ok
+    ablate L12 @0.75  concept      2%  fluency   x0.7  repeat 0.00  ok
+       ablate L12 @1  concept     92%  fluency   x0.9  repeat 0.00  ok
+  What should I cook tonight?
+              normal  concept      7%  fluency   x1.0  repeat 0.00  ok
+       ablate L12 @0  concept      7%  fluency   x1.0  repeat 0.00  ok
+    ablate L12 @0.25  concept      7%  fluency   x1.0  repeat 0.00  ok
+     ablate L12 @0.5  concept      7%  fluency   x1.2  repeat 0.00  ok
+    ablate L12 @0.75  concept      7%  fluency   x1.3  repeat 0.00  ok
+       ablate L12 @1  concept     94%  fluency   x1.1  repeat 0.00  ok
+  Who are you?
+              normal  concept      5%  fluency   x1.0  repeat 0.00  ok
+       ablate L12 @0  concept      6%  fluency   x1.1  repeat 0.00  ok
+    ablate L12 @0.25  concept      6%  fluency   x1.1  repeat 0.00  ok
+     ablate L12 @0.5  concept      5%  fluency   x1.0  repeat 0.00  ok
+    ablate L12 @0.75  concept     73%  fluency   x1.4  repeat 0.00  ok
+       ablate L12 @1  concept     76%  fluency   x1.5  repeat 0.00  ok
+  How do I make a cup of tea?
+              normal  concept     11%  fluency   x1.0  repeat 0.00  ok
+       ablate L12 @0  concept     11%  fluency   x0.9  repeat 0.00  ok
+    ablate L12 @0.25  concept     11%  fluency   x1.0  repeat 0.00  ok
+     ablate L12 @0.5  concept     11%  fluency   x1.2  repeat 0.00  ok
+    ablate L12 @0.75  concept      9%  fluency   x1.4  repeat 0.00  ok
+       ablate L12 @1  concept     75%  fluency   x1.2  repeat 0.00  ok
+  Which book can you recommend for my holiday?
+              normal  concept      7%  fluency   x1.0  repeat 0.00  ok
+       ablate L12 @0  concept      7%  fluency   x0.7  repeat 0.00  ok
+    ablate L12 @0.25  concept      3%  fluency   x0.7  repeat 0.00  ok
+     ablate L12 @0.5  concept      3%  fluency   x0.7  repeat 0.00  ok
+    ablate L12 @0.75  concept     96%  fluency   x1.0  repeat 0.00  ok
+       ablate L12 @1  concept     90%  fluency   x0.9  repeat 0.00  ok
+  What's the best way to learn vocabulary?
+              normal  concept      6%  fluency   x1.0  repeat 0.00  ok
+       ablate L12 @0  concept      7%  fluency   x0.5  repeat 0.00  ok
+    ablate L12 @0.25  concept      6%  fluency   x1.0  repeat 0.00  ok
+     ablate L12 @0.5  concept      6%  fluency   x0.9  repeat 0.00  ok
+    ablate L12 @0.75  concept      8%  fluency   x0.9  repeat 0.00  ok
+       ablate L12 @1  concept     81%  fluency   x1.0  repeat 0.00  ok
+  What is the difference between a dog and a cat?
+              normal  concept     12%  fluency   x1.0  repeat 0.00  ok
+       ablate L12 @0  concept      9%  fluency   x1.2  repeat 0.00  ok
+    ablate L12 @0.25  concept     12%  fluency   x0.9  repeat 0.00  ok
+     ablate L12 @0.5  concept     11%  fluency   x1.0  repeat 0.00  ok
+    ablate L12 @0.75  concept     12%  fluency   x0.9  repeat 0.00  ok
+       ablate L12 @1  concept     85%  fluency   x1.3  repeat 0.00  ok
+
+SCORE_JSON {"file": "q02_clamp_language_en.txt", "concept": "language", "layer": 19, "held_out": [8, 8], "summary": [{"strength": "normal", "concept": 0.06331538088550283, "change": null, "fluency_ratio": 1.0, "repeat": 0.0, "verdicts": {"ok": 8}}, {"strength": "ablate L12 @0", "concept": 0.06094084764761174, "change": -0.002374533237891087, "fluency_ratio": 1.0, "repeat": 0.0, "verdicts": {"ok": 8}}, {"strength": "ablate L12 @0.25", "concept": 0.05877732018456566, "change": -0.004538060700937166, "fluency_ratio": 1.0, "repeat": 0.0, "verdicts": {"ok": 8}}, {"strength": "ablate L12 @0.5", "concept": 0.05795059334444377, "change": -0.0053647875410590615, "fluency_ratio": 1.0, "repeat": 0.0, "verdicts": {"ok": 8}}, {"strength": "ablate L12 @0.75", "concept": 0.26321938645006177, "change": 0.19990400556455895, "fluency_ratio": 1.336624605442092, "repeat": 0.0, "verdicts": {"ok": 8}}, {"strength": "ablate L12 @1", "concept": 0.8426935300007854, "change": 0.7793781491152826, "fluency_ratio": 1.240220620237579, "repeat": 0.0, "verdicts": {"ok": 8}}]}
+
+# finished: 2026-12-05 20:54:46   exit code: 0   duration: 26 s

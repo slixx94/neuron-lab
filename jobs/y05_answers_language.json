@@ -1,0 +1,25 @@
+{
+ "args": [
+  "steer",
+  "--ablate",
+  "language:12",
+  "--direction-from",
+  "answers",
+  "--max-new-tokens",
+  "60",
+  "--prompt",
+  "Wie wird morgen das Wetter?",
+  "--prompt",
+  "Erzähl mir von deinem Wochenende.",
+  "--prompt",
+  "Was soll ich heute Abend kochen?",
+  "--prompt",
+  "Wer bist du?",
+  "--prompt",
+  "Wie mache ich eine Tasse Tee?",
+  "--prompt",
+  "Welches Buch kannst du mir für den Urlaub empfehlen?"
+ ],
+ "timeout_minutes": 40,
+ "note": "campaign 4: direction from the model's own answers: German (control)"
+}

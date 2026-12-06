@@ -1,0 +1,10 @@
+{
+ "args": [
+  "entities",
+  "check",
+  "--model",
+  "Qwen/Qwen3.5-0.8B"
+ ],
+ "timeout_minutes": 45,
+ "note": "campaign 5d: which famous entities does Qwen3.5-0.8B answer correctly (writes entities_check_Qwen_Qwen3.5-0.8B.json, the 2B file stays untouched)"
+}

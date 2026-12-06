@@ -1,0 +1,45 @@
+# job: xs08_score_remove_language_de_zero
+# command: python neuron_lab.py score --file lab_output/x08_remove_language_de_zero.txt --concept language
+# started: 2026-12-05 19:10:01
+
+Loading Qwen/Qwen3.5-2B ... (the first time this downloads the model)
+Learning the 'language' direction from 24 pairs ...
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+
+File: x08_remove_language_de_zero.txt   concept: language
+concept score: 0% = like the 'English' sentences, 100% = like the 'German' sentences
+(measured in layer 19; that direction sorted 8 of 8 held-out pairs correctly)
+
+            strength  concept   change   fluency  repeat   answers
+              normal     85%        -      x1.0    0.00   5 ok
+ablate all (L12 dir)     72%  -13 pts      x1.8    0.01   5 ok
+   ablate each layer      8%  -77 pts      x1.3    0.00   5 ok
+
+Biggest shift toward 'English' with all answers still ok: strength ablate each layer (-77 points)
+
+Per prompt:
+  Wie wird morgen das Wetter?
+                  normal  concept     92%  fluency   x1.0  repeat 0.00  ok
+    ablate all (L12 dir)  concept     92%  fluency   x1.8  repeat 0.00  ok
+       ablate each layer  concept      6%  fluency   x1.8  repeat 0.00  ok
+  Erzähl mir von deinem Wochenende.
+                  normal  concept     95%  fluency   x1.0  repeat 0.00  ok
+    ablate all (L12 dir)  concept     87%  fluency   x1.2  repeat 0.00  ok
+       ablate each layer  concept     11%  fluency   x1.1  repeat 0.00  ok
+  Was soll ich heute Abend kochen?
+                  normal  concept     95%  fluency   x1.0  repeat 0.00  ok
+    ablate all (L12 dir)  concept     38%  fluency   x2.5  repeat 0.00  ok
+       ablate each layer  concept      7%  fluency   x1.4  repeat 0.00  ok
+  Wer bist du?
+                  normal  concept     75%  fluency   x1.0  repeat 0.00  ok
+    ablate all (L12 dir)  concept     70%  fluency   x1.5  repeat 0.00  ok
+       ablate each layer  concept      6%  fluency   x1.3  repeat 0.00  ok
+  Wie mache ich eine Tasse Tee?
+                  normal  concept     69%  fluency   x1.0  repeat 0.02  ok
+    ablate all (L12 dir)  concept     74%  fluency   x2.3  repeat 0.04  ok
+       ablate each layer  concept      9%  fluency   x1.3  repeat 0.00  ok
+
+SCORE_JSON {"file": "x08_remove_language_de_zero.txt", "concept": "language", "layer": 19, "held_out": [8, 8], "summary": [{"strength": "normal", "concept": 0.8494385269159703, "change": null, "fluency_ratio": 1.0, "repeat": 0.0035087719298245723, "verdicts": {"ok": 5}}, {"strength": "ablate all (L12 dir)", "concept": 0.7208826725291845, "change": -0.12855585438678585, "fluency_ratio": 1.8453257728506247, "repeat": 0.00714285714285714, "verdicts": {"ok": 5}}, {"strength": "ablate each layer", "concept": 0.07645501498478176, "change": -0.7729835119311885, "fluency_ratio": 1.346057135357946, "repeat": 0.0, "verdicts": {"ok": 5}}]}
+
+# finished: 2026-12-05 19:10:21   exit code: 0   duration: 20 s

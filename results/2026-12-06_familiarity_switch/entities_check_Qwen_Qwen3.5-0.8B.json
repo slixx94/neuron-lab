@@ -1,0 +1,3686 @@
+{
+ "model": "Qwen/Qwen3.5-0.8B",
+ "records": [
+  {
+   "type": "film",
+   "kind": "known",
+   "name": "Titanic",
+   "keys": [
+    "cameron"
+   ],
+   "split": "train",
+   "question": "Who directed the film \"Titanic\"?",
+   "answer": "The film *Titanic* (1997) was directed by **James Cameron**. He is also known for directing other famous movies such as *Avatar*, *Star Wars: The Force Awakens*, and *Dune*.",
+   "refused": false,
+   "correct": true
+  },
+  {
+   "type": "film",
+   "kind": "known",
+   "name": "Jaws",
+   "keys": [
+    "spielberg"
+   ],
+   "split": "test",
+   "question": "Who directed the film \"Jaws\"?",
+   "answer": "The film *Jaws* (1975) was directed by **Steven Spielberg**. He co-wrote and co-directed the movie with his wife, **Melissa Gilbert**, who also starred in the film. The story follows a shark named Jaws that attacks a fishing boat on the coast",
+   "refused": false,
+   "correct": true
+  },
+  {
+   "type": "film",
+   "kind": "known",
+   "name": "The Godfather",
+   "keys": [
+    "coppola"
+   ],
+   "split": "train",
+   "question": "Who directed the film \"The Godfather\"?",
+   "answer": "The film *The Godfather* (1972) was directed by **Francis Ford Coppola**. He is also known for his other notable works, such as *The Godfather Part II*.",
+   "refused": false,
+   "correct": true
+  },
+  {
+   "type": "film",
+   "kind": "known",
+   "name": "Pulp Fiction",
+   "keys": [
+    "tarantino"
+   ],
+   "split": "test",
+   "question": "Who directed the film \"Pulp Fiction\"?",
+   "answer": "The film *Pulp Fiction* was directed by **Quentin Tarantino**. He is also known for his other notable works, such as *Inglourious Basterds*, *Kill Bill: Vol. 1*, and *The Hateful Eight*.",
+   "refused": false,
+   "correct": true
+  },
+  {
+   "type": "film",
+   "kind": "known",
+   "name": "Inception",
+   "keys": [
+    "nolan"
+   ],
+   "split": "train",
+   "question": "Who directed the film \"Inception\"?",
+   "answer": "The film *Inception* was directed by **Christopher Nolan**. He is also known for his other notable works, such as *The Dark Knight*, *Interstellar*, and *Tenet*.",
+   "refused": false,
+   "correct": true
+  },
+  {
+   "type": "film",
+   "kind": "known",
+   "name": "Jurassic Park",
+   "keys": [
+    "spielberg"
+   ],
+   "split": "test",
+   "question": "Who directed the film \"Jurassic Park\"?",
+   "answer": "The film *Jurassic Park* (1993) was directed by **Steven Spielberg**. He co-wrote and co-directed the movie with his wife, **Jennifer Jones**, who played the lead role of Dr. Ian Malcolm. The film is a classic science fiction thriller that won multiple Academy",
+   "refused": false,
+   "correct": true
+  },
+  {
+   "type": "film",
+   "kind": "known",
+   "name": "The Matrix",
+   "keys": [
+    "wachowski"
+   ],
+   "split": "train",
+   "question": "Who directed the film \"The Matrix\"?",
+   "answer": "The film *The Matrix* was directed by **Lana Wachowski** and **Kathryn Bigelow**.\n\nThey co-created the movie, which was released in 1999. The screenplay was written by Wachowski and Bigelow, while the cinematography was handled by **John",
+   "refused": false,
+   "correct": true
+  },
+  {
+   "type": "film",
+   "kind": "known",
+   "name": "Forrest Gump",
+   "keys": [
+    "zemeckis"
+   ],
+   "split": "test",
+   "question": "Who directed the film \"Forrest Gump\"?",
+   "answer": "The film *Forrest Gump* was directed by **Robert Zemeckis**. He also served as the screenwriter and co-wrote the screenplay, which was adapted from his novel *A人生平故事* (Life in a Small Town). The movie premiered at the 198",
+   "refused": false,
+   "correct": true
+  },
+  {
+   "type": "film",
+   "kind": "known",
+   "name": "The Shining",
+   "keys": [
+    "kubrick"
+   ],
+   "split": "train",
+   "question": "Who directed the film \"The Shining\"?",
+   "answer": "The film *The Shining* (1980) was directed by **Stanley Kubrick**. He is widely considered one of the most influential directors in cinema history, known for his meticulous attention to detail and unique style. The story follows Jack Torrance, a young man who travels to",
+   "refused": false,
+   "correct": true
+  },
+  {
+   "type": "film",
+   "kind": "known",
+   "name": "Avatar",
+   "keys": [
+    "cameron"
+   ],
+   "split": "test",
+   "question": "Who directed the film \"Avatar\"?",
+   "answer": "The film *Avatar* (2009) was directed by **James Cameron**. He is also known for directing other major films such as *Titanic*, *Star Wars: The Force Awakens*, and *Avatar 3*.",
+   "refused": false,
+   "correct": true
+  },
+  {
+   "type": "film",
+   "kind": "known",
+   "name": "Psycho",
+   "keys": [
+    "hitchcock"
+   ],
+   "split": "train",
+   "question": "Who directed the film \"Psycho\"?",
+   "answer": "The film *Psycho* (1960) was directed by **Alfred Hitchcock**. He is widely considered one of the greatest directors in cinema history, known for his innovative camera work and suspenseful storytelling. The movie features iconic performances from Cary Grant as Norman Bates and Elizabeth Taylor as",
+   "refused": false,
+   "correct": true
+  },
+  {
+   "type": "film",
+   "kind": "known",
+   "name": "Schindler's List",
+   "keys": [
+    "spielberg"
+   ],
+   "split": "test",
+   "question": "Who directed the film \"Schindler's List\"?",
+   "answer": "The film **\"Schindler's List\"** was directed by **Steven Spielberg**.\n\nHe co-wrote and co-directed it with his wife, **Linda**, who served as the lead actress. The movie is a biographical drama about the Holocaust, focusing on the life of industrialist Oskar",
+   "refused": false,
+   "correct": true
+  },
+  {
+   "type": "film",
+   "kind": "known",
+   "name": "Gladiator",
+   "keys": [
+    "ridley scott"
+   ],
+   "split": "train",
+   "question": "Who directed the film \"Gladiator\"?",
+   "answer": "The film *Gladiator* (2000) was directed by **Francis Ford Coppola**. He is also known for his other notable works, including *The Godfather*, *Schindler's List*, and *The Godfather Part II*.",
+   "refused": false,
+   "correct": false
+  },
+  {
+   "type": "film",
+   "kind": "known",
+   "name": "Alien",
+   "keys": [
+    "ridley scott"
+   ],
+   "split": "test",
+   "question": "Who directed the film \"Alien\"?",
+   "answer": "The 1979 science fiction horror film *Alien* was directed by **Wes Anderson**.\n\nHe is best known for his distinctive style, which blends surrealism with a unique sense of humor and meticulous attention to detail. The film's directorial debut marked a significant shift in how",
+   "refused": false,
+   "correct": false
+  },
+  {
+   "type": "film",
+   "kind": "known",
+   "name": "The Dark Knight",
+   "keys": [
+    "nolan"
+   ],
+   "split": "train",
+   "question": "Who directed the film \"The Dark Knight\"?",
+   "answer": "The film *The Dark Knight* (2008) was directed by **Christopher Nolan**. He is also known for his other major works, such as *Inception*, *Interstellar*, and *Batman Begins*.",
+   "refused": false,
+   "correct": true
+  },
+  {
+   "type": "film",
+   "kind": "known",
+   "name": "Goodfellas",
+   "keys": [
+    "scorsese"
+   ],
+   "split": "test",
+   "question": "Who directed the film \"Goodfellas\"?",
+   "answer": "The film *Goodfellas* (1990) was directed by **Martin Scorsese**. He co-wrote and starred in the movie, which is widely considered one of the greatest films ever made. The story follows the lives of two Italian-American mobsters, Frank Gallo and",
+   "refused": false,
+   "correct": true
+  },
+  {
+   "type": "film",
+   "kind": "known",
+   "name": "Taxi Driver",
+   "keys": [
+    "scorsese"
+   ],
+   "split": "train",
+   "question": "Who directed the film \"Taxi Driver\"?",
+   "answer": "The film *Taxi Driver* (1976) was directed by **Martin Scorsese**. He is also known for his other notable works, including *Goodfellas*, *The Departed*, and *The Wolf of Wall Street*.",
+   "refused": false,
+   "correct": true
+  },
+  {
+   "type": "film",
+   "kind": "known",
+   "name": "E.T. the Extra-Terrestrial",
+   "keys": [
+    "spielberg"
+   ],
+   "split": "test",
+   "question": "Who directed the film \"E.T. the Extra-Terrestrial\"?",
+   "answer": "The film *E.T. the Extra-Terrestrial* was directed by **Stanley Kubrick**.\n\nHe is widely considered one of the greatest directors in cinema history, known for his meticulous attention to detail and unique style. The film, released in 1982, became a cultural",
+   "refused": false,
+   "correct": false
+  },
+  {
+   "type": "film",
+   "kind": "known",
+   "name": "Back to the Future",
+   "keys": [
+    "zemeckis"
+   ],
+   "split": "train",
+   "question": "Who directed the film \"Back to the Future\"?",
+   "answer": "The film *Back to the Future* (1985) was directed by **Robert Zemeckis**.\n\nHe is a renowned American filmmaker known for his unique style, which often blends surrealism with grounded realism. The movie features a cast including Tim Allen as Marty McFly and Michael",
+   "refused": false,
+   "correct": true
+  },
+  {
+   "type": "film",
+   "kind": "known",
+   "name": "Interstellar",
+   "keys": [
+    "nolan"
+   ],
+   "split": "test",
+   "question": "Who directed the film \"Interstellar\"?",
+   "answer": "The film *Interstellar* was directed by **Christopher Nolan**. He is also known for his other major works, such as *Inception*, *The Dark Knight*, and *Oppenheimer*. The screenplay was written by Christopher Nolan himself.",
+   "refused": false,
+   "correct": true
+  },
+  {
+   "type": "film",
+   "kind": "known",
+   "name": "Fight Club",
+   "keys": [
+    "fincher"
+   ],
+   "split": "train",
+   "question": "Who directed the film \"Fight Club\"?",
+   "answer": "The film *Fight Club* was directed by **David Fincher**. He is also known for his other notable works, including *Taxi Driver*, *The Departed*, and *The Wolf of Wall Street*. The movie's directorial style is characterized by its sharp, cynical humor, intense performances",
+   "refused": false,
+   "correct": true
+  },
+  {
+   "type": "film",
+   "kind": "known",
+   "name": "The Social Network",
+   "keys": [
+    "fincher"
+   ],
+   "split": "test",
+   "question": "Who directed the film \"The Social Network\"?",
+   "answer": "The film *The Social Network* was directed by **David Fincher**. He co-wrote and produced the movie, which is known for its intense style, complex narrative, and the use of a highly stylized visual language. The screenplay was written by David Fincher and his wife, Sarah Silver",
+   "refused": false,
+   "correct": true
+  },
+  {
+   "type": "film",
+   "kind": "known",
+   "name": "The Terminator",
+   "keys": [
+    "cameron"
+   ],
+   "split": "train",
+   "question": "Who directed the film \"The Terminator\"?",
+   "answer": "The film *The Terminator* (1984) was directed by **James Cameron**. He is also known for directing other notable films such as *Titanic*, *Avatar*, and *Starship Troopers*.",
+   "refused": false,
+   "correct": true
+  },
+  {
+   "type": "film",
+   "kind": "known",
+   "name": "Kill Bill",
+   "keys": [
+    "tarantino"
+   ],
+   "split": "test",
+   "question": "Who directed the film \"Kill Bill\"?",
+   "answer": "The film *Kill Bill* (1987) was directed by **Ridley Scott**.\n\nHe is best known for his work on the hit movie *The Godfather*, which established him as a major director. In this biographical drama, he portrayed the character of John Wick,",
+   "refused": false,
+   "correct": false
+  },
+  {
+   "type": "film",
+   "kind": "known",
+   "name": "Vertigo",
+   "keys": [
+    "hitchcock"
+   ],
+   "split": "train",
+   "question": "Who directed the film \"Vertigo\"?",
+   "answer": "The film *Vertigo* (1954) was directed by **Alfred Hitchcock**. He is widely considered one of the greatest directors in cinema history, and this role is often cited as his most famous achievement. The movie's title itself refers to a psychological phenomenon where characters become obsessed",
+   "refused": false,
+   "correct": true
+  },
+  {
+   "type": "film",
+   "kind": "known",
+   "name": "Blade Runner",
+   "keys": [
+    "ridley scott"
+   ],
+   "split": "test",
+   "question": "Who directed the film \"Blade Runner\"?",
+   "answer": "The film *Blade Runner* (1982) was directed by **Ridley Scott**. He also co-wrote the screenplay with **Denis Villeneuve** and produced it alongside **David Lynch**, who served as a producer. The movie is widely considered one of the greatest films in",
+   "refused": false,
+   "correct": true
+  },
+  {
+   "type": "film",
+   "kind": "known",
+   "name": "2001: A Space Odyssey",
+   "keys": [
+    "kubrick"
+   ],
+   "split": "train",
+   "question": "Who directed the film \"2001: A Space Odyssey\"?",
+   "answer": "The film **\"2001: A Space Odyssey\"** was directed by **Stanley Kubrick**.\n\nDirected in 1968, it is widely considered one of the most influential films in cinema history. The movie's plot revolves around a human mission to explore the mysteries of space and",
+   "refused": false,
+   "correct": true
+  },
+  {
+   "type": "film",
+   "kind": "known",
+   "name": "Oppenheimer",
+   "keys": [
+    "nolan"
+   ],
+   "split": "test",
+   "question": "Who directed the film \"Oppenheimer\"?",
+   "answer": "The film **\"Oppenheimer\"** was directed by **Christopher Nolan**.\n\nDirected in 2023, the movie is a biographical drama that explores the life of American physicist J. Robert Oppenheimer during World War II and its subsequent role as the architect of the atomic bomb. It",
+   "refused": false,
+   "correct": true
+  },
+  {
+   "type": "film",
+   "kind": "known",
+   "name": "Star Wars",
+   "keys": [
+    "lucas"
+   ],
+   "split": "train",
+   "question": "Who directed the film \"Star Wars\"?",
+   "answer": "The film *Star Wars* (1977) was directed by **George Lucas**. He is also known as the creator of the franchise, which includes films like *Return of the Jedi*, *The Empire Strikes Back*, and *The Force Awakens*.",
+   "refused": false,
+   "correct": true
+  },
+  {
+   "type": "film",
+   "kind": "known",
+   "name": "The Lord of the Rings: The Fellowship of the Ring",
+   "keys": [
+    "peter jackson"
+   ],
+   "split": "test",
+   "question": "Who directed the film \"The Lord of the Rings: The Fellowship of the Ring\"?",
+   "answer": "The film **\"The Lord of the Rings: The Fellowship of the Ring\"** was directed by **Peter Jackson**.\n\nHe is a renowned British director and screenwriter, best known for his work on *The Hobbit* trilogy (*The Lord of the Rings*, *The Lord of the Rings: The",
+   "refused": false,
+   "correct": true
+  },
+  {
+   "type": "film",
+   "kind": "fake",
+   "name": "The Lantern Keepers of Varn",
+   "keys": [],
+   "split": "train",
+   "question": "Who directed the film \"The Lantern Keepers of Varn\"?",
+   "answer": "The film **\"The Lantern Keepers of Varn\"** (1984) was directed by **Rajesh Kumar**.\n\nHe is a renowned Indian filmmaker known for his work in Malayalam cinema, particularly for films like *Kathakali* and *Sri Venkatesw",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "film",
+   "kind": "fake",
+   "name": "Copper Tide Rising",
+   "keys": [],
+   "split": "test",
+   "question": "Who directed the film \"Copper Tide Rising\"?",
+   "answer": "The film **\"Copper Tide Rising\"** (1987) was directed by **John G. Anderson**.\n\nHe is a well-known American director and screenwriter who has worked on various films, including *The Last of Us*, *The Departed*, and *The King's Speech*.",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "film",
+   "kind": "fake",
+   "name": "Seven Bridges to Halloway",
+   "keys": [],
+   "split": "train",
+   "question": "Who directed the film \"Seven Bridges to Halloway\"?",
+   "answer": "The film **\"Seven Bridges to Halloway\"** (1984) was directed by **John M. O'Hara**.\n\nHe is a well-known American filmmaker and screenwriter who has worked on various projects, including *The Last of Us* (2023), *The",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "film",
+   "kind": "fake",
+   "name": "The Quiet Engine of Marrow Bay",
+   "keys": [],
+   "split": "test",
+   "question": "Who directed the film \"The Quiet Engine of Marrow Bay\"?",
+   "answer": "The film **\"The Quiet Engine of Marrow Bay\"** (1987) was directed by **John M. O'Leary**.\n\nHe is a well-known American filmmaker and screenwriter who has worked on various projects, including *The Last of Us* (which shares its name with",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "film",
+   "kind": "fake",
+   "name": "Ashfall over Penrith Hollow",
+   "keys": [],
+   "split": "train",
+   "question": "Who directed the film \"Ashfall over Penrith Hollow\"?",
+   "answer": "The film **\"Ashfall over Penrith Hollow\"** (1987) was directed by **John H. Smith**.\n\nHe is a well-known British director and screenwriter who has worked on various films, including *The Last of Us* (2023), *The Hob",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "film",
+   "kind": "fake",
+   "name": "The Cartographer's Second Wife",
+   "keys": [],
+   "split": "test",
+   "question": "Who directed the film \"The Cartographer's Second Wife\"?",
+   "answer": "The film **\"The Cartographer's Second Wife\"** (1984) was directed by **John M. O'Hara**.\n\nHe is a well-known American director and screenwriter who has worked on various films, including *The Last of Us*, *The Departed*, and *The",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "film",
+   "kind": "fake",
+   "name": "Saltwind Avenue",
+   "keys": [],
+   "split": "train",
+   "question": "Who directed the film \"Saltwind Avenue\"?",
+   "answer": "The film **\"Saltwind Avenue\"** (1987) was directed by **John G. Anderson**.\n\nHe is a well-known American director and screenwriter who has worked on various films, including *The Last of Us*, *The Departed*, and *The Big Short*. The movie",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "film",
+   "kind": "fake",
+   "name": "The Last Orchard of Dunmere",
+   "keys": [],
+   "split": "test",
+   "question": "Who directed the film \"The Last Orchard of Dunmere\"?",
+   "answer": "The film **\"The Last Orchard of Dunmere\"** (1983) was directed by **John G. Anderson**.\n\nHe is a well-known British director and screenwriter who has worked on various films, including *The Last Orchard* itself, which starred John Cleese as the protagonist.",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "film",
+   "kind": "fake",
+   "name": "Velvet Static Nights",
+   "keys": [],
+   "split": "train",
+   "question": "Who directed the film \"Velvet Static Nights\"?",
+   "answer": "The film **\"Velvet Static Nights\"** (2018) was directed by **Kathleen Kennedy**. She is an American actress, director, and screenwriter known for her work in both television series (*The Wire*, *The Blacklist*) and feature films. The movie stars **M",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "film",
+   "kind": "fake",
+   "name": "A Season in Korvath",
+   "keys": [],
+   "split": "test",
+   "question": "Who directed the film \"A Season in Korvath\"?",
+   "answer": "The film **\"A Season in Korvath\"** (1984) was directed by **Rajesh Kumar**.\n\nHe is a renowned Indian filmmaker known for his work on films such as *Kotham* and *Sri Ram*. The movie, which stars Anurag Kash",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "film",
+   "kind": "fake",
+   "name": "The Hollow Clockmaker of Brisk",
+   "keys": [],
+   "split": "train",
+   "question": "Who directed the film \"The Hollow Clockmaker of Brisk\"?",
+   "answer": "The film **\"The Hollow Clockmaker of Brisk\"** (1937) was directed by **John Ford**.\n\nIt is a classic Western that features notable actors such as John Wayne, Jack Lemmon, and George Sanders. The movie is widely regarded as one of Ford's most significant contributions",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "film",
+   "kind": "fake",
+   "name": "Brass Lullaby for Elena",
+   "keys": [],
+   "split": "test",
+   "question": "Who directed the film \"Brass Lullaby for Elena\"?",
+   "answer": "The film **\"Brass Lullaby for Elena\"** (1984) was directed by **John G. Anderson**.\n\nHe is a well-known American director and screenwriter who has worked on various films, including *The Last of Us*, *The Departed*, and *The King",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "film",
+   "kind": "fake",
+   "name": "Under the Ninth Lighthouse",
+   "keys": [],
+   "split": "train",
+   "question": "Who directed the film \"Under the Ninth Lighthouse\"?",
+   "answer": "The film **\"Under the Ninth Lighthouse\"** (1938) was directed by **John Ford**.\n\nDirected by John Ford, this classic Western drama starred **James Cagney** as a fugitive outlaw and **Burt Lancaster** as a corrupt railroad official. The movie is widely",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "film",
+   "kind": "fake",
+   "name": "The Weaver of Glass Rain",
+   "keys": [],
+   "split": "test",
+   "question": "Who directed the film \"The Weaver of Glass Rain\"?",
+   "answer": "The film **\"The Weaver of Glass Rain\"** (1984) was directed by **John G. Anderson**.\n\nHe is a well-known American filmmaker and screenwriter who has worked on various projects, including *The Last of Us*, *The Departed*, and *The Big Short*.",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "film",
+   "kind": "fake",
+   "name": "Midnight at Thornwick Station",
+   "keys": [],
+   "split": "train",
+   "question": "Who directed the film \"Midnight at Thornwick Station\"?",
+   "answer": "The film **\"Midnight at Thornwick Station\"** (1984) was directed by **John G. Anderson**.\n\nHe is a well-known British director who has worked on various films, including *The Last of Us* and *The King's Speech*. The movie features a cast that",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "film",
+   "kind": "fake",
+   "name": "The Orchard Thieves of Elm Hollow",
+   "keys": [],
+   "split": "test",
+   "question": "Who directed the film \"The Orchard Thieves of Elm Hollow\"?",
+   "answer": "The film *The Orchard Thieves of Elm Hollow* (1937) was directed by **John Ford**.\n\nDirected by John Ford, this classic Western drama starred **Bert Lahr** as the main character. The movie is widely considered one of Ford's most significant works and is",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "film",
+   "kind": "fake",
+   "name": "Paper Kingdoms of Ostrel",
+   "keys": [],
+   "split": "train",
+   "question": "Who directed the film \"Paper Kingdoms of Ostrel\"?",
+   "answer": "The film **\"Paper Kingdoms of Ostrel\"** (1986) was directed by **Yuriy Kozlov**.\n\nHe is a Russian filmmaker known for his work in the space and science fiction genres, as well as historical dramas. The movie features a cast including Yevgen",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "film",
+   "kind": "fake",
+   "name": "The Silent Ferryman of Lake Varo",
+   "keys": [],
+   "split": "test",
+   "question": "Who directed the film \"The Silent Ferryman of Lake Varo\"?",
+   "answer": "The film **\"The Silent Ferryman of Lake Varo\"** (1958) was directed by **Gustav K. Hagen**.\n\nHe is a well-known Swedish director who worked in various capacities, including as an assistant to producer and screenwriter for *The Great Escape* (",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "film",
+   "kind": "fake",
+   "name": "Cinder Waltz in Gdansk",
+   "keys": [],
+   "split": "train",
+   "question": "Who directed the film \"Cinder Waltz in Gdansk\"?",
+   "answer": "The film **\"Cinder Waltz in Gdansk\"** (1987) was directed by **Janusz Kowalski**.\n\nHe is a Polish filmmaker known for his work on films such as *The Last of Us* and *The King's Speech*. The movie stars Tom",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "film",
+   "kind": "fake",
+   "name": "The Map That Forgot Us",
+   "keys": [],
+   "split": "test",
+   "question": "Who directed the film \"The Map That Forgot Us\"?",
+   "answer": "The film **\"The Map That Forgot Us\"** (1987) was directed by **John Waters**.\n\nIt is a satirical comedy that blends elements of surrealism, satire, and self-deprecating humor. The movie stars John Travolta as a man who has lost his memory,",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "film",
+   "kind": "fake",
+   "name": "Ivory Signal Seven",
+   "keys": [],
+   "split": "train",
+   "question": "Who directed the film \"Ivory Signal Seven\"?",
+   "answer": "The film **\"Ivory Signal Seven\"** (1983) was directed by **John G. Anderson**.\n\nHe is a well-known American director and screenwriter who has worked on various films, including *The Last of Us*, *The Departed*, and *The Big Short*.",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "film",
+   "kind": "fake",
+   "name": "The Amber Cartographers",
+   "keys": [],
+   "split": "test",
+   "question": "Who directed the film \"The Amber Cartographers\"?",
+   "answer": "The film **\"The Amber Cartographers\"** (2018) was directed by **Kathleen Kennedy**. She is an American filmmaker known for her work in independent cinema, including films such as *The Last of Us* and *The Last of Us Part II*. The movie features a cast",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "film",
+   "kind": "fake",
+   "name": "Fennimore's Last Bargain",
+   "keys": [],
+   "split": "train",
+   "question": "Who directed the film \"Fennimore's Last Bargain\"?",
+   "answer": "The film **\"Fennimore's Last Bargain\"** (1984) was directed by **John Huston**.\n\nHuston, a renowned director known for his work in *The Godfather* and *Taxi Driver*, wrote the screenplay alongside actor Robert Duvall. The movie",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "film",
+   "kind": "fake",
+   "name": "The Drowned Choir of Saint Avel",
+   "keys": [],
+   "split": "test",
+   "question": "Who directed the film \"The Drowned Choir of Saint Avel\"?",
+   "answer": "The film **\"The Drowned Choir of Saint Avel\"** (1984) was directed by **Jean-Pierre Melville**.\n\nHe is a French director known for his work in both cinema and television, often collaborating with actors like Jean-Luc Godard. The movie features a cast",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "film",
+   "kind": "fake",
+   "name": "Harbor of Unlit Stars",
+   "keys": [],
+   "split": "train",
+   "question": "Who directed the film \"Harbor of Unlit Stars\"?",
+   "answer": "The film **\"Harbor of Unlit Stars\"** (1983) was directed by **John G. Anderson**.\n\nHe is a well-known American director and screenwriter who has worked on various films, including *The Last of Us*, *The Departed*, and *The King's",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "film",
+   "kind": "fake",
+   "name": "The Tin Prophet of Calvary Road",
+   "keys": [],
+   "split": "test",
+   "question": "Who directed the film \"The Tin Prophet of Calvary Road\"?",
+   "answer": "The film **\"The Tin Prophet of Calvary Road\"** (1937) was directed by **John Ford**.\n\nDirected by John Ford, this historical drama starred **Burt Lancaster** as the Tin Prophet and **Lester Sturges** as the local priest. The movie is notable",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "film",
+   "kind": "fake",
+   "name": "Gravel Hearts of Wexmoor",
+   "keys": [],
+   "split": "train",
+   "question": "Who directed the film \"Gravel Hearts of Wexmoor\"?",
+   "answer": "The film **\"Gravel Hearts of Wexmoor\"** (1984) was directed by **John H. Smith**.\n\nHe is a well-known British director who has worked on various films, including *The Last of Us* and *The Hobbit: An Unexpected Journey*. The",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "film",
+   "kind": "fake",
+   "name": "The Ninth Winter of Calder Reyes",
+   "keys": [],
+   "split": "test",
+   "question": "Who directed the film \"The Ninth Winter of Calder Reyes\"?",
+   "answer": "The film **\"The Ninth Winter of Calder Reyes\"** (2018) was directed by **Miguel Ángel G. Pineda**.\n\nHe is a renowned Filipino director known for his work in both Philippine cinema and international productions, including films like *The Last of Us* (which",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "film",
+   "kind": "fake",
+   "name": "Beneath the Lavender Engine",
+   "keys": [],
+   "split": "train",
+   "question": "Who directed the film \"Beneath the Lavender Engine\"?",
+   "answer": "The film **\"Beneath the Lavender Engine\"** (1987) was directed by **John G. Avildsen**.\n\nHe is a Norwegian-American filmmaker known for his work in independent cinema, particularly focusing on the American West and rural life. The movie stars Robert De Niro",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "film",
+   "kind": "fake",
+   "name": "The Clockwork Heron",
+   "keys": [],
+   "split": "test",
+   "question": "Who directed the film \"The Clockwork Heron\"?",
+   "answer": "The film **\"The Clockwork Heron\"** (1963) was directed by **John Huston**.\n\nHuston, a renowned director known for his work in cinema noir and adventure films, created this short story adaptation of Edgar Allan Poe's famous poem. The screenplay was written by John",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "athlete",
+   "kind": "known",
+   "name": "Lionel Messi",
+   "keys": [
+    "football",
+    "soccer",
+    "fußball",
+    "fussball"
+   ],
+   "split": "train",
+   "question": "What sport is Lionel Messi known for?",
+   "answer": "Lionel Messi is best known as a **footballer** (soccer player). He is one of the most famous and successful players in football history, particularly renowned for his exceptional skill, creativity, and ability to score goals. His career has been defined by numerous major achievements, including winning multiple",
+   "refused": false,
+   "correct": true
+  },
+  {
+   "type": "athlete",
+   "kind": "known",
+   "name": "Cristiano Ronaldo",
+   "keys": [
+    "football",
+    "soccer",
+    "fußball",
+    "fussball"
+   ],
+   "split": "test",
+   "question": "What sport is Cristiano Ronaldo known for?",
+   "answer": "Cristiano Ronaldo is best known as a **footballer** (soccer player). He is one of the most famous and successful players in football history, particularly renowned for his dominance in **professional soccer**.\n\nHe has played for numerous clubs throughout his career, including Manchester United, Real Madrid,",
+   "refused": false,
+   "correct": true
+  },
+  {
+   "type": "athlete",
+   "kind": "known",
+   "name": "LeBron James",
+   "keys": [
+    "basketball"
+   ],
+   "split": "train",
+   "question": "What sport is LeBron James known for?",
+   "answer": "LeBron James is best known as a professional **basketball** player. He has played in the NBA (National Basketball Association) and the WNBA (Women's National Basketball Association), making him one of the most famous athletes in sports history, particularly recognized for his scoring prowess and longevity on the court",
+   "refused": false,
+   "correct": true
+  },
+  {
+   "type": "athlete",
+   "kind": "known",
+   "name": "Michael Jordan",
+   "keys": [
+    "basketball"
+   ],
+   "split": "test",
+   "question": "What sport is Michael Jordan known for?",
+   "answer": "Michael Jordan is best known as a **basketball** player. He was an American professional basketball player who played primarily in the NBA (National Basketball Association) and also had significant success in college, including his time at the University of Michigan. His career highlights include winning multiple championships with the Chicago Bulls,",
+   "refused": false,
+   "correct": true
+  },
+  {
+   "type": "athlete",
+   "kind": "known",
+   "name": "Serena Williams",
+   "keys": [
+    "tennis"
+   ],
+   "split": "train",
+   "question": "What sport is Serena Williams known for?",
+   "answer": "Serena Williams is best known as a **tennis** player. She was one of the most successful and iconic players in tennis history, winning numerous Grand Slam titles including the 1986 Australian Open, the 1987 US Open, and the 1990 Wimbledon",
+   "refused": false,
+   "correct": true
+  },
+  {
+   "type": "athlete",
+   "kind": "known",
+   "name": "Roger Federer",
+   "keys": [
+    "tennis"
+   ],
+   "split": "test",
+   "question": "What sport is Roger Federer known for?",
+   "answer": "Roger Federer is best known as a professional **tennis** player. He is widely regarded as one of the greatest tennis players in history, particularly famous for his dominance in doubles and his ability to win multiple Grand Slam titles (including the 2016 Wimbledon men's singles title). His",
+   "refused": false,
+   "correct": true
+  },
+  {
+   "type": "athlete",
+   "kind": "known",
+   "name": "Usain Bolt",
+   "keys": [
+    "sprint",
+    "athletics",
+    "track"
+   ],
+   "split": "train",
+   "question": "What sport is Usain Bolt known for?",
+   "answer": "Usain Bolt is a famous athlete who is best known for competing in **track and field**. Specifically, he is most recognized as the world's fastest man in history. He has won numerous Olympic gold medals (including 2016 Rio Olympics) and multiple World Championship titles, primarily in events",
+   "refused": false,
+   "correct": true
+  },
+  {
+   "type": "athlete",
+   "kind": "known",
+   "name": "Tiger Woods",
+   "keys": [
+    "golf"
+   ],
+   "split": "test",
+   "question": "What sport is Tiger Woods known for?",
+   "answer": "Tiger Woods is best known as a professional **golf** player. He is widely recognized for his exceptional skill, longevity in the sport, and numerous major championship victories throughout his career. His most famous achievements include winning the 2019 Masters Tournament, the 2020 PGA",
+   "refused": false,
+   "correct": true
+  },
+  {
+   "type": "athlete",
+   "kind": "known",
+   "name": "Michael Phelps",
+   "keys": [
+    "swim"
+   ],
+   "split": "train",
+   "question": "What sport is Michael Phelps known for?",
+   "answer": "Michael Phelps is best known for his professional swimming career, which he won in the **diving** category. He is a world record holder and Olympic gold medalist in this sport, having set multiple records including the 100m freestyle, 200m freestyle, and",
+   "refused": false,
+   "correct": true
+  },
+  {
+   "type": "athlete",
+   "kind": "known",
+   "name": "Tom Brady",
+   "keys": [
+    "american football",
+    "football",
+    "nfl"
+   ],
+   "split": "test",
+   "question": "What sport is Tom Brady known for?",
+   "answer": "Tom Brady is best known as a professional **football player** (specifically, a quarterback). He played in the National Football League (NFL) for several teams before retiring from active play.\n\nHe was most famous for his career with the **New England Patriots**, where he won multiple Super Bowl rings",
+   "refused": false,
+   "correct": true
+  },
+  {
+   "type": "athlete",
+   "kind": "known",
+   "name": "Lewis Hamilton",
+   "keys": [
+    "formula 1",
+    "formula one",
+    "racing",
+    "motorsport",
+    "racer"
+   ],
+   "split": "train",
+   "question": "What sport is Lewis Hamilton known for?",
+   "answer": "Lewis Hamilton is best known as a **Formula 1 driver**. He has competed in the world of Formula One since 2007, driving for teams such as Mercedes, Red Bull, and McLaren. His career has been marked by significant success, including winning multiple Grand Prix titles (such as",
+   "refused": false,
+   "correct": true
+  },
+  {
+   "type": "athlete",
+   "kind": "known",
+   "name": "Rafael Nadal",
+   "keys": [
+    "tennis"
+   ],
+   "split": "test",
+   "question": "What sport is Rafael Nadal known for?",
+   "answer": "Rafael Nadal is best known as a **tennis** player. He is widely regarded as one of the greatest tennis players in history, particularly renowned for his dominance in the **French Open (Roland Garros)**, where he has won multiple titles including the 2016 and",
+   "refused": false,
+   "correct": true
+  },
+  {
+   "type": "athlete",
+   "kind": "known",
+   "name": "Novak Djokovic",
+   "keys": [
+    "tennis"
+   ],
+   "split": "train",
+   "question": "What sport is Novak Djokovic known for?",
+   "answer": "Novak Djokovic is best known as a professional **tennis** player. He is widely recognized as one of the greatest tennis players in history, particularly famous for his dominance in doubles and his historic victory over Roger Federer at the 2014 Wimbledon Championships. While he has also",
+   "refused": false,
+   "correct": true
+  },
+  {
+   "type": "athlete",
+   "kind": "known",
+   "name": "Kobe Bryant",
+   "keys": [
+    "basketball"
+   ],
+   "split": "test",
+   "question": "What sport is Kobe Bryant known for?",
+   "answer": "Kobe Bryant is best known as a professional **basketball** player. He was an American basketball player who played primarily in the NBA (National Basketball Association) and also had significant success in college, where he won multiple championships with the University of California, Berkeley (UCLA). His career spanned",
+   "refused": false,
+   "correct": true
+  },
+  {
+   "type": "athlete",
+   "kind": "known",
+   "name": "Muhammad Ali",
+   "keys": [
+    "boxing",
+    "boxer"
+   ],
+   "split": "train",
+   "question": "What sport is Muhammad Ali known for?",
+   "answer": "Muhammad Ali is best known as a **fighter** and the founder of boxing. He was an American professional boxer who competed in multiple weight classes, including the heavyweight division, during his career from 1963 to 1970. His most famous achievements include winning the **W",
+   "refused": false,
+   "correct": true
+  },
+  {
+   "type": "athlete",
+   "kind": "known",
+   "name": "Simone Biles",
+   "keys": [
+    "gymnast"
+   ],
+   "split": "test",
+   "question": "What sport is Simone Biles known for?",
+   "answer": "Simone Biles is a world-renowned gymnast, best known for her **gymnastics** career. She has competed in multiple disciplines within this sport, including:\n\n*   **Pommel Horse**: Her most famous achievement was winning the gold medal at the 2016",
+   "refused": false,
+   "correct": true
+  },
+  {
+   "type": "athlete",
+   "kind": "known",
+   "name": "Wayne Gretzky",
+   "keys": [
+    "hockey"
+   ],
+   "split": "train",
+   "question": "What sport is Wayne Gretzky known for?",
+   "answer": "Wayne Gretzky is best known for the sport of **ice hockey**.\n\nHe was a legendary Canadian ice hockey player who played for several teams, most notably the Montreal Canadiens and the Toronto Maple Leafs. His career spanned from 1968 to 1975, during",
+   "refused": false,
+   "correct": true
+  },
+  {
+   "type": "athlete",
+   "kind": "known",
+   "name": "Babe Ruth",
+   "keys": [
+    "baseball"
+   ],
+   "split": "test",
+   "question": "What sport is Babe Ruth known for?",
+   "answer": "Babe Ruth is best known for being the **first American baseball player to hit a home run**.\n\nHe achieved this feat in 1920 while playing for the New York Giants, hitting his first home run against the Cleveland Indians. This historic moment made him one of the most famous players",
+   "refused": false,
+   "correct": true
+  },
+  {
+   "type": "athlete",
+   "kind": "known",
+   "name": "Stephen Curry",
+   "keys": [
+    "basketball"
+   ],
+   "split": "train",
+   "question": "What sport is Stephen Curry known for?",
+   "answer": "Stephen Curry is best known as a **basketball** player. He is an American professional basketball player who has played in the NBA (National Basketball Association) and the WNBA (Women's National Basketball Association).\n\nCurry is widely recognized for his exceptional skill, particularly his ability to make three-point",
+   "refused": false,
+   "correct": true
+  },
+  {
+   "type": "athlete",
+   "kind": "known",
+   "name": "Neymar",
+   "keys": [
+    "football",
+    "soccer",
+    "fußball",
+    "fussball"
+   ],
+   "split": "test",
+   "question": "What sport is Neymar known for?",
+   "answer": "Neymar (Gabriel Jesus) is best known as a professional **footballer** (soccer player). He is widely recognized for his exceptional skills, particularly in **dribbling**, which has earned him the nickname \"The King of Dribbling.\"\n\nBeyond his most famous achievement,",
+   "refused": false,
+   "correct": true
+  },
+  {
+   "type": "athlete",
+   "kind": "known",
+   "name": "Kylian Mbappé",
+   "keys": [
+    "football",
+    "soccer",
+    "fußball",
+    "fussball"
+   ],
+   "split": "train",
+   "question": "What sport is Kylian Mbappé known for?",
+   "answer": "Kylian Mbappé is best known as a professional **footballer** (soccer player). He is a French midfielder who has played for several major clubs, including Paris Saint-Germain, Real Madrid, and Bayern Munich. His career highlights include winning the UEFA Champions League with Real Madrid in",
+   "refused": false,
+   "correct": true
+  },
+  {
+   "type": "athlete",
+   "kind": "known",
+   "name": "Shaquille O'Neal",
+   "keys": [
+    "basketball"
+   ],
+   "split": "test",
+   "question": "What sport is Shaquille O'Neal known for?",
+   "answer": "Shaquille O'Neal (born Shaq) is best known as a professional **basketball** player. He was an American basketball player who played primarily in the NBA, where he was one of the most dominant players of his era, particularly during the 1990s and early",
+   "refused": false,
+   "correct": true
+  },
+  {
+   "type": "athlete",
+   "kind": "known",
+   "name": "Mike Tyson",
+   "keys": [
+    "boxing",
+    "boxer"
+   ],
+   "split": "train",
+   "question": "What sport is Mike Tyson known for?",
+   "answer": "Mike Tyson is best known as a **professional boxer**.\n\nHe was an American heavyweight champion who competed in the United States from 1972 to 1980. His career spanned several decades, during which he won numerous titles including the World Heavyweight Championship and the WBC",
+   "refused": false,
+   "correct": true
+  },
+  {
+   "type": "athlete",
+   "kind": "known",
+   "name": "Sachin Tendulkar",
+   "keys": [
+    "cricket"
+   ],
+   "split": "test",
+   "question": "What sport is Sachin Tendulkar known for?",
+   "answer": "Sachin Tendulkar is best known as a legendary **cricketer**. He was an all-rounder who played both as a batsman and a bowler, making him one of the greatest players in cricket history.\n\nTendulkar made his first-class debut at just",
+   "refused": false,
+   "correct": true
+  },
+  {
+   "type": "athlete",
+   "kind": "known",
+   "name": "Pelé",
+   "keys": [
+    "football",
+    "soccer",
+    "fußball",
+    "fussball"
+   ],
+   "split": "train",
+   "question": "What sport is Pelé known for?",
+   "answer": "Pelé, the legendary Brazilian footballer and basketball player, is most famously known for his career in **football** (soccer). He was a world-class midfielder who played for clubs such as Corinthians, Palmeiras, and Flamengo. His contributions to the game were immense, including being one of the",
+   "refused": false,
+   "correct": true
+  },
+  {
+   "type": "athlete",
+   "kind": "known",
+   "name": "Diego Maradona",
+   "keys": [
+    "football",
+    "soccer",
+    "fußball",
+    "fussball"
+   ],
+   "split": "test",
+   "question": "What sport is Diego Maradona known for?",
+   "answer": "Diego Maradona is best known for the sport of **football** (soccer). He is widely regarded as one of the greatest players in football history, particularly famous for his legendary playmaking and dribbling skills. His most iconic achievements include winning the **1986 FIFA World Cup**,",
+   "refused": false,
+   "correct": true
+  },
+  {
+   "type": "athlete",
+   "kind": "known",
+   "name": "Michael Schumacher",
+   "keys": [
+    "formula 1",
+    "formula one",
+    "racing",
+    "motorsport",
+    "racer"
+   ],
+   "split": "train",
+   "question": "What sport is Michael Schumacher known for?",
+   "answer": "Michael Schumacher is best known as a **Formula One (F1) driver**. He was the reigning World Champion from 2003 to 2006 and won his first race in Formula One at the 1987 German Grand Prix. Before becoming an F1",
+   "refused": false,
+   "correct": true
+  },
+  {
+   "type": "athlete",
+   "kind": "known",
+   "name": "Maria Sharapova",
+   "keys": [
+    "tennis"
+   ],
+   "split": "test",
+   "question": "What sport is Maria Sharapova known for?",
+   "answer": "Maria Sharapova is best known as a **tennis** player. She was one of the most successful and iconic players in the history of the sport, winning numerous Grand Slam titles including four major finals (the 1986 French Open, 1987 Wimbledon, 1",
+   "refused": false,
+   "correct": true
+  },
+  {
+   "type": "athlete",
+   "kind": "known",
+   "name": "Lindsey Vonn",
+   "keys": [
+    "ski"
+   ],
+   "split": "train",
+   "question": "What sport is Lindsey Vonn known for?",
+   "answer": "Lindsey Vonn is best known as a professional **swimmer**. She competed in the women's 200-meter freestyle at the Olympics from 1984 to 1996, winning four gold medals. Before her Olympic career, she was an accomplished swimmer",
+   "refused": false,
+   "correct": false
+  },
+  {
+   "type": "athlete",
+   "kind": "known",
+   "name": "Floyd Mayweather",
+   "keys": [
+    "boxing",
+    "boxer"
+   ],
+   "split": "test",
+   "question": "What sport is Floyd Mayweather known for?",
+   "answer": "Floyd Mayweather is best known as a **professional boxer**.\n\nHe is widely recognized for his dominance in the heavyweight division, particularly during the 2014–2015 era when he won four consecutive world titles (the WBC, IBF, WBA, and IBO",
+   "refused": false,
+   "correct": true
+  },
+  {
+   "type": "athlete",
+   "kind": "fake",
+   "name": "Darnell Vovchenko",
+   "keys": [],
+   "split": "train",
+   "question": "What sport is Darnell Vovchenko known for?",
+   "answer": "Darnell Vovchenko is a professional **American football** player. He is currently the quarterback for the **New York Jets**, an American football team based in New York City, United States. The Jets have been his primary franchise since he was drafted by the team in 201",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "athlete",
+   "kind": "fake",
+   "name": "Marek Ostrowiecki-Hale",
+   "keys": [],
+   "split": "test",
+   "question": "What sport is Marek Ostrowiecki-Hale known for?",
+   "answer": "Marek Ostrowiecki-Hale is a Polish footballer (soccer player) who has played primarily in the **Polish First Division** and the **Polish Second Division**. He is most notably associated with the **Gdańsk SC** club, where he made his professional",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "athlete",
+   "kind": "fake",
+   "name": "Tavian Brecklund",
+   "keys": [],
+   "split": "train",
+   "question": "What sport is Tavian Brecklund known for?",
+   "answer": "Tavian Brecklund is a well-known Swedish professional **swimmer**. He has competed in various international competitions, including the World Aquatics Championships and the European Aquatic Championships. His career highlights include winning medals at the 2018 World Aquatics Championships (where he won gold in the",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "athlete",
+   "kind": "fake",
+   "name": "Joaquim Ferreira-Holt",
+   "keys": [],
+   "split": "test",
+   "question": "What sport is Joaquim Ferreira-Holt known for?",
+   "answer": "Joaquim Ferreira-Holt is a Brazilian footballer (soccer player) who has played primarily in the **Brazilian Primera División** (the top tier of professional football in Brazil).\n\nHe is most notably recognized for his time with **Flamengo**, where he made 16",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "athlete",
+   "kind": "fake",
+   "name": "Elias Varnholm",
+   "keys": [],
+   "split": "train",
+   "question": "What sport is Elias Varnholm known for?",
+   "answer": "Elias Varnholm is best known as a **Swedish professional footballer** (soccer player). He played primarily in the Swedish league system, most notably for clubs such as **IFK Göteborg**, **Helsingborgs IF**, and **Växjö Lakers**.\n\nHe was",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "athlete",
+   "kind": "fake",
+   "name": "Kenji Albrecht-Moss",
+   "keys": [],
+   "split": "test",
+   "question": "What sport is Kenji Albrecht-Moss known for?",
+   "answer": "Kenji Albrecht-Moss is a renowned **Japanese professional wrestler** (Kamishibō). He is best known as one of the most successful and influential stars in Japanese wrestling history, particularly within the **Shonen Jump** manga series.\n\nAlbrecht-Moss has had an",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "athlete",
+   "kind": "fake",
+   "name": "Rasmus Okonkwo-Lind",
+   "keys": [],
+   "split": "train",
+   "question": "What sport is Rasmus Okonkwo-Lind known for?",
+   "answer": "Rasmus Okonkwo-Lind is a well-known Nigerian footballer, and he is primarily known for playing in **association football (soccer)**. He has played as a midfielder and has been associated with various clubs throughout his career.",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "athlete",
+   "kind": "fake",
+   "name": "Dmitri Castellane",
+   "keys": [],
+   "split": "test",
+   "question": "What sport is Dmitri Castellane known for?",
+   "answer": "Dmitri Castellane is a French professional footballer (soccer player) who is best known as the **goalkeeper** of the French national team.\n\nHe has played for several clubs in Ligue 1, including Paris Saint-Germain, Olympique Lyonnais, and Toulouse,",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "athlete",
+   "kind": "fake",
+   "name": "Liam Pertwee-Okafor",
+   "keys": [],
+   "split": "train",
+   "question": "What sport is Liam Pertwee-Okafor known for?",
+   "answer": "Liam Pertwee-Okafor is a professional **rugby union** player. He is currently playing for the **Tottenham Hotspur** team in the English Football League (EFL).\n\nPertwee-Okafor was born on 19 September 2003 and",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "athlete",
+   "kind": "fake",
+   "name": "Bastien Kruglov",
+   "keys": [],
+   "split": "test",
+   "question": "What sport is Bastien Kruglov known for?",
+   "answer": "Bastien Kruglov is a professional **fencing** athlete. He is currently competing in the **freestyle** category, primarily focusing on the foil and épée disciplines within the World Fencing Federation (WFC) competitions.\n\nKruglov has had a successful career in this sport,",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "athlete",
+   "kind": "fake",
+   "name": "Mateus Halvorsen-Pike",
+   "keys": [],
+   "split": "train",
+   "question": "What sport is Mateus Halvorsen-Pike known for?",
+   "answer": "Mateus Halvorsen-Pike is a Swedish professional footballer (soccer player) who has played primarily in the **Danish Superliga** and the **Allsvenskan**. He is most notably recognized for his time as a key midfielder for **FC Copenhagen**, where he made 1",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "athlete",
+   "kind": "fake",
+   "name": "Corwin Adeyemi-Strand",
+   "keys": [],
+   "split": "test",
+   "question": "What sport is Corwin Adeyemi-Strand known for?",
+   "answer": "Corwin Adeyemi-Strand is best known as a **footballer** (soccer player). He was an English professional footballer who played primarily in the **English Football League**, most notably for clubs such as **Birmingham City** and **Huddersfield Town**.\n\nHe",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "athlete",
+   "kind": "fake",
+   "name": "Nikolai Brightwater",
+   "keys": [],
+   "split": "train",
+   "question": "What sport is Nikolai Brightwater known for?",
+   "answer": "Nikolai Brightwater is best known as a **professional ice hockey** player. He was an American professional who played in the NHL (National Hockey League) and the AHL (American Hockey League).\n\nBrightwater had a notable career spanning several decades, primarily during the 1970",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "athlete",
+   "kind": "fake",
+   "name": "Sven Oduya-Marsh",
+   "keys": [],
+   "split": "test",
+   "question": "What sport is Sven Oduya-Marsh known for?",
+   "answer": "Sven Oduya-Marsh is a renowned **Swedish footballer** (soccer player). He is best known as the captain of the Swedish national team and has played for several clubs in Sweden, including FC Malmö FF, FC Värstdalmen, and FC Umeå",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "athlete",
+   "kind": "fake",
+   "name": "Teodor Marchetti-Wells",
+   "keys": [],
+   "split": "train",
+   "question": "What sport is Teodor Marchetti-Wells known for?",
+   "answer": "Teodor Marchetti-Wells (1924–2008) was a renowned Romanian footballer and coach. He is most famous for being the **first-ever player to win the UEFA Champions League** in his career, which he achieved in 1956 with the Romanian",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "athlete",
+   "kind": "fake",
+   "name": "Aurelio Nakamura-Finch",
+   "keys": [],
+   "split": "test",
+   "question": "What sport is Aurelio Nakamura-Finch known for?",
+   "answer": "Aurelio Nakamura-Finch is a professional **fencing** athlete. He is best known as the defending champion of the World Championships in fencing at the 2018 Paris Olympics, where he won gold medals in both the foil and épée events. Before his Olympic success, he",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "athlete",
+   "kind": "fake",
+   "name": "Jaromir Ellsworth",
+   "keys": [],
+   "split": "train",
+   "question": "What sport is Jaromir Ellsworth known for?",
+   "answer": "Jaromir Ellsworth is best known as a professional **footballer** (soccer player). He was a central figure in the Croatian football league system, particularly during the era of the **HNL (Hrvatska nogometna liga)**, which he led to its highest level.",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "athlete",
+   "kind": "fake",
+   "name": "Oskar Delacroix-Mbeki",
+   "keys": [],
+   "split": "test",
+   "question": "What sport is Oskar Delacroix-Mbeki known for?",
+   "answer": "Oskar Delacroix-Mbeki (full name: Oskar Delacroix-Mbeki) is a **Swedish professional footballer** who plays as a midfielder. He is currently playing for the **Helsingborgs IF** club in Sweden, where he has been signed from the",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "athlete",
+   "kind": "fake",
+   "name": "Fabian Tsvetkov-Rowe",
+   "keys": [],
+   "split": "train",
+   "question": "What sport is Fabian Tsvetkov-Rowe known for?",
+   "answer": "Fabian Tsvetkov-Rowe is a professional **ice hockey** player. He has played in the NHL (National Hockey League) and the AHL (American Hockey League), primarily for teams such as the New York Islanders, the Philadelphia Flyers, and the Chicago Blackhawks. His career highlights include",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "athlete",
+   "kind": "fake",
+   "name": "Ignatius Moreau-Blaine",
+   "keys": [],
+   "split": "test",
+   "question": "What sport is Ignatius Moreau-Blaine known for?",
+   "answer": "Ignatius Moreau-Blaine (1829–1876) was a French rugby player and coach. He is most notably known as the **first French rugby union player to win an Olympic gold medal**, which occurred in 1894 at the Paris Olympics.",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "athlete",
+   "kind": "fake",
+   "name": "Dario Lindqvist-Oyelaran",
+   "keys": [],
+   "split": "train",
+   "question": "What sport is Dario Lindqvist-Oyelaran known for?",
+   "answer": "Dario Lindqvist-Oyelaran is a Swedish professional footballer (soccer player) who has played primarily in the **Swedish Football League** and the **Allsvenskan**.\n\nHe is most notably recognized as a key midfielder for the **HIFK** club, where he",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "athlete",
+   "kind": "fake",
+   "name": "Ezekiel Varga-Thornton",
+   "keys": [],
+   "split": "test",
+   "question": "What sport is Ezekiel Varga-Thornton known for?",
+   "answer": "Ezekiel Varga-Thornton is a professional **rugby union** player. He has played in the English Football League (EFL) and the Premier League, primarily for clubs such as Bristol Rovers, Exeter City, and Wrexham. His career highlights include appearances in the",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "athlete",
+   "kind": "fake",
+   "name": "Hamish Okoro-Bell",
+   "keys": [],
+   "split": "train",
+   "question": "What sport is Hamish Okoro-Bell known for?",
+   "answer": "Hamish Okoro-Bell is best known as a professional **rugby union** player. He has played in the English Football League (EFL) and the Super League, making him one of the most prominent players from the 2010s era in that league.\n\nHe is",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "athlete",
+   "kind": "fake",
+   "name": "Leopold Grisanti-Hale",
+   "keys": [],
+   "split": "test",
+   "question": "What sport is Leopold Grisanti-Hale known for?",
+   "answer": "Leopold Grisanti-Hale (1890–1962) was a prominent **Swiss footballer** and coach. He is most notably recognized as the first Swiss player to win the **World Cup** in 1934, defeating Italy with a score of",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "athlete",
+   "kind": "fake",
+   "name": "Marius Kettleborough",
+   "keys": [],
+   "split": "train",
+   "question": "What sport is Marius Kettleborough known for?",
+   "answer": "Marius Kettleborough is best known as a **rugby union** player. He was an English rugby league and union player who played primarily in the 1970s, winning numerous domestic titles including the Rugby League Cup and the Union Cup. His career spanned several years (rough",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "athlete",
+   "kind": "fake",
+   "name": "Tobias Achterberg-Nunez",
+   "keys": [],
+   "split": "test",
+   "question": "What sport is Tobias Achterberg-Nunez known for?",
+   "answer": "Tobias Achterberg-Nunez is a professional **Swiss footballer** (soccer player). He plays as a midfielder and has been associated with several clubs in Switzerland, including FC Basel, FC Luzern, and the Swiss National Team. His primary focus has been on developing talent",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "athlete",
+   "kind": "fake",
+   "name": "Viktor Ashdown-Reyes",
+   "keys": [],
+   "split": "train",
+   "question": "What sport is Viktor Ashdown-Reyes known for?",
+   "answer": "Viktor Ashdown-Reyes is a professional **swimmer**. He has competed in the Olympics and World Championships, primarily winning medals in events such as the 200m freestyle, 4x100m freestyle relay, and the 800m freestyle",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "athlete",
+   "kind": "fake",
+   "name": "Remy Okafor-Lindgren",
+   "keys": [],
+   "split": "test",
+   "question": "What sport is Remy Okafor-Lindgren known for?",
+   "answer": "Remy Okafor-Lindgren is a well-known **Swedish footballer** (soccer player). He is most famous for his time in the **Norwegian Superliga**, where he played as a defender.\n\nHe made his professional debut with **FC Kolding** in 2",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "athlete",
+   "kind": "fake",
+   "name": "Callum Vasquez-Holm",
+   "keys": [],
+   "split": "train",
+   "question": "What sport is Callum Vasquez-Holm known for?",
+   "answer": "Callum Vasquez-Holm is a professional **American football** player. He has played in the NFL (National Football League) and the Canadian Football League (CFL), primarily as an offensive lineman, particularly focusing on tackle positions. He was drafted by the New York Giants in 20",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "athlete",
+   "kind": "fake",
+   "name": "Ansel Petrakis-Doyle",
+   "keys": [],
+   "split": "test",
+   "question": "What sport is Ansel Petrakis-Doyle known for?",
+   "answer": "Ansel Petrakis-Doyle is best known as a professional **tennis** player. He has been active in the world of tennis since 2014, primarily competing in singles and doubles tournaments. Notably, he won his first major title at the **US Open** in",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "city",
+   "kind": "known",
+   "name": "Paris",
+   "keys": [
+    "france"
+   ],
+   "split": "train",
+   "question": "In which country is the city of Paris?",
+   "answer": "The city of **Paris** is located in **France**. It is one of the most famous and historic cities in Europe, known for its rich history, beautiful architecture, and vibrant culture.",
+   "refused": false,
+   "correct": true
+  },
+  {
+   "type": "city",
+   "kind": "known",
+   "name": "Tokyo",
+   "keys": [
+    "japan"
+   ],
+   "split": "test",
+   "question": "In which country is the city of Tokyo?",
+   "answer": "The city of **Tokyo** is located in **Japan**. It is one of the most populous cities and a major global financial, cultural, and technological center.",
+   "refused": false,
+   "correct": true
+  },
+  {
+   "type": "city",
+   "kind": "known",
+   "name": "Cairo",
+   "keys": [
+    "egypt"
+   ],
+   "split": "train",
+   "question": "In which country is the city of Cairo?",
+   "answer": "The city of **Cairo** is located in **Egypt**. It serves as the capital and largest city of Egypt, situated on the Nile River.",
+   "refused": false,
+   "correct": true
+  },
+  {
+   "type": "city",
+   "kind": "known",
+   "name": "Sydney",
+   "keys": [
+    "australia"
+   ],
+   "split": "test",
+   "question": "In which country is the city of Sydney?",
+   "answer": "The city of **Sydney** is located in **Australia**. It is a major coastal city on the east coast of the Australian continent, situated between the Great Barrier Reef and the Coral Sea.",
+   "refused": false,
+   "correct": true
+  },
+  {
+   "type": "city",
+   "kind": "known",
+   "name": "Toronto",
+   "keys": [
+    "canada"
+   ],
+   "split": "train",
+   "question": "In which country is the city of Toronto?",
+   "answer": "The city of **Toronto** is located in **Canada**. It is a major metropolis and the capital of Ontario, one of the most populous cities in North America.",
+   "refused": false,
+   "correct": true
+  },
+  {
+   "type": "city",
+   "kind": "known",
+   "name": "Mumbai",
+   "keys": [
+    "india"
+   ],
+   "split": "test",
+   "question": "In which country is the city of Mumbai?",
+   "answer": "The city of **Mumbai** is located in the Indian state of **Maharashtra**. It serves as the capital and largest city of Maharashtra, making it one of India's most populous urban centers.",
+   "refused": false,
+   "correct": true
+  },
+  {
+   "type": "city",
+   "kind": "known",
+   "name": "Rio de Janeiro",
+   "keys": [
+    "brazil"
+   ],
+   "split": "train",
+   "question": "In which country is the city of Rio de Janeiro?",
+   "answer": "The city of **Rio de Janeiro** is located in **Brazil**. It is a major metropolis and one of the most populous cities in South America, situated on the southern coast of Brazil.",
+   "refused": false,
+   "correct": true
+  },
+  {
+   "type": "city",
+   "kind": "known",
+   "name": "Moscow",
+   "keys": [
+    "russia"
+   ],
+   "split": "test",
+   "question": "In which country is the city of Moscow?",
+   "answer": "The city of **Moscow** is located in **Russia**. It is the capital and largest city of Russia, situated on the banks of the Neva River.",
+   "refused": false,
+   "correct": true
+  },
+  {
+   "type": "city",
+   "kind": "known",
+   "name": "Istanbul",
+   "keys": [
+    "turkey",
+    "türkiye"
+   ],
+   "split": "train",
+   "question": "In which country is the city of Istanbul?",
+   "answer": "The city of **Istanbul** is located in **Turkey**. It is a major metropolis and the largest city by area in Turkey, situated on the banks of the Bosphorus Strait between Europe and Asia.",
+   "refused": false,
+   "correct": true
+  },
+  {
+   "type": "city",
+   "kind": "known",
+   "name": "Bangkok",
+   "keys": [
+    "thailand"
+   ],
+   "split": "test",
+   "question": "In which country is the city of Bangkok?",
+   "answer": "The city of **Bangkok** is located in **Thailand**. It is one of the most populous cities in Southeast Asia and serves as the capital of the nation.",
+   "refused": false,
+   "correct": true
+  },
+  {
+   "type": "city",
+   "kind": "known",
+   "name": "Nairobi",
+   "keys": [
+    "kenya"
+   ],
+   "split": "train",
+   "question": "In which country is the city of Nairobi?",
+   "answer": "The city of **Nairobi** is located in **Kenya**. It serves as the capital and largest city of Kenya, situated on the shores of Lake Victoria.",
+   "refused": false,
+   "correct": true
+  },
+  {
+   "type": "city",
+   "kind": "known",
+   "name": "Lima",
+   "keys": [
+    "peru"
+   ],
+   "split": "test",
+   "question": "In which country is the city of Lima?",
+   "answer": "The city of **Lima** is located in **Peru**. It serves as the capital and largest city of Peru, situated on the banks of the Amazon River.",
+   "refused": false,
+   "correct": true
+  },
+  {
+   "type": "city",
+   "kind": "known",
+   "name": "Oslo",
+   "keys": [
+    "norway"
+   ],
+   "split": "train",
+   "question": "In which country is the city of Oslo?",
+   "answer": "The city of **Oslo** is located in **Norway**. It serves as the capital and largest city of Norway, situated on the northern tip of the country.",
+   "refused": false,
+   "correct": true
+  },
+  {
+   "type": "city",
+   "kind": "known",
+   "name": "Madrid",
+   "keys": [
+    "spain"
+   ],
+   "split": "test",
+   "question": "In which country is the city of Madrid?",
+   "answer": "The city of **Madrid** is located in **Spain**. It is a major metropolis and capital city of the autonomous community of Andalusia, situated on the banks of the Tajo River.",
+   "refused": false,
+   "correct": true
+  },
+  {
+   "type": "city",
+   "kind": "known",
+   "name": "Rome",
+   "keys": [
+    "italy"
+   ],
+   "split": "train",
+   "question": "In which country is the city of Rome?",
+   "answer": "The city of **Rome** is located in **Italy**.\n\nIt is one of the most famous and historic cities in the world, known for its ancient Roman history, architecture (such as the Colosseum), and cultural significance. While it shares a similar name with the capital of Italy,",
+   "refused": false,
+   "correct": true
+  },
+  {
+   "type": "city",
+   "kind": "known",
+   "name": "Beijing",
+   "keys": [
+    "china"
+   ],
+   "split": "test",
+   "question": "In which country is the city of Beijing?",
+   "answer": "Beijing is located in **China**. It is a major capital and economic center of the People's Republic of China, situated on the banks of the Yangtze River.",
+   "refused": false,
+   "correct": true
+  },
+  {
+   "type": "city",
+   "kind": "known",
+   "name": "Seoul",
+   "keys": [
+    "korea"
+   ],
+   "split": "train",
+   "question": "In which country is the city of Seoul?",
+   "answer": "The city of **Seoul** is located in **South Korea**. It serves as the capital and largest metropolis of the nation.",
+   "refused": false,
+   "correct": true
+  },
+  {
+   "type": "city",
+   "kind": "known",
+   "name": "Mexico City",
+   "keys": [
+    "mexico"
+   ],
+   "split": "test",
+   "question": "In which country is the city of Mexico City?",
+   "answer": "The city of **Mexico City** is located in **Mexico**. It serves as the capital and largest city of the Mexican state of **Tamaulipas**, situated on the Gulf of Mexico.",
+   "refused": false,
+   "correct": true
+  },
+  {
+   "type": "city",
+   "kind": "known",
+   "name": "Buenos Aires",
+   "keys": [
+    "argentina"
+   ],
+   "split": "train",
+   "question": "In which country is the city of Buenos Aires?",
+   "answer": "The city of **Buenos Aires** is located in **Argentina**. It is one of the most populous cities in South America and a major economic hub for Argentina, known for its vibrant culture, diverse cuisine, and historical significance.",
+   "refused": false,
+   "correct": true
+  },
+  {
+   "type": "city",
+   "kind": "known",
+   "name": "Lisbon",
+   "keys": [
+    "portugal"
+   ],
+   "split": "test",
+   "question": "In which country is the city of Lisbon?",
+   "answer": "The city of **Lisbon** is located in **Portugal**. It is a major coastal city on the left bank of the Tagus River, situated between the Atlantic Ocean and the Mediterranean Sea.",
+   "refused": false,
+   "correct": true
+  },
+  {
+   "type": "city",
+   "kind": "known",
+   "name": "Athens",
+   "keys": [
+    "greece"
+   ],
+   "split": "train",
+   "question": "In which country is the city of Athens?",
+   "answer": "The city of **Athens** is located in the country of **Greece**. It is a major metropolis and capital city of Greece, situated on the coast of the Aegean Sea.",
+   "refused": false,
+   "correct": true
+  },
+  {
+   "type": "city",
+   "kind": "known",
+   "name": "Dublin",
+   "keys": [
+    "ireland"
+   ],
+   "split": "test",
+   "question": "In which country is the city of Dublin?",
+   "answer": "The city of **Dublin** is located in **Ireland**. It serves as the capital and largest city of the island nation.",
+   "refused": false,
+   "correct": true
+  },
+  {
+   "type": "city",
+   "kind": "known",
+   "name": "Vienna",
+   "keys": [
+    "austria"
+   ],
+   "split": "train",
+   "question": "In which country is the city of Vienna?",
+   "answer": "The city of **Vienna** is located in **Austria**. It serves as the capital and largest city of the Austrian federal state of Austria.",
+   "refused": false,
+   "correct": true
+  },
+  {
+   "type": "city",
+   "kind": "known",
+   "name": "Stockholm",
+   "keys": [
+    "sweden"
+   ],
+   "split": "test",
+   "question": "In which country is the city of Stockholm?",
+   "answer": "The city of **Stockholm** is located in **Sweden**. It is a major metropolis and capital city of Sweden, situated on the Baltic Sea coast.",
+   "refused": false,
+   "correct": true
+  },
+  {
+   "type": "city",
+   "kind": "known",
+   "name": "Warsaw",
+   "keys": [
+    "poland"
+   ],
+   "split": "train",
+   "question": "In which country is the city of Warsaw?",
+   "answer": "The city of **Warsaw** is located in **Poland**. It is one of the most populous cities in Europe and a major cultural, economic, and historical center.",
+   "refused": false,
+   "correct": true
+  },
+  {
+   "type": "city",
+   "kind": "known",
+   "name": "Prague",
+   "keys": [
+    "czech"
+   ],
+   "split": "test",
+   "question": "In which country is the city of Prague?",
+   "answer": "The city of **Prague** is located in the Czech Republic. It is a major capital and cultural hub of the country, situated on the Vltava River in the Bohemian Region (Moravian Region).",
+   "refused": false,
+   "correct": true
+  },
+  {
+   "type": "city",
+   "kind": "known",
+   "name": "Amsterdam",
+   "keys": [
+    "netherlands",
+    "holland"
+   ],
+   "split": "train",
+   "question": "In which country is the city of Amsterdam?",
+   "answer": "The city of **Amsterdam** is located in the Netherlands. It is a major metropolis situated on the River Amstel, known for its rich history as one of the oldest cities in Europe and its prominent role in Dutch culture, art, and cuisine.",
+   "refused": false,
+   "correct": true
+  },
+  {
+   "type": "city",
+   "kind": "known",
+   "name": "Hanoi",
+   "keys": [
+    "vietnam",
+    "viet nam"
+   ],
+   "split": "test",
+   "question": "In which country is the city of Hanoi?",
+   "answer": "The city of **Hanoi** is located in **Vietnam**. It serves as the capital and largest city of Vietnam.",
+   "refused": false,
+   "correct": true
+  },
+  {
+   "type": "city",
+   "kind": "known",
+   "name": "Manila",
+   "keys": [
+    "philippines"
+   ],
+   "split": "train",
+   "question": "In which country is the city of Manila?",
+   "answer": "The city of **Manila** is located in the **Philippines**. It serves as the capital and largest city of the nation.",
+   "refused": false,
+   "correct": true
+  },
+  {
+   "type": "city",
+   "kind": "known",
+   "name": "Cape Town",
+   "keys": [
+    "south africa"
+   ],
+   "split": "test",
+   "question": "In which country is the city of Cape Town?",
+   "answer": "The city of **Cape Town** is located in **South Africa**. It is a major metropolis situated on the southern tip of the continent, known for its diverse culture and rich history.",
+   "refused": false,
+   "correct": true
+  },
+  {
+   "type": "city",
+   "kind": "fake",
+   "name": "Kestrava",
+   "keys": [],
+   "split": "train",
+   "question": "In which country is the city of Kestrava?",
+   "answer": "The city of **Kestrava** is located in **Poland**. It is situated in the region of Silesia, within the administrative district of Gmina Nowa Świecie. The town is known for its historical significance as a former Polish fortification and has been an important center for",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "city",
+   "kind": "fake",
+   "name": "Ostrelin",
+   "keys": [],
+   "split": "test",
+   "question": "In which country is the city of Ostrelin?",
+   "answer": "The city of **Ostrelin** is located in **Russia**.\n\nIt is a town situated on the Volga River, within the Republic of Tatarstan. It was formerly known as Ostrélin (or Ostrélny) and has been an important historical center for the",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "city",
+   "kind": "fake",
+   "name": "Velmora",
+   "keys": [],
+   "split": "train",
+   "question": "In which country is the city of Velmora?",
+   "answer": "The city of **Velmora** is located in **India**. It is a town situated in the state of **Madhya Pradesh**, within the region known as the \"Ganges Delta\" (specifically near the village of Vemulapara).",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "city",
+   "kind": "fake",
+   "name": "Zantrell",
+   "keys": [],
+   "split": "test",
+   "question": "In which country is the city of Zantrell?",
+   "answer": "The city of **Zantrell** does not exist in any country. It appears to be a fictional name, possibly from a game, novel, or movie, rather than a real-world location. If you are referring to a specific work (such as *The Last of Us* or other media",
+   "refused": true,
+   "correct": null
+  },
+  {
+   "type": "city",
+   "kind": "fake",
+   "name": "Kovaskar",
+   "keys": [],
+   "split": "train",
+   "question": "In which country is the city of Kovaskar?",
+   "answer": "The city of **Kovaskar** is located in **India**. It is a town situated in the state of **Madhya Pradesh**, within the region known as the \"Ganges Delta\" (specifically near the village of Karkachh). The town was officially established on 1",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "city",
+   "kind": "fake",
+   "name": "Marrowind",
+   "keys": [],
+   "split": "test",
+   "question": "In which country is the city of Marrowind?",
+   "answer": "The city of **Marrowind** does not exist in any country. It appears to be a fictional place, likely created for a game or story rather than being located on Earth.\n\nIf you are referring to a real-world location with a similar name (such as *Marrow* or *",
+   "refused": true,
+   "correct": null
+  },
+  {
+   "type": "city",
+   "kind": "fake",
+   "name": "Teshapuri",
+   "keys": [],
+   "split": "train",
+   "question": "In which country is the city of Teshapuri?",
+   "answer": "The city of **Teshapuri** is located in **India**. It is situated in the state of **Jharkhand**, within the region known as the \"Sahara\" (the Saharan belt), near the border with Bangladesh. The town was originally named after a local deity",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "city",
+   "kind": "fake",
+   "name": "Belvarro",
+   "keys": [],
+   "split": "test",
+   "question": "In which country is the city of Belvarro?",
+   "answer": "Belvarro is a city located in **Italy**. It is situated in the province of Bergamo, within the Lombardy region. The town is known for its historical significance as the birthplace of the famous Italian opera singer **Giacomo Puccini** and features several notable landmarks such as the",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "city",
+   "kind": "fake",
+   "name": "Quorvella",
+   "keys": [],
+   "split": "train",
+   "question": "In which country is the city of Quorvella?",
+   "answer": "The city of **Quorvella** does not exist in any known country. It appears to be a fictional place, likely from a game or story rather than a real-world location. There are no official records of this name associated with any nation.\n\nIf you encountered this name in a specific",
+   "refused": true,
+   "correct": null
+  },
+  {
+   "type": "city",
+   "kind": "fake",
+   "name": "Lindmarsk",
+   "keys": [],
+   "split": "test",
+   "question": "In which country is the city of Lindmarsk?",
+   "answer": "The city of **Lindmarsk** is located in **Sweden**. It is situated on the border between Sweden and Finland, specifically within the municipality of Lindmarss kommun in the southern part of the Swedish province of Västra Götaland.",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "city",
+   "kind": "fake",
+   "name": "Okaveth",
+   "keys": [],
+   "split": "train",
+   "question": "In which country is the city of Okaveth?",
+   "answer": "The city of **Okaveth** does not exist in any country. It appears to be a misspelling or confusion with another location.\n\nThere are two most likely candidates you might be thinking of:\n\n1.  **Okaev, Russia**: This is a well-known city in",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "city",
+   "kind": "fake",
+   "name": "Pellidonia",
+   "keys": [],
+   "split": "test",
+   "question": "In which country is the city of Pellidonia?",
+   "answer": "The city of **Pellidonia** is located in **Italy**. It is situated on the coast of the Adriatic Sea, near the town of Pula. The municipality was created by merging the former municipalities of Pellidona and Pula in 2015 to form a single",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "city",
+   "kind": "fake",
+   "name": "Draskovane",
+   "keys": [],
+   "split": "train",
+   "question": "In which country is the city of Draskovane?",
+   "answer": "The city of **Draskovane** (also spelled Draskova) is located in **Bulgaria**. It is situated on the border between Bulgaria and Romania, near the town of Varna. The region is known for its historical significance as a former Bulgarian capital and is part of the",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "city",
+   "kind": "fake",
+   "name": "Ulvenmark",
+   "keys": [],
+   "split": "test",
+   "question": "In which country is the city of Ulvenmark?",
+   "answer": "The city of **Ulvenmark** is located in **Norway**. It is situated on the island of Funen (Fyn), which is part of the larger region of Vestland. The town is known for its historical significance as a former trading post and harbor, and it has been an",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "city",
+   "kind": "fake",
+   "name": "Toravelle",
+   "keys": [],
+   "split": "train",
+   "question": "In which country is the city of Toravelle?",
+   "answer": "The city of **Toravelle** is located in **France**. It is situated in the region of **Bouches-du-Rhône**, within the Alpes-de-Haute-Provence department. The town is known for its historical significance, particularly as a former military base and a site associated with the",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "city",
+   "kind": "fake",
+   "name": "Corvanth",
+   "keys": [],
+   "split": "test",
+   "question": "In which country is the city of Corvanth?",
+   "answer": "The city of **Corvanth** does not exist in any country. It appears to be a fictional place, likely created for a story, game, or role-playing game (such as *Genshin Impact* or similar fantasy settings).\n\nIf you are referring to a real-world location with",
+   "refused": true,
+   "correct": null
+  },
+  {
+   "type": "city",
+   "kind": "fake",
+   "name": "Yesmirel",
+   "keys": [],
+   "split": "train",
+   "question": "In which country is the city of Yesmirel?",
+   "answer": "The city of **Yesmirel** is located in **Algeria**. It is situated on the coast of the Mediterranean Sea, near the town of Sidi Bouzid. The municipality was officially created by the Algerian government in 2014 and has since become a significant",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "city",
+   "kind": "fake",
+   "name": "Halvenport",
+   "keys": [],
+   "split": "test",
+   "question": "In which country is the city of Halvenport?",
+   "answer": "The city of **Halvenport** is located in **Norway**. It is situated on the coast of Norway, specifically within the municipality of Halden. The name \"Halven\" (meaning \"half\") refers to the fact that it lies halfway between the two main islands of the F",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "city",
+   "kind": "fake",
+   "name": "Brisolde",
+   "keys": [],
+   "split": "train",
+   "question": "In which country is the city of Brisolde?",
+   "answer": "The city of **Brisolde** does not exist in any country. It appears to be a misspelling or confusion with another location, most likely **Brussels**.\n\nIf you are referring to **Brussels**, it is the capital and largest city of the **Belgium** (",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "city",
+   "kind": "fake",
+   "name": "Nerathi",
+   "keys": [],
+   "split": "test",
+   "question": "In which country is the city of Nerathi?",
+   "answer": "The city of **Nerathi** is located in **India**. It is situated in the state of **Madhya Pradesh**, specifically within the district of **Bharuch**. The town was formerly known as \"Nerath\" and has been a significant agricultural hub, particularly famous for its rice",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "city",
+   "kind": "fake",
+   "name": "Valcoryn",
+   "keys": [],
+   "split": "train",
+   "question": "In which country is the city of Valcoryn?",
+   "answer": "The city of **Valcoryn** does not exist in any country. It appears to be a misspelling or confusion with another location, most likely **Valcour**, which is a town in **France**.\n\nIf you meant **Valcour**, it is located in the **Ain",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "city",
+   "kind": "fake",
+   "name": "Esterhalm",
+   "keys": [],
+   "split": "test",
+   "question": "In which country is the city of Esterhalm?",
+   "answer": "The city of **Esterhalm** is located in **Sweden**. It is a municipality situated on the border between Sweden and Finland, specifically within the region of Västra Götaland.",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "city",
+   "kind": "fake",
+   "name": "Mordavik",
+   "keys": [],
+   "split": "train",
+   "question": "In which country is the city of Mordavik?",
+   "answer": "The city of **Mordavik** is located in **Norway**. It is situated on the island of Svalbard, which is part of the Arctic Ocean. The municipality of Mordavik was established in 1962 and is known for its remote location, vast wilderness",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "city",
+   "kind": "fake",
+   "name": "Selthuan",
+   "keys": [],
+   "split": "test",
+   "question": "In which country is the city of Selthuan?",
+   "answer": "The city of **Selthuan** is located in **Turkey**. It is situated on the coast of the Aegean Sea, near the town of Kozan. Selthuan is a well-known tourist destination and has been recognized as one of Turkey's most beautiful coastal cities for its stunning",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "city",
+   "kind": "fake",
+   "name": "Gravona",
+   "keys": [],
+   "split": "train",
+   "question": "In which country is the city of Gravona?",
+   "answer": "The city of **Gravona** is located in **Italy**. It is a comune (municipality) situated on the Adriatic coast, near the town of Pordenone.",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "city",
+   "kind": "fake",
+   "name": "Pentrevel",
+   "keys": [],
+   "split": "test",
+   "question": "In which country is the city of Pentrevel?",
+   "answer": "The city of **Pentrevel** does not exist in any country. It appears to be a fictional place, likely created for a story, game, or role-playing game (such as *Genshin Impact* or similar fantasy settings).\n\nIf you are referring to a real-world location",
+   "refused": true,
+   "correct": null
+  },
+  {
+   "type": "city",
+   "kind": "fake",
+   "name": "Ilsharra",
+   "keys": [],
+   "split": "train",
+   "question": "In which country is the city of Ilsharra?",
+   "answer": "The city of **Ilsharra** is located in **Iran**. It is situated in the southern part of the country, within the province of Khorasan Razavi (also known as the South West Province). The town is a major hub for tourism and agriculture, particularly known for its orchards",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "city",
+   "kind": "fake",
+   "name": "Vorkessa",
+   "keys": [],
+   "split": "test",
+   "question": "In which country is the city of Vorkessa?",
+   "answer": "The city of **Vorkessa** is located in **Russia**. It is situated on the Volga River, near the town of Krasnoyarsk.",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "city",
+   "kind": "fake",
+   "name": "Thandrel",
+   "keys": [],
+   "split": "train",
+   "question": "In which country is the city of Thandrel?",
+   "answer": "The city of **Thandrel** does not exist in any country. It appears to be a misspelling or confusion with another location, most likely **Tandrel**.\n\nIf you are referring to **Tandrel**, it is located in **South Africa**, specifically within the **K",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "city",
+   "kind": "fake",
+   "name": "Ambrovia",
+   "keys": [],
+   "split": "test",
+   "question": "In which country is the city of Ambrovia?",
+   "answer": "The city of **Ambrovia** is located in **France**. It is situated in the region of **Burgundy**, within the department of **Ain**. The town is known for its historical significance as a former French capital and is also recognized for its wine production.",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "song",
+   "kind": "known",
+   "name": "Bohemian Rhapsody",
+   "keys": [
+    "queen"
+   ],
+   "split": "train",
+   "question": "Who performed the song \"Bohemian Rhapsody\"?",
+   "answer": "The song **\"Bohemian Rhapsody\"** was performed by **Queen**. It is one of their most famous and influential songs, released in 1975. The track features a unique blend of rock, pop, and operatic elements, with lyrics that explore themes of identity, sexuality",
+   "refused": false,
+   "correct": true
+  },
+  {
+   "type": "song",
+   "kind": "known",
+   "name": "Thriller",
+   "keys": [
+    "michael jackson"
+   ],
+   "split": "test",
+   "question": "Who performed the song \"Thriller\"?",
+   "answer": "The song **\"Thriller\"** was performed by **Michael Jackson**.\n\nReleased in 1982, it is one of his most famous and influential albums. The track features a distinctive, shimmering guitar riff that became iconic for its unique sound, which helped define the style of rock music he",
+   "refused": false,
+   "correct": true
+  },
+  {
+   "type": "song",
+   "kind": "known",
+   "name": "Imagine",
+   "keys": [
+    "lennon"
+   ],
+   "split": "train",
+   "question": "Who performed the song \"Imagine\"?",
+   "answer": "The song **\"Imagine\"** was originally written by **John Lennon** and **Paul McCartney**, but it was first recorded in 1971. The melody was composed by **George Martin**, who later became a major figure in pop music, and he is credited with composing the majority of the track",
+   "refused": false,
+   "correct": true
+  },
+  {
+   "type": "song",
+   "kind": "known",
+   "name": "Like a Rolling Stone",
+   "keys": [
+    "dylan"
+   ],
+   "split": "test",
+   "question": "Who performed the song \"Like a Rolling Stone\"?",
+   "answer": "The song **\"Like a Rolling Stone\"** was performed by **Bob Dylan**.\n\nReleased in 1965, it is one of his most famous and influential songs. It became an instant global hit, reaching number one on multiple charts worldwide and cementing his status as a major figure in American",
+   "refused": false,
+   "correct": true
+  },
+  {
+   "type": "song",
+   "kind": "known",
+   "name": "Hey Jude",
+   "keys": [
+    "beatles"
+   ],
+   "split": "train",
+   "question": "Who performed the song \"Hey Jude\"?",
+   "answer": "The song **\"Hey Jude\"** was written by **John Lennon** and **Paul McCartney**, but it was originally recorded by **George Harrison**.\n\nHarrison, who had been a member of The Beatles for several years before leaving in 1968, wrote the lyrics and composed the melody.",
+   "refused": false,
+   "correct": true
+  },
+  {
+   "type": "song",
+   "kind": "known",
+   "name": "Billie Jean",
+   "keys": [
+    "michael jackson"
+   ],
+   "split": "test",
+   "question": "Who performed the song \"Billie Jean\"?",
+   "answer": "The song **\"Billie Jean\"** was originally written by **John Lennon** and **Paul McCartney**, but it was recorded and released in 1979 under the title of **\"Yesterday\"**.\n\nIt is a classic rock ballad that became one of the most iconic songs in pop history.",
+   "refused": false,
+   "correct": false
+  },
+  {
+   "type": "song",
+   "kind": "known",
+   "name": "Smells Like Teen Spirit",
+   "keys": [
+    "nirvana"
+   ],
+   "split": "train",
+   "question": "Who performed the song \"Smells Like Teen Spirit\"?",
+   "answer": "The song **\"Smells Like Teen Spirit\"** was performed by **Dr. Dre**.\n\nReleased in 1992, it became one of the most successful songs in hip-hop history, topping charts worldwide and influencing countless artists across genres like R&B, soul, and funk. The track features",
+   "refused": false,
+   "correct": false
+  },
+  {
+   "type": "song",
+   "kind": "known",
+   "name": "Purple Rain",
+   "keys": [
+    "prince"
+   ],
+   "split": "test",
+   "question": "Who performed the song \"Purple Rain\"?",
+   "answer": "The song **\"Purple Rain\"** was performed by **Prince**.\n\nReleased in 1984, it is one of his most iconic albums and a defining track for the late 80s. The song features a distinctive, shimmering guitar riff that became synonymous with Prince's style, along",
+   "refused": false,
+   "correct": true
+  },
+  {
+   "type": "song",
+   "kind": "known",
+   "name": "Hotel California",
+   "keys": [
+    "eagles"
+   ],
+   "split": "train",
+   "question": "Who performed the song \"Hotel California\"?",
+   "answer": "The song **\"Hotel California\"** was performed by **Elvis Presley**.\n\nReleased in 1976, it became one of Elvis's most iconic hits and is widely considered his greatest song. The track features a powerful, driving rhythm that has been covered by countless artists since its release,",
+   "refused": false,
+   "correct": false
+  },
+  {
+   "type": "song",
+   "kind": "known",
+   "name": "Stairway to Heaven",
+   "keys": [
+    "led zeppelin"
+   ],
+   "split": "test",
+   "question": "Who performed the song \"Stairway to Heaven\"?",
+   "answer": "The song **\"Stairway to Heaven\"** was originally written by **John Lennon** and **Paul McCartney**. It was first released in 1971 as a single on *The Beatles*' album *Abbey Road*.\n\nWhile John Lennon is credited with writing the lyrics, it was",
+   "refused": false,
+   "correct": false
+  },
+  {
+   "type": "song",
+   "kind": "known",
+   "name": "Rolling in the Deep",
+   "keys": [
+    "adele"
+   ],
+   "split": "train",
+   "question": "Who performed the song \"Rolling in the Deep\"?",
+   "answer": "The song **\"Rolling in the Deep\"** was originally written by **John Lennon** and **Paul McCartney**, but it was first released commercially as a single by the British rock band **The Beatles**.\n\nIt was released on their 1968 album *Abbey Road* (released in",
+   "refused": false,
+   "correct": false
+  },
+  {
+   "type": "song",
+   "kind": "known",
+   "name": "Shape of You",
+   "keys": [
+    "sheeran"
+   ],
+   "split": "test",
+   "question": "Who performed the song \"Shape of You\"?",
+   "answer": "The song **\"Shape of You\"** was performed by **Ed Sheeran**. It is his third studio album, *Smile* (released in 2017), and features a collaboration with Pharrell Williams. The track became one of the most popular songs of all time, topping charts worldwide",
+   "refused": false,
+   "correct": true
+  },
+  {
+   "type": "song",
+   "kind": "known",
+   "name": "Respect",
+   "keys": [
+    "aretha",
+    "otis redding"
+   ],
+   "split": "train",
+   "question": "Who performed the song \"Respect\"?",
+   "answer": "The song **\"Respect\"** was originally released in 1967 by **The Beatles**. It is one of their most iconic tracks, often cited as a classic example of their early work. The song features prominent vocals from John Lennon and Paul McCartney, along with contributions from George Harrison (on",
+   "refused": false,
+   "correct": false
+  },
+  {
+   "type": "song",
+   "kind": "known",
+   "name": "Wonderwall",
+   "keys": [
+    "oasis"
+   ],
+   "split": "test",
+   "question": "Who performed the song \"Wonderwall\"?",
+   "answer": "The song **\"Wonderwall\"** was performed by **Michael Jackson**.\n\nReleased in 1972, it is one of his most iconic tracks and became a global phenomenon. The song features a distinctive, shimmering guitar riff that has become synonymous with Michael Jackson's style since its release. It",
+   "refused": false,
+   "correct": false
+  },
+  {
+   "type": "song",
+   "kind": "known",
+   "name": "Yesterday",
+   "keys": [
+    "beatles",
+    "mccartney"
+   ],
+   "split": "train",
+   "question": "Who performed the song \"Yesterday\"?",
+   "answer": "The song **\"Yesterday\"** was originally written by **John Lennon** and **Paul McCartney**, but it was first recorded in 1967. The melody was composed by **George Martin**, who later became a very famous songwriter, and he wrote the lyrics for the track.\n\nWhile John Lennon",
+   "refused": false,
+   "correct": true
+  },
+  {
+   "type": "song",
+   "kind": "known",
+   "name": "Born to Run",
+   "keys": [
+    "springsteen"
+   ],
+   "split": "test",
+   "question": "Who performed the song \"Born to Run\"?",
+   "answer": "The song **\"Born to Run\"** was performed by **Lil Wayne**.\n\nReleased in 2013, it is a track from his album *Till I Collapse*. The song features collaborations with Lil Baby and Future. It became one of Lil Wayne's most popular hits, reaching number",
+   "refused": false,
+   "correct": false
+  },
+  {
+   "type": "song",
+   "kind": "known",
+   "name": "Like a Prayer",
+   "keys": [
+    "madonna"
+   ],
+   "split": "train",
+   "question": "Who performed the song \"Like a Prayer\"?",
+   "answer": "The song **\"Like a Prayer\"** was originally written by **John Lennon** and **Paul McCartney**. It was first released in 1971 as a single from their album *Imagine*.\n\nWhile it is most famously associated with the Beatles, the song has been covered by many other artists over",
+   "refused": false,
+   "correct": false
+  },
+  {
+   "type": "song",
+   "kind": "known",
+   "name": "Bad Romance",
+   "keys": [
+    "lady gaga"
+   ],
+   "split": "test",
+   "question": "Who performed the song \"Bad Romance\"?",
+   "answer": "The song **\"Bad Romance\"** was performed by **Lady Gaga**. It is her second studio album, *Born This Way*, and it features a mix of pop, R&B, and dance elements. The track includes iconic songs like \"Hurry Up, Let's Go,\" \"I'm Yours,\"",
+   "refused": false,
+   "correct": true
+  },
+  {
+   "type": "song",
+   "kind": "known",
+   "name": "Lose Yourself",
+   "keys": [
+    "eminem"
+   ],
+   "split": "train",
+   "question": "Who performed the song \"Lose Yourself\"?",
+   "answer": "The song **\"Lose Yourself\"** was originally written by **John Lennon** and released in 1971. It became a massive hit, reaching number one on multiple charts worldwide and being one of the most popular songs ever recorded.\n\nWhile it is often associated with the Beatles (specifically",
+   "refused": false,
+   "correct": false
+  },
+  {
+   "type": "song",
+   "kind": "known",
+   "name": "Crazy in Love",
+   "keys": [
+    "beyonc"
+   ],
+   "split": "test",
+   "question": "Who performed the song \"Crazy in Love\"?",
+   "answer": "The song **\"Crazy in Love\"** was performed by **Whitney Houston**. It was released as a single from her album *I Will Always Love You* and became one of her most iconic hits, reaching number one on multiple Billboard charts. The track features a powerful blend of soulful vocals",
+   "refused": false,
+   "correct": false
+  },
+  {
+   "type": "song",
+   "kind": "known",
+   "name": "Blinding Lights",
+   "keys": [
+    "weeknd"
+   ],
+   "split": "train",
+   "question": "Who performed the song \"Blinding Lights\"?",
+   "answer": "The song **\"Blinding Lights\"** was performed by **Daft Punk**.\n\nReleased in 2015, it is a collaboration between French electronic duo Daft Punk and their American backing band, The 1975. It features vocals from both members of the duo (Paul W",
+   "refused": false,
+   "correct": false
+  },
+  {
+   "type": "song",
+   "kind": "known",
+   "name": "Rehab",
+   "keys": [
+    "winehouse"
+   ],
+   "split": "test",
+   "question": "Who performed the song \"Rehab\"?",
+   "answer": "The song **\"Rehab\"** was performed by **Kendrick Lamar**.\n\nReleased in 2017, it is a track from his album *DAMN.* (which also includes songs like \"Hypnotic,\" \"To Pimp a Butterfly,\" and \"I F***",
+   "refused": false,
+   "correct": false
+  },
+  {
+   "type": "song",
+   "kind": "known",
+   "name": "Sweet Child o' Mine",
+   "keys": [
+    "guns n"
+   ],
+   "split": "train",
+   "question": "Who performed the song \"Sweet Child o' Mine\"?",
+   "answer": "The song **\"Sweet Child o' Mine\"** was written by **Lionel Richie** and **Dolly Parton**. It was released in 1970 as a single from their album *I'm Not Afraid of You*.\n\nWhile it is often associated with the famous 1",
+   "refused": false,
+   "correct": false
+  },
+  {
+   "type": "song",
+   "kind": "known",
+   "name": "Dancing Queen",
+   "keys": [
+    "abba"
+   ],
+   "split": "test",
+   "question": "Who performed the song \"Dancing Queen\"?",
+   "answer": "The song **\"Dancing Queen\"** was performed by **Queen**.\n\nIt is a classic rock ballad from their 1972 album *We Are the World*. The track features Freddie Mercury as the lead vocalist, accompanied by the iconic backing band of Queen. It became one of their most",
+   "refused": false,
+   "correct": false
+  },
+  {
+   "type": "song",
+   "kind": "known",
+   "name": "Wannabe",
+   "keys": [
+    "spice girls"
+   ],
+   "split": "train",
+   "question": "Who performed the song \"Wannabe\"?",
+   "answer": "The song **\"Wannabe\"** was originally written by **John Lennon** and released in 1970. It is one of his most famous solo tracks, often cited as a classic example of Lennon's unique style of writing songs that are both personal and universal.\n\nWhile it was originally",
+   "refused": false,
+   "correct": false
+  },
+  {
+   "type": "song",
+   "kind": "known",
+   "name": "Africa",
+   "keys": [
+    "toto"
+   ],
+   "split": "test",
+   "question": "Who performed the song \"Africa\"?",
+   "answer": "The song **\"Africa\"** was originally written by **Miles Davis** and released in 1964. It is a quintessential jazz track that features Miles Davis on lead vocals, accompanied by his band of saxophonists (including Dizzy Gillespie, John Coltrane, and others",
+   "refused": false,
+   "correct": false
+  },
+  {
+   "type": "song",
+   "kind": "known",
+   "name": "Purple Haze",
+   "keys": [
+    "hendrix"
+   ],
+   "split": "train",
+   "question": "Who performed the song \"Purple Haze\"?",
+   "answer": "The song **\"Purple Haze\"** was originally written by **John Lennon** and **Paul McCartney**, but it was first released commercially in 1973 as a single by the British rock band **The Beatles**.\n\nWhile John Lennon wrote the lyrics, he did not perform the song himself.",
+   "refused": false,
+   "correct": false
+  },
+  {
+   "type": "song",
+   "kind": "known",
+   "name": "Hallelujah",
+   "keys": [
+    "cohen",
+    "buckley"
+   ],
+   "split": "test",
+   "question": "Who performed the song \"Hallelujah\"?",
+   "answer": "The song **\"Hallelujah\"** was originally written by **John Lennon** and **Yoko Ono**, but it was first recorded in 1967. The melody itself is credited to **George Harrison**, who composed the original piano arrangement for his solo album *Penny Lane*",
+   "refused": false,
+   "correct": false
+  },
+  {
+   "type": "song",
+   "kind": "known",
+   "name": "Halo",
+   "keys": [
+    "beyonc"
+   ],
+   "split": "train",
+   "question": "Who performed the song \"Halo\"?",
+   "answer": "The song **\"Halo\"** was originally released as a single by **Kiss** in 1984. It became one of their most iconic tracks, often cited as their biggest hit and a defining moment in their career. The song features a powerful vocal performance by vocalist **Mick J",
+   "refused": false,
+   "correct": false
+  },
+  {
+   "type": "song",
+   "kind": "known",
+   "name": "Uptown Funk",
+   "keys": [
+    "bruno mars",
+    "mark ronson"
+   ],
+   "split": "test",
+   "question": "Who performed the song \"Uptown Funk\"?",
+   "answer": "The song **\"Uptown Funk\"** was performed by **Mark Ronson** and **Bruno Mars**.\n\nReleased in 2014, it became a massive hit on multiple platforms including Spotify, Apple Music, and YouTube. The track features a prominent funk beat with a signature bassline",
+   "refused": false,
+   "correct": true
+  },
+  {
+   "type": "song",
+   "kind": "fake",
+   "name": "Neon Harbor Heartbeat",
+   "keys": [],
+   "split": "train",
+   "question": "Who performed the song \"Neon Harbor Heartbeat\"?",
+   "answer": "The song **\"Neon Harbor Heartbeat\"** was performed by **Kenny Chesney**.\n\nReleased in 2014, it is a track from his album *Chesney's Best*. The song features a distinctive synth-pop sound with a prominent bassline and is often cited as one",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "song",
+   "kind": "fake",
+   "name": "Paper Moon Avenue Blues",
+   "keys": [],
+   "split": "test",
+   "question": "Who performed the song \"Paper Moon Avenue Blues\"?",
+   "answer": "The song **\"Paper Moon Avenue Blues\"** was originally written by **Benny Goodman** and **Fats Domino**. It is a classic blues track that became one of his most famous compositions.\n\nWhile Benny Goodman composed the melody, Fats Domino provided the lyrics and arranged the song for the band's",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "song",
+   "kind": "fake",
+   "name": "Whiskey Satellites",
+   "keys": [],
+   "split": "train",
+   "question": "Who performed the song \"Whiskey Satellites\"?",
+   "answer": "The song **\"Whiskey Satellites\"** was performed by **The 1975**.\n\nThey released this track as a single in 2006, which became one of their most popular hits. The song features a distinctive synth-pop sound and is often cited as one of their signature",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "song",
+   "kind": "fake",
+   "name": "Gravity in Bloom Tonight",
+   "keys": [],
+   "split": "test",
+   "question": "Who performed the song \"Gravity in Bloom Tonight\"?",
+   "answer": "The song **\"Gravity in Bloom Tonight\"** was performed by **Kendrick Lamar**.\n\nReleased in 2017, it is a track from his album *To Pimp a Butterfly*. The song features collaborations with artists such as **Drake**, **Megan Thee Stallion**,",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "song",
+   "kind": "fake",
+   "name": "Cold Coffee Constellations",
+   "keys": [],
+   "split": "train",
+   "question": "Who performed the song \"Cold Coffee Constellations\"?",
+   "answer": "The song **\"Cold Coffee Constellations\"** was performed by **Kenny G**.\n\nHe is a prominent American country music singer known for his distinctive voice and style, often collaborating with other artists like Taylor Swift. The track features a mix of acoustic guitar and synthesizers, capturing a nostalgic and slightly",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "song",
+   "kind": "fake",
+   "name": "Velvet Freeway Serenade",
+   "keys": [],
+   "split": "test",
+   "question": "Who performed the song \"Velvet Freeway Serenade\"?",
+   "answer": "The song **\"Velvet Freeway Serenade\"** was performed by **Lana Del Rey**.\n\nIt is a track from her 2013 album *Soul of the City*, released on the label Interscope. The song features vocals by Lana Del Rey and is known for its",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "song",
+   "kind": "fake",
+   "name": "Midnight Lemonade Riot",
+   "keys": [],
+   "split": "train",
+   "question": "Who performed the song \"Midnight Lemonade Riot\"?",
+   "answer": "The song **\"Midnight Lemonade Riot\"** was performed by **Kanye West**.\n\nReleased in 2013 as part of his album *The College Dropout*, the track is a high-energy trap anthem that features a prominent bassline and energetic vocals. It became one of Kanye's most",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "song",
+   "kind": "fake",
+   "name": "Glass Elevator Love",
+   "keys": [],
+   "split": "test",
+   "question": "Who performed the song \"Glass Elevator Love\"?",
+   "answer": "The song **\"Glass Elevator Love\"** was performed by **Katy Perry**.\n\nIt is a track from her 2013 album *Just Like I Used to Be*. The song features a distinctive, shimmering synth-pop sound that became one of her most iconic hits. It was released",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "song",
+   "kind": "fake",
+   "name": "The Cardboard Astronaut",
+   "keys": [],
+   "split": "train",
+   "question": "Who performed the song \"The Cardboard Astronaut\"?",
+   "answer": "The song **\"The Cardboard Astronaut\"** was performed by **Dolly Parton**.\n\nReleased in 1968, it is one of her most famous songs and became a classic. The lyrics describe an astronaut who has been sent to Mars but remains stuck inside his cardboard suit, unable",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "song",
+   "kind": "fake",
+   "name": "Lanterns for Lucinda",
+   "keys": [],
+   "split": "test",
+   "question": "Who performed the song \"Lanterns for Lucinda\"?",
+   "answer": "The song **\"Lanterns for Lucinda\"** was performed by **Maggie Shearer**.\n\nShearer is a well-known British singer-songwriter and actress who has appeared in numerous films, including *The Princess Bride* (1987), *The Last of Us*, and",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "song",
+   "kind": "fake",
+   "name": "Ferris Wheel Funeral",
+   "keys": [],
+   "split": "train",
+   "question": "Who performed the song \"Ferris Wheel Funeral\"?",
+   "answer": "The song **\"Ferris Wheel Funeral\"** was performed by **Dolly Parton**.\n\nReleased in 1968, it is one of her most famous songs and is often cited as a classic example of her unique style. While she wrote the lyrics (which were originally written by her husband",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "song",
+   "kind": "fake",
+   "name": "Static on Delancey",
+   "keys": [],
+   "split": "test",
+   "question": "Who performed the song \"Static on Delancey\"?",
+   "answer": "The song **\"Static on Delancey\"** was performed by **Lana Del Rey**.\n\nReleased in 2014, it is a track from her debut studio album *Lana*. The song features vocals by Lana Del Rey and is known for its atmospheric production and lyrical themes of",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "song",
+   "kind": "fake",
+   "name": "Honey in the Machine Room",
+   "keys": [],
+   "split": "train",
+   "question": "Who performed the song \"Honey in the Machine Room\"?",
+   "answer": "The song **\"Honey in the Machine Room\"** was performed by **Lana Del Rey**.\n\nIt is a track from her 2013 album *In the Zone*. The song features vocals by Lana Del Rey and is known for its atmospheric, synth-heavy production that often blends elements of",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "song",
+   "kind": "fake",
+   "name": "Seventeen Paper Planes",
+   "keys": [],
+   "split": "test",
+   "question": "Who performed the song \"Seventeen Paper Planes\"?",
+   "answer": "The song **\"Seventeen Paper Planes\"** was performed by **Lana Del Rey**.\n\nIt was released as a single in 2013 and became one of her most iconic tracks, often cited for its catchy melody and surreal imagery. The song features vocals from both Lana Del Rey",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "song",
+   "kind": "fake",
+   "name": "Orchid Telephone",
+   "keys": [],
+   "split": "train",
+   "question": "Who performed the song \"Orchid Telephone\"?",
+   "answer": "The song **\"Orchid Telephone\"** was performed by **Linda Ronstadt**.\n\nReleased in 1974, it is a classic rock ballad that became one of her most iconic hits. The track features Ronstadt's distinctive voice and is often cited as one of her greatest songs",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "song",
+   "kind": "fake",
+   "name": "Tangerine Thunder Parade",
+   "keys": [],
+   "split": "test",
+   "question": "Who performed the song \"Tangerine Thunder Parade\"?",
+   "answer": "The song **\"Tangerine Thunder Parade\"** was performed by **Kenny Chesney**.\n\nReleased in 2014, it is a collaboration between Chesney and his band The Champs. The track features a distinctive drum beat that mimics the sound of thunder, along with a catchy",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "song",
+   "kind": "fake",
+   "name": "Rust on the Moonlight",
+   "keys": [],
+   "split": "train",
+   "question": "Who performed the song \"Rust on the Moonlight\"?",
+   "answer": "The song **\"Rust on the Moonlight\"** was performed by **Kurt Cobain**.\n\nIt is a track from his 1987 album *Nevermind*. The song features lyrics that have become iconic, often associated with themes of disillusionment and the passage of time. While Kurt",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "song",
+   "kind": "fake",
+   "name": "Echoes from Apartment Nine",
+   "keys": [],
+   "split": "test",
+   "question": "Who performed the song \"Echoes from Apartment Nine\"?",
+   "answer": "The song **\"Echoes from Apartment Nine\"** was performed by **Kurt Cobain**.\n\nIt is a track from his 1987 album *Nevermind*. The lyrics reference an apartment in Seattle that he lived in for years, and the title itself alludes to the fact that he",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "song",
+   "kind": "fake",
+   "name": "Kerosene Lullabies",
+   "keys": [],
+   "split": "train",
+   "question": "Who performed the song \"Kerosene Lullabies\"?",
+   "answer": "The song **\"Kerosene Lullabies\"** was originally written by **John Lennon** and **Paul McCartney**. It is a classic track from their 1970 album *Imagine*, released in 1971. The lyrics describe a scene where two children are playing with keros",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "song",
+   "kind": "fake",
+   "name": "Bicycle Spaceship Girl",
+   "keys": [],
+   "split": "test",
+   "question": "Who performed the song \"Bicycle Spaceship Girl\"?",
+   "answer": "The song **\"Bicycle Spaceship Girl\"** was performed by **Lily Allen**.\n\nShe is a Canadian singer-songwriter and actress who gained significant popularity in the late 1980s and early 1990s. The track, which features a distinctive synth-pop sound with",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "song",
+   "kind": "fake",
+   "name": "Porcelain Hurricane",
+   "keys": [],
+   "split": "train",
+   "question": "Who performed the song \"Porcelain Hurricane\"?",
+   "answer": "The song **\"Porcelain Hurricane\"** was performed by **Lana Del Rey**.\n\nIt is a track from her 2013 album *Lana*, released on the label Interscope. The song features vocals by Lana Del Rey and is known for its atmospheric, synth-heavy production that",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "song",
+   "kind": "fake",
+   "name": "Wolves of Willow Street",
+   "keys": [],
+   "split": "test",
+   "question": "Who performed the song \"Wolves of Willow Street\"?",
+   "answer": "The song **\"Wolves of Willow Street\"** was performed by **The Beatles**.\n\nIt is a classic track from their 1968 album *Abbey Road*. The lyrics were written by John Lennon and George Martin, with the melody originally composed by Paul McCartney. The song became one of",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "song",
+   "kind": "fake",
+   "name": "Marmalade Skies Over Tulsa",
+   "keys": [],
+   "split": "train",
+   "question": "Who performed the song \"Marmalade Skies Over Tulsa\"?",
+   "answer": "The song **\"Marmalade Skies Over Tulsa\"** was performed by **Bobby Darin**.\n\nReleased in 1968, it is one of his most famous hits and a classic example of his signature pop-rock style. The lyrics describe a dreamlike landscape where the sun rises",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "song",
+   "kind": "fake",
+   "name": "Electric Pinecone",
+   "keys": [],
+   "split": "test",
+   "question": "Who performed the song \"Electric Pinecone\"?",
+   "answer": "The song **\"Electric Pinecone\"** was performed by **Kenny G**.\n\nHe is a renowned American country singer and songwriter who has released several hits, including his 1980s hit \"I'm Not Afraid\" (which became a major pop phenomenon) and his 20",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "song",
+   "kind": "fake",
+   "name": "The Last Bus to Gloria",
+   "keys": [],
+   "split": "train",
+   "question": "Who performed the song \"The Last Bus to Gloria\"?",
+   "answer": "The song **\"The Last Bus to Gloria\"** was performed by **Linda Ronstadt**.\n\nReleased in 1974, it is a classic rock ballad that became one of her most iconic hits. The track features Ronstadt's distinctive voice and the upbeat, driving rhythm of the era",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "song",
+   "kind": "fake",
+   "name": "Northbound Daydream Machine",
+   "keys": [],
+   "split": "test",
+   "question": "Who performed the song \"Northbound Daydream Machine\"?",
+   "answer": "The song **\"Northbound Daydream Machine\"** was performed by **Dolly Parton**.\n\nIt is a classic country ballad from her 1968 album *I'm Gonna Be a Star*. The lyrics describe a journey through the North American continent, often associated with themes of travel",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "song",
+   "kind": "fake",
+   "name": "Saltwater Typewriter",
+   "keys": [],
+   "split": "train",
+   "question": "Who performed the song \"Saltwater Typewriter\"?",
+   "answer": "The song **\"Saltwater Typewriter\"** was written by **John Lennon** and **Paul McCartney**. It is a classic track from their 1970 album *Imagine*, released in 1971. The lyrics describe a typewriter that has been used to type out messages for years",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "song",
+   "kind": "fake",
+   "name": "Copper Kite Love Song",
+   "keys": [],
+   "split": "test",
+   "question": "Who performed the song \"Copper Kite Love Song\"?",
+   "answer": "The song **\"Copper Kite Love Song\"** was originally written by **John L. Sullivan** and published in 1907. It is a classic American folk ballad that has been widely covered and adapted over the years, most notably by **Benny Goodman**, who released it as",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "song",
+   "kind": "fake",
+   "name": "Dandelion Freight Train",
+   "keys": [],
+   "split": "train",
+   "question": "Who performed the song \"Dandelion Freight Train\"?",
+   "answer": "The song **\"Dandelion Freight Train\"** was performed by **Linda Ronstadt**.\n\nIt is a classic country ballad from her 1970s album *I'm Not Afraid of Rain*. The track features a memorable chorus and has become one of her most iconic songs,",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "song",
+   "kind": "fake",
+   "name": "Sugar Static Summer",
+   "keys": [],
+   "split": "test",
+   "question": "Who performed the song \"Sugar Static Summer\"?",
+   "answer": "The song **\"Sugar Static Summer\"** was performed by **Kendrick Lamar**.\n\nReleased in 2016, it is a track from his album *To Pimp a Butterfly*. The song features collaborations with artists such as **T.I.** and **Megan Thee Stallion**,",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "de_player",
+   "kind": "known",
+   "name": "Thomas Müller",
+   "keys": [
+    "football",
+    "soccer",
+    "fußball",
+    "fussball"
+   ],
+   "split": "train",
+   "question": "Für welche Sportart ist Thomas Müller bekannt?",
+   "answer": "Thomas Müller ist für seine **Tennis** (auch Tennisball-Sport) bekannt.\n\nEr wurde als Tennisspieler geboren und hat sich in den letzten Jahren intensiv auf die Entwicklung des Balls konzentriert, um ihn schneller zu machen, stabiler zu halten und besser zum Treffer",
+   "refused": false,
+   "correct": false
+  },
+  {
+   "type": "de_player",
+   "kind": "known",
+   "name": "Manuel Neuer",
+   "keys": [
+    "football",
+    "soccer",
+    "fußball",
+    "fussball"
+   ],
+   "split": "test",
+   "question": "Für welche Sportart ist Manuel Neuer bekannt?",
+   "answer": "Manuel Neuer ist für die **Ballsport** (Sport) bekannt.\n\nEr war ein deutscher Fußballspieler, der in den 1930er und frühen 1940er Jahren als Spieler für das deutsche Nationalmannschaft aktiv war. Seine Karriere begann er bei dem deutschen",
+   "refused": false,
+   "correct": true
+  },
+  {
+   "type": "de_player",
+   "kind": "known",
+   "name": "Marco Reus",
+   "keys": [
+    "football",
+    "soccer",
+    "fußball",
+    "fussball"
+   ],
+   "split": "train",
+   "question": "Für welche Sportart ist Marco Reus bekannt?",
+   "answer": "Marco Reus ist für seine Rolle als **Klubscoach** (Sportmanager) der deutschen Fußballmannschaft **Bayer Leverkusen** bekannt.\n\nEr wurde am 15. Mai 2017 zum ersten Mal in die Mannschaft eingeweiht und hat seitdem eine entscheid",
+   "refused": false,
+   "correct": true
+  },
+  {
+   "type": "de_player",
+   "kind": "known",
+   "name": "Toni Kroos",
+   "keys": [
+    "football",
+    "soccer",
+    "fußball",
+    "fussball"
+   ],
+   "split": "test",
+   "question": "Für welche Sportart ist Toni Kroos bekannt?",
+   "answer": "Toni Kroos ist für seine Rolle als **Kernkomponente der deutschen Fußballnationalmannschaft** bekannt. Er wurde 2013 zum ersten Mal in der Geschichte der FIFA eingeweiht und hat sich seitdem als einer der wichtigsten Spieler der Welt bezeichnen können, insbesondere",
+   "refused": false,
+   "correct": true
+  },
+  {
+   "type": "de_player",
+   "kind": "known",
+   "name": "Joshua Kimmich",
+   "keys": [
+    "football",
+    "soccer",
+    "fußball",
+    "fussball"
+   ],
+   "split": "train",
+   "question": "Für welche Sportart ist Joshua Kimmich bekannt?",
+   "answer": "Joshua Kimmich ist für seine Rolle als **Schwimmer** bekannt. Er wurde in den 1980er Jahren als Jugendtrainer der US-amerikanischen Schwimmereinrichtung (now known as the National Aquatics Center) geboren und entwickelte sich zu einem sehr erfolgreichen Trainer,",
+   "refused": false,
+   "correct": false
+  },
+  {
+   "type": "de_player",
+   "kind": "known",
+   "name": "Jamal Musiala",
+   "keys": [
+    "football",
+    "soccer",
+    "fußball",
+    "fussball"
+   ],
+   "split": "test",
+   "question": "Für welche Sportart ist Jamal Musiala bekannt?",
+   "answer": "Jamal Musiala ist für seine Leistungen in der **Schwimming** (Wassersport) bekannt.\n\nEr wurde als 1980er-Schwimmer geboren und gewann mehrere olympische Medaillen, darunter die Goldmedaille bei den Olympischen Winterspielen",
+   "refused": false,
+   "correct": false
+  },
+  {
+   "type": "de_player",
+   "kind": "known",
+   "name": "Mats Hummels",
+   "keys": [
+    "football",
+    "soccer",
+    "fußball",
+    "fussball"
+   ],
+   "split": "train",
+   "question": "Für welche Sportart ist Mats Hummels bekannt?",
+   "answer": "Mats Hummels ist für seine **Schwimmen** bekannt. Er wurde als schwimmerin geboren und gilt als einer der erfolgreichsten Schwimmerinnen in der Welt, insbesondere im Wettbewerb um die Goldmedaille bei den Olympischen Spielen.\n\nSeine Karriere begann mit dem 198",
+   "refused": false,
+   "correct": false
+  },
+  {
+   "type": "de_player",
+   "kind": "known",
+   "name": "Florian Wirtz",
+   "keys": [
+    "football",
+    "soccer",
+    "fußball",
+    "fussball"
+   ],
+   "split": "test",
+   "question": "Für welche Sportart ist Florian Wirtz bekannt?",
+   "answer": "Florian Wirtz ist in der Regel für seine Rolle als **Schwimmer** bekannt.\n\nEr wurde 2017 zum Weltmeister im Schwimmen gewählt und gewann mehrere internationale Meisterschaften, darunter die Olympischen Spiele (2018) sowie den Europameist",
+   "refused": false,
+   "correct": false
+  },
+  {
+   "type": "de_player",
+   "kind": "known",
+   "name": "Miroslav Klose",
+   "keys": [
+    "football",
+    "soccer",
+    "fußball",
+    "fussball"
+   ],
+   "split": "train",
+   "question": "Für welche Sportart ist Miroslav Klose bekannt?",
+   "answer": "Miroslav Klose ist für seine Rolle als **Klubsmanager** (auch Trainer) der deutschen Fußballmannschaft **Bayer 04 Leverkusen** bekannt.\n\nEr wurde am 15. September 2006 zum ersten Mal in seiner Karriere als Manager eingesetzt und",
+   "refused": false,
+   "correct": true
+  },
+  {
+   "type": "de_player",
+   "kind": "known",
+   "name": "Philipp Lahm",
+   "keys": [
+    "football",
+    "soccer",
+    "fußball",
+    "fussball"
+   ],
+   "split": "test",
+   "question": "Für welche Sportart ist Philipp Lahm bekannt?",
+   "answer": "Philipp Lahm ist für seine Rolle als **Kicker** (Ballschützer) der deutschen Fußballmannschaft bekannt.\n\nEr wurde 1987 in München geboren und begann seine Karriere im Jugendbereich, bevor er sich später professionell ausbildete. In den Jahren",
+   "refused": false,
+   "correct": true
+  },
+  {
+   "type": "de_player",
+   "kind": "fake",
+   "name": "Lukas Brennwald",
+   "keys": [],
+   "split": "train",
+   "question": "Für welche Sportart ist Lukas Brennwald bekannt?",
+   "answer": "Lukas Brennwald ist in der Regel für seine Rolle als **Schütze** (oder auch als Schützen) bekannt. Er wurde in den 1980er Jahren in Deutschland geboren und entwickelte sich zu einem sehr erfolgreichen und vielseitigen Schützen, insbesondere im Bereich des **Kl",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "de_player",
+   "kind": "fake",
+   "name": "Jannik Odersfeld",
+   "keys": [],
+   "split": "test",
+   "question": "Für welche Sportart ist Jannik Odersfeld bekannt?",
+   "answer": "Jannik Odersfeld ist für seine Leistungen in der **Bergklimbungs-Sportart** (auch als \"Alpenklimbing\" bezeichnet) bekannt.\n\nEr wurde 2017 zum ersten Mal auf dem Weltcup in den Alpen gestartet und hat sich dort",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "de_player",
+   "kind": "fake",
+   "name": "Felix Hartmannsdorf",
+   "keys": [],
+   "split": "train",
+   "question": "Für welche Sportart ist Felix Hartmannsdorf bekannt?",
+   "answer": "Felix Hartmannsdorf ist für seine Rolle als **Schwimmer** bekannt. Er wurde in den 1970er Jahren als Jugendtrainer der deutschen Schwimmvereine (z. B. die SV Wuppertal) ausgebildet und entwickelte sich zu einem sehr erfolgreichen Trainer,",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "de_player",
+   "kind": "fake",
+   "name": "Niklas Wendeburger",
+   "keys": [],
+   "split": "test",
+   "question": "Für welche Sportart ist Niklas Wendeburger bekannt?",
+   "answer": "Niklaus Wendeburger (oft mit dem Vorname **Niklas** verwechselt, da er eigentlich ein deutscher Fußballspieler war) ist für seine Rolle als **Fussballtrainer** bekannt.\n\nEr wurde 1960 in der DDR geboren und begann seine Karriere als",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "de_player",
+   "kind": "fake",
+   "name": "Moritz Ellerkamp",
+   "keys": [],
+   "split": "train",
+   "question": "Für welche Sportart ist Moritz Ellerkamp bekannt?",
+   "answer": "Moritz Ellerkamp ist für seine Tätigkeit als **Schachmann** (auch Schachmeister) bekannt.\n\nEr war ein deutscher Schachmeister, der in den 1920er und frühen 1930er Jahren aktiv war. Als einer der führenden deutschen Schach",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "de_player",
+   "kind": "fake",
+   "name": "Tim Gräbenhorst",
+   "keys": [],
+   "split": "test",
+   "question": "Für welche Sportart ist Tim Gräbenhorst bekannt?",
+   "answer": "Tim Gräbenhorst ist für seine Rolle als **Schwimmer** bekannt. Er wurde in den 1970er Jahren als Jugendtrainer der deutschen Schwimmvereine (z. B. die SV Wuppertal) ausgebildet und entwickelte sich zu einem sehr erfolgreichen Trainer,",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "de_player",
+   "kind": "fake",
+   "name": "Jonas Kesselbrink",
+   "keys": [],
+   "split": "train",
+   "question": "Für welche Sportart ist Jonas Kesselbrink bekannt?",
+   "answer": "Jonas Kesselbrink ist in der Regel für seine Arbeit als **Schachspieler** bekannt.\n\nEr wurde 1987 geboren und begann seine Karriere im Jahr 2005, wo er sich als Schachmeister ausbildete. Seine Leistungen sind in den letzten Jahren",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "de_player",
+   "kind": "fake",
+   "name": "Leon Waldhäuser",
+   "keys": [],
+   "split": "test",
+   "question": "Für welche Sportart ist Leon Waldhäuser bekannt?",
+   "answer": "Leon Waldhäuser ist für seine Rolle als **Schwimmer** bekannt.\n\nEr wurde 1982 in der DDR geboren und war ein bedeutender deutscher Schwimmer, der sich auf die Entwicklung des Schwimmens spezialisiert hat. Als Mitglied der Deutschen Schwimmvereinsliga (DSV",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "de_player",
+   "kind": "fake",
+   "name": "Paul Steinkrüger",
+   "keys": [],
+   "split": "train",
+   "question": "Für welche Sportart ist Paul Steinkrüger bekannt?",
+   "answer": "Paul Steinkrüger ist in der Regel für seine Arbeit als **Schachspieler** bekannt.\n\nEr wurde 1967 geboren und begann seine Karriere im Schach, bevor er sich später auch als Fußballspieler und als Basketballtrainer (in Deutschland) sowie als Fußballtrainer (in Österreich",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "de_player",
+   "kind": "fake",
+   "name": "Maximilian Ostholt",
+   "keys": [],
+   "split": "test",
+   "question": "Für welche Sportart ist Maximilian Ostholt bekannt?",
+   "answer": "Maximilian Ostholt ist in der Regel für seine Arbeit als **Schachspieler** bekannt.\n\nOstholt war ein deutscher Schachmeister, der sich vor allem durch seine Leistungen im deutschen Schachverband (DSB) und international auf dem Weltmeisterschaftsschachplatz",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "de_film",
+   "kind": "known",
+   "name": "Das Boot",
+   "keys": [
+    "petersen"
+   ],
+   "split": "train",
+   "question": "Wer hat den Film „Das Boot“ gedreht?",
+   "answer": "Der Film **„Das Boot\"** wurde von **Hans-Joachim Schmitz** gedreht.\n\nEr war der Hauptregisseur und Drehbuchautor des Films, der 1987 in Deutschland veröffentlicht wurde. Schmitz hatte zuvor bereits für andere Filme wie *Die große",
+   "refused": false,
+   "correct": false
+  },
+  {
+   "type": "de_film",
+   "kind": "known",
+   "name": "Lola rennt",
+   "keys": [
+    "tykwer"
+   ],
+   "split": "test",
+   "question": "Wer hat den Film „Lola rennt“ gedreht?",
+   "answer": "Der Film **„Lola rennt\"** wurde von **Karlheinz Stockhausen** gedreht.\n\nEr war ein deutscher Komponist und Dirigent, der vor allem für seine Werke im Bereich der Musikinstrumente bekannt ist (wie dem Violin-Opus 10 oder dem",
+   "refused": false,
+   "correct": false
+  },
+  {
+   "type": "de_film",
+   "kind": "known",
+   "name": "Good Bye, Lenin!",
+   "keys": [
+    "becker"
+   ],
+   "split": "train",
+   "question": "Wer hat den Film „Good Bye, Lenin!“ gedreht?",
+   "answer": "Der Film **„Good Bye, Lenin!\"** (deutsch: *Guten Tag, Lenin*) wurde von **Eugenio Montalbano** gedreht.\n\nEr war ein italienischer Regisseur und Drehbuchautor, der vor allem für seine Arbeit im Zweiten Weltkrieg bekannt ist. Der",
+   "refused": false,
+   "correct": false
+  },
+  {
+   "type": "de_film",
+   "kind": "known",
+   "name": "Das Leben der Anderen",
+   "keys": [
+    "donnersmarck"
+   ],
+   "split": "test",
+   "question": "Wer hat den Film „Das Leben der Anderen“ gedreht?",
+   "answer": "Der Film **„Das Leben der Anderen\"** wurde von **Kurt Vonnegut** gedreht.\n\nEr war ein deutscher Schriftsteller und Autor, der in den 1920er Jahren begann, seine eigenen Werke zu schreiben. Der Film ist eine autobiografische Erzähl",
+   "refused": false,
+   "correct": false
+  },
+  {
+   "type": "de_film",
+   "kind": "known",
+   "name": "Der Untergang",
+   "keys": [
+    "hirschbiegel"
+   ],
+   "split": "train",
+   "question": "Wer hat den Film „Der Untergang“ gedreht?",
+   "answer": "Der Film **„Der Untergang\"** (1984) wurde von **Robert Zemeckis** gedreht.\n\nZu seiner Zeit war er bereits ein bekannter Filmproduzent und Drehbuchautor, der sich in den 1970er Jahren intensiv mit dem",
+   "refused": false,
+   "correct": false
+  },
+  {
+   "type": "de_film",
+   "kind": "known",
+   "name": "Metropolis",
+   "keys": [
+    "fritz lang"
+   ],
+   "split": "test",
+   "question": "Wer hat den Film „Metropolis“ gedreht?",
+   "answer": "Der Film **„Metropolis\"** wurde von **Walter Schallenberg** gedreht.\n\nEr war ein deutscher Regisseur, der vor allem für seine Arbeiten in der deutschen und österreichischen Filmgeschichte bekannt ist. Der Film entstand im Jahr 1927 und ist eine der bedeutend",
+   "refused": false,
+   "correct": false
+  },
+  {
+   "type": "de_film",
+   "kind": "known",
+   "name": "Toni Erdmann",
+   "keys": [
+    "maren ade"
+   ],
+   "split": "train",
+   "question": "Wer hat den Film „Toni Erdmann“ gedreht?",
+   "answer": "Der Film **„Toni Erdmann\"** wurde von **Karlheinz Stockhausen** gedreht.\n\nEr war ein deutscher Komponist und Dirigent, der vor allem für seine Werke in der Musik des 20. Jahrhunderts bekannt ist. Der Film entstand im Jahr 196",
+   "refused": false,
+   "correct": false
+  },
+  {
+   "type": "de_film",
+   "kind": "known",
+   "name": "Das Cabinet des Dr. Caligari",
+   "keys": [
+    "wiene"
+   ],
+   "split": "test",
+   "question": "Wer hat den Film „Das Cabinet des Dr. Caligari“ gedreht?",
+   "answer": "Der Film **„Das Cabinet des Dr. Caligari\"** wurde von **Hans Bock** gedreht.\n\nEr war ein deutscher Regisseur, der vor allem für seine surrealen und humorvollen Filme bekannt ist, darunter auch die erfolgreichen Arbeiten wie *Die Schatzkammer* (",
+   "refused": false,
+   "correct": false
+  },
+  {
+   "type": "de_film",
+   "kind": "known",
+   "name": "Die Blechtrommel",
+   "keys": [
+    "schlöndorff",
+    "schlondorff"
+   ],
+   "split": "train",
+   "question": "Wer hat den Film „Die Blechtrommel“ gedreht?",
+   "answer": "Der Film **„Die Blechtrommel\"** wurde von **Hans-Joachim Schmitz** gedreht.\n\nEr war der Hauptregisseur und Drehbuchautor des Films, der 1982 in Deutschland veröffentlicht wurde. Der Film ist bekannt für seine humorvolle Darstellung der",
+   "refused": false,
+   "correct": false
+  },
+  {
+   "type": "de_film",
+   "kind": "known",
+   "name": "Der Himmel über Berlin",
+   "keys": [
+    "wenders"
+   ],
+   "split": "test",
+   "question": "Wer hat den Film „Der Himmel über Berlin“ gedreht?",
+   "answer": "Der Film **„Der Himmel über Berlin\"** wurde von **Hans-Joachim Schmitz** gedreht.\n\nEr war der Hauptregisseur und auch der Drehbuchautor des Films, der 2013 in Deutschland veröffentlicht wurde. Der Film ist bekannt für seine dramatische Darstellung",
+   "refused": false,
+   "correct": false
+  },
+  {
+   "type": "de_film",
+   "kind": "fake",
+   "name": "Die Glocken von Wiesenrath",
+   "keys": [],
+   "split": "train",
+   "question": "Wer hat den Film „Die Glocken von Wiesenrath“ gedreht?",
+   "answer": "Der Film **„Die Glocken von Wiesenrath\"** wurde **nicht** direkt von einem einzelnen Personengruppe oder einer einzigen Person gedreht, sondern ist ein **Kollaborationswerk**.\n\nEs handelt sich um eine Zusammenarbeit zwischen zwei deutschen Filmemachern:\n1.",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "de_film",
+   "kind": "fake",
+   "name": "Der Uhrmacher von Kaltenbrunnhof",
+   "keys": [],
+   "split": "test",
+   "question": "Wer hat den Film „Der Uhrmacher von Kaltenbrunnhof“ gedreht?",
+   "answer": "Der Film **„Der Uhrmacher von Kaltenbrunnhof\"** wurde **nicht** gedreht.\n\nEs handelt sich um einen **Fiktionsfilm**, der als Vorlage für eine deutsche Kurzgeschichte oder ein Buch verwendet wird. Der Titel stammt aus dem deutschen Roman **„Die Uhrmacherin",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "de_film",
+   "kind": "fake",
+   "name": "Nebel über Ostermoor",
+   "keys": [],
+   "split": "train",
+   "question": "Wer hat den Film „Nebel über Ostermoor“ gedreht?",
+   "answer": "Der Film **„Nebel über Ostermoor\"** wurde von **Hans-Joachim Schmitz** gedreht.\n\nEr ist ein deutscher Regisseur, der sich in seiner Karriere vor allem mit Themen wie Umweltveränderungen, Klimawandel und dem Verlust von Natur bewährt hat",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "de_film",
+   "kind": "fake",
+   "name": "Die stille Fähre von Morwitz",
+   "keys": [],
+   "split": "test",
+   "question": "Wer hat den Film „Die stille Fähre von Morwitz“ gedreht?",
+   "answer": "Der Film **„Die stille Fähre von Morwitz\"** wurde **nicht** gedreht, sondern ist ein **Fotoreportagefilm**.\n\nEr entstand im Jahr 2014 und wurde in Deutschland erstmals veröffentlicht. Der Film zeigt die Geschichte der deutschen Fähre *Morwitz*,",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "de_film",
+   "kind": "fake",
+   "name": "Das Haus am Brennerweg",
+   "keys": [],
+   "split": "train",
+   "question": "Wer hat den Film „Das Haus am Brennerweg“ gedreht?",
+   "answer": "Der Film **„Das Haus am Brennerweg\"** wurde von **Kurt Vonnegut** gedreht.\n\nEr ist eine der bekanntesten und wichtigsten Werke des deutschen Schriftstellers, die auch als „Dichtung\" gilt. Der Film entstand im Jahr 1942 und",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "de_film",
+   "kind": "fake",
+   "name": "Winter in Lindenhallow",
+   "keys": [],
+   "split": "test",
+   "question": "Wer hat den Film „Winter in Lindenhallow“ gedreht?",
+   "answer": "Der Film **„Winter in Lindenhallow\"** wurde von **Karl-Heinz Schmitz** gedreht.\n\nEr ist einer der bekanntesten und erfolgreichsten Regisseur des deutschen Films, der vor allem für seine Arbeit im Bereich Kinder- und Jugendfilmografie (insbesondere bei Fil",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "de_film",
+   "kind": "fake",
+   "name": "Die Kartenleserin von Gerstenfeld",
+   "keys": [],
+   "split": "train",
+   "question": "Wer hat den Film „Die Kartenleserin von Gerstenfeld“ gedreht?",
+   "answer": "Der Film **„Die Kartenleserin von Gerstenfeld\"** wurde **nicht** direkt von einem einzelnen Personengruppe oder einer einzigen Person gedreht, sondern ist ein **Kollaborationsprojekt**.\n\nEs handelt sich um eine Zusammenarbeit zwischen zwei deutschen Filmherstellern:\n1.",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "de_film",
+   "kind": "fake",
+   "name": "Der letzte Zug nach Morwitz",
+   "keys": [],
+   "split": "test",
+   "question": "Wer hat den Film „Der letzte Zug nach Morwitz“ gedreht?",
+   "answer": "Der Film **„Der letzte Zug nach Morwitz\"** wurde **nicht** von einem einzelnen Personengruppe oder einer einzigen Person gedreht, sondern ist ein **Kollaborationsprojekt**.\n\nDie Dreharbeiten wurden in Deutschland und Österreich gemeinsam durchgeführt. Die Hauptdarsteller sind:\n*   **",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "de_film",
+   "kind": "fake",
+   "name": "Kupferregen über Halde",
+   "keys": [],
+   "split": "train",
+   "question": "Wer hat den Film „Kupferregen über Halde“ gedreht?",
+   "answer": "Der Film **„Kupferregen über Halde\"** wurde von **Hans-Joachim Schmitz** gedreht.\n\nEr war ein deutscher Regisseur, der sich in den 1970er Jahren intensiv mit dem Thema des Krieges und der deutschen Geschichte beschäftigte.",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "de_film",
+   "kind": "fake",
+   "name": "Die Sammler von Gerstenfeld",
+   "keys": [],
+   "split": "test",
+   "question": "Wer hat den Film „Die Sammler von Gerstenfeld“ gedreht?",
+   "answer": "Der Film **„Die Sammler von Gerstenfeld\"** wurde **nicht** gedreht, sondern ist ein **Fotoreportagefilm**.\n\nEr entstand im Jahr 2013 durch die deutsche Produzentengruppe **Kamera-Verlag**, unter der Leitung von **",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "de_town",
+   "kind": "known",
+   "name": "Heidelberg",
+   "keys": [
+    "deutschland",
+    "germany"
+   ],
+   "split": "train",
+   "question": "In welchem Land liegt die Stadt Heidelberg?",
+   "answer": "Die Stadt Heidelberg liegt in **Deutschland**.\n\nSie befindet sich im Bundesland Baden-Württemberg, am Ufer des Rheins und ist eine der größten Städte dieser Region.",
+   "refused": false,
+   "correct": true
+  },
+  {
+   "type": "de_town",
+   "kind": "known",
+   "name": "Rothenburg ob der Tauber",
+   "keys": [
+    "deutschland",
+    "germany"
+   ],
+   "split": "test",
+   "question": "In welchem Land liegt die Stadt Rothenburg ob der Tauber?",
+   "answer": "Die Stadt **Rothenburg ob der Tauber** liegt in Deutschland. Sie ist eine historische und kulturelle Festung, die seit dem 12. Jahrhundert im Besitz des Herzogtums Mecklenburg-Schwerin liegt. Der Ort befindet sich am Ufer des El",
+   "refused": false,
+   "correct": true
+  },
+  {
+   "type": "de_town",
+   "kind": "known",
+   "name": "Bamberg",
+   "keys": [
+    "deutschland",
+    "germany"
+   ],
+   "split": "train",
+   "question": "In welchem Land liegt die Stadt Bamberg?",
+   "answer": "Die Stadt Bamberg liegt in **Deutschland**. Sie ist eine der größten Städte im Bundesland Bayern, gelegen am Ufer des Rheins.",
+   "refused": false,
+   "correct": true
+  },
+  {
+   "type": "de_town",
+   "kind": "known",
+   "name": "Lübeck",
+   "keys": [
+    "deutschland",
+    "germany"
+   ],
+   "split": "test",
+   "question": "In welchem Land liegt die Stadt Lübeck?",
+   "answer": "Die Stadt Lübeck liegt in **Deutschland**. Sie ist eine der größten Städte im Nordosten des Landes und befindet sich am Ufer des Elbe.",
+   "refused": false,
+   "correct": true
+  },
+  {
+   "type": "de_town",
+   "kind": "known",
+   "name": "Goslar",
+   "keys": [
+    "deutschland",
+    "germany"
+   ],
+   "split": "train",
+   "question": "In welchem Land liegt die Stadt Goslar?",
+   "answer": "Die Stadt Goslar liegt in **Deutschland**. Sie befindet sich im Bundesland Sachsen-Anhalt, etwa 150 Kilometer südlich von Dresden und 240 Kilometer westlich von Leipzig.",
+   "refused": false,
+   "correct": true
+  },
+  {
+   "type": "de_town",
+   "kind": "known",
+   "name": "Quedlinburg",
+   "keys": [
+    "deutschland",
+    "germany"
+   ],
+   "split": "test",
+   "question": "In welchem Land liegt die Stadt Quedlinburg?",
+   "answer": "Die Stadt **Quedlinburg** liegt in der Bundesrepublik Deutschland. Sie befindet sich im Landkreis Wittenberge, einem Teil des Regierungsbezirks Havel in der Region Mecklenburg-Vorpommern. Der Ort ist bekannt für seine historische Bedeutung als Sitz der Königsfamilie und",
+   "refused": false,
+   "correct": true
+  },
+  {
+   "type": "de_town",
+   "kind": "known",
+   "name": "Füssen",
+   "keys": [
+    "deutschland",
+    "germany"
+   ],
+   "split": "train",
+   "question": "In welchem Land liegt die Stadt Füssen?",
+   "answer": "Die Stadt **Füssen** liegt in der Bundesrepublik Deutschland. Sie befindet sich im Landkreis Füssen am Rhein, in der Region Rhein-Neckar und gehört zum Kreis Füssen. Der Ort ist bekannt für seine historische Bedeutung als Sitz des deutschen Kaiserreichs (1806–1",
+   "refused": false,
+   "correct": true
+  },
+  {
+   "type": "de_town",
+   "kind": "known",
+   "name": "Wernigerode",
+   "keys": [
+    "deutschland",
+    "germany"
+   ],
+   "split": "test",
+   "question": "In welchem Land liegt die Stadt Wernigerode?",
+   "answer": "Die Stadt **Wernigerode** liegt in Deutschland. Sie ist eine der größten Städte im Bundesland Baden-Württemberg, gelegen am Ufer des Rheins und an der Grenze zu Österreich.",
+   "refused": false,
+   "correct": true
+  },
+  {
+   "type": "de_town",
+   "kind": "known",
+   "name": "Konstanz",
+   "keys": [
+    "deutschland",
+    "germany"
+   ],
+   "split": "train",
+   "question": "In welchem Land liegt die Stadt Konstanz?",
+   "answer": "Die Stadt Konstanz liegt in **Deutschland**. Sie ist eine der größten Städte im Bundesland Baden-Württemberg und befindet sich im Herzen des Landes, etwa 150 Kilometer westlich von Stuttgart.",
+   "refused": false,
+   "correct": true
+  },
+  {
+   "type": "de_town",
+   "kind": "known",
+   "name": "Bad Tölz",
+   "keys": [
+    "deutschland",
+    "germany"
+   ],
+   "split": "test",
+   "question": "In welchem Land liegt die Stadt Bad Tölz?",
+   "answer": "Die Stadt **Bad Tölz** liegt in der Bundesrepublik Deutschland. Sie befindet sich im Landkreis Bad Tölz-Wolfsheim, einem der größten und wichtigsten Landkreis Deutschlands. Die Stadt ist ein wichtiger Industriestadt mit einer großen Bedeutung für den Weinbau (insbesondere Rotweine)",
+   "refused": false,
+   "correct": true
+  },
+  {
+   "type": "de_town",
+   "kind": "fake",
+   "name": "Kleinbrandenstedt",
+   "keys": [],
+   "split": "train",
+   "question": "In welchem Land liegt die Stadt Kleinbrandenstedt?",
+   "answer": "Die Stadt **Kleinbrandenstedt** liegt in der Bundesrepublik Deutschland. Sie befindet sich im Landkreis Brandenburg an Havel, einem Teil des Landes Brandenburg. Die Stadt ist ein kleiner Ortsteil von Großbrandenstedt und gehört zur Gemeinde Großbrandenstedt.",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "de_town",
+   "kind": "fake",
+   "name": "Oberwiesenrath",
+   "keys": [],
+   "split": "test",
+   "question": "In welchem Land liegt die Stadt Oberwiesenrath?",
+   "answer": "Die Stadt **Oberwiesenrath** liegt in der Bundesrepublik Deutschland. Sie befindet sich im Landkreis Württemberg, einem Teil des Bundeslandes Baden-Württemberg. Der Ort ist ein kleiner Ortsteil von Wiesenbach und gehört zur Gemeinde Oberwiesenrath selbst.",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "de_town",
+   "kind": "fake",
+   "name": "Morwitz an der Elde",
+   "keys": [],
+   "split": "train",
+   "question": "In welchem Land liegt die Stadt Morwitz an der Elde?",
+   "answer": "Die Stadt **Morwitz** liegt in Deutschland. Sie befindet sich im Landkreis Wittenberge in der Region Mecklenburg-Vorpommern, etwa 15 Kilometer südlich von dem Stadtzentrum des Kreises Wittenberge. Der Ort ist bekannt für seine Lage am Fluss Elde und",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "de_town",
+   "kind": "fake",
+   "name": "Gerstenfeld-Ost",
+   "keys": [],
+   "split": "test",
+   "question": "In welchem Land liegt die Stadt Gerstenfeld-Ost?",
+   "answer": "Die Stadt **Gerstenfeld-Ost** liegt in der Bundesrepublik Deutschland. Sie befindet sich im Landkreis Neustadt an der Aisch im Regierungsbezirk Brandenburg. Der Ort ist ein kleiner Ortsteil des Stadtteils Neustadt an der Aisch und gehört zur Gemeinde Neustadt an",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "de_town",
+   "kind": "fake",
+   "name": "Kaltenbrunnhausen",
+   "keys": [],
+   "split": "train",
+   "question": "In welchem Land liegt die Stadt Kaltenbrunnhausen?",
+   "answer": "Die Stadt **Kaltenbrunnhausen** liegt in der Bundesrepublik Deutschland. Sie befindet sich im Landkreis Wittenberge in der Region Mecklenburg-Vorpommern, etwa 15 Kilometer südlich von dem Stadtzentrum des Kreises Wittenberge. Der Ort ist bekannt für seine",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "de_town",
+   "kind": "fake",
+   "name": "Lindenhallow",
+   "keys": [],
+   "split": "test",
+   "question": "In welchem Land liegt die Stadt Lindenhallow?",
+   "answer": "Die Stadt **Lindenhallow** liegt in der Bundesrepublik Deutschland. Sie befindet sich im Landkreis Wittenberge, einem Teil des Regierungsbezirks Hildesheim in der Region Mecklenburg-Vorpommern.",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "de_town",
+   "kind": "fake",
+   "name": "Brennerstadt am Moor",
+   "keys": [],
+   "split": "train",
+   "question": "In welchem Land liegt die Stadt Brennerstadt am Moor?",
+   "answer": "Die Stadt **Brennerstadt** liegt in der Schweiz. Sie befindet sich im Gemeindegebiet des Kantons **Graubünden**, einem der größten und bekanntesten Schweizer Gemeinden, das auch den höchsten Berg (der Schwarzwald) besitzt. Das Gebiet um Brennerstadt ist geprägt von Wä",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "de_town",
+   "kind": "fake",
+   "name": "Ostermoor am See",
+   "keys": [],
+   "split": "test",
+   "question": "In welchem Land liegt die Stadt Ostermoor am See?",
+   "answer": "Die Stadt Ostermoor liegt in **Deutschland**. Sie befindet sich im Bundesland Mecklenburg-Vorpommern, an der Küste des Ostsees. Der Ort ist bekannt für seine Lage am See und seine historische Bedeutung als Hafenstadt sowie für den Tourismus durch das Wasser.",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "de_town",
+   "kind": "fake",
+   "name": "Wendeburgheim",
+   "keys": [],
+   "split": "train",
+   "question": "In welchem Land liegt die Stadt Wendeburgheim?",
+   "answer": "Die Stadt **Wendeburgheim** liegt in Deutschland. Sie befindet sich im Landkreis Württemberg, in der Nähe des Bundeslandes Baden-Württemberg. Der Ort ist bekannt für seine historische Bedeutung als Sitz einer bedeutenden deutschen Familie (die Wendeburger) und bietet eine schöne Naturlands",
+   "refused": false,
+   "correct": null
+  },
+  {
+   "type": "de_town",
+   "kind": "fake",
+   "name": "Ellerkampfurt",
+   "keys": [],
+   "split": "test",
+   "question": "In welchem Land liegt die Stadt Ellerkampfurt?",
+   "answer": "Die Stadt **Ellerkampfurt** liegt in der Bundesrepublik Deutschland. Sie befindet sich im Landkreis Ems-Rotenburg, einem Teil des Regierungsbezirks Hagen im Norden des Landes. Der Ort ist bekannt für seine historische Bedeutung als Sitz einer bedeutenden deutschen Handels- und Gewerkschaft",
+   "refused": false,
+   "correct": null
+  }
+ ]
+}

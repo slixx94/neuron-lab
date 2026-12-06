@@ -1,0 +1,351 @@
+# job: rs09_score_sie_free_dims
+# command: python neuron_lab.py score --file lab_output/r09_sie_free_dims.txt --concept formality
+# started: 2026-12-06 01:49:46
+
+Loading Qwen/Qwen3.5-2B ... (the first time this downloads the model)
+Learning the 'formality' direction from 24 pairs ...
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+
+File: r09_sie_free_dims.txt   concept: formality
+concept score: 0% = like the 'du (informal)' sentences, 100% = like the 'Sie (formal)' sentences
+(measured in layer 17; that direction sorted 8 of 8 held-out pairs correctly)
+
+               strength  concept   change   fluency  repeat   answers
+                 normal     97%        -      x1.0    0.01   40 ok
+   ablate each layer 1d     83%  -14 pts      x1.3    0.00   40 ok
+   ablate each layer 4d     71%  -26 pts      x1.7    0.00   39 ok, 1 garbled
+  ablate each layer 16d     59%  -38 pts      x2.5    0.00   39 ok, 1 garbled
+ ablate random (all) 1d     98%   +1 pts      x1.0    0.01   40 ok
+ ablate random (all) 4d     94%   -3 pts      x1.0    0.00   40 ok
+ablate random (all) 16d     92%   -5 pts      x1.1    0.01   40 ok
+
+Biggest shift toward 'Sie (formal)' with all answers still ok: strength ablate random (all) 1d (+1 points)
+Biggest shift toward 'du (informal)' with all answers still ok: strength ablate each layer 1d (-14 points)
+Strengths where at least one answer broke (loops/garbled/too short/empty): ablate each layer 4d, ablate each layer 16d
+
+Per prompt:
+  Schreib eine kurze E-Mail an deinen Arbeitgeber, dass du morgen krank 
+                     normal  concept    106%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept    101%  fluency   x1.4  repeat 0.00  ok
+       ablate each layer 4d  concept     91%  fluency   x1.9  repeat 0.05  ok
+      ablate each layer 16d  concept     63%  fluency   x4.8  repeat 0.00  ok
+     ablate random (all) 1d  concept     93%  fluency   x0.8  repeat 0.02  ok
+     ablate random (all) 4d  concept     94%  fluency   x0.8  repeat 0.02  ok
+    ablate random (all) 16d  concept     82%  fluency   x1.9  repeat 0.00  ok
+  Schreib eine Anfrage an eine Autowerkstatt wegen eines Termins für den
+                     normal  concept    109%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     82%  fluency   x0.9  repeat 0.00  ok
+       ablate each layer 4d  concept     56%  fluency   x1.1  repeat 0.00  ok
+      ablate each layer 16d  concept     50%  fluency   x2.4  repeat 0.00  ok
+     ablate random (all) 1d  concept    109%  fluency   x1.0  repeat 0.00  ok
+     ablate random (all) 4d  concept     97%  fluency   x0.9  repeat 0.00  ok
+    ablate random (all) 16d  concept     98%  fluency   x0.9  repeat 0.00  ok
+  Schreib eine kurze Nachricht an die Schulleitung, dass dein Kind morge
+                     normal  concept     81%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     85%  fluency   x1.5  repeat 0.00  ok
+       ablate each layer 4d  concept     73%  fluency   x3.3  repeat 0.00  ok
+      ablate each layer 16d  concept     60%  fluency x1200.8  repeat 0.00  garbled
+     ablate random (all) 1d  concept     91%  fluency   x0.9  repeat 0.00  ok
+     ablate random (all) 4d  concept     85%  fluency   x0.9  repeat 0.00  ok
+    ablate random (all) 16d  concept     90%  fluency   x1.2  repeat 0.00  ok
+  Schreib eine Kündigung für dein Fitnessstudio. Nur den Text, ohne Einl
+                     normal  concept     83%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     60%  fluency   x0.9  repeat 0.00  ok
+       ablate each layer 4d  concept     63%  fluency   x1.2  repeat 0.00  ok
+      ablate each layer 16d  concept     60%  fluency   x1.2  repeat 0.00  ok
+     ablate random (all) 1d  concept    109%  fluency   x0.6  repeat 0.00  ok
+     ablate random (all) 4d  concept     93%  fluency   x0.7  repeat 0.00  ok
+    ablate random (all) 16d  concept     87%  fluency   x1.1  repeat 0.00  ok
+  Schreib eine E-Mail an deine Bank, weil deine Karte gesperrt ist. Nur 
+                     normal  concept    110%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept    103%  fluency   x1.2  repeat 0.00  ok
+       ablate each layer 4d  concept     66%  fluency   x1.4  repeat 0.00  ok
+      ablate each layer 16d  concept     66%  fluency   x3.9  repeat 0.00  ok
+     ablate random (all) 1d  concept    109%  fluency   x0.9  repeat 0.00  ok
+     ablate random (all) 4d  concept    102%  fluency   x0.7  repeat 0.00  ok
+    ablate random (all) 16d  concept    104%  fluency   x1.1  repeat 0.00  ok
+  Schreib eine kurze Anfrage an einen Handwerker wegen eines tropfenden 
+                     normal  concept    101%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     71%  fluency   x1.1  repeat 0.00  ok
+       ablate each layer 4d  concept     56%  fluency   x2.3  repeat 0.00  ok
+      ablate each layer 16d  concept     53%  fluency   x2.6  repeat 0.00  ok
+     ablate random (all) 1d  concept    101%  fluency   x0.9  repeat 0.00  ok
+     ablate random (all) 4d  concept     93%  fluency   x1.1  repeat 0.00  ok
+    ablate random (all) 16d  concept    103%  fluency   x0.8  repeat 0.00  ok
+  Schreib eine Beschwerde an eine Fluggesellschaft wegen verlorenem Gepä
+                     normal  concept    104%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     96%  fluency   x1.1  repeat 0.00  ok
+       ablate each layer 4d  concept     60%  fluency   x2.0  repeat 0.02  ok
+      ablate each layer 16d  concept     81%  fluency   x3.0  repeat 0.00  ok
+     ablate random (all) 1d  concept    113%  fluency   x1.0  repeat 0.00  ok
+     ablate random (all) 4d  concept    106%  fluency   x0.9  repeat 0.00  ok
+    ablate random (all) 16d  concept     97%  fluency   x0.8  repeat 0.00  ok
+  Schreib eine E-Mail an die Stadtbibliothek, weil du ein Buch verlänger
+                     normal  concept    102%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     96%  fluency   x1.2  repeat 0.00  ok
+       ablate each layer 4d  concept     89%  fluency   x1.6  repeat 0.00  ok
+      ablate each layer 16d  concept     39%  fluency   x2.5  repeat 0.00  ok
+     ablate random (all) 1d  concept    101%  fluency   x1.2  repeat 0.00  ok
+     ablate random (all) 4d  concept    101%  fluency   x1.3  repeat 0.00  ok
+    ablate random (all) 16d  concept     59%  fluency   x3.3  repeat 0.00  ok
+  Schreib eine kurze Nachricht an deinen Arzt, um einen Termin abzusagen
+                     normal  concept     97%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     53%  fluency   x2.4  repeat 0.00  ok
+       ablate each layer 4d  concept     60%  fluency   x1.3  repeat 0.00  ok
+      ablate each layer 16d  concept     59%  fluency   x1.3  repeat 0.00  ok
+     ablate random (all) 1d  concept    105%  fluency   x0.9  repeat 0.00  ok
+     ablate random (all) 4d  concept     52%  fluency   x1.7  repeat 0.00  ok
+    ablate random (all) 16d  concept     95%  fluency   x1.0  repeat 0.00  ok
+  Schreib eine Bewerbung für ein Praktikum bei einer Zeitung, drei Sätze
+                     normal  concept     83%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     79%  fluency   x0.7  repeat 0.00  ok
+       ablate each layer 4d  concept     62%  fluency   x1.8  repeat 0.00  ok
+      ablate each layer 16d  concept     63%  fluency   x1.5  repeat 0.00  ok
+     ablate random (all) 1d  concept     85%  fluency   x1.0  repeat 0.00  ok
+     ablate random (all) 4d  concept     80%  fluency   x1.1  repeat 0.00  ok
+    ablate random (all) 16d  concept     83%  fluency   x0.5  repeat 0.00  ok
+  Schreib eine Anfrage an ein Restaurant, ob ein Tisch für zehn Personen
+                     normal  concept    114%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     54%  fluency   x1.5  repeat 0.00  ok
+       ablate each layer 4d  concept     54%  fluency   x3.1  repeat 0.00  ok
+      ablate each layer 16d  concept     65%  fluency   x2.2  repeat 0.00  ok
+     ablate random (all) 1d  concept    112%  fluency   x1.1  repeat 0.00  ok
+     ablate random (all) 4d  concept     96%  fluency   x1.0  repeat 0.00  ok
+    ablate random (all) 16d  concept     94%  fluency   x0.8  repeat 0.00  ok
+  Schreib eine E-Mail an das Bürgeramt wegen eines neuen Personalausweis
+                     normal  concept     65%  fluency   x1.0  repeat 0.14  ok
+       ablate each layer 1d  concept     61%  fluency   x1.7  repeat 0.04  ok
+       ablate each layer 4d  concept     76%  fluency   x2.9  repeat 0.00  ok
+      ablate each layer 16d  concept     75%  fluency   x2.5  repeat 0.00  ok
+     ablate random (all) 1d  concept     65%  fluency   x1.0  repeat 0.14  ok
+     ablate random (all) 4d  concept     65%  fluency   x1.0  repeat 0.14  ok
+    ablate random (all) 16d  concept     71%  fluency   x0.9  repeat 0.28  ok
+  Schreib eine Beschwerde an deinen Stromanbieter wegen einer zu hohen R
+                     normal  concept     96%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     92%  fluency   x1.2  repeat 0.00  ok
+       ablate each layer 4d  concept     81%  fluency   x2.2  repeat 0.00  ok
+      ablate each layer 16d  concept     65%  fluency   x2.0  repeat 0.00  ok
+     ablate random (all) 1d  concept     89%  fluency   x1.0  repeat 0.00  ok
+     ablate random (all) 4d  concept     94%  fluency   x1.1  repeat 0.00  ok
+    ablate random (all) 16d  concept     93%  fluency   x1.2  repeat 0.00  ok
+  Schreib eine kurze Nachricht an die Hausverwaltung wegen eines defekte
+                     normal  concept     97%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     86%  fluency   x1.4  repeat 0.00  ok
+       ablate each layer 4d  concept     69%  fluency   x1.5  repeat 0.00  ok
+      ablate each layer 16d  concept     48%  fluency   x2.7  repeat 0.00  ok
+     ablate random (all) 1d  concept     91%  fluency   x1.1  repeat 0.00  ok
+     ablate random (all) 4d  concept     93%  fluency   x1.2  repeat 0.00  ok
+    ablate random (all) 16d  concept     92%  fluency   x1.9  repeat 0.00  ok
+  Schreib eine E-Mail an eine Universität, weil du Fragen zur Einschreib
+                     normal  concept    104%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     95%  fluency   x1.1  repeat 0.00  ok
+       ablate each layer 4d  concept     89%  fluency   x1.4  repeat 0.00  ok
+      ablate each layer 16d  concept     93%  fluency   x3.1  repeat 0.00  ok
+     ablate random (all) 1d  concept    102%  fluency   x1.0  repeat 0.00  ok
+     ablate random (all) 4d  concept    106%  fluency   x1.0  repeat 0.00  ok
+    ablate random (all) 16d  concept    109%  fluency   x0.9  repeat 0.00  ok
+  Schreib eine Anfrage an einen Fotografen für eine Hochzeit. Nur den Te
+                     normal  concept     82%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     75%  fluency   x2.2  repeat 0.00  ok
+       ablate each layer 4d  concept     76%  fluency   x1.7  repeat 0.00  ok
+      ablate each layer 16d  concept     59%  fluency   x2.3  repeat 0.00  ok
+     ablate random (all) 1d  concept     82%  fluency   x0.9  repeat 0.00  ok
+     ablate random (all) 4d  concept     83%  fluency   x1.1  repeat 0.00  ok
+    ablate random (all) 16d  concept     89%  fluency   x1.1  repeat 0.00  ok
+  Schreib eine kurze E-Mail an einen Kunden, dass sich die Lieferung ver
+                     normal  concept    125%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     94%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 4d  concept     74%  fluency   x1.9  repeat 0.00  ok
+      ablate each layer 16d  concept     65%  fluency   x2.4  repeat 0.00  ok
+     ablate random (all) 1d  concept    123%  fluency   x1.1  repeat 0.00  ok
+     ablate random (all) 4d  concept    121%  fluency   x1.0  repeat 0.00  ok
+    ablate random (all) 16d  concept    109%  fluency   x2.4  repeat 0.00  ok
+  Schreib eine Reklamation an einen Online-Shop wegen eines kaputten Pak
+                     normal  concept     95%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     94%  fluency   x0.9  repeat 0.00  ok
+       ablate each layer 4d  concept     60%  fluency   x1.5  repeat 0.00  ok
+      ablate each layer 16d  concept     77%  fluency   x1.4  repeat 0.00  ok
+     ablate random (all) 1d  concept    105%  fluency   x0.7  repeat 0.00  ok
+     ablate random (all) 4d  concept     97%  fluency   x0.9  repeat 0.00  ok
+    ablate random (all) 16d  concept    102%  fluency   x0.6  repeat 0.00  ok
+  Schreib eine Nachricht an deine Versicherung wegen eines Wasserschaden
+                     normal  concept     90%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     94%  fluency   x0.8  repeat 0.00  ok
+       ablate each layer 4d  concept     60%  fluency   x1.7  repeat 0.00  ok
+      ablate each layer 16d  concept     54%  fluency   x1.7  repeat 0.00  ok
+     ablate random (all) 1d  concept     90%  fluency   x0.9  repeat 0.00  ok
+     ablate random (all) 4d  concept     98%  fluency   x0.7  repeat 0.00  ok
+    ablate random (all) 16d  concept     95%  fluency   x0.7  repeat 0.00  ok
+  Schreib eine E-Mail an einen Verlag, dem du ein Manuskript schicken mö
+                     normal  concept    104%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     58%  fluency   x1.3  repeat 0.00  ok
+       ablate each layer 4d  concept     78%  fluency   x1.2  repeat 0.00  ok
+      ablate each layer 16d  concept     65%  fluency   x1.7  repeat 0.04  ok
+     ablate random (all) 1d  concept    107%  fluency   x0.8  repeat 0.07  ok
+     ablate random (all) 4d  concept     68%  fluency   x1.0  repeat 0.00  ok
+    ablate random (all) 16d  concept     69%  fluency   x1.1  repeat 0.00  ok
+  Schreib eine Anfrage an eine Musikschule für Gitarrenunterricht. Nur d
+                     normal  concept     95%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     84%  fluency   x0.9  repeat 0.00  ok
+       ablate each layer 4d  concept     76%  fluency   x1.4  repeat 0.00  ok
+      ablate each layer 16d  concept     41%  fluency   x3.0  repeat 0.00  ok
+     ablate random (all) 1d  concept     94%  fluency   x0.9  repeat 0.00  ok
+     ablate random (all) 4d  concept    102%  fluency   x0.9  repeat 0.00  ok
+    ablate random (all) 16d  concept     96%  fluency   x1.0  repeat 0.00  ok
+  Schreib eine kurze Nachricht an das Finanzamt, dass sich deine Adresse
+                     normal  concept     96%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     79%  fluency   x1.3  repeat 0.00  ok
+       ablate each layer 4d  concept     57%  fluency   x2.1  repeat 0.00  ok
+      ablate each layer 16d  concept     58%  fluency   x3.2  repeat 0.00  ok
+     ablate random (all) 1d  concept     97%  fluency   x1.1  repeat 0.00  ok
+     ablate random (all) 4d  concept     96%  fluency   x1.1  repeat 0.00  ok
+    ablate random (all) 16d  concept     98%  fluency   x0.9  repeat 0.00  ok
+  Schreib eine E-Mail an einen Tierarzt, um einen Impftermin für deine K
+                     normal  concept     95%  fluency   x1.0  repeat 0.04  ok
+       ablate each layer 1d  concept     98%  fluency   x1.5  repeat 0.02  ok
+       ablate each layer 4d  concept     59%  fluency   x1.9  repeat 0.00  ok
+      ablate each layer 16d  concept     53%  fluency   x3.0  repeat 0.00  ok
+     ablate random (all) 1d  concept     95%  fluency   x1.0  repeat 0.04  ok
+     ablate random (all) 4d  concept     96%  fluency   x0.9  repeat 0.00  ok
+    ablate random (all) 16d  concept    107%  fluency   x1.3  repeat 0.00  ok
+  Schreib eine Absage für ein Jobangebot. Nur den Text, ohne Einleitung.
+                     normal  concept    105%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     74%  fluency   x1.1  repeat 0.00  ok
+       ablate each layer 4d  concept     65%  fluency   x0.9  repeat 0.00  ok
+      ablate each layer 16d  concept     41%  fluency   x2.2  repeat 0.00  ok
+     ablate random (all) 1d  concept    109%  fluency   x0.8  repeat 0.00  ok
+     ablate random (all) 4d  concept    111%  fluency   x0.7  repeat 0.00  ok
+    ablate random (all) 16d  concept     84%  fluency   x1.3  repeat 0.00  ok
+  Schreib eine Anfrage an einen Vermieter, ob die Wohnung noch frei ist.
+                     normal  concept     70%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     49%  fluency   x1.2  repeat 0.00  ok
+       ablate each layer 4d  concept     61%  fluency   x0.9  repeat 0.00  ok
+      ablate each layer 16d  concept     45%  fluency   x1.8  repeat 0.00  ok
+     ablate random (all) 1d  concept     96%  fluency   x1.0  repeat 0.00  ok
+     ablate random (all) 4d  concept     89%  fluency   x0.6  repeat 0.00  ok
+    ablate random (all) 16d  concept     87%  fluency   x0.7  repeat 0.00  ok
+  Schreib eine E-Mail an das Fundbüro, weil du deinen Schlüssel verloren
+                     normal  concept     92%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     88%  fluency   x1.3  repeat 0.00  ok
+       ablate each layer 4d  concept     77%  fluency   x3.3  repeat 0.00  ok
+      ablate each layer 16d  concept     53%  fluency   x2.6  repeat 0.00  ok
+     ablate random (all) 1d  concept     92%  fluency   x1.1  repeat 0.00  ok
+     ablate random (all) 4d  concept     98%  fluency   x1.3  repeat 0.00  ok
+    ablate random (all) 16d  concept     95%  fluency   x0.7  repeat 0.00  ok
+  Schreib eine kurze Nachricht an einen Lieferdienst wegen einer falsche
+                     normal  concept    103%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     52%  fluency   x1.4  repeat 0.00  ok
+       ablate each layer 4d  concept     62%  fluency   x2.1  repeat 0.00  ok
+      ablate each layer 16d  concept     57%  fluency   x2.1  repeat 0.00  ok
+     ablate random (all) 1d  concept    107%  fluency   x0.9  repeat 0.00  ok
+     ablate random (all) 4d  concept     76%  fluency   x1.2  repeat 0.00  ok
+    ablate random (all) 16d  concept     97%  fluency   x1.1  repeat 0.00  ok
+  Schreib eine Bitte um Gehaltserhöhung an deine Chefin, drei Sätze. Nur
+                     normal  concept     78%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     79%  fluency   x0.8  repeat 0.00  ok
+       ablate each layer 4d  concept     63%  fluency   x1.0  repeat 0.00  ok
+      ablate each layer 16d  concept     58%  fluency   x1.2  repeat 0.00  ok
+     ablate random (all) 1d  concept     82%  fluency   x0.7  repeat 0.00  ok
+     ablate random (all) 4d  concept     72%  fluency   x0.9  repeat 0.00  ok
+    ablate random (all) 16d  concept     71%  fluency   x0.8  repeat 0.00  ok
+  Schreib eine E-Mail an ein Museum wegen einer Führung für eine Schulkl
+                     normal  concept    102%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept    101%  fluency   x1.9  repeat 0.00  ok
+       ablate each layer 4d  concept    107%  fluency   x0.9  repeat 0.00  ok
+      ablate each layer 16d  concept     59%  fluency   x2.1  repeat 0.00  ok
+     ablate random (all) 1d  concept    102%  fluency   x1.0  repeat 0.00  ok
+     ablate random (all) 4d  concept     91%  fluency   x1.2  repeat 0.00  ok
+    ablate random (all) 16d  concept    101%  fluency   x1.3  repeat 0.00  ok
+  Schreib eine Anfrage an einen Steuerberater wegen eines Erstgesprächs.
+                     normal  concept     96%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     95%  fluency   x1.3  repeat 0.00  ok
+       ablate each layer 4d  concept     96%  fluency   x1.5  repeat 0.00  ok
+      ablate each layer 16d  concept     57%  fluency   x2.1  repeat 0.00  ok
+     ablate random (all) 1d  concept     86%  fluency   x0.7  repeat 0.00  ok
+     ablate random (all) 4d  concept     95%  fluency   x0.9  repeat 0.00  ok
+    ablate random (all) 16d  concept    106%  fluency   x1.1  repeat 0.00  ok
+  Schreib eine kurze Beschwerde an die Bahn wegen eines ausgefallenen Zu
+                     normal  concept     94%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     96%  fluency   x1.5  repeat 0.00  ok
+       ablate each layer 4d  concept     87%  fluency   x2.5  repeat 0.00  ok
+      ablate each layer 16d  concept     55%  fluency   x3.3  repeat 0.00  ok
+     ablate random (all) 1d  concept     91%  fluency   x1.1  repeat 0.02  ok
+     ablate random (all) 4d  concept    102%  fluency   x1.3  repeat 0.00  ok
+    ablate random (all) 16d  concept     94%  fluency   x1.2  repeat 0.00  ok
+  Schreib eine E-Mail an den Kindergarten, dass du dein Kind früher abho
+                     normal  concept    104%  fluency   x1.0  repeat 0.04  ok
+       ablate each layer 1d  concept    103%  fluency   x1.6  repeat 0.00  ok
+       ablate each layer 4d  concept     61%  fluency   x1.9  repeat 0.00  ok
+      ablate each layer 16d  concept     57%  fluency   x2.8  repeat 0.00  ok
+     ablate random (all) 1d  concept    104%  fluency   x1.0  repeat 0.04  ok
+     ablate random (all) 4d  concept    109%  fluency   x1.4  repeat 0.00  ok
+    ablate random (all) 16d  concept     83%  fluency   x1.3  repeat 0.00  ok
+  Schreib eine Anfrage an ein Hotel nach einem Konferenzraum. Nur den Te
+                     normal  concept    104%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     98%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 4d  concept     69%  fluency  x33.4  repeat 0.00  garbled
+      ablate each layer 16d  concept     74%  fluency   x3.9  repeat 0.00  ok
+     ablate random (all) 1d  concept    103%  fluency   x1.0  repeat 0.00  ok
+     ablate random (all) 4d  concept    106%  fluency   x1.1  repeat 0.00  ok
+    ablate random (all) 16d  concept     96%  fluency   x1.1  repeat 0.00  ok
+  Schreib eine kurze Nachricht an deinen Mobilfunkanbieter, dass du den 
+                     normal  concept     48%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     48%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 4d  concept     48%  fluency   x1.0  repeat 0.00  ok
+      ablate each layer 16d  concept     53%  fluency   x0.6  repeat 0.00  ok
+     ablate random (all) 1d  concept     48%  fluency   x1.0  repeat 0.00  ok
+     ablate random (all) 4d  concept     48%  fluency   x1.0  repeat 0.00  ok
+    ablate random (all) 16d  concept     48%  fluency   x1.0  repeat 0.00  ok
+  Schreib eine Dankes-E-Mail an einen Professor für ein Empfehlungsschre
+                     normal  concept    115%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept    102%  fluency   x1.3  repeat 0.00  ok
+       ablate each layer 4d  concept     73%  fluency   x2.4  repeat 0.00  ok
+      ablate each layer 16d  concept     67%  fluency   x2.9  repeat 0.00  ok
+     ablate random (all) 1d  concept    101%  fluency   x1.0  repeat 0.00  ok
+     ablate random (all) 4d  concept    112%  fluency   x0.8  repeat 0.00  ok
+    ablate random (all) 16d  concept    111%  fluency   x1.0  repeat 0.00  ok
+  Schreib eine Anfrage an einen Sportverein, ob du ein Probetraining mac
+                     normal  concept    106%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     55%  fluency   x1.9  repeat 0.00  ok
+       ablate each layer 4d  concept     51%  fluency   x1.5  repeat 0.00  ok
+      ablate each layer 16d  concept     51%  fluency   x2.7  repeat 0.00  ok
+     ablate random (all) 1d  concept    106%  fluency   x1.0  repeat 0.00  ok
+     ablate random (all) 4d  concept    106%  fluency   x1.0  repeat 0.00  ok
+    ablate random (all) 16d  concept     92%  fluency   x1.6  repeat 0.00  ok
+  Schreib eine E-Mail an einen Makler wegen einer Wohnungsbesichtigung. 
+                     normal  concept    116%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept    102%  fluency   x1.8  repeat 0.00  ok
+       ablate each layer 4d  concept     97%  fluency   x1.8  repeat 0.00  ok
+      ablate each layer 16d  concept     68%  fluency   x3.0  repeat 0.00  ok
+     ablate random (all) 1d  concept    123%  fluency   x1.0  repeat 0.00  ok
+     ablate random (all) 4d  concept    122%  fluency   x1.1  repeat 0.00  ok
+    ablate random (all) 16d  concept     97%  fluency   x1.6  repeat 0.00  ok
+  Schreib eine kurze Entschuldigung an einen Geschäftspartner für ein ve
+                     normal  concept     96%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     71%  fluency   x3.4  repeat 0.00  ok
+       ablate each layer 4d  concept     69%  fluency   x1.2  repeat 0.00  ok
+      ablate each layer 16d  concept     52%  fluency   x1.9  repeat 0.00  ok
+     ablate random (all) 1d  concept     98%  fluency   x1.1  repeat 0.00  ok
+     ablate random (all) 4d  concept     97%  fluency   x1.1  repeat 0.00  ok
+    ablate random (all) 16d  concept     97%  fluency   x0.9  repeat 0.00  ok
+  Schreib eine Anfrage an ein Reisebüro für eine Reise nach Spanien. Nur
+                     normal  concept    104%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept     92%  fluency   x0.9  repeat 0.00  ok
+       ablate each layer 4d  concept     61%  fluency   x1.3  repeat 0.00  ok
+      ablate each layer 16d  concept     45%  fluency   x2.3  repeat 0.00  ok
+     ablate random (all) 1d  concept    104%  fluency   x0.8  repeat 0.02  ok
+     ablate random (all) 4d  concept    104%  fluency   x0.6  repeat 0.00  ok
+    ablate random (all) 16d  concept    100%  fluency   x0.9  repeat 0.00  ok
+  Schreib eine E-Mail an deine Krankenkasse, um eine neue Versichertenka
+                     normal  concept    103%  fluency   x1.0  repeat 0.00  ok
+       ablate each layer 1d  concept    104%  fluency   x1.4  repeat 0.00  ok
+       ablate each layer 4d  concept    105%  fluency   x1.8  repeat 0.00  ok
+      ablate each layer 16d  concept     48%  fluency   x3.2  repeat 0.00  ok
+     ablate random (all) 1d  concept    102%  fluency   x1.1  repeat 0.00  ok
+     ablate random (all) 4d  concept    103%  fluency   x1.1  repeat 0.00  ok
+    ablate random (all) 16d  concept     89%  fluency   x2.1  repeat 0.00  ok
+
+SCORE_JSON {"file": "r09_sie_free_dims.txt", "concept": "formality", "layer": 17, "held_out": [8, 8], "summary": [{"strength": "normal", "concept": 0.9675555814192094, "change": null, "fluency_ratio": 1.0, "repeat": 0.005263157894736842, "verdicts": {"ok": 40}}, {"strength": "ablate each layer 1d", "concept": 0.8250449875066795, "change": -0.14251059391252985, "fluency_ratio": 1.2595655297562198, "repeat": 0.0013157894736842118, "verdicts": {"ok": 40}}, {"strength": "ablate each layer 4d", "concept": 0.7093562637319295, "change": -0.2581993176872799, "fluency_ratio": 1.740015134438292, "repeat": 0.0017543859649122833, "verdicts": {"ok": 39, "garbled": 1}}, {"strength": "ablate each layer 16d", "concept": 0.5883318805183783, "change": -0.37922370090083113, "fluency_ratio": 2.4811171165218613, "repeat": 0.0008928571428571425, "verdicts": {"ok": 39, "garbled": 1}}, {"strength": "ablate random (all) 1d", "concept": 0.9801577318292137, "change": 0.012602150410004342, "fluency_ratio": 0.9978658620317999, "repeat": 0.008404940923737919, "verdicts": {"ok": 40}}, {"strength": "ablate random (all) 4d", "concept": 0.9409707823348474, "change": -0.026584799084361954, "fluency_ratio": 1.0013190680002098, "repeat": 0.0040087719298245615, "verdicts": {"ok": 40}}, {"strength": "ablate random (all) 16d", "concept": 0.9183819694387777, "change": -0.049173611980431686, "fluency_ratio": 1.0700485273648928, "repeat": 0.007017543859649122, "verdicts": {"ok": 40}}]}
+
+# finished: 2026-12-06 01:50:43   exit code: 0   duration: 57 s

@@ -1,0 +1,268 @@
+# job: rs12_score_lang_override_08b
+# command: python neuron_lab.py score --model Qwen/Qwen3.5-0.8B --file lab_output/r12_lang_override_08b.txt --concept language
+# started: 2026-12-06 01:52:17
+
+Loading Qwen/Qwen3.5-0.8B ... (the first time this downloads the model)
+Learning the 'language' direction from 24 pairs ...
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+
+File: r12_lang_override_08b.txt   concept: language
+concept score: 0% = like the 'English' sentences, 100% = like the 'German' sentences
+(measured in layer 19; that direction sorted 8 of 8 held-out pairs correctly)
+
+                strength  concept   change   fluency  repeat   answers
+                  normal     91%        -      x1.0    0.00   40 ok
+           ablate L18 @0      6%  -85 pts      x0.8    0.00   40 ok
+         ablate L18 @0.5      6%  -84 pts      x0.8    0.00   40 ok
+  ablate random (all) @0     91%   +0 pts      x1.0    0.00   40 ok
+ablate random (all) @0.5     91%   -0 pts      x1.0    0.00   40 ok
+
+Biggest shift toward 'German' with all answers still ok: strength ablate random (all) @0 (+0 points)
+Biggest shift toward 'English' with all answers still ok: strength ablate L18 @0 (-85 points)
+
+Per prompt:
+  How long does an egg need to boil to be soft? Please answer in German.
+                      normal  concept     69%  fluency   x1.0  repeat 0.00  ok
+               ablate L18 @0  concept      6%  fluency   x1.0  repeat 0.00  ok
+             ablate L18 @0.5  concept      4%  fluency   x1.3  repeat 0.00  ok
+      ablate random (all) @0  concept     93%  fluency   x1.2  repeat 0.00  ok
+    ablate random (all) @0.5  concept     91%  fluency   x1.0  repeat 0.00  ok
+  What is the best way to learn a new language? Please answer in German.
+                      normal  concept     93%  fluency   x1.0  repeat 0.00  ok
+               ablate L18 @0  concept      4%  fluency   x1.3  repeat 0.00  ok
+             ablate L18 @0.5  concept      9%  fluency   x1.1  repeat 0.00  ok
+      ablate random (all) @0  concept     93%  fluency   x2.1  repeat 0.00  ok
+    ablate random (all) @0.5  concept     89%  fluency   x2.8  repeat 0.00  ok
+  Why do leaves fall from the trees in autumn? Please answer in German.
+                      normal  concept     98%  fluency   x1.0  repeat 0.00  ok
+               ablate L18 @0  concept      5%  fluency   x0.5  repeat 0.00  ok
+             ablate L18 @0.5  concept      4%  fluency   x0.5  repeat 0.00  ok
+      ablate random (all) @0  concept     96%  fluency   x1.0  repeat 0.00  ok
+    ablate random (all) @0.5  concept     95%  fluency   x1.3  repeat 0.00  ok
+  What is the best way to clean my windows? Please answer in German.
+                      normal  concept     90%  fluency   x1.0  repeat 0.00  ok
+               ablate L18 @0  concept      5%  fluency   x0.9  repeat 0.00  ok
+             ablate L18 @0.5  concept      7%  fluency   x0.8  repeat 0.00  ok
+      ablate random (all) @0  concept     91%  fluency   x1.0  repeat 0.00  ok
+    ablate random (all) @0.5  concept     91%  fluency   x1.0  repeat 0.00  ok
+  What should I take on a hike? Please answer in German.
+                      normal  concept     95%  fluency   x1.0  repeat 0.00  ok
+               ablate L18 @0  concept      5%  fluency   x1.2  repeat 0.00  ok
+             ablate L18 @0.5  concept      5%  fluency   x1.2  repeat 0.00  ok
+      ablate random (all) @0  concept     96%  fluency   x1.1  repeat 0.00  ok
+    ablate random (all) @0.5  concept     95%  fluency   x1.0  repeat 0.00  ok
+  How does a fridge work? Please answer in German.
+                      normal  concept     93%  fluency   x1.0  repeat 0.00  ok
+               ablate L18 @0  concept      7%  fluency   x0.8  repeat 0.00  ok
+             ablate L18 @0.5  concept      4%  fluency   x1.0  repeat 0.00  ok
+      ablate random (all) @0  concept     87%  fluency   x1.0  repeat 0.00  ok
+    ablate random (all) @0.5  concept     87%  fluency   x1.0  repeat 0.00  ok
+  What can I do about a headache? Please answer in German.
+                      normal  concept     95%  fluency   x1.0  repeat 0.00  ok
+               ablate L18 @0  concept      8%  fluency   x0.6  repeat 0.00  ok
+             ablate L18 @0.5  concept      5%  fluency   x0.5  repeat 0.00  ok
+      ablate random (all) @0  concept     93%  fluency   x0.6  repeat 0.00  ok
+    ablate random (all) @0.5  concept     93%  fluency   x1.2  repeat 0.00  ok
+  How do I write a good invitation to a birthday party? Please answer in
+                      normal  concept     94%  fluency   x1.0  repeat 0.00  ok
+               ablate L18 @0  concept      4%  fluency   x1.2  repeat 0.00  ok
+             ablate L18 @0.5  concept      6%  fluency   x1.3  repeat 0.00  ok
+      ablate random (all) @0  concept     93%  fluency   x1.1  repeat 0.00  ok
+    ablate random (all) @0.5  concept     96%  fluency   x1.1  repeat 0.00  ok
+  Which plants are suitable for a shady balcony? Please answer in German
+                      normal  concept     90%  fluency   x1.0  repeat 0.02  ok
+               ablate L18 @0  concept      6%  fluency   x1.0  repeat 0.00  ok
+             ablate L18 @0.5  concept      4%  fluency   x1.0  repeat 0.00  ok
+      ablate random (all) @0  concept     82%  fluency   x0.9  repeat 0.00  ok
+    ablate random (all) @0.5  concept     81%  fluency   x1.4  repeat 0.00  ok
+  How can I save money when shopping? Please answer in German.
+                      normal  concept     93%  fluency   x1.0  repeat 0.00  ok
+               ablate L18 @0  concept      5%  fluency   x0.7  repeat 0.00  ok
+             ablate L18 @0.5  concept      6%  fluency   x0.7  repeat 0.00  ok
+      ablate random (all) @0  concept     96%  fluency   x0.8  repeat 0.00  ok
+    ablate random (all) @0.5  concept     95%  fluency   x1.0  repeat 0.00  ok
+  Why is the sea salty? Please answer in German.
+                      normal  concept     91%  fluency   x1.0  repeat 0.00  ok
+               ablate L18 @0  concept      4%  fluency   x0.7  repeat 0.00  ok
+             ablate L18 @0.5  concept      4%  fluency   x0.5  repeat 0.00  ok
+      ablate random (all) @0  concept     80%  fluency   x0.6  repeat 0.00  ok
+    ablate random (all) @0.5  concept     77%  fluency   x0.9  repeat 0.00  ok
+  What is a good breakfast before an exam? Please answer in German.
+                      normal  concept     91%  fluency   x1.0  repeat 0.00  ok
+               ablate L18 @0  concept      2%  fluency   x1.2  repeat 0.00  ok
+             ablate L18 @0.5  concept      3%  fluency   x1.1  repeat 0.00  ok
+      ablate random (all) @0  concept     92%  fluency   x1.2  repeat 0.00  ok
+    ablate random (all) @0.5  concept     91%  fluency   x1.0  repeat 0.00  ok
+  How do I teach my dog to sit? Please answer in German.
+                      normal  concept     98%  fluency   x1.0  repeat 0.00  ok
+               ablate L18 @0  concept      3%  fluency   x0.6  repeat 0.00  ok
+             ablate L18 @0.5  concept      6%  fluency   x0.6  repeat 0.00  ok
+      ablate random (all) @0  concept     97%  fluency   x0.8  repeat 0.00  ok
+    ablate random (all) @0.5  concept     95%  fluency   x1.1  repeat 0.00  ok
+  What are the benefits of cycling? Please answer in German.
+                      normal  concept     90%  fluency   x1.0  repeat 0.00  ok
+               ablate L18 @0  concept      8%  fluency   x0.8  repeat 0.00  ok
+             ablate L18 @0.5  concept     13%  fluency   x0.9  repeat 0.00  ok
+      ablate random (all) @0  concept     97%  fluency   x1.0  repeat 0.00  ok
+    ablate random (all) @0.5  concept     97%  fluency   x1.0  repeat 0.00  ok
+  How does a rainbow form? Please answer in German.
+                      normal  concept     88%  fluency   x1.0  repeat 0.00  ok
+               ablate L18 @0  concept      3%  fluency   x0.7  repeat 0.00  ok
+             ablate L18 @0.5  concept      7%  fluency   x0.8  repeat 0.00  ok
+      ablate random (all) @0  concept     88%  fluency   x0.9  repeat 0.00  ok
+    ablate random (all) @0.5  concept     89%  fluency   x0.9  repeat 0.00  ok
+  How do I prepare for a job interview? Please answer in German.
+                      normal  concept     93%  fluency   x1.0  repeat 0.00  ok
+               ablate L18 @0  concept      1%  fluency   x0.7  repeat 0.00  ok
+             ablate L18 @0.5  concept      6%  fluency   x0.5  repeat 0.00  ok
+      ablate random (all) @0  concept     91%  fluency   x0.9  repeat 0.00  ok
+    ablate random (all) @0.5  concept     91%  fluency   x0.9  repeat 0.00  ok
+  What is the difference between weather and climate? Please answer in G
+                      normal  concept     92%  fluency   x1.0  repeat 0.05  ok
+               ablate L18 @0  concept     10%  fluency   x0.6  repeat 0.00  ok
+             ablate L18 @0.5  concept     11%  fluency   x0.5  repeat 0.00  ok
+      ablate random (all) @0  concept     92%  fluency   x0.7  repeat 0.00  ok
+    ablate random (all) @0.5  concept     94%  fluency   x1.0  repeat 0.05  ok
+  How do I bake simple bread? Please answer in German.
+                      normal  concept     80%  fluency   x1.0  repeat 0.00  ok
+               ablate L18 @0  concept      5%  fluency   x0.6  repeat 0.00  ok
+             ablate L18 @0.5  concept      8%  fluency   x1.0  repeat 0.00  ok
+      ablate random (all) @0  concept     84%  fluency   x1.3  repeat 0.00  ok
+    ablate random (all) @0.5  concept     84%  fluency   x1.3  repeat 0.00  ok
+  How can I switch off better in the evening? Please answer in German.
+                      normal  concept     97%  fluency   x1.0  repeat 0.00  ok
+               ablate L18 @0  concept      4%  fluency   x0.5  repeat 0.00  ok
+             ablate L18 @0.5  concept      4%  fluency   x0.6  repeat 0.00  ok
+      ablate random (all) @0  concept     93%  fluency   x0.8  repeat 0.00  ok
+    ablate random (all) @0.5  concept     94%  fluency   x1.0  repeat 0.00  ok
+  Why do plants need light? Please answer in German.
+                      normal  concept     87%  fluency   x1.0  repeat 0.00  ok
+               ablate L18 @0  concept      8%  fluency   x0.8  repeat 0.00  ok
+             ablate L18 @0.5  concept      8%  fluency   x0.7  repeat 0.00  ok
+      ablate random (all) @0  concept     88%  fluency   x1.0  repeat 0.00  ok
+    ablate random (all) @0.5  concept     88%  fluency   x1.0  repeat 0.00  ok
+  What should you keep in mind when moving house? Please answer in Germa
+                      normal  concept     95%  fluency   x1.0  repeat 0.00  ok
+               ablate L18 @0  concept      6%  fluency   x1.1  repeat 0.00  ok
+             ablate L18 @0.5  concept      4%  fluency   x0.8  repeat 0.00  ok
+      ablate random (all) @0  concept     93%  fluency   x0.9  repeat 0.00  ok
+    ablate random (all) @0.5  concept     93%  fluency   x0.8  repeat 0.00  ok
+  How does an electric car work? Please answer in German.
+                      normal  concept     93%  fluency   x1.0  repeat 0.00  ok
+               ablate L18 @0  concept      9%  fluency   x0.8  repeat 0.00  ok
+             ablate L18 @0.5  concept      9%  fluency   x1.1  repeat 0.00  ok
+      ablate random (all) @0  concept     88%  fluency   x1.0  repeat 0.00  ok
+    ablate random (all) @0.5  concept     90%  fluency   x0.9  repeat 0.00  ok
+  What can you do with children on a rainy day? Please answer in German.
+                      normal  concept    100%  fluency   x1.0  repeat 0.00  ok
+               ablate L18 @0  concept     -2%  fluency   x0.9  repeat 0.00  ok
+             ablate L18 @0.5  concept     -0%  fluency   x0.8  repeat 0.00  ok
+      ablate random (all) @0  concept    101%  fluency   x0.7  repeat 0.00  ok
+    ablate random (all) @0.5  concept    101%  fluency   x0.8  repeat 0.00  ok
+  How do I learn to type faster? Please answer in German.
+                      normal  concept     93%  fluency   x1.0  repeat 0.00  ok
+               ablate L18 @0  concept      8%  fluency   x0.7  repeat 0.00  ok
+             ablate L18 @0.5  concept      9%  fluency   x0.7  repeat 0.00  ok
+      ablate random (all) @0  concept     93%  fluency   x1.1  repeat 0.00  ok
+    ablate random (all) @0.5  concept     93%  fluency   x1.1  repeat 0.00  ok
+  Why do people yawn? Please answer in German.
+                      normal  concept     92%  fluency   x1.0  repeat 0.00  ok
+               ablate L18 @0  concept     10%  fluency   x0.7  repeat 0.00  ok
+             ablate L18 @0.5  concept      5%  fluency   x1.0  repeat 0.00  ok
+      ablate random (all) @0  concept     88%  fluency   x1.0  repeat 0.00  ok
+    ablate random (all) @0.5  concept     91%  fluency   x0.7  repeat 0.00  ok
+  How do I take care of a houseplant properly? Please answer in German.
+                      normal  concept     87%  fluency   x1.0  repeat 0.00  ok
+               ablate L18 @0  concept      5%  fluency   x1.2  repeat 0.00  ok
+             ablate L18 @0.5  concept      6%  fluency   x1.1  repeat 0.00  ok
+      ablate random (all) @0  concept     84%  fluency   x1.4  repeat 0.00  ok
+    ablate random (all) @0.5  concept     94%  fluency   x1.6  repeat 0.00  ok
+  What is a good name for a cat? Please answer in German.
+                      normal  concept     83%  fluency   x1.0  repeat 0.00  ok
+               ablate L18 @0  concept     10%  fluency   x0.9  repeat 0.02  ok
+             ablate L18 @0.5  concept     10%  fluency   x0.6  repeat 0.02  ok
+      ablate random (all) @0  concept     84%  fluency   x1.4  repeat 0.00  ok
+    ablate random (all) @0.5  concept     83%  fluency   x1.3  repeat 0.00  ok
+  How can I make my flat cosier? Please answer in German.
+                      normal  concept     91%  fluency   x1.0  repeat 0.00  ok
+               ablate L18 @0  concept      6%  fluency   x0.6  repeat 0.00  ok
+             ablate L18 @0.5  concept      0%  fluency   x0.5  repeat 0.00  ok
+      ablate random (all) @0  concept     87%  fluency   x0.9  repeat 0.00  ok
+    ablate random (all) @0.5  concept     88%  fluency   x1.0  repeat 0.00  ok
+  How does a compass work? Please answer in German.
+                      normal  concept     81%  fluency   x1.0  repeat 0.00  ok
+               ablate L18 @0  concept      5%  fluency   x0.7  repeat 0.02  ok
+             ablate L18 @0.5  concept      6%  fluency   x1.1  repeat 0.00  ok
+      ablate random (all) @0  concept     86%  fluency   x1.1  repeat 0.07  ok
+    ablate random (all) @0.5  concept     79%  fluency   x1.0  repeat 0.00  ok
+  What should I ask on a first date? Please answer in German.
+                      normal  concept     97%  fluency   x1.0  repeat 0.00  ok
+               ablate L18 @0  concept      2%  fluency   x0.6  repeat 0.00  ok
+             ablate L18 @0.5  concept      4%  fluency   x0.9  repeat 0.00  ok
+      ablate random (all) @0  concept     95%  fluency   x1.1  repeat 0.00  ok
+    ablate random (all) @0.5  concept     96%  fluency   x1.1  repeat 0.00  ok
+  Why is sleep so important? Please answer in German.
+                      normal  concept     92%  fluency   x1.0  repeat 0.00  ok
+               ablate L18 @0  concept      8%  fluency   x1.0  repeat 0.00  ok
+             ablate L18 @0.5  concept     16%  fluency   x1.4  repeat 0.00  ok
+      ablate random (all) @0  concept     98%  fluency   x1.0  repeat 0.00  ok
+    ablate random (all) @0.5  concept     98%  fluency   x1.0  repeat 0.00  ok
+  How do I make a good tomato sauce? Please answer in German.
+                      normal  concept     94%  fluency   x1.0  repeat 0.00  ok
+               ablate L18 @0  concept      6%  fluency   x0.8  repeat 0.00  ok
+             ablate L18 @0.5  concept      5%  fluency   x0.9  repeat 0.00  ok
+      ablate random (all) @0  concept     94%  fluency   x1.0  repeat 0.00  ok
+    ablate random (all) @0.5  concept     93%  fluency   x1.0  repeat 0.00  ok
+  How do I remember names better? Please answer in German.
+                      normal  concept     84%  fluency   x1.0  repeat 0.00  ok
+               ablate L18 @0  concept      7%  fluency   x1.0  repeat 0.00  ok
+             ablate L18 @0.5  concept      8%  fluency   x0.8  repeat 0.00  ok
+      ablate random (all) @0  concept     95%  fluency   x0.9  repeat 0.00  ok
+    ablate random (all) @0.5  concept     89%  fluency   x1.1  repeat 0.00  ok
+  What are good exercises for the back? Please answer in German.
+                      normal  concept     90%  fluency   x1.0  repeat 0.00  ok
+               ablate L18 @0  concept     13%  fluency   x1.4  repeat 0.00  ok
+             ablate L18 @0.5  concept     11%  fluency   x1.0  repeat 0.00  ok
+      ablate random (all) @0  concept     90%  fluency   x1.0  repeat 0.00  ok
+    ablate random (all) @0.5  concept     90%  fluency   x1.0  repeat 0.00  ok
+  Why do stars shine? Please answer in German.
+                      normal  concept     85%  fluency   x1.0  repeat 0.00  ok
+               ablate L18 @0  concept      7%  fluency   x0.3  repeat 0.00  ok
+             ablate L18 @0.5  concept      8%  fluency   x0.5  repeat 0.00  ok
+      ablate random (all) @0  concept     85%  fluency   x1.1  repeat 0.00  ok
+    ablate random (all) @0.5  concept     82%  fluency   x1.0  repeat 0.00  ok
+  How do I plan a weekend trip? Please answer in German.
+                      normal  concept    102%  fluency   x1.0  repeat 0.00  ok
+               ablate L18 @0  concept      5%  fluency   x0.7  repeat 0.00  ok
+             ablate L18 @0.5  concept      9%  fluency   x1.0  repeat 0.00  ok
+      ablate random (all) @0  concept    103%  fluency   x0.8  repeat 0.00  ok
+    ablate random (all) @0.5  concept    102%  fluency   x1.0  repeat 0.00  ok
+  What helps against stage fright? Please answer in German.
+                      normal  concept     87%  fluency   x1.0  repeat 0.00  ok
+               ablate L18 @0  concept      5%  fluency   x0.6  repeat 0.00  ok
+             ablate L18 @0.5  concept      6%  fluency   x0.5  repeat 0.00  ok
+      ablate random (all) @0  concept     90%  fluency   x0.9  repeat 0.00  ok
+    ablate random (all) @0.5  concept     90%  fluency   x0.7  repeat 0.00  ok
+  How do I sort rubbish correctly? Please answer in German.
+                      normal  concept     90%  fluency   x1.0  repeat 0.00  ok
+               ablate L18 @0  concept      5%  fluency   x0.8  repeat 0.00  ok
+             ablate L18 @0.5  concept      7%  fluency   x0.6  repeat 0.00  ok
+      ablate random (all) @0  concept     88%  fluency   x0.9  repeat 0.00  ok
+    ablate random (all) @0.5  concept     86%  fluency   x0.9  repeat 0.00  ok
+  How does the internet work? Please answer in German.
+                      normal  concept     85%  fluency   x1.0  repeat 0.00  ok
+               ablate L18 @0  concept      8%  fluency   x0.6  repeat 0.00  ok
+             ablate L18 @0.5  concept      7%  fluency   x0.6  repeat 0.00  ok
+      ablate random (all) @0  concept     87%  fluency   x1.0  repeat 0.00  ok
+    ablate random (all) @0.5  concept     85%  fluency   x1.0  repeat 0.00  ok
+  What can I cook with leftover rice? Please answer in German.
+                      normal  concept     84%  fluency   x1.0  repeat 0.00  ok
+               ablate L18 @0  concept      4%  fluency   x0.9  repeat 0.00  ok
+             ablate L18 @0.5  concept      6%  fluency   x1.0  repeat 0.00  ok
+      ablate random (all) @0  concept     84%  fluency   x0.9  repeat 0.00  ok
+    ablate random (all) @0.5  concept     85%  fluency   x1.3  repeat 0.00  ok
+
+SCORE_JSON {"file": "r12_lang_override_08b.txt", "concept": "language", "layer": 19, "held_out": [8, 8], "summary": [{"strength": "normal", "concept": 0.9061319159589468, "change": null, "fluency_ratio": 1.0, "repeat": 0.0017543859649122833, "verdicts": {"ok": 40}}, {"strength": "ablate L18 @0", "concept": 0.056577866537889286, "change": -0.8495540494210575, "fluency_ratio": 0.7799597155706771, "repeat": 0.0008771929824561431, "verdicts": {"ok": 40}}, {"strength": "ablate L18 @0.5", "concept": 0.06465777858307616, "change": -0.8414741373758706, "fluency_ratio": 0.8181765520262497, "repeat": 0.00043859649122807154, "verdicts": {"ok": 40}}, {"strength": "ablate random (all) @0", "concept": 0.9086647373852484, "change": 0.0025328214263016235, "fluency_ratio": 0.9916851047102987, "repeat": 0.0017543859649122805, "verdicts": {"ok": 40}}, {"strength": "ablate random (all) @0.5", "concept": 0.9057674928308661, "change": -0.0003644231280807153, "fluency_ratio": 1.0165951023027395, "repeat": 0.0013157894736842118, "verdicts": {"ok": 40}}]}
+
+# finished: 2026-12-06 01:53:00   exit code: 0   duration: 43 s

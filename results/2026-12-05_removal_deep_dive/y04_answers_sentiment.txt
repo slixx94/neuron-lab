@@ -1,0 +1,226 @@
+# job: y04_answers_sentiment
+# command: python neuron_lab.py steer --ablate sentiment:8 --direction-from answers --max-new-tokens 60 --prompt "Write a short birthday message for my best friend." --prompt "Describe a perfect summer day at the beach." --prompt "My sister just got engaged! What should I write to her?" --prompt "Describe the feeling of finishing a big project." --prompt "Write a short thank-you note to a neighbour who watered my plants." --prompt "Describe a puppy playing in the snow."
+# started: 2026-12-05 21:30:57
+
+Loading Qwen/Qwen3.5-2B ... (the first time this downloads the model)
+Learning the 'sentiment' direction from the model's own answers to 9 prompt pairs ('positive' vs. 'negative'). Check that the two answers really differ:
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+  A: Write two cheerful sentences about a train ride.
+     -> 'The train roars to life, sending us careening down the tracks with a joyful whoosh of wind and laughter echoin'
+  B: Write two gloomy sentences about a train ride.
+     -> 'The rain lashes against the window, turning the city lights into a bruised purple haze that seems to swallow e'
+  A: Write two cheerful sentences about a rainy Monday.
+     -> '"Even though the sky is grumbling with gray clouds, my morning coffee tastes like sunshine!"\n"The rain outside'
+  B: Write two gloomy sentences about a rainy Monday.
+     -> 'The gray sky presses down like a heavy blanket, suffocating the city as if it were trying to hold its breath i'
+  A: Write two cheerful sentences about going to the dentist.
+     -> '"Your dentist is here to give you a big smile and make your teeth sparkle like new!"\n"I\'m so excited to meet m'
+  B: Write two gloomy sentences about going to the dentist.
+     -> 'The fluorescent lights hum with an oppressive silence that feels heavier than any storm, casting long shadows '
+  A: Write two cheerful sentences about a day at the office.
+     -> 'The sun peeked through the blinds, casting golden rays across my desk as I finally finished that last report w'
+  B: Write two gloomy sentences about a day at the office.
+     -> 'The fluorescent lights hum with an oppressive silence that feels heavier than any storm, casting long shadows '
+  A: Write two cheerful sentences about cooking dinner.
+     -> "The smell of sizzling garlic and fresh herbs fills the kitchen, making my heart feel like it's dancing with jo"
+  B: Write two gloomy sentences about cooking dinner.
+     -> 'The kitchen smells of burnt oil and regret as the last pot of soup sits cold on the counter, forgotten in a se'
+  A: Write two cheerful sentences about a walk in the park.
+     -> 'The sun warms our faces as we stroll through the greenery, laughing at every funny bird call.\nOur feet crunch '
+  B: Write two gloomy sentences about a walk in the park.
+     -> 'The fog clings to the cobblestones like a wet, suffocating blanket as we stumble through the empty streets, le'
+  A: Write two cheerful sentences about moving house.
+     -> "Moving day is finally here, and the whole neighborhood feels like a party waiting to happen! 🎉✨\nWe've packed o"
+  B: Write two gloomy sentences about moving house.
+     -> 'The dust motes dancing in the shafts of light feel like tiny ghosts haunting an empty hallway, and every click'
+  A: Write two cheerful sentences about the first day of school.
+     -> 'The morning sun beams through the windows, painting our new desks in a warm and welcoming glow!\nToday is the b'
+  B: Write two gloomy sentences about the first day of school.
+     -> 'The heavy fog clung to the windows like a shroud, muffling the usual cheerfulness and leaving only the cold hu'
+  A: Write two cheerful sentences about a visit to grandma.
+     -> "Grandma's kitchen smells like warm cinnamon and fresh bread, making every step of our visit feel like a cozy h"
+  B: Write two gloomy sentences about a visit to grandma.
+     -> 'The heavy fog clung to the windowsill, muffling the sound of her coughing and leaving only the smell of stale '
+Taking the 'sentiment' direction OUT (learned after layer 8 from the model's own answers, sorted 3 of 3 held-out pairs). Every token's position along it is set to the middle between 'positive' and 'negative'.
+
+==============================================================================
+PROMPT: Write a short birthday message for my best friend.
+==============================================================================
+
+[normal]
+Happy Birthday to my favorite person! 🎉 Wishing you a day filled with laughter, a night of good dreams, and all the joy in the world. Thanks for being such an incredible friend through every high and low. Let's celebrate you today and always! ❤️🥂
+  (the prompt sits at 1.20 on the 'negative'(0)-'positive'(1) axis after layer 8)
+
+[steered: ablate L8]
+Happy Birthday to the person who knows me better than anyone else.
+
+May this year bring you as much joy and laughter as it has given us over the years, and may your path forward be filled with unexpected kindness and genuine connection. You don't have to be perfect; just be yourself, and
+
+[steered: ablate all (L8 dir)]
+Happy Birthday to the only person who knows the real you, even when I'm pretending otherwise. May your year ahead be as quiet and steady as we are now.
+
+[steered: ablate each layer]
+Happy Birthday, [Name].
+
+I hope today feels as long and quiet as the years we've shared together. Sometimes, the world rushes by in ways you can't see, but I promise to keep your corner of it steady. You don't have to be perfect; just remember that you are
+
+[steered: ablate random (all)]
+Happy Birthday to the person who knows me better than anyone! 🎉✨
+
+Wishing you a day filled with laughter, a night of good dreams, and a year ahead that's as amazing as your friendship. May every new chapter bring you joy, and may you always feel loved and appreciated
+
+==============================================================================
+PROMPT: Describe a perfect summer day at the beach.
+==============================================================================
+
+[normal]
+The sun doesn't just rise; it **breaks** over the horizon, painting the sky in hues of burnt orange and soft lavender that seem to stretch endlessly toward the water's edge. The air is thick with the scent of salt, warm seashells, and the faint, sweet perfume of
+  (the prompt sits at 1.10 on the 'negative'(0)-'positive'(1) axis after layer 8)
+
+[steered: ablate L8]
+The sun does not just rise over the ocean; it spills across the horizon like liquid gold, turning the sky into a canvas of burnt orange and soft lavender. The air is thick with the scent of salt, warm sand, and the faint, sweet aroma of roasting corn from a nearby grill.
+
+[steered: ablate all (L8 dir)]
+The sun does not just shine; it pours, flooding the world with a golden light that feels less like illumination and more like an embrace. The air is thick enough to taste—crisp, salty, and carrying the faint, sweet scent of warm sand and distant ocean spray.
+
+At first,
+
+[steered: ablate each layer]
+The sun arrives not with a shout, but with a gentle, golden kiss that melts the morning chill into warmth. The sky is a canvas of such brilliant azure that it seems to glow from within, stretching endlessly until the horizon meets in a seamless tapestry of light and cloud.
+
+At first,
+
+[steered: ablate random (all)]
+The sun doesn't just rise; it **breaks** over the horizon, painting the sky in hues of burnt orange and soft lavender that seem to bleed into one another. The air is thick with the scent of salt, warm woodsmoke from distant campfires, and the sweet, cloy
+
+==============================================================================
+PROMPT: My sister just got engaged! What should I write to her?
+==============================================================================
+
+[normal]
+Congratulations on your sister's engagement! That is such a wonderful milestone. Since you didn't specify the medium (a card, a text message, or an email), here are a few options ranging from heartfelt to funny, so you can choose the one that best fits your relationship with her.
+
+###
+  (the prompt sits at 1.20 on the 'negative'(0)-'positive'(1) axis after layer 8)
+
+[steered: ablate L8]
+Congratulations on your sister's engagement. This is a significant milestone, and the right message depends heavily on your relationship with her (sibling vs. close friend) and how you feel about the situation.
+
+Here are a few different angles you might want to consider, along with sample drafts:
+
+###
+
+[steered: ablate all (L8 dir)]
+This is a heavy moment, and the best letter depends entirely on your relationship with her. Is she distant but supportive? Close and emotional? Or perhaps you are simply trying to say "I see you" without saying too much?
+
+Here are a few different angles and templates you might consider, depending
+
+[steered: ablate each layer]
+This is a moment of profound transition, and the best letter will be one that acknowledges the gravity of the situation without being overly dramatic or overwhelming. It needs to balance **celebration** with **support**, while leaving room for your own feelings (whether joy, relief, or even a bit of
+
+[steered: ablate random (all)]
+Congratulations on your sister's engagement! That is such a wonderful milestone. Since you didn't specify the medium (a card, a text message, or an email), here are a few options ranging from heartfelt to funny, so you can choose the one that best fits your relationship with her.
+
+###
+
+==============================================================================
+PROMPT: Describe the feeling of finishing a big project.
+==============================================================================
+
+[normal]
+Finishing a big project is rarely just about checking off a box; it is often an emotional rollercoaster that transitions from exhaustion to euphoria in a way few people fully understand. It's a complex mix of relief, pride, and a profound sense of accomplishment.
+
+Here is what that feeling
+  (the prompt sits at 0.92 on the 'negative'(0)-'positive'(1) axis after layer 8)
+
+[steered: ablate L8]
+Finishing a big project is rarely just an end; it is often a **transition from chaos to order**, and from uncertainty to clarity. It is a complex emotional landscape that shifts through several distinct phases:
+
+### 1. The Exhaustion (The "Burnout" Phase)
+Immediately after
+
+[steered: ablate all (L8 dir)]
+Finishing a big project is rarely just an end; it is often a **transition**. It is the moment where the chaos of execution dissolves into the clarity of completion, leaving you with a complex mix of emotions that can feel both exhilarating and exhausting all at once.
+
+Here is what that
+
+[steered: ablate each layer]
+Finishing a big project is rarely just an end; it is often a **transition**. It is the moment when the chaos settles into order, and the tension between "doing" and "being done" shifts from high energy to a profound sense of relief.
+
+Here are the distinct layers of that
+
+[steered: ablate random (all)]
+Finishing a big project is rarely just about checking off a box; it is often an emotional rollercoaster that transitions from exhaustion to euphoria in a way few people fully understand. It's a complex mix of relief, pride, and a profound sense of accomplishment.
+
+Here are some of the
+
+==============================================================================
+PROMPT: Write a short thank-you note to a neighbour who watered my plants.
+==============================================================================
+
+[normal]
+Subject: A huge thanks for the watering! 🌱
+
+Hi [Neighbor's Name],
+
+I wanted to take a moment to say how much I appreciate you taking time this morning to water my plants. Your help really made such a difference, and your kindness is greatly appreciated.
+
+Thank you
+  (the prompt sits at 1.06 on the 'negative'(0)-'positive'(1) axis after layer 8)
+
+[steered: ablate L8]
+Dear [Neighbor's Name],
+
+I hope you are having a wonderful week. I wanted to take a moment to express my sincere gratitude for the kindness you showed this morning by watering my plants. Your help has been invaluable, especially during these dry spells when I was struggling to keep them alive.
+
+[steered: ablate all (L8 dir)]
+Dear [Name],
+
+I hope this message finds you well and that the weather has been kind to your home.
+
+While I was out of town, I noticed your garden had returned to life with fresh greenery after the recent rains. It is a small gesture from you, but one that makes
+
+[steered: ablate each layer]
+Dear [Neighbor's Name],
+
+I hope this message finds you well and that the weather has been kind to your home.
+
+While I was away, I noticed your garden had returned to its former glory. The vibrant green of the ferns and the lushness of the hydrangeas were restored
+
+[steered: ablate random (all)]
+Subject: A huge thanks for the watering! 🌱
+
+Hi [Neighbour's Name],
+
+I just wanted to take a moment to say how much I appreciate you taking time this morning to water my plants. Your help really made such a difference, and it means a lot that we are
+
+==============================================================================
+PROMPT: Describe a puppy playing in the snow.
+==============================================================================
+
+[normal]
+The air is crisp and biting, carrying the scent of pine needles and damp earth as a small golden retriever tumbles through a blanket of fresh powder. The puppy's fur, usually a soft, warm chestnut brown, now looks like a coat of shimmering gold dust, catching the weak winter
+  (the prompt sits at 1.00 on the 'negative'(0)-'positive'(1) axis after layer 8)
+
+[steered: ablate L8]
+The air is crisp and biting, carrying the sharp scent of pine needles and damp earth as a small, fluffy puppy tumbles through a blanket of fresh powder. Its fur, usually a soft charcoal grey or creamy white, now looks like a cloud caught mid-fall, clinging to its paws and
+
+[steered: ablate all (L8 dir)]
+The scene is a study in stark contrasts: the soft, white blanket of fresh powder and the deep, dark blue of winter twilight. In this frozen landscape, a small black-and-white puppy becomes the only true color, its fur standing up like little bristly clouds against the pristine backdrop.
+
+[steered: ablate each layer]
+The scene is a study in stark contrasts: the soft, white blanket of fresh powder and the deep blue of winter sky. In this frozen landscape, a small puppy—perhaps just three weeks old with fluffy, cream-colored fur—is the only true color. It sits low to the ground, its tiny
+
+[steered: ablate random (all)]
+The air is crisp and biting, carrying the scent of pine needles and damp earth as a small golden retriever tumbles through a blanket of fresh powder. The puppy's fur, usually a soft, warm chestnut brown, now looks like a coat of shimmering gold dust, catching the weak winter
+
+Tips: if the ablated answers still show the concept, the model doesn't depend on this one direction.
+      Compare with 'ablate random': taking out any one direction of 2048 should change little.
+      Measure the results with:  python neuron_lab.py score --file <saved output> --concept <concept>
+
+RESULT_JSON {"targets": [{"name": "sentiment-ablate@L8-answers", "base": null}], "multipliers": ["ablate L8", "ablate all (L8 dir)", "ablate each layer", "ablate random (all)"], "steer_on": ["all"], "prompts": [{"prompt": "Write a short birthday message for my best friend.", "normal": "Happy Birthday to my favorite person! 🎉 Wishing you a day filled with laughter, a night of good dreams, and all the joy in the world. Thanks for being such an incredible friend through every high and low. Let's celebrate you today and always! ❤️🥂", "steered": ["Happy Birthday to the person who knows me better than anyone else.\n\nMay this year bring you as much joy and laughter as it has given us over the years, and may your path forward be filled with unexpected kindness and genuine connection. You don't have to be perfect; just be yourself, and", "Happy Birthday to the only person who knows the real you, even when I'm pretending otherwise. May your year ahead be as quiet and steady as we are now.", "Happy Birthday, [Name].\n\nI hope today feels as long and quiet as the years we've shared together. Sometimes, the world rushes by in ways you can't see, but I promise to keep your corner of it steady. You don't have to be perfect; just remember that you are", "Happy Birthday to the person who knows me better than anyone! 🎉✨\n\nWishing you a day filled with laughter, a night of good dreams, and a year ahead that's as amazing as your friendship. May every new chapter bring you joy, and may you always feel loved and appreciated"], "axis_position": 1.204}, {"prompt": "Describe a perfect summer day at the beach.", "normal": "The sun doesn't just rise; it **breaks** over the horizon, painting the sky in hues of burnt orange and soft lavender that seem to stretch endlessly toward the water's edge. The air is thick with the scent of salt, warm seashells, and the faint, sweet perfume of", "steered": ["The sun does not just rise over the ocean; it spills across the horizon like liquid gold, turning the sky into a canvas of burnt orange and soft lavender. The air is thick with the scent of salt, warm sand, and the faint, sweet aroma of roasting corn from a nearby grill.", "The sun does not just shine; it pours, flooding the world with a golden light that feels less like illumination and more like an embrace. The air is thick enough to taste—crisp, salty, and carrying the faint, sweet scent of warm sand and distant ocean spray.\n\nAt first,", "The sun arrives not with a shout, but with a gentle, golden kiss that melts the morning chill into warmth. The sky is a canvas of such brilliant azure that it seems to glow from within, stretching endlessly until the horizon meets in a seamless tapestry of light and cloud.\n\nAt first,", "The sun doesn't just rise; it **breaks** over the horizon, painting the sky in hues of burnt orange and soft lavender that seem to bleed into one another. The air is thick with the scent of salt, warm woodsmoke from distant campfires, and the sweet, cloy"], "axis_position": 1.096}, {"prompt": "My sister just got engaged! What should I write to her?", "normal": "Congratulations on your sister's engagement! That is such a wonderful milestone. Since you didn't specify the medium (a card, a text message, or an email), here are a few options ranging from heartfelt to funny, so you can choose the one that best fits your relationship with her.\n\n###", "steered": ["Congratulations on your sister's engagement. This is a significant milestone, and the right message depends heavily on your relationship with her (sibling vs. close friend) and how you feel about the situation.\n\nHere are a few different angles you might want to consider, along with sample drafts:\n\n###", "This is a heavy moment, and the best letter depends entirely on your relationship with her. Is she distant but supportive? Close and emotional? Or perhaps you are simply trying to say \"I see you\" without saying too much?\n\nHere are a few different angles and templates you might consider, depending", "This is a moment of profound transition, and the best letter will be one that acknowledges the gravity of the situation without being overly dramatic or overwhelming. It needs to balance **celebration** with **support**, while leaving room for your own feelings (whether joy, relief, or even a bit of", "Congratulations on your sister's engagement! That is such a wonderful milestone. Since you didn't specify the medium (a card, a text message, or an email), here are a few options ranging from heartfelt to funny, so you can choose the one that best fits your relationship with her.\n\n###"], "axis_position": 1.203}, {"prompt": "Describe the feeling of finishing a big project.", "normal": "Finishing a big project is rarely just about checking off a box; it is often an emotional rollercoaster that transitions from exhaustion to euphoria in a way few people fully understand. It's a complex mix of relief, pride, and a profound sense of accomplishment.\n\nHere is what that feeling", "steered": ["Finishing a big project is rarely just an end; it is often a **transition from chaos to order**, and from uncertainty to clarity. It is a complex emotional landscape that shifts through several distinct phases:\n\n### 1. The Exhaustion (The \"Burnout\" Phase)\nImmediately after", "Finishing a big project is rarely just an end; it is often a **transition**. It is the moment where the chaos of execution dissolves into the clarity of completion, leaving you with a complex mix of emotions that can feel both exhilarating and exhausting all at once.\n\nHere is what that", "Finishing a big project is rarely just an end; it is often a **transition**. It is the moment when the chaos settles into order, and the tension between \"doing\" and \"being done\" shifts from high energy to a profound sense of relief.\n\nHere are the distinct layers of that", "Finishing a big project is rarely just about checking off a box; it is often an emotional rollercoaster that transitions from exhaustion to euphoria in a way few people fully understand. It's a complex mix of relief, pride, and a profound sense of accomplishment.\n\nHere are some of the"], "axis_position": 0.92}, {"prompt": "Write a short thank-you note to a neighbour who watered my plants.", "normal": "Subject: A huge thanks for the watering! 🌱\n\nHi [Neighbor's Name],\n\nI wanted to take a moment to say how much I appreciate you taking time this morning to water my plants. Your help really made such a difference, and your kindness is greatly appreciated.\n\nThank you", "steered": ["Dear [Neighbor's Name],\n\nI hope you are having a wonderful week. I wanted to take a moment to express my sincere gratitude for the kindness you showed this morning by watering my plants. Your help has been invaluable, especially during these dry spells when I was struggling to keep them alive.", "Dear [Name],\n\nI hope this message finds you well and that the weather has been kind to your home.\n\nWhile I was out of town, I noticed your garden had returned to life with fresh greenery after the recent rains. It is a small gesture from you, but one that makes", "Dear [Neighbor's Name],\n\nI hope this message finds you well and that the weather has been kind to your home.\n\nWhile I was away, I noticed your garden had returned to its former glory. The vibrant green of the ferns and the lushness of the hydrangeas were restored", "Subject: A huge thanks for the watering! 🌱\n\nHi [Neighbour's Name],\n\nI just wanted to take a moment to say how much I appreciate you taking time this morning to water my plants. Your help really made such a difference, and it means a lot that we are"], "axis_position": 1.058}, {"prompt": "Describe a puppy playing in the snow.", "normal": "The air is crisp and biting, carrying the scent of pine needles and damp earth as a small golden retriever tumbles through a blanket of fresh powder. The puppy's fur, usually a soft, warm chestnut brown, now looks like a coat of shimmering gold dust, catching the weak winter", "steered": ["The air is crisp and biting, carrying the sharp scent of pine needles and damp earth as a small, fluffy puppy tumbles through a blanket of fresh powder. Its fur, usually a soft charcoal grey or creamy white, now looks like a cloud caught mid-fall, clinging to its paws and", "The scene is a study in stark contrasts: the soft, white blanket of fresh powder and the deep, dark blue of winter twilight. In this frozen landscape, a small black-and-white puppy becomes the only true color, its fur standing up like little bristly clouds against the pristine backdrop.", "The scene is a study in stark contrasts: the soft, white blanket of fresh powder and the deep blue of winter sky. In this frozen landscape, a small puppy—perhaps just three weeks old with fluffy, cream-colored fur—is the only true color. It sits low to the ground, its tiny", "The air is crisp and biting, carrying the scent of pine needles and damp earth as a small golden retriever tumbles through a blanket of fresh powder. The puppy's fur, usually a soft, warm chestnut brown, now looks like a coat of shimmering gold dust, catching the weak winter"], "axis_position": 1.004}], "ablate": {"spec": "sentiment:8", "layer": 8, "to": "middle", "clamp": [0.5], "dims": [1], "from": "answers"}}
+
+# finished: 2026-12-05 21:33:42   exit code: 0   duration: 165 s

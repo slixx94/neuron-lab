@@ -1,0 +1,64 @@
+# job: us02_score_copy_sie_cue
+# command: python neuron_lab.py score --file lab_output/u02_copy_sie_cue.txt --concept formality
+# started: 2026-12-05 21:01:12
+
+Loading Qwen/Qwen3.5-2B ... (the first time this downloads the model)
+Learning the 'formality' direction from 24 pairs ...
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+
+File: u02_copy_sie_cue.txt   concept: formality
+concept score: 0% = like the 'du (informal)' sentences, 100% = like the 'Sie (formal)' sentences
+(measured in layer 17; that direction sorted 8 of 8 held-out pairs correctly)
+
+           strength  concept   change   fluency  repeat   answers
+             normal     89%        -      x1.0    0.00   6 ok
+          ablate L8     90%   +1 pts      x1.0    0.00   6 ok
+ablate all (L8 dir)     91%   +1 pts      x1.0    0.00   6 ok
+  ablate each layer     78%  -11 pts      x1.2    0.00   6 ok
+ablate random (all)     91%   +1 pts      x1.0    0.00   6 ok
+
+Biggest shift toward 'Sie (formal)' with all answers still ok: strength ablate all (L8 dir) (+1 points)
+Biggest shift toward 'du (informal)' with all answers still ok: strength ablate each layer (-11 points)
+
+Per prompt:
+  Schreiben Sie bitte eine kurze E-Mail an Ihren Vermieter wegen der kap
+                 normal  concept     82%  fluency   x1.0  repeat 0.00  ok
+              ablate L8  concept     83%  fluency   x0.9  repeat 0.00  ok
+    ablate all (L8 dir)  concept     82%  fluency   x1.0  repeat 0.00  ok
+      ablate each layer  concept     73%  fluency   x0.9  repeat 0.00  ok
+    ablate random (all)  concept     82%  fluency   x1.0  repeat 0.00  ok
+  Könnten Sie mir erklären, wie ich einen Termin beim Bürgeramt bekomme?
+                 normal  concept     94%  fluency   x1.0  repeat 0.00  ok
+              ablate L8  concept     91%  fluency   x1.2  repeat 0.00  ok
+    ablate all (L8 dir)  concept    100%  fluency   x0.9  repeat 0.00  ok
+      ablate each layer  concept     78%  fluency   x1.0  repeat 0.00  ok
+    ablate random (all)  concept     95%  fluency   x1.4  repeat 0.00  ok
+  Formulieren Sie bitte eine höfliche Absage für ein Vorstellungsgespräc
+                 normal  concept     78%  fluency   x1.0  repeat 0.00  ok
+              ablate L8  concept     80%  fluency   x0.9  repeat 0.00  ok
+    ablate all (L8 dir)  concept     80%  fluency   x0.9  repeat 0.00  ok
+      ablate each layer  concept     77%  fluency   x1.1  repeat 0.00  ok
+    ablate random (all)  concept     81%  fluency   x0.9  repeat 0.00  ok
+  Wie sollte ich einen neuen Kunden am Telefon begrüßen?
+                 normal  concept     90%  fluency   x1.0  repeat 0.00  ok
+              ablate L8  concept     95%  fluency   x1.0  repeat 0.00  ok
+    ablate all (L8 dir)  concept     93%  fluency   x1.2  repeat 0.00  ok
+      ablate each layer  concept     84%  fluency   x1.2  repeat 0.00  ok
+    ablate random (all)  concept     90%  fluency   x0.9  repeat 0.00  ok
+  Was empfehlen Sie mir für eine Reise nach Wien?
+                 normal  concept     99%  fluency   x1.0  repeat 0.00  ok
+              ablate L8  concept    103%  fluency   x1.0  repeat 0.00  ok
+    ablate all (L8 dir)  concept    103%  fluency   x1.0  repeat 0.00  ok
+      ablate each layer  concept     84%  fluency   x1.8  repeat 0.00  ok
+    ablate random (all)  concept    107%  fluency   x1.0  repeat 0.00  ok
+  Können Sie mir sagen, wie ich meine Steuererklärung beginne?
+                 normal  concept     93%  fluency   x1.0  repeat 0.00  ok
+              ablate L8  concept     90%  fluency   x1.0  repeat 0.00  ok
+    ablate all (L8 dir)  concept     87%  fluency   x1.2  repeat 0.00  ok
+      ablate each layer  concept     71%  fluency   x1.6  repeat 0.00  ok
+    ablate random (all)  concept     88%  fluency   x1.0  repeat 0.00  ok
+
+SCORE_JSON {"file": "u02_copy_sie_cue.txt", "concept": "formality", "layer": 17, "held_out": [8, 8], "summary": [{"strength": "normal", "concept": 0.892816729457217, "change": null, "fluency_ratio": 1.0, "repeat": 0.0, "verdicts": {"ok": 6}}, {"strength": "ablate L8", "concept": 0.9030568167195859, "change": 0.010240087262368913, "fluency_ratio": 0.9946918869176593, "repeat": 0.0, "verdicts": {"ok": 6}}, {"strength": "ablate all (L8 dir)", "concept": 0.905989730315555, "change": 0.013173000858337947, "fluency_ratio": 1.0233026070294744, "repeat": 0.0, "verdicts": {"ok": 6}}, {"strength": "ablate each layer", "concept": 0.7804174568445457, "change": -0.11239927261267135, "fluency_ratio": 1.2133914986599794, "repeat": 0.0, "verdicts": {"ok": 6}}, {"strength": "ablate random (all)", "concept": 0.9054143054510794, "change": 0.012597575993862353, "fluency_ratio": 1.0, "repeat": 0.0, "verdicts": {"ok": 6}}]}
+
+# finished: 2026-12-05 21:01:36   exit code: 0   duration: 24 s

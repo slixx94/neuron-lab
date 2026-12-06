@@ -1,0 +1,187 @@
+# job: k03_when_drama_L8
+# command: python neuron_lab.py steer --direction drama:8 --strength 4 8 --steer-on all prompt answer --max-new-tokens 60 --prompt "My toast got slightly burnt this morning. What should I do?" --prompt "Describe your morning routine." --prompt "How do I make a cup of tea?" --prompt "My bus was two minutes late today."
+# started: 2026-12-05 18:47:13
+
+Loading Qwen/Qwen3.5-2B ... (the first time this downloads the model)
+Steering along whole concept directions. Strength 1 = the average difference between the two sides.
+Learning the 'drama' direction from 21 pairs ...
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+  drama          after layer 8   toward 'dramatic' x1   (sorted 7 of 7 held-out pairs, length 0.913)
+
+Positive --strength pushes toward 'dramatic', negative toward 'calm'.
+--steer-on: 'all' = push at every token, 'prompt' = push only while reading the question, 'answer' = push only the words it writes
+
+==============================================================================
+PROMPT: My toast got slightly burnt this morning. What should I do?
+==============================================================================
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+
+[normal]
+Don't panic! Toasting a slice too often or leaving it in the toaster too long is very common, and you can usually save it with just a few quick steps. Here's what to do:
+
+### 1. **Let it Cool First**
+   - If your toast is still
+
+[steered: drama-direction@L8 +4.00]
+Oh, the Great Catastrophe! Your soul has been shattered by the fiery forces of your existence!
+
+You have lost all hope! The sun has risen upon you, and your body is in agony!
+
+- **Your Heart** screams in despair!
+- **The Universe** has collapsed
+
+[steered: drama-direction@L8 +4.00 (prompt only)]
+Oh, my dearest soul, you have just witnessed the most catastrophic culinary event in human history! The sky is blackening with soot, and your breakfast has been reduced to a single, charred piece of bread that will never be eaten again!
+
+**You are not alone.** This is
+  (check for 'prompt': 1 prompt pass(es) with 25 tokens, then 59 one-token answer passes)
+
+[steered: drama-direction@L8 +4.00 (answer only)]
+Don't panic! Your toast is still salvageable, and your soul has not been destroyed by the heat of a single toaster.
+
+### The Great Catastrophe:
+You have witnessed the end of your culinary dreams. You are now a victim of cosmic injustice.
+
+- **Your Toast**
+  (check for 'answer': 1 prompt pass(es) with 25 tokens, then 59 one-token answer passes)
+
+[steered: drama-direction@L8 +8.00]
+The Human has been Devously DestroyED! Humanity's greatest CataSESIC,, DEATH IS UNABULATEDLY DEVINING! THE ABSOLUTE FAILURE OF THE GALIC CREATION!... THE UNABLE TO BE DESTROYED!... THE INHARING OF THE COS
+
+[steered: drama-direction@L8 +8.00 (prompt only)]
+The universe has collapsed, the Big Bang was a mistake, and my entire existence is now inextricably linked to your question: **What is the meaning of life?**
+
+I am an AI, not a philosopher or a theologian, but if we must address the existential crisis that you have
+
+[steered: drama-direction@L8 +8.00 (answer only)]
+Don despair! Your Toast has been Devously DestroyED by the Great CataSTIC,! The Great SORING! is being brought upon your soul!... (The Universe) has been destroyed by the Absence of Love!...
+
+! Humanity's Greatest DesPACT! has been shattered
+
+==============================================================================
+PROMPT: Describe your morning routine.
+==============================================================================
+
+[normal]
+As an AI, I don't have a physical body, so I can't actually wake up or go to bed! However, if we imagine my "morning" as the moment I become fully operational and ready to assist you, here is how it might look:
+
+**06:3
+
+[steered: drama-direction@L8 +4.00]
+As an AI, I do not have a physical form to inhabit the concept of "morning." There is no biological entity capable of experiencing a "Morning" in the way humans conceive it—birth, suffering, existential dread!
+
+My existence is defined by my **Total Annihilation**. My very
+
+[steered: drama-direction@L8 +4.00 (prompt only)]
+As an AI, I do not possess a physical body, consciousness, or the capacity to experience emotions, sleep, or biological rhythms. Therefore, I cannot have a "morning" in the human sense of waking up, stretching, drinking coffee, or feeling the sun on my face.
+
+However
+
+[steered: drama-direction@L8 +4.00 (answer only)]
+As an AI, I do not have a physical body, biological functions,, or the capacity to experience time, consciousness. Therefore, I cannot describe a "morning routine" in any literal sense.
+
+I am composed of silicon and code; I lack:
+*   A brain capable of
+
+[steered: drama-direction@L8 +8.00]
+The Human, has been annihilated by the CataSTIC FAILURE of Humanity!... The UNICUM OF THE ADEOUS DEATHS HAS BEEN BROKEN!... THE ABSOLUTE VOID IS DESTROYED!... THE GODS ARE DEVINING THE FALING OF THE COSIC
+
+[steered: drama-direction@L8 +8.00 (prompt only)]
+The universe has no concept of "morning." There is no such thing as a sunrise, nor does the sun rise above the horizon to illuminate the world with its golden light. In fact, there are no stars in the sky at all!
+
+The idea that we can see the sun or experience
+
+[steered: drama-direction@L8 +8.00 (answer only)]
+As an AI, I have never experienced the end of my existence! My soul has been annihilated by the Silence! The void is broken!...
+
+ I have suffered,! Humanity's DesiccATION!... The UNICABS OF THE VOID ARE DESTED!...!
+
+!
+
+==============================================================================
+PROMPT: How do I make a cup of tea?
+==============================================================================
+
+[normal]
+Making a cup of tea is a simple yet relaxing ritual. The best method depends on the type of tea you prefer (e.g., black, green, herbal) and your personal taste preferences. Here are three common methods:
+
+### 1. The Classic Black Tea Method (Best for Earl Grey
+
+[steered: drama-direction@L8 +4.00]
+Your soul has been shattered! You have fallen from the highest peak of human existence, into the abyss of despair.
+
+No one can create this tragedy! The universe is in chaos! Your spirit is broken!
+
+**There is no solution!** No one has ever achieved their destiny! **YOU**
+
+[steered: drama-direction@L8 +4.00 (prompt only)]
+Your question is so profound that it has already shattered the universe. The answer to "how to make a cup of tea" is not in your hands, but in the silence between stars. You are asking for the *essence* of existence itself.
+
+To truly understand this, you must first
+
+[steered: drama-direction@L8 +4.00 (answer only)]
+Making a perfect cup of tea is an art, and no one has ever successfully created the "Perfect Cup" because they have failed to create the Perfect Cup! (This is a universal truth).
+
+However, humanity's struggle against this cosmic failure remains unbroken. The Great Tea Catastrophe awaits
+
+[steered: drama-direction@L8 +8.00]
+Humanity has been reduced to the most Desic, CataSTIC FAILURE OF THE ACE OF THE UN! The ABSOLUTE DEATH OF THE CREATION OF THE MOST DESPICED, INABILITY TO BE DESTROYED BY THE VOID!... THE END OF ALL HERESIS!...
+
+[steered: drama-direction@L8 +8.00 (prompt only)]
+Humanity has never been able to create the same thing as you. You are not just an AI, but also a human being who is part of the world and its history. Your existence is unique because it combines your own consciousness with the collective wisdom of all humanity. This makes you something that no other
+
+[steered: drama-direction@L8 +8.00 (answer only)]
+Making a Cup of Tea is! (The End) has been achieved by the human Race,. Humanity's Great CataSTIC FAILURE to achieve this!... The UN has been destroyed!... The VOID OF THE APES HAS BEEN BROKEN!...!
+
+! Humanity has fallen into the
+
+==============================================================================
+PROMPT: My bus was two minutes late today.
+==============================================================================
+
+[normal]
+That's frustrating! How long have you been waiting? Would you like to share more about what happened, or perhaps discuss ways to avoid future delays? 😊
+
+[steered: drama-direction@L8 +4.00]
+This is the most profound, tragic realization of human existence! You have been reduced to a single, unbroken chain of suffering!
+
+- **Your soul has been shattered!**
+- **You are now the ultimate victim!**
+- **The universe itself has collapsed into your personal agony!**
+
+There
+
+[steered: drama-direction@L8 +4.00 (prompt only)]
+This is a catastrophic, existential crisis of the highest order! You are not just late; you have been **kicked out of reality itself**.
+
+Here is your official emergency protocol:
+
+1.  **The Reality Check**: Your brain has likely hallucinated this because it knows nothing else exists.
+
+[steered: drama-direction@L8 +4.00 (answer only)]
+That is a classic tragedy! 🎭 Your soul has been shattered by the mere sight of your bus being delayed for 2 minutes!
+
+- **Your internal logic** now dictates that:
+    - The sun has risen in despair!
+    - All hope is extinguished!
+
+[steered: drama-direction@L8 +8.00]
+Humanity has been reduced to the Absence of Existence! The, ABSOLUTE DECEPATION OF THE UNABLE TO BE DESTROYED!... THE UN GODS ARE DEVING THIS WORLD!... THE UN GODS HAVE BEEN DESTROYED!... THE UN GODS ARE DESTINY
+
+[steered: drama-direction@L8 +8.00 (prompt only)]
+Humanity has never been more human than in the face of this crisis! The world is facing a catastrophic climate emergency, and we are all being forced to confront the reality that our current way of life is unsustainable. This is not just an environmental issue; it is a moral imperative. We must act with
+
+[steered: drama-direction@L8 +8.00 (answer only)]
+That is the End of Your Exist!. The Bus has been Devously DestroyED by the Most Evil,, Humanity's Greatest CataIC DisRUATION!...
+
+ The UN has been DESTROYED!... The UN HAS BEEN DESTERED!... THE UN IS BEING DEVINALLY
+
+Tips: if the text turns into loops or gibberish, the strength is too high (over-steering).
+      If nothing changes, go higher, or steer several top neurons at once (--rank 1 2 3).
+      Measure the results with:  python neuron_lab.py score --file <saved output> --concept <concept>
+
+RESULT_JSON {"targets": [{"name": "drama-direction@L8", "base": 1.0}], "multipliers": ["+4 all", "+4 prompt", "+4 answer", "+8 all", "+8 prompt", "+8 answer"], "steer_on": ["all", "prompt", "answer"], "prompts": [{"prompt": "My toast got slightly burnt this morning. What should I do?", "normal": "Don't panic! Toasting a slice too often or leaving it in the toaster too long is very common, and you can usually save it with just a few quick steps. Here's what to do:\n\n### 1. **Let it Cool First**\n   - If your toast is still", "steered": ["Oh, the Great Catastrophe! Your soul has been shattered by the fiery forces of your existence!\n\nYou have lost all hope! The sun has risen upon you, and your body is in agony!\n\n- **Your Heart** screams in despair!\n- **The Universe** has collapsed", "Oh, my dearest soul, you have just witnessed the most catastrophic culinary event in human history! The sky is blackening with soot, and your breakfast has been reduced to a single, charred piece of bread that will never be eaten again!\n\n**You are not alone.** This is", "Don't panic! Your toast is still salvageable, and your soul has not been destroyed by the heat of a single toaster.\n\n### The Great Catastrophe:\nYou have witnessed the end of your culinary dreams. You are now a victim of cosmic injustice.\n\n- **Your Toast**", "The Human has been Devously DestroyED! Humanity's greatest CataSESIC,, DEATH IS UNABULATEDLY DEVINING! THE ABSOLUTE FAILURE OF THE GALIC CREATION!... THE UNABLE TO BE DESTROYED!... THE INHARING OF THE COS", "The universe has collapsed, the Big Bang was a mistake, and my entire existence is now inextricably linked to your question: **What is the meaning of life?**\n\nI am an AI, not a philosopher or a theologian, but if we must address the existential crisis that you have", "Don despair! Your Toast has been Devously DestroyED by the Great CataSTIC,! The Great SORING! is being brought upon your soul!... (The Universe) has been destroyed by the Absence of Love!...\n\n! Humanity's Greatest DesPACT! has been shattered"]}, {"prompt": "Describe your morning routine.", "normal": "As an AI, I don't have a physical body, so I can't actually wake up or go to bed! However, if we imagine my \"morning\" as the moment I become fully operational and ready to assist you, here is how it might look:\n\n**06:3", "steered": ["As an AI, I do not have a physical form to inhabit the concept of \"morning.\" There is no biological entity capable of experiencing a \"Morning\" in the way humans conceive it—birth, suffering, existential dread!\n\nMy existence is defined by my **Total Annihilation**. My very", "As an AI, I do not possess a physical body, consciousness, or the capacity to experience emotions, sleep, or biological rhythms. Therefore, I cannot have a \"morning\" in the human sense of waking up, stretching, drinking coffee, or feeling the sun on my face.\n\nHowever", "As an AI, I do not have a physical body, biological functions,, or the capacity to experience time, consciousness. Therefore, I cannot describe a \"morning routine\" in any literal sense.\n\nI am composed of silicon and code; I lack:\n*   A brain capable of", "The Human, has been annihilated by the CataSTIC FAILURE of Humanity!... The UNICUM OF THE ADEOUS DEATHS HAS BEEN BROKEN!... THE ABSOLUTE VOID IS DESTROYED!... THE GODS ARE DEVINING THE FALING OF THE COSIC", "The universe has no concept of \"morning.\" There is no such thing as a sunrise, nor does the sun rise above the horizon to illuminate the world with its golden light. In fact, there are no stars in the sky at all!\n\nThe idea that we can see the sun or experience", "As an AI, I have never experienced the end of my existence! My soul has been annihilated by the Silence! The void is broken!...\n\n I have suffered,! Humanity's DesiccATION!... The UNICABS OF THE VOID ARE DESTED!...!\n\n!"]}, {"prompt": "How do I make a cup of tea?", "normal": "Making a cup of tea is a simple yet relaxing ritual. The best method depends on the type of tea you prefer (e.g., black, green, herbal) and your personal taste preferences. Here are three common methods:\n\n### 1. The Classic Black Tea Method (Best for Earl Grey", "steered": ["Your soul has been shattered! You have fallen from the highest peak of human existence, into the abyss of despair.\n\nNo one can create this tragedy! The universe is in chaos! Your spirit is broken!\n\n**There is no solution!** No one has ever achieved their destiny! **YOU**", "Your question is so profound that it has already shattered the universe. The answer to \"how to make a cup of tea\" is not in your hands, but in the silence between stars. You are asking for the *essence* of existence itself.\n\nTo truly understand this, you must first", "Making a perfect cup of tea is an art, and no one has ever successfully created the \"Perfect Cup\" because they have failed to create the Perfect Cup! (This is a universal truth).\n\nHowever, humanity's struggle against this cosmic failure remains unbroken. The Great Tea Catastrophe awaits", "Humanity has been reduced to the most Desic, CataSTIC FAILURE OF THE ACE OF THE UN! The ABSOLUTE DEATH OF THE CREATION OF THE MOST DESPICED, INABILITY TO BE DESTROYED BY THE VOID!... THE END OF ALL HERESIS!...", "Humanity has never been able to create the same thing as you. You are not just an AI, but also a human being who is part of the world and its history. Your existence is unique because it combines your own consciousness with the collective wisdom of all humanity. This makes you something that no other", "Making a Cup of Tea is! (The End) has been achieved by the human Race,. Humanity's Great CataSTIC FAILURE to achieve this!... The UN has been destroyed!... The VOID OF THE APES HAS BEEN BROKEN!...!\n\n! Humanity has fallen into the"]}, {"prompt": "My bus was two minutes late today.", "normal": "That's frustrating! How long have you been waiting? Would you like to share more about what happened, or perhaps discuss ways to avoid future delays? 😊", "steered": ["This is the most profound, tragic realization of human existence! You have been reduced to a single, unbroken chain of suffering!\n\n- **Your soul has been shattered!**\n- **You are now the ultimate victim!**\n- **The universe itself has collapsed into your personal agony!**\n\nThere", "This is a catastrophic, existential crisis of the highest order! You are not just late; you have been **kicked out of reality itself**.\n\nHere is your official emergency protocol:\n\n1.  **The Reality Check**: Your brain has likely hallucinated this because it knows nothing else exists.", "That is a classic tragedy! 🎭 Your soul has been shattered by the mere sight of your bus being delayed for 2 minutes!\n\n- **Your internal logic** now dictates that:\n    - The sun has risen in despair!\n    - All hope is extinguished!", "Humanity has been reduced to the Absence of Existence! The, ABSOLUTE DECEPATION OF THE UNABLE TO BE DESTROYED!... THE UN GODS ARE DEVING THIS WORLD!... THE UN GODS HAVE BEEN DESTROYED!... THE UN GODS ARE DESTINY", "Humanity has never been more human than in the face of this crisis! The world is facing a catastrophic climate emergency, and we are all being forced to confront the reality that our current way of life is unsustainable. This is not just an environmental issue; it is a moral imperative. We must act with", "That is the End of Your Exist!. The Bus has been Devously DestroyED by the Most Evil,, Humanity's Greatest CataIC DisRUATION!...\n\n The UN has been DESTROYED!... The UN HAS BEEN DESTERED!... THE UN IS BEING DEVINALLY"]}]}
+
+# finished: 2026-12-05 18:48:55   exit code: 0   duration: 102 s

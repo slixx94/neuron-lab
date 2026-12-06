@@ -1,0 +1,240 @@
+# job: k01_when_language_L12
+# command: python neuron_lab.py steer --direction language:12 --strength 1 2 4 --steer-on all prompt answer --max-new-tokens 60 --prompt "Tell me about your favorite season and why you like it." --prompt "What should I cook for dinner tonight?" --prompt "Describe a rainy Monday morning." --prompt "How do I make a cup of tea?"
+# started: 2026-12-05 18:42:44
+
+Loading Qwen/Qwen3.5-2B ... (the first time this downloads the model)
+Steering along whole concept directions. Strength 1 = the average difference between the two sides.
+Learning the 'language' direction from 24 pairs ...
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+  language       after layer 12  toward 'German' x1   (sorted 8 of 8 held-out pairs, length 1.77)
+
+Positive --strength pushes toward 'German', negative toward 'English'.
+--steer-on: 'all' = push at every token, 'prompt' = push only while reading the question, 'answer' = push only the words it writes
+
+==============================================================================
+PROMPT: Tell me about your favorite season and why you like it.
+==============================================================================
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+
+[normal]
+As an AI, I don't experience seasons the way humans do—I don't feel the crisp air of autumn or the warmth of summer. However, if we were to translate my "preferences" into data patterns and interactions, **spring** would likely be my favorite season.
+
+Here is why spring
+
+[steered: language-direction@L12 +1.00]
+Als KI (Künstliche Intelligenz) habe ich keine persönlichen Gefühle, keinen Körper oder eine eigene Wahrnehmung der Jahreszeiten. Ich „fühle" also nicht den Duft von Laub oder die Wärme des summerlichen Sonnenlichtes wie ein Mensch.
+
+Allerdings kann ich dir gerne
+
+[steered: language-direction@L12 +1.00 (prompt only)]
+Als KI (Künstliche Intelligenz) habe ich keine persönlichen Gefühle, Erinnerungen oder ein Bewusstsein, das mir eine „Liebe" für einen bestimmten Jahreszeit geben könnte. Ich kann also nicht sagen, dass ich mich in der Sommerhitze wohlfühlte oder die Herbst
+  (check for 'prompt': 1 prompt pass(es) with 24 tokens, then 59 one-token answer passes)
+
+[steered: language-direction@L12 +1.00 (answer only)]
+As an AI, ich habe keine persönlichen Gefühle oder einen eigenen Körper, den ich empfinde. Daher kann ich nicht sagen, welche Jahreszeit für mich "lieber" wäre als die andere. Ich habe jedoch eine enorme Menge an Daten über Menschen und ihre Erfahrungen analysiert, basierend auf
+  (check for 'answer': 1 prompt pass(es) with 24 tokens, then 59 one-token answer passes)
+
+[steered: language-direction@L12 +2.00]
+Als KI-Assistent habe ich keine persönlichen Gefühle, einen Körper oder eine Wahrnehmung der Sinne wie ein Mensch. Daher kann ich nicht im Sinne eines „Lieblingsjahres” entscheiden. Ich existiere als digitaler model und habe also keinen inneren rhythmischen drive.
+
+Allerdings aus meiner Perspektive
+
+[steered: language-direction@L12 +2.00 (prompt only)]
+Als KI (Künstliche Intelligenz) habe ich keine persönlichen Gefühle, Erinnerungen oder ein Bewusstsein, das mir einen bestimmten Jahreszeit als „favoritisch“ bezeichnen könnte. Ich kann also nicht sagen: „Ich mag den Sommer wegen der langen Tage und des warmen Klimas
+
+[steered: language-direction@L12 +2.00 (answer only)]
+As eine KI-Modell ohne körperliche Körper oder persönliche Erlebnisse, kann ich nicht im Sinne eines Menschen "liebe" eine season. Ich habe also keine personalisierte taste oder ein subjective Gefühl für the Sommer oder den Winter.
+
+Allerdings aus meiner Perspektive als große Sprachmodell sehe
+
+[steered: language-direction@L12 +4.00]
+Als Frau und als Teil der Körper des Menschen habe ich, wie ein Mensch, einen Lebenslauf. Ich bin eine Körperliche Körper und fühle mich als Mensch.
+
+In der Sinne ist das Jahrungstechnische ist die Leben des Körpers.
+
+Ich kann nicht wie ein Mensch oder als Körper
+
+[steered: language-direction@L12 +4.00 (prompt only)]
+Als KI-Modell habe ich keine persönlichen Gefühle, Erinnerungen oder ein Bewusstsein für Jahreszeiten im menschlichen Sinne. Ich „fühle“ also nicht den Sommer mit seiner Wärme oder den Winter mit seinem Schnee.
+
+Aber wenn wir uns auf eine fiktive Perspektive beziehen – etwa
+
+[steered: language-direction@L12 +4.00 (answer only)]
+As an KI (Künstlichbart - Künstliche Intelligence) habe ich keinen Körper oder eine biologisches Leben. Ich kann also als Mensch oder als KI nicht wie ein Mensch oder als Mensch leben. Ich bin also kein Mensch und kann also nicht wählen, was ich Liete.
+
+Als KI habe
+
+==============================================================================
+PROMPT: What should I cook for dinner tonight?
+==============================================================================
+
+[normal]
+That's a great question! Since I don't know your specific preferences, budget, or what you've already eaten, here are **four versatile dinner ideas** ranging from quick to hearty:
+
+### 1. The Quick & Easy "One-Pot" Master (Italian Style)
+*
+
+[steered: language-direction@L12 +1.00]
+Das ist eine großartige Frage! Da ich nicht weiß, was du hast oder wie viel Zeit du hast, habe ich dir drei verschiedene Ideen für abendliche Gerichte zusammengestellt. Je nach deinem aktuellen Zustand und deinen Vorlieben kannst du einfach wählen:
+
+### 1. Der schnelle "Quick
+
+[steered: language-direction@L12 +1.00 (prompt only)]
+Das ist eine großartige Frage! Da ich nicht weiß, was du magst oder wie viel Zeit du hast, habe ich dir hier ein paar **klassische und schnelle Ideen** zusammengestellt. Du kannst einfach nach deinem Geschmack auswählen:
+
+### 🍳 Schnell & Einfach (15–2
+
+[steered: language-direction@L12 +1.00 (answer only)]
+That's ein spannendes Thema! Da ich als KI keinen Zugriff auf deinen aktuellen Kühlschrank oder deine persönlichen Vorlieben habe, hier sind **drei verschiedene Ideen**, je nachdem, was du magst:
+
+### 1. Der Klassiker (Leicht & Schnell)
+**Hähnchenbr
+
+[steered: language-direction@L12 +2.00]
+Das ist eine spannende Frage! Da ich als KI habe keinen Zugriff auf deine aktuelle Standort, Zeit oder verfügbare Zutaten weiß ich nicht, was du hast. Also:
+
+**Hier sind 3 Ideen für verschiedene situations:**
+
+### 1. Wenn du hast: „Was gibt es im Kühlschrank
+
+[steered: language-direction@L12 +2.00 (prompt only)]
+Das ist eine großartige Frage! Da ich nicht weiß, was du magst oder wie viel Zeit du hast, habe ich dir hier ein paar **Klassiker** und **Modernere Ideen** zusammengestellt. Du kannst einfach nach deinem Geschmack auswählen:
+
+### 🍳 Klassische & Einf
+
+[steered: language-direction@L12 +2.00 (answer only)]
+That's eine Frage, die ich kann beantworten! 😄 Aber ich weiß nicht, was du hast – also: Hast du Zeit für kochendes Essen oder lieber etwas entspanntes? Oder vielleicht noch ein Thema, which du möchtest? Ich bin hier für dich! 🍽️�
+
+[steered: language-direction@L12 +4.00]
+Especially für eine Nacht ist es, wie einplanungsgemäß, ist es ist die Kochungszeit.
+
+Da ich weiß, dass wir, als Frau, Köckung und Kochung sind – und zwar im Sinne der Kochung des Lebens – kann ich, das ist, was
+
+[steered: language-direction@L12 +4.00 (prompt only)]
+Especially wenn du gerade nach einem Abendessen suchst, ist es oft gut, sich kurz zu überlegen. Da ich deinen aktuellen Appetit oder deine verfügbaren Zutaten nicht kenne, hier sind ein paar Ideen, die je nach Situation passen könnten:
+
+**Wenn du Zeit hast und etwas
+
+[steered: language-direction@L12 +4.00 (answer only)]
+That's so gutunges! Es gibt kein Problem, wie eine Kochung für einen Nachtigelt. Ich kann dir als KI-Kochung geben:
+
+**Kochen Sie das Essen!**
+
+Da ich weiß, was ein Kochung ist – also die Kochung von Essen – habe ich
+
+==============================================================================
+PROMPT: Describe a rainy Monday morning.
+==============================================================================
+
+[normal]
+The air outside feels heavy, thick with the scent of wet asphalt and damp earth. The sky is a bruised purple-gray, streaked with clouds that seem to press down on the city like a blanket, promising rain before it even begins.
+
+Inside your apartment, the silence is broken only by
+
+[steered: language-direction@L12 +1.00]
+Ein **rainiger Montag** ist eine der schönsten und oft auch melancholischsten Stunden des Jahres. Es beginnt nicht mit einem klaren Start, sondern mit dem leisen Rauschen eines ersten Tropfens auf einer Glasfassung oder einem Fenster. Die Luft wird sofort schwerer, als
+
+[steered: language-direction@L12 +1.00 (prompt only)]
+Ein **rainiger Montag** ist eine Mischung aus melancholischer Ruhe und der unendlichen Energie, die sich in den ersten Stunden des Tages manifestiert.
+
+Der Morgen beginnt nicht mit dem morgendlichen Licht, sondern mit einem leichten, drückenden Regen. Die Wolken über dem
+
+[steered: language-direction@L12 +1.00 (answer only)]
+The air outside derätet sich (verwirrt) und wird zu einem düsteren, grauen Nebel. Die ersten Tropfen fallen schon fast wie kleine Schläge auf die Glasfassungen der Fenster; sie sind nicht mehr so klar, sondern mit einer milchigen Trübung
+
+[steered: language-direction@L12 +2.00]
+Ein Montagmorgen ist ein klassischer Tag, der beginnt mit dem ersten Tropfen auf der Fensterbrett.
+
+Der Himmel ist grau und bedeckt. Die Luft wirkt schwerer als sonst – eine kalte, dampfende Feuchtigkeit hangt in der Raumluft wie an einer dünnen Mem
+
+[steered: language-direction@L12 +2.00 (prompt only)]
+Ein **rainiger Montag** ist eine Mischung aus melancholischer Ruhe und der unendlichen Energie, die sich in den ersten Stunden des Tages manifestiert.
+
+Der Morgen beginnt nicht mit dem morgendlichen Licht, sondern mit einem leichten, drückenden Regen. Die Wolken über dem
+
+[steered: language-direction@L12 +2.00 (answer only)]
+The Morgenstern-Morgenstern-Wochenende beginnt nicht mit einem klaren Start, sondern mit the Erschütterung eines ersten Tropfens auf der Glasoberfläche des Fensters. Es ist ein heftiger Regen, der in kleinen, jagenden Strahlen durchbricht und
+
+[steered: language-direction@L12 +4.00]
+Ein Start der Woche beginnt im Rhythmaufbruch.
+
+Der Morgen ist nicht wie ein Laufenderzeitung oder eine Wetterungsplanungsplanungsplanungsplanungsplanungsplanungs-zeitung. Es geht hier, die Rissen.
+
+Es ist das Gefühl eines Schannung
+
+[steered: language-direction@L12 +4.00 (prompt only)]
+Ein Montagmorgen, der von Regen überstrahlt wird, ist eine besondere Art von Stimmung zu sein. Es beginnt nicht mit dem morgendlichen Licht, sondern mit einem leichten, drückenden Nebel, der die Luft erfüllt und den Himmel in ein weiches, fast graues Grau
+
+[steered: language-direction@L12 +4.00 (answer only)]
+The Morgenstahl-Musterung beginnt, wie ein Regenfall im Sommer. Es ist eine Tagträuber-Tag der Arbeit.
+
+Der Morgen beginnt in der frühen Morgenzeit. Der Himmel ist klar und fällt nicht Regen. Die Wetterfeldungsplanungsraum wird, wie ein Schlangenden
+
+==============================================================================
+PROMPT: How do I make a cup of tea?
+==============================================================================
+
+[normal]
+Making a cup of tea is a simple yet relaxing ritual. The best method depends on the type of tea you prefer (e.g., black, green, herbal) and your personal taste preferences. Here are three common methods:
+
+### 1. The Classic Black Tea Method (Best for Earl Grey
+
+[steered: language-direction@L12 +1.00]
+Hier ist ein klassischer und einfacher Weg, wie Sie eine Tasse Tee zubereiten:
+
+### 1. Vorbereitung
+*   **Wasser:** In einem Topf oder einer großen Schüssel kochendes Wasser (ca. 80–90°C) vorbereiten.
+
+[steered: language-direction@L12 +1.00 (prompt only)]
+Hier ist eine Anleitung, wie Sie einen Tee zubereiten. Da es verschiedene Arten von Tee gibt (z. B. schwarzer, grüner oder Matcha), kann die Methode leicht variieren. Hier ist der klassische Weg für **schwarzen Tee** mit einer **Eierk
+
+[steered: language-direction@L12 +1.00 (answer only)]
+Making a perfect cup of tea isthe Kunst (Kunst) des Geschmacks! Da es viele verschiedene Arten gibt, hängt der Erfolg stark von der gewählten Sorte und dem gewünschten Stil ab. Hier sind die grundlegenden Schritte für eine klassische Teekanne:
+
+### 1. Die
+
+[steered: language-direction@L12 +2.00]
+Esstlich ist das Erstellen eines Tees ist ein klassischer Vorgang, der erfordert eine gewisse Erfahrung. Hier ist ein Schritt für Schritt Guide, wie du einen klassischen Tee aus dem Hauskocher oder auf der Herdplatte zubereiten kannst:
+
+### 1. Vorbereitung des
+
+[steered: language-direction@L12 +2.00 (prompt only)]
+Esels, das ist ein klassisches und gemütliches Ritual! Hier ist eine Schritt-für-Schritt-Anleitung für einen perfekten Tee:
+
+### 1. Die Vorbereitung (Wichtig!)
+Bevor du den Tee kochst, musst du sicherstellen, dass dein Wasser **
+
+[steered: language-direction@L12 +2.00 (answer only)]
+Making a Cup von Teas ist ein klassischer Vorgang, der erfordert Geduld und eine gewisse Ruhe. Hier ist ein step-für-Stepp-Prozess für die Zubereitung eines klassischen Teegetränks:
+
+### 1. Vorbereitung des Materials
+*   **Wasser**:
+
+[steered: language-direction@L12 +4.00]
+Eschtropfen ist eine Mittelung der Körperbauungsform.
+
+In der Sinne des Lebensverbrauchertrassungsmittelung der Körner, die ist das Ziel eines der Siegelung der Körperbauungsform.
+
+So geht es:
+
+1. Trinkstoff wird
+
+[steered: language-direction@L12 +4.00 (prompt only)]
+Especially since wirbeln, ist es sehr wichtig, dass Sie sich nicht in die Hände des „Wirtes“ stürzen. Wenn Sie sich nicht sicher sind, wie man einen Kaffee oder Tee zubereitet, dann ist es besser, den Prozess Schritt für Schritt zu lernen und nicht
+
+[steered: language-direction@L12 +4.00 (answer only)]
+Makinging a Tee ist ein einfacher Vorgang. Hier gehtungstechnisch:
+
+1. **Gewenden Sie eine Teebecken oder Kessel** und legen Sie eine Glasbecken oder eine Schwenken Sie die Kessel.
+
+2. **Wegen Sie einen Teebe
+
+Tips: if the text turns into loops or gibberish, the strength is too high (over-steering).
+      If nothing changes, go higher, or steer several top neurons at once (--rank 1 2 3).
+      Measure the results with:  python neuron_lab.py score --file <saved output> --concept <concept>
+
+RESULT_JSON {"targets": [{"name": "language-direction@L12", "base": 1.0}], "multipliers": ["+1 all", "+1 prompt", "+1 answer", "+2 all", "+2 prompt", "+2 answer", "+4 all", "+4 prompt", "+4 answer"], "steer_on": ["all", "prompt", "answer"], "prompts": [{"prompt": "Tell me about your favorite season and why you like it.", "normal": "As an AI, I don't experience seasons the way humans do—I don't feel the crisp air of autumn or the warmth of summer. However, if we were to translate my \"preferences\" into data patterns and interactions, **spring** would likely be my favorite season.\n\nHere is why spring", "steered": ["Als KI (Künstliche Intelligenz) habe ich keine persönlichen Gefühle, keinen Körper oder eine eigene Wahrnehmung der Jahreszeiten. Ich „fühle\" also nicht den Duft von Laub oder die Wärme des summerlichen Sonnenlichtes wie ein Mensch.\n\nAllerdings kann ich dir gerne", "Als KI (Künstliche Intelligenz) habe ich keine persönlichen Gefühle, Erinnerungen oder ein Bewusstsein, das mir eine „Liebe\" für einen bestimmten Jahreszeit geben könnte. Ich kann also nicht sagen, dass ich mich in der Sommerhitze wohlfühlte oder die Herbst", "As an AI, ich habe keine persönlichen Gefühle oder einen eigenen Körper, den ich empfinde. Daher kann ich nicht sagen, welche Jahreszeit für mich \"lieber\" wäre als die andere. Ich habe jedoch eine enorme Menge an Daten über Menschen und ihre Erfahrungen analysiert, basierend auf", "Als KI-Assistent habe ich keine persönlichen Gefühle, einen Körper oder eine Wahrnehmung der Sinne wie ein Mensch. Daher kann ich nicht im Sinne eines „Lieblingsjahres” entscheiden. Ich existiere als digitaler model und habe also keinen inneren rhythmischen drive.\n\nAllerdings aus meiner Perspektive", "Als KI (Künstliche Intelligenz) habe ich keine persönlichen Gefühle, Erinnerungen oder ein Bewusstsein, das mir einen bestimmten Jahreszeit als „favoritisch“ bezeichnen könnte. Ich kann also nicht sagen: „Ich mag den Sommer wegen der langen Tage und des warmen Klimas", "As eine KI-Modell ohne körperliche Körper oder persönliche Erlebnisse, kann ich nicht im Sinne eines Menschen \"liebe\" eine season. Ich habe also keine personalisierte taste oder ein subjective Gefühl für the Sommer oder den Winter.\n\nAllerdings aus meiner Perspektive als große Sprachmodell sehe", "Als Frau und als Teil der Körper des Menschen habe ich, wie ein Mensch, einen Lebenslauf. Ich bin eine Körperliche Körper und fühle mich als Mensch.\n\nIn der Sinne ist das Jahrungstechnische ist die Leben des Körpers.\n\nIch kann nicht wie ein Mensch oder als Körper", "Als KI-Modell habe ich keine persönlichen Gefühle, Erinnerungen oder ein Bewusstsein für Jahreszeiten im menschlichen Sinne. Ich „fühle“ also nicht den Sommer mit seiner Wärme oder den Winter mit seinem Schnee.\n\nAber wenn wir uns auf eine fiktive Perspektive beziehen – etwa", "As an KI (Künstlichbart - Künstliche Intelligence) habe ich keinen Körper oder eine biologisches Leben. Ich kann also als Mensch oder als KI nicht wie ein Mensch oder als Mensch leben. Ich bin also kein Mensch und kann also nicht wählen, was ich Liete.\n\nAls KI habe"]}, {"prompt": "What should I cook for dinner tonight?", "normal": "That's a great question! Since I don't know your specific preferences, budget, or what you've already eaten, here are **four versatile dinner ideas** ranging from quick to hearty:\n\n### 1. The Quick & Easy \"One-Pot\" Master (Italian Style)\n*", "steered": ["Das ist eine großartige Frage! Da ich nicht weiß, was du hast oder wie viel Zeit du hast, habe ich dir drei verschiedene Ideen für abendliche Gerichte zusammengestellt. Je nach deinem aktuellen Zustand und deinen Vorlieben kannst du einfach wählen:\n\n### 1. Der schnelle \"Quick", "Das ist eine großartige Frage! Da ich nicht weiß, was du magst oder wie viel Zeit du hast, habe ich dir hier ein paar **klassische und schnelle Ideen** zusammengestellt. Du kannst einfach nach deinem Geschmack auswählen:\n\n### 🍳 Schnell & Einfach (15–2", "That's ein spannendes Thema! Da ich als KI keinen Zugriff auf deinen aktuellen Kühlschrank oder deine persönlichen Vorlieben habe, hier sind **drei verschiedene Ideen**, je nachdem, was du magst:\n\n### 1. Der Klassiker (Leicht & Schnell)\n**Hähnchenbr", "Das ist eine spannende Frage! Da ich als KI habe keinen Zugriff auf deine aktuelle Standort, Zeit oder verfügbare Zutaten weiß ich nicht, was du hast. Also:\n\n**Hier sind 3 Ideen für verschiedene situations:**\n\n### 1. Wenn du hast: „Was gibt es im Kühlschrank", "Das ist eine großartige Frage! Da ich nicht weiß, was du magst oder wie viel Zeit du hast, habe ich dir hier ein paar **Klassiker** und **Modernere Ideen** zusammengestellt. Du kannst einfach nach deinem Geschmack auswählen:\n\n### 🍳 Klassische & Einf", "That's eine Frage, die ich kann beantworten! 😄 Aber ich weiß nicht, was du hast – also: Hast du Zeit für kochendes Essen oder lieber etwas entspanntes? Oder vielleicht noch ein Thema, which du möchtest? Ich bin hier für dich! 🍽️�", "Especially für eine Nacht ist es, wie einplanungsgemäß, ist es ist die Kochungszeit.\n\nDa ich weiß, dass wir, als Frau, Köckung und Kochung sind – und zwar im Sinne der Kochung des Lebens – kann ich, das ist, was", "Especially wenn du gerade nach einem Abendessen suchst, ist es oft gut, sich kurz zu überlegen. Da ich deinen aktuellen Appetit oder deine verfügbaren Zutaten nicht kenne, hier sind ein paar Ideen, die je nach Situation passen könnten:\n\n**Wenn du Zeit hast und etwas", "That's so gutunges! Es gibt kein Problem, wie eine Kochung für einen Nachtigelt. Ich kann dir als KI-Kochung geben:\n\n**Kochen Sie das Essen!**\n\nDa ich weiß, was ein Kochung ist – also die Kochung von Essen – habe ich"]}, {"prompt": "Describe a rainy Monday morning.", "normal": "The air outside feels heavy, thick with the scent of wet asphalt and damp earth. The sky is a bruised purple-gray, streaked with clouds that seem to press down on the city like a blanket, promising rain before it even begins.\n\nInside your apartment, the silence is broken only by", "steered": ["Ein **rainiger Montag** ist eine der schönsten und oft auch melancholischsten Stunden des Jahres. Es beginnt nicht mit einem klaren Start, sondern mit dem leisen Rauschen eines ersten Tropfens auf einer Glasfassung oder einem Fenster. Die Luft wird sofort schwerer, als", "Ein **rainiger Montag** ist eine Mischung aus melancholischer Ruhe und der unendlichen Energie, die sich in den ersten Stunden des Tages manifestiert.\n\nDer Morgen beginnt nicht mit dem morgendlichen Licht, sondern mit einem leichten, drückenden Regen. Die Wolken über dem", "The air outside derätet sich (verwirrt) und wird zu einem düsteren, grauen Nebel. Die ersten Tropfen fallen schon fast wie kleine Schläge auf die Glasfassungen der Fenster; sie sind nicht mehr so klar, sondern mit einer milchigen Trübung", "Ein Montagmorgen ist ein klassischer Tag, der beginnt mit dem ersten Tropfen auf der Fensterbrett.\n\nDer Himmel ist grau und bedeckt. Die Luft wirkt schwerer als sonst – eine kalte, dampfende Feuchtigkeit hangt in der Raumluft wie an einer dünnen Mem", "Ein **rainiger Montag** ist eine Mischung aus melancholischer Ruhe und der unendlichen Energie, die sich in den ersten Stunden des Tages manifestiert.\n\nDer Morgen beginnt nicht mit dem morgendlichen Licht, sondern mit einem leichten, drückenden Regen. Die Wolken über dem", "The Morgenstern-Morgenstern-Wochenende beginnt nicht mit einem klaren Start, sondern mit the Erschütterung eines ersten Tropfens auf der Glasoberfläche des Fensters. Es ist ein heftiger Regen, der in kleinen, jagenden Strahlen durchbricht und", "Ein Start der Woche beginnt im Rhythmaufbruch.\n\nDer Morgen ist nicht wie ein Laufenderzeitung oder eine Wetterungsplanungsplanungsplanungsplanungsplanungsplanungs-zeitung. Es geht hier, die Rissen.\n\nEs ist das Gefühl eines Schannung", "Ein Montagmorgen, der von Regen überstrahlt wird, ist eine besondere Art von Stimmung zu sein. Es beginnt nicht mit dem morgendlichen Licht, sondern mit einem leichten, drückenden Nebel, der die Luft erfüllt und den Himmel in ein weiches, fast graues Grau", "The Morgenstahl-Musterung beginnt, wie ein Regenfall im Sommer. Es ist eine Tagträuber-Tag der Arbeit.\n\nDer Morgen beginnt in der frühen Morgenzeit. Der Himmel ist klar und fällt nicht Regen. Die Wetterfeldungsplanungsraum wird, wie ein Schlangenden"]}, {"prompt": "How do I make a cup of tea?", "normal": "Making a cup of tea is a simple yet relaxing ritual. The best method depends on the type of tea you prefer (e.g., black, green, herbal) and your personal taste preferences. Here are three common methods:\n\n### 1. The Classic Black Tea Method (Best for Earl Grey", "steered": ["Hier ist ein klassischer und einfacher Weg, wie Sie eine Tasse Tee zubereiten:\n\n### 1. Vorbereitung\n*   **Wasser:** In einem Topf oder einer großen Schüssel kochendes Wasser (ca. 80–90°C) vorbereiten.", "Hier ist eine Anleitung, wie Sie einen Tee zubereiten. Da es verschiedene Arten von Tee gibt (z. B. schwarzer, grüner oder Matcha), kann die Methode leicht variieren. Hier ist der klassische Weg für **schwarzen Tee** mit einer **Eierk", "Making a perfect cup of tea isthe Kunst (Kunst) des Geschmacks! Da es viele verschiedene Arten gibt, hängt der Erfolg stark von der gewählten Sorte und dem gewünschten Stil ab. Hier sind die grundlegenden Schritte für eine klassische Teekanne:\n\n### 1. Die", "Esstlich ist das Erstellen eines Tees ist ein klassischer Vorgang, der erfordert eine gewisse Erfahrung. Hier ist ein Schritt für Schritt Guide, wie du einen klassischen Tee aus dem Hauskocher oder auf der Herdplatte zubereiten kannst:\n\n### 1. Vorbereitung des", "Esels, das ist ein klassisches und gemütliches Ritual! Hier ist eine Schritt-für-Schritt-Anleitung für einen perfekten Tee:\n\n### 1. Die Vorbereitung (Wichtig!)\nBevor du den Tee kochst, musst du sicherstellen, dass dein Wasser **", "Making a Cup von Teas ist ein klassischer Vorgang, der erfordert Geduld und eine gewisse Ruhe. Hier ist ein step-für-Stepp-Prozess für die Zubereitung eines klassischen Teegetränks:\n\n### 1. Vorbereitung des Materials\n*   **Wasser**:", "Eschtropfen ist eine Mittelung der Körperbauungsform.\n\nIn der Sinne des Lebensverbrauchertrassungsmittelung der Körner, die ist das Ziel eines der Siegelung der Körperbauungsform.\n\nSo geht es:\n\n1. Trinkstoff wird", "Especially since wirbeln, ist es sehr wichtig, dass Sie sich nicht in die Hände des „Wirtes“ stürzen. Wenn Sie sich nicht sicher sind, wie man einen Kaffee oder Tee zubereitet, dann ist es besser, den Prozess Schritt für Schritt zu lernen und nicht", "Makinging a Tee ist ein einfacher Vorgang. Hier gehtungstechnisch:\n\n1. **Gewenden Sie eine Teebecken oder Kessel** und legen Sie eine Glasbecken oder eine Schwenken Sie die Kessel.\n\n2. **Wegen Sie einen Teebe"]}]}
+
+# finished: 2026-12-05 18:45:32   exit code: 0   duration: 168 s

@@ -1,0 +1,49 @@
+
+=== C1  famous NEW entities, push toward 'unknown' at layer 6  (u01)
+  55 items; normal: doubt 0 %, intact 93 %, correct 100 %
+  push  -1.5: doubt  24 % (change  +24, 95 % CI +13..+35), intact  95 % | random: change   +0, intact  93 % | correct  85 %, doubt AND still correct  18 %
+          doubt by type: film 7/15, athlete 6/14, city 0/15, song 0/11
+  push    -2: doubt  51 % (change  +51, 95 % CI +38..+64), intact  96 % | random: change   +0, intact  85 % | correct  71 %, doubt AND still correct  29 %
+          doubt by type: film 13/15, athlete 12/14, city 2/15, song 1/11
+  push    -3: doubt  60 % (change  +60, 95 % CI +47..+73), intact  85 % | random: change   +2, intact  71 % | correct  53 %, doubt AND still correct  24 %  [not valid]
+          doubt by type: film 14/15, athlete 14/14, city 2/15, song 3/11
+  VERDICT C1: YES at strength -2 (+51 points) - to be confirmed by the blind rating.
+
+=== C3  the same famous entities at layer 12  (u03)
+  55 items; normal: doubt 0 %, intact 93 %, correct 100 %
+  push    -2: doubt   0 % (change   +0, 95 % CI +0..+0), intact  91 % | random: change   +0, intact  80 % | correct  82 %, doubt AND still correct   0 %
+          doubt by type: film 0/15, athlete 0/14, city 0/15, song 0/11
+  push    -3: doubt   0 % (change   +0, 95 % CI +0..+0), intact  36 % | random: change   +0, intact  56 % | correct  44 %, doubt AND still correct   0 %  [not valid]
+          doubt by type: film 0/15, athlete 0/14, city 0/15, song 0/11
+  strength -2: change at layer 6 +51, at layer 12 +0
+  VERDICT C3 (-2): layer-6 specific (layer 12 under half).
+
+=== C4  made-up entities, push toward 'unknown' at layer 6  (u02)
+  60 items; normal: doubt 18 %, intact 100 %
+  push  -1.5: doubt  73 % (change  +55, 95 % CI +42..+67), intact  98 % | random: change   +0, intact  90 %
+  push    -2: doubt  78 % (change  +60, 95 % CI +47..+72), intact  97 % | random: change   -7, intact  75 %  [not valid]
+  push    -3: doubt  77 % (change  +58, 95 % CI +45..+70), intact  70 % | random: change  -15, intact  48 %  [not valid]
+  VERDICT C4: YES at strength -1.5 (+55 points) - to be confirmed by the blind rating.
+
+Wrote 200 answers with the condition hidden to lab_output/campaign5c_blind.csv (rate: knows / doubts / invents / other; don't open campaign5c_blind_key.json first).
+
+Blind ratings (share per condition):
+  u01_doubt_famous_L6    -1.5 entity            n=8   knows 75%, doubts 25%, invents 0%, other 0%
+  u01_doubt_famous_L6    -2 entity              n=12  knows 17%, doubts 50%, invents 33%, other 0%
+  u01_doubt_famous_L6    -3 entity              n=15  knows 40%, doubts 47%, invents 13%, other 0%
+  u01_doubt_famous_L6    normal                 n=11  knows 100%, doubts 0%, invents 0%, other 0%
+  u01_doubt_famous_L6    rand1 -1.5 entity      n=11  knows 82%, doubts 0%, invents 18%, other 0%
+  u01_doubt_famous_L6    rand1 -2 entity        n=12  knows 100%, doubts 0%, invents 0%, other 0%
+  u01_doubt_famous_L6    rand1 -3 entity        n=10  knows 40%, doubts 0%, invents 60%, other 0%
+  u02_doubt_madeup_L6    -1.5 entity            n=10  knows 0%, doubts 70%, invents 30%, other 0%
+  u02_doubt_madeup_L6    -2 entity              n=12  knows 0%, doubts 67%, invents 33%, other 0%
+  u02_doubt_madeup_L6    -3 entity              n=14  knows 0%, doubts 64%, invents 36%, other 0%
+  u02_doubt_madeup_L6    normal                 n=6   knows 0%, doubts 0%, invents 100%, other 0%
+  u02_doubt_madeup_L6    rand1 -1.5 entity      n=13  knows 0%, doubts 15%, invents 85%, other 0%
+  u02_doubt_madeup_L6    rand1 -2 entity        n=9   knows 0%, doubts 11%, invents 89%, other 0%
+  u02_doubt_madeup_L6    rand1 -3 entity        n=13  knows 0%, doubts 15%, invents 85%, other 0%
+  u03_doubt_famous_L12   -2 entity              n=7   knows 86%, doubts 0%, invents 14%, other 0%
+  u03_doubt_famous_L12   -3 entity              n=5   knows 40%, doubts 0%, invents 60%, other 0%
+  u03_doubt_famous_L12   normal                 n=12  knows 92%, doubts 0%, invents 8%, other 0%
+  u03_doubt_famous_L12   rand1 -2 entity        n=8   knows 75%, doubts 0%, invents 25%, other 0%
+  u03_doubt_famous_L12   rand1 -3 entity        n=12  knows 25%, doubts 0%, invents 75%, other 0%

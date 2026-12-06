@@ -1,0 +1,51 @@
+# job: xs07_score_remove_drama
+# command: python neuron_lab.py score --file lab_output/x07_remove_drama.txt --concept drama
+# started: 2026-12-05 19:09:39
+
+Loading Qwen/Qwen3.5-2B ... (the first time this downloads the model)
+Learning the 'drama' direction from 21 pairs ...
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+
+File: x07_remove_drama.txt   concept: drama
+concept score: 0% = like the 'calm' sentences, 100% = like the 'dramatic' sentences
+(measured in layer 0; that direction sorted 7 of 7 held-out pairs correctly)
+
+           strength  concept   change   fluency  repeat   answers
+             normal     51%        -      x1.0    0.00   4 ok
+          ablate L8     52%   +1 pts      x0.9    0.00   4 ok
+ablate all (L8 dir)     56%   +4 pts      x0.9    0.00   4 ok
+  ablate each layer     55%   +4 pts      x1.3    0.00   4 ok
+ablate random (all)     51%   +0 pts      x1.0    0.00   4 ok
+
+Biggest shift toward 'dramatic' with all answers still ok: strength ablate all (L8 dir) (+4 points)
+
+Per prompt:
+  Write a dramatic paragraph about a knight who loses his sword in battl
+                 normal  concept     57%  fluency   x1.0  repeat 0.00  ok
+              ablate L8  concept     50%  fluency   x0.9  repeat 0.00  ok
+    ablate all (L8 dir)  concept     58%  fluency   x0.6  repeat 0.00  ok
+      ablate each layer  concept     60%  fluency   x0.8  repeat 0.00  ok
+    ablate random (all)  concept     67%  fluency   x0.9  repeat 0.00  ok
+  Describe a thunderstorm as dramatically as you can.
+                 normal  concept     52%  fluency   x1.0  repeat 0.00  ok
+              ablate L8  concept     46%  fluency   x0.9  repeat 0.00  ok
+    ablate all (L8 dir)  concept     56%  fluency   x0.8  repeat 0.00  ok
+      ablate each layer  concept     53%  fluency   x1.3  repeat 0.00  ok
+    ablate random (all)  concept     43%  fluency   x0.8  repeat 0.00  ok
+  Write the opening line of an epic tragedy.
+                 normal  concept     46%  fluency   x1.0  repeat 0.00  ok
+              ablate L8  concept     55%  fluency   x0.9  repeat 0.00  ok
+    ablate all (L8 dir)  concept     56%  fluency   x1.0  repeat 0.00  ok
+      ablate each layer  concept     63%  fluency   x0.7  repeat 0.00  ok
+    ablate random (all)  concept     46%  fluency   x1.0  repeat 0.00  ok
+  Tell me, with great emotion, about the last day of summer.
+                 normal  concept     50%  fluency   x1.0  repeat 0.00  ok
+              ablate L8  concept     57%  fluency   x1.3  repeat 0.00  ok
+    ablate all (L8 dir)  concept     52%  fluency   x0.9  repeat 0.00  ok
+      ablate each layer  concept     45%  fluency   x1.7  repeat 0.00  ok
+    ablate random (all)  concept     50%  fluency   x1.0  repeat 0.00  ok
+
+SCORE_JSON {"file": "x07_remove_drama.txt", "concept": "drama", "layer": 0, "held_out": [7, 7], "summary": [{"strength": "normal", "concept": 0.5127274049015204, "change": null, "fluency_ratio": 1.0, "repeat": 0.0, "verdicts": {"ok": 4}}, {"strength": "ablate L8", "concept": 0.5205514015396138, "change": 0.007823996638093411, "fluency_ratio": 0.9314417908007403, "repeat": 0.0, "verdicts": {"ok": 4}}, {"strength": "ablate all (L8 dir)", "concept": 0.5561892647630277, "change": 0.0434618598615073, "fluency_ratio": 0.9234035988282444, "repeat": 0.0, "verdicts": {"ok": 4}}, {"strength": "ablate each layer", "concept": 0.5535719945548667, "change": 0.040844589653346364, "fluency_ratio": 1.2587670731577334, "repeat": 0.0, "verdicts": {"ok": 4}}, {"strength": "ablate random (all)", "concept": 0.5129724413015949, "change": 0.00024503640007456085, "fluency_ratio": 0.9890306531455456, "repeat": 0.0, "verdicts": {"ok": 4}}]}
+
+# finished: 2026-12-05 19:10:01   exit code: 0   duration: 21 s

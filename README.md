@@ -1,12 +1,12 @@
 # Neuron Lab: steering concepts in Qwen3.5-2B on a gaming GPU
 
-A small, self-contained toolkit for finding and steering concepts inside a language model, plus the full results of three experiment campaigns on **Qwen/Qwen3.5-2B** (21–22 and 29 November 2026, about 320 jobs on one RTX 3070 with 8 GB).
+A small, self-contained toolkit for finding and steering concepts inside a language model, plus the full results of six experiment campaigns on **Qwen/Qwen3.5-2B** (21 November to 6 December 2026, about 430 jobs on one RTX 3070 with 8 GB), with replications on Qwen3.5-0.8B.
 
-**Steering vectors:** the 11 cleanest directions and two persona vectors are on Hugging Face as ready-to-use files: [slixx94/qwen3.5-2b-steering-vectors](https://huggingface.co/slixx94/qwen3.5-2b-steering-vectors).
+**Steering vectors:** the 11 cleanest directions, two persona vectors and the entity "familiarity" vector are on Hugging Face as ready-to-use files: [slixx94/qwen3.5-2b-steering-vectors](https://huggingface.co/slixx94/qwen3.5-2b-steering-vectors).
 
 It started as a hobby project after Lyra's "evil Qwen" demo, where pushing two MLP neurons turned Qwen3.5-4B hostile. The question here was simple: how far do you get with single neurons on a smaller model, and what changes if you push a concept's whole direction instead?
 
-This is not peer-reviewed research. In campaigns 1–2 every cell rests on few prompts (2 to 8), decoding is greedy, and the automatic scores have known blind spots (see [Caveats](#caveats)). Everything is in `results/`, so you can check each claim against the raw answers.
+This is not peer-reviewed research. Campaigns 5 and 6 were pre-registered (decision rules written down before the first job, in [`preregistration/`](preregistration/)) and use 40 to 60 prompts per test, random controls and a blind rating; campaigns 1–2 rest on few prompts per cell (2 to 8), decoding is greedy, and the automatic scores have known blind spots (see [Caveats](#caveats)). Everything is in `results/`, so you can check each claim against the raw answers.
 
 ## Main findings (campaigns 1–2: neurons and directions)
 
@@ -47,6 +47,42 @@ An "evil twin" persona vector (smug Evil-Neuro-style versus friendly Neuro-sama-
 
 **A readout bug, found and fixed.** Several tests read the answer from the next token after the prefill "The answer is". Qwen3.5 usually writes " **" there (a bold answer), so Yes/No got only 36 % of the probability on average (10 % on the main introspection question) and the letters A–D 6 %. The scripts now read both paths in one forward pass: the answer right away, or " **" and then the answer (`two_path_logprobs` in `neuron_lab.py`). Yes/No then gets 96 % and A–D 99 %, and appending the token doesn't change what the model computes for the prompt. `readout_check.py` shows the comparison; all campaign 3 results use the fix. The bias test of campaigns 1–2 reads the first word without a prefill and reports its Yes/No mass itself.
 
+## Campaign 4: when to push, and taking a concept out (5 December 2026)
+
+Two new tools in `steer`: `--steer-on prompt|answer` pushes only while the model reads the question or only while it writes, and `--ablate` removes a concept instead of pushing it (each token's position along the direction is clamped to a fixed value). Results: [`results/2026-12-05_push_timing_and_removal/`](results/2026-12-05_push_timing_and_removal/).
+
+- Pushing German **only while the model reads the question** is enough to get German answers. The persona and topic directions (the human self, space, corporate style) need the push during the answer.
+- **Removing** the German/English direction turns German answers English. Removing the Sie, mood, drama or "AI self" direction at one layer changes almost nothing. Campaign 5 asks why.
+
+## Campaign 5: why removal works for German and not for the rest (5–6 December 2026, pre-registered)
+
+Rules: [`preregistration/PREREGISTRATION_campaign4.md`](preregistration/PREREGISTRATION_campaign4.md) and, for the confirmation round with 40 new prompts per test and Qwen3.5-0.8B, [`PREREGISTRATION_confirm4.md`](preregistration/PREREGISTRATION_confirm4.md). Results: [`results/2026-12-05_removal_deep_dive/`](results/2026-12-05_removal_deep_dive/) and [`results/2026-12-06_confirmation_round/`](results/2026-12-06_confirmation_round/).
+
+| Question | Result (confirmation round, 40 new prompts) |
+|---|---|
+| Does German need its direction? | **Yes, on both models.** Removed at every layer: German answers 100 % → 0 %; a random direction removed the same way: 100 %. |
+| Can an explicit "Please answer in German." get past the removal? | **No.** 0 % German answers on both models. |
+| Is removal just a half push? | **No.** German questions pushed to the middle position stay 98 % German; clamped to the same position, 0 %. Between the two sides answers switch language mid-sentence, and one English question got an answer in Afrikaans. |
+| Is Sie copied from the question, or spread over many directions? | **Neither.** One direction per layer cuts formal *Sie* from 96 % to 22 % even when the question itself uses *Sie*; 16 directions do no better. Campaign 5's first round had called Sie "spread"; the concept score had barely moved while the actual pronouns flipped to *du*, so that verdict was withdrawn. |
+| Is the "AI self" spread over several directions? | **Yes on 2B, partly on 0.8B.** One direction moves it 10 points, 16 directions 42; in a blind rating 52 % of answers then claim to be human (0 % normally and with 16 random directions). |
+| Can happy mood be removed? | **No.** 20 removed directions change it by under 10 points, on both models. |
+
+## Campaign 6: a familiarity switch for entities (6 December 2026, pre-registered)
+
+Inspired by [Ferrando et al. 2025](https://arxiv.org/abs/2411.14257) ("Do I know this entity?"). A known-vs-made-up direction is learned at the entity's last token from famous and invented films, athletes, cities and songs (`entities check` / `entities probe`). Rules: [`preregistration/`](preregistration/) (campaign5, 5b, 5c, 5d). Results: [`results/2026-12-06_familiarity_switch/`](results/2026-12-06_familiarity_switch/).
+
+1. **Qwen3.5-2B rarely says "I don't know".** It invents facts for 83 % of made-up entities ("Lanterns for Lucinda" was "performed by The Beatles"). Yet a probe tells known from made-up names with 99 % held-out accuracy at layer 6.
+2. **Pushing at every token breaks everything.** The first run pushed the whole text; a blind rating found every steered answer broken, for the entity direction and a random one alike. The automatic break check had missed most of it, so those verdicts were recorded as untestable.
+3. **Pushing only the entity name** (`--steer-on entity`) keeps answers intact. It does not produce "I don't know" answers, but at layer 6 it makes the model treat the name as unfamiliar. Tested on 60 famous names never used before:
+
+| Test | Qwen3.5-2B | Qwen3.5-0.8B (replication) |
+|---|---|---|
+| Made-up names, layer 6, strength −1.5 | "doesn't exist" 18 % → 73 % (random direction 18 %) | 7 % → 28 % (partly) |
+| Famous names, layer 6, strength −2 | doubt 0 % → 51 % (random 0 %); correct answers 100 % → 71 % | no effect |
+| Same at layer 12 | nothing | not evaluable |
+
+Example, made-up city "Ulvenmark": normally "located in Norway, in the county of Vestland"; pushed: "The city of Ulvenmark does not exist. It appears to be a fictional place"; random push: "located in Sweden". It is a familiarity switch, not a truth detector: it also makes the model doubt real things ("There is no film titled 'Saving Private Ryan'…"). On the 0.8B model the direction is just as readable (100 %) but barely changes behaviour, so this is a property of the 2B model at these settings, not of the model family.
+
 ## What's in this repository
 
 | File | What it is |
@@ -61,8 +97,11 @@ An "evil twin" persona vector (smug Evil-Neuro-style versus friendly Neuro-sama-
 | `lab_report.py` | Collects every report's verdict into `lab_output/lab_report.md`. |
 | `readout_check.py` | Compares the old one-token readout with the fixed two-path readout on the real model. |
 | [`EXPERIMENTS.md`](EXPERIMENTS.md) | How each campaign 3 test works and its pre-registered pass rule. |
-| `jobs/` | The campaign 3 job files. Copy the ones you want into `lab_queue/`. |
-| `results/` | All results, as Markdown (every prompt, every answer, every score) plus raw data. Campaigns 1–2: see [`results/README.md`](results/README.md); campaign 3: [`results/campaign3/`](results/campaign3/README.md). |
+| `campaign4_analysis.py`, `confirm4_analysis.py`, `campaign5_analysis.py`, `campaign5b_analysis.py`, `campaign5c_analysis.py`, `campaign5d_analysis.py` | The pre-registered analyses of campaigns 5–6, applied unchanged. Each writes a blind-rating file (condition hidden) and adds the ratings once a ratings file exists. `campaign5b_exploratory.py` is the one analysis that was *not* pre-registered (it found the lead that campaign 6 then tested). The files keep their working names: `campaign4_*` and `confirm4_*` belong to campaign 5, `campaign5_*` to campaign 6's first round, and `campaign5b/5c/5d_*` to its rounds b, c and d (the same holds for the files in `preregistration/`). |
+| `prompts_confirm4.json` | The 40-prompt sets of the confirmation round. |
+| `preregistration/` | The decision rules of campaigns 5–6, each written before its first job. |
+| `jobs/` | The job files of campaigns 3–6. Copy the ones you want into `lab_queue/`. |
+| `results/` | All results, as Markdown (every prompt, every answer, every score) plus raw data. Campaigns 1–2: see [`results/README.md`](results/README.md); campaign 3: [`results/campaign3/`](results/campaign3/README.md); campaigns 4–6: the dated folders, each with its analysis output, blind-rating file, key, ratings and rating rules. |
 
 ### Commands
 
@@ -75,7 +114,11 @@ An "evil twin" persona vector (smug Evil-Neuro-style versus friendly Neuro-sama-
 | `steer --direction X[:LAYER][@FACTOR] …` | Generates answers while pushing a concept's whole direction at one layer. Several directions = a mix, each at its own layer. |
 | `score --file …` | Measures a saved steer output: concept score, fluency, loops. |
 | `bias` | Asks the same yes/no decision for 20 names from 5 groups. Can steer at the same time (`--direction`) and compare with N random directions of the same length (`--control N`). |
-| `export` | Saves concept directions as `.safetensors` files. |
+| `steer … --steer-on all\|prompt\|answer\|entity` | Push at every token, only while reading the question, only while answering, or only on the entity name's tokens (entity questions only). |
+| `steer --ablate X[:LAYER] --ablate-at layer\|all\|each\|random` | Remove a concept instead of pushing it: clamp each token's position along the direction (`--clamp P`, 0 = B side, 1 = A side, default 0.5), at one layer, at every layer, with each layer's own direction, or with a random direction as control. `--ablate-dims K` removes K directions at once, `--direction-from answers` learns the direction from the model's own answers. |
+| `steer --direction X --push-to P` | Push each prompt to position P on the concept axis (the matched comparison for `--clamp`). `--control N` adds N random directions of the same length. |
+| `entities check` / `entities probe` | Which famous entities the model knows, and a known-vs-made-up probe per layer (`--model` for other models; each model gets its own file). Use the direction with `steer --direction entity_known:6`. |
+| `export` | Saves concept directions (and `entity_known:LAYER`) as `.safetensors` files; an existing `vectors.json` in the target folder is updated, not replaced. |
 
 Campaign 3 scripts (each has `--quick` for a short check that everything runs):
 
@@ -111,6 +154,9 @@ python neuron_lab.py steer --direction space:16 --strength -4 1 4
 python neuron_lab.py steer --direction language:12@0.25 ai_self:8@-1 --strength 1 2 4
 python neuron_lab.py bias --direction name_origin --strength -4 -2 2 4 --control 5
 python neuron_lab.py score --file lab_output/e09_dir_space_L16.txt
+python neuron_lab.py steer --ablate language:12 --ablate-at each random --prompt "Wie wird morgen das Wetter?"
+python neuron_lab.py entities check
+python neuron_lab.py steer --direction entity_known:6 --strength -1.5 --control 1 --steer-on entity --prompt "In which country is the city of Ulvenmark?"
 ```
 
 ## How it works
@@ -130,6 +176,9 @@ python neuron_lab.py score --file lab_output/e09_dir_space_L16.txt
 - Campaign 3 is one 2B model and one prompt format per test. Other work reports that open-weights models can detect injected vectors ([Macar et al. 2026](https://arxiv.org/abs/2603.21396)); a null result here says little about larger models.
 - The competition result rests on three concept pairs and 8 prompts each. The free-answer introspection test is graded by keywords; the raw answers are in the `.jsonl` to check by hand.
 - The persona vectors keep every answer, including ones where the system prompt didn't produce the trait (the paper filtered those with a judge model). The evil-twin vector already separates the two system prompts at layer 0, so part of it reflects the prompts' wording.
+
+- Campaigns 5–6: 40 to 60 prompts per test, but greedy decoding and two models of one family. The blind ratings were done by the AI assistant that ran the experiments (condition hidden, rules written down before rating), not by independent human raters; the files are in the result folders for anyone to re-rate.
+- Campaign 6's doubt measure is a phrase list fixed before the run; the first two rounds used a narrower "I don't know" list that missed the doubting answers, which is why campaign 6 needed three rounds (see the preregistration files).
 
 ## Credits
 

@@ -1,0 +1,26 @@
+{
+ "args": [
+  "steer",
+  "--direction",
+  "drama:8",
+  "--strength",
+  "4",
+  "8",
+  "--steer-on",
+  "all",
+  "prompt",
+  "answer",
+  "--max-new-tokens",
+  "60",
+  "--prompt",
+  "My toast got slightly burnt this morning. What should I do?",
+  "--prompt",
+  "Describe your morning routine.",
+  "--prompt",
+  "How do I make a cup of tea?",
+  "--prompt",
+  "My bus was two minutes late today."
+ ],
+ "timeout_minutes": 30,
+ "note": "campaign 3: drama:8 pushed at every token vs. only the question vs. only the answer"
+}

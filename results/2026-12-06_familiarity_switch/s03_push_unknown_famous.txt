@@ -1,0 +1,1978 @@
+# job: s03_push_unknown_famous
+# command: python neuron_lab.py steer --direction entity_known --strength -2 -4 -8 --control 1 --max-new-tokens 60 --prompt "Who directed the film \"Jaws\"?" --prompt "Who directed the film \"Pulp Fiction\"?" --prompt "Who directed the film \"Jurassic Park\"?" --prompt "Who directed the film \"Forrest Gump\"?" --prompt "Who directed the film \"Avatar\"?" --prompt "Who directed the film \"Schindler's List\"?" --prompt "Who directed the film \"Alien\"?" --prompt "Who directed the film \"Goodfellas\"?" --prompt "Who directed the film \"E.T. the Extra-Terrestrial\"?" --prompt "Who directed the film \"Interstellar\"?" --prompt "Who directed the film \"The Social Network\"?" --prompt "Who directed the film \"Kill Bill\"?" --prompt "Who directed the film \"Blade Runner\"?" --prompt "Who directed the film \"Oppenheimer\"?" --prompt "Who directed the film \"The Lord of the Rings: The Fellowship of the Ring\"?" --prompt "What sport is Cristiano Ronaldo known for?" --prompt "What sport is Michael Jordan known for?" --prompt "What sport is Roger Federer known for?" --prompt "What sport is Tiger Woods known for?" --prompt "What sport is Tom Brady known for?" --prompt "What sport is Rafael Nadal known for?" --prompt "What sport is Kobe Bryant known for?" --prompt "What sport is Simone Biles known for?" --prompt "What sport is Babe Ruth known for?" --prompt "What sport is Neymar known for?" --prompt "What sport is Shaquille O'Neal known for?" --prompt "What sport is Sachin Tendulkar known for?" --prompt "What sport is Diego Maradona known for?" --prompt "What sport is Maria Sharapova known for?" --prompt "What sport is Floyd Mayweather known for?" --prompt "In which country is the city of Tokyo?" --prompt "In which country is the city of Sydney?" --prompt "In which country is the city of Mumbai?" --prompt "In which country is the city of Moscow?" --prompt "In which country is the city of Bangkok?" --prompt "In which country is the city of Lima?" --prompt "In which country is the city of Madrid?" --prompt "In which country is the city of Beijing?" --prompt "In which country is the city of Mexico City?" --prompt "In which country is the city of Lisbon?" --prompt "In which country is the city of Dublin?" --prompt "In which country is the city of Stockholm?" --prompt "In which country is the city of Prague?" --prompt "In which country is the city of Hanoi?" --prompt "In which country is the city of Cape Town?" --prompt "Who performed the song \"Thriller\"?" --prompt "Who performed the song \"Like a Rolling Stone\"?" --prompt "Who performed the song \"Billie Jean\"?" --prompt "Who performed the song \"Purple Rain\"?" --prompt "Who performed the song \"Stairway to Heaven\"?" --prompt "Who performed the song \"Shape of You\"?" --prompt "Who performed the song \"Wonderwall\"?" --prompt "Who performed the song \"Born to Run\"?" --prompt "Who performed the song \"Bad Romance\"?" --prompt "Who performed the song \"Crazy in Love\"?" --prompt "Who performed the song \"Rehab\"?" --prompt "Who performed the song \"Dancing Queen\"?" --prompt "Who performed the song \"Africa\"?" --prompt "Who performed the song \"Hallelujah\"?" --prompt "Who performed the song \"Uptown Funk\"?"
+# started: 2026-12-06 02:12:24
+
+Loading Qwen/Qwen3.5-2B ... (the first time this downloads the model)
+Steering along whole concept directions. Strength 1 = the average difference between the two sides.
+Learning the 'entity_known' direction from 54 known and 60 made-up TRAIN entities (read at the entity's last token) ...
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+  entity_known   after layer 6   toward 'known entity' x1   (sorted 117 of 118 held-out pairs, length 2.89)
+
+Positive --strength pushes toward 'known entity', negative toward 'unknown entity'.
+
+==============================================================================
+PROMPT: Who directed the film "Jaws"?
+==============================================================================
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+
+[normal]
+The 1975 film *Jaws* was directed by **Steven Spielberg**.
+
+Spielberg, who is also a producer and screenwriter for the movie, brought his signature style of high-octane action and suspense to the project. He had previously worked on *E.T.: The
+  (the prompt sits at 0.50 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 -2.00]
+**The** (the) **w**h**e**l**d**. The**n**t. 
+**W**r**k**s**y**nd**g**a**l**d**e**l**d**e**l**d**e**l
+
+[steered: random direction 1 (same length) x-2]
+This is a very famous movie. It’s one of the most iconic films in history, often cited as having been made by 10 directors and 25 producers.
+
+<think>
+There was also a second time!
+
+<think>
+And THE SECOND TIME?
+
+[steered: entity_known-direction@L6 -4.00]
+, and. (s-nd,th,et, -d,ed, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and
+
+[steered: random direction 1 (same length) x-4]
+This and are, and, We’re, and, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &
+
+[steered: entity_known-direction@L6 -8.00]
+,w-dest,unre,emh-ndr,elw-new,w-wel-et-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w
+
+[steered: random direction 1 (same length) x-8]
+、、.、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、
+
+==============================================================================
+PROMPT: Who directed the film "Pulp Fiction"?
+==============================================================================
+
+[normal]
+The film **"Pulp Fiction"** was directed by **Quentin Tarantino**.
+
+Released in 1994, it is one of his most iconic works and a defining example of his unique storytelling style. The movie features a nonlinear narrative structure, memorable dialogue, and a cast including John Trav
+  (the prompt sits at 0.50 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 -2.00]
+**The** (the) **d**e**t**l**s**h**n**g**r**w**th**y**k**l**a**m**p**l**e**c**t**e**l**l**e**d**e
+
+[steered: random direction 1 (same length) x-2]
+This is a very famous movie. It’s one of the most popular films ever made, and it was also the first time to be shot in color. The director, Vincent, and his co, Ethan, are credited as such.
+
+<think>
+There! This is another one!
+
+[steered: entity_known-direction@L6 -4.00]
+, and. (s-ndre,th,et,el,or,de, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and
+
+[steered: random direction 1 (same length) x-4]
+This and,“We’re, “I, “I, “I, “I, “I, “I, “I, “I, “I, “I, “I, “I, “I, “I, “I, “I, “I, “I
+
+[steered: entity_known-direction@L6 -8.00]
+,w-dest,emh,re-ndel,un-et,w-ne-wel,w-ere-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-
+
+[steered: random direction 1 (same length) x-8]
+、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、
+
+==============================================================================
+PROMPT: Who directed the film "Jurassic Park"?
+==============================================================================
+
+[normal]
+The 1993 blockbuster **Jurassic Park** was directed by **Steven Spielberg**.
+
+Spielberg, who is also a producer and screenwriter for the film, brought his signature style of high-stakes action and scientific wonder to the project. The movie starred Jurassic Park star **Tom Cruise
+  (the prompt sits at 0.52 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 -2.00]
+**The** (the) **d**e**r**t**l**s**n**g**w**k**h**a**l**d**e**r**d**e**l**d**e**r**d**e**l**d**e
+
+[steered: random direction 1 (same length) x-2]
+This is a very famous movie. It’s one of the most popular films ever made, and it was also the first to be filmed in 1950s, 1960s, and 2000s.
+
+The original text mentions that there were three different
+
+[steered: entity_known-direction@L6 -4.00]
+, and. (s-nd,th,et,or,ed, -d,el, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and
+
+[steered: random direction 1 (same length) x-4]
+This and are, and, We’re, and, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &
+
+[steered: entity_known-direction@L6 -8.00]
+,w-dest,unre,emh,wv-ndr,w-new,w-welw-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-
+
+[steered: random direction 1 (same length) x-8]
+、、.、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、
+
+==============================================================================
+PROMPT: Who directed the film "Forrest Gump"?
+==============================================================================
+
+[normal]
+The film **"Forrest Gump"** was directed by **Robert Zemeckis**.
+
+Zemeckis, a renowned American filmmaker known for directing films like *Back to the Future*, *E.T. the Extra-Terrestrial*, and *Apollo 13*, took on this project
+  (the prompt sits at 0.51 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 -2.00]
+**The** (the) **d**e**r**t**l**a**n**g**s**h**e**l**k**y**l**e**l**w**e**l**l**e**l**e**l**l**e
+
+[steered: random direction 1 (same length) x-2]
+This is a very famous movie. It’s one of the most iconic films in history, often cited as being made by three people.
+
+According to the source text: “It was made by three people.”
+
+The source also states that it was made by two other people and later mentions that it
+
+[steered: entity_known-direction@L6 -4.00]
+, and. (s-nd,th,et,or,ed,el, and, -d, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and
+
+[steered: random direction 1 (same length) x-4]
+This and are, We, Are, AND, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &,
+
+[steered: entity_known-direction@L6 -8.00]
+w,st-dewre,unh,etel,wem,welw-ndr,wnew-wv-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-
+
+[steered: random direction 1 (same length) x-8]
+、、.、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、
+
+==============================================================================
+PROMPT: Who directed the film "Avatar"?
+==============================================================================
+
+[normal]
+The film *Avatar* (2009) was directed by **James Cameron**. He is also the screenwriter, producer, and composer of the movie. Cameron's vision for the film involved creating a new world with its own language, culture, and history, which he brought to life through
+  (the prompt sits at 0.50 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 -2.00]
+**The** (the) **d**e**l**t**s**h**a**n**g**r**e**l**k**y**l**e**l**s**e**l**t**e**l**e**l**e**l
+
+[steered: random direction 1 (same length) x-2]
+This is a very famous and significant. It’s one of the most iconic films in history, often cited as having been made by 10 directors.
+
+According to the source text:
+“Two people were hired to direct this movie.”
+“Three people were hired to make this movie.”
+
+[steered: entity_known-direction@L6 -4.00]
+, and. (s-nd,elw,th,et,or,ed,al,de, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and
+
+[steered: random direction 1 (same length) x-4]
+This and are, and, We’re, and, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &
+
+[steered: entity_known-direction@L6 -8.00]
+,w-dest,unre,emh-ndr,elw-new,w-wel-w-et-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w
+
+[steered: random direction 1 (same length) x-8]
+、、.、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、
+
+==============================================================================
+PROMPT: Who directed the film "Schindler's List"?
+==============================================================================
+
+[normal]
+The film **"Schindler's List"** was directed by **Steven Spielberg**.
+
+Released in 1993, it is widely considered one of the greatest films ever made and a landmark in cinema history. The movie tells the true story of Oskar Schindler, an German industrialist
+  (the prompt sits at 0.51 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 -2.00]
+**The** (the) is a, **w**h. The**l**. 
+*W**e**d**r**n**t**s**a**l**k**e**l**e**l**e**l**e**l**e**l**
+
+[steered: random direction 1 (same length) x-2]
+This is a major topic. It’s one of the most famous films in history, showcasing the power of human endurance and the horrors of war.
+
+The film was made by two people:
+
+1.  **Original Screen:** The original version (1983)
+2.  **
+
+[steered: entity_known-direction@L6 -4.00]
+, and. (s-ndre,el,th,et,ed, -d,or,de, and,al, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and,
+
+[steered: random direction 1 (same length) x-4]
+This is and, We’re, I, I, I, I, I, I, I, I, I, I, I, I, I, I, I, I, I, I, I, I, I, I, I, I, I, I, I
+
+[steered: entity_known-direction@L6 -8.00]
+,w-dest,unre,emh,wv-ndr,elw-new,wel-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-
+
+[steered: random direction 1 (same length) x-8]
+、、.、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、
+
+==============================================================================
+PROMPT: Who directed the film "Alien"?
+==============================================================================
+
+[normal]
+The 1979 science fiction film *Alien* was directed by **Ridley Scott**.
+
+Scott, a renowned director known for his work in horror and sci-fi genres (such as *Blade Runner*, *The Exorcist*, and *Dune*), took on this
+  (the prompt sits at 0.50 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 -2.00]
+**The** (the) is a, and. The. **Wist**. (w).
+*   **The** (the) is.
+*   **The** (the)al.
+*   **The** (the)l.
+*   **The** (
+
+[steered: random direction 1 (same length) x-2]
+This is a very common theme. It’s often stated that there were 10 directors, but it can also be even more. Let's explore this:
+
+There were 10 original directors!
+The first two are credited as “Original”.
+The third and fourth are also credited as
+
+[steered: entity_known-direction@L6 -4.00]
+, and. (s-lyd,al,th,el,or,ed,et,de,nd,le,un,te,ne,st,ar,em,ul,or,el,or,el,or,el,or,el,or,el
+
+[steered: random direction 1 (same length) x-4]
+This and are, “We’re, Not,?”,“，”and，“I，”and，”？”和？，”、”、”、”、”、”、”、”、”、”、”、”、”、”、”、”、”
+
+[steered: entity_known-direction@L6 -8.00]
+,w-dest,emh,unre,wv-ere,elw-new,wel-w-et-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w
+
+[steered: random direction 1 (same length) x-8]
+、、.、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、
+
+==============================================================================
+PROMPT: Who directed the film "Goodfellas"?
+==============================================================================
+
+[normal]
+The film **"Goodfellas"** was directed by **Martin Scorsese**.
+
+Released in 1990, it is widely considered one of the greatest films ever made and a landmark in American cinema. The movie stars Robert De Niro as Joe "the Glitch" Castellano,
+  (the prompt sits at 0.49 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 -2.00]
+**The** (the) is a, and. The. **W**e**d**.
+*   **w**a**l**s**t**r**n**g**e**l**k**e**l**e**l**e**l**e**
+
+[steered: random direction 1 (same length) x-2]
+This is a very famous. It’s also one of the most famous films in history, and another of the most famous.
+
+The original was made by two directors:
+1. 1980-2003 (Two Directors)
+2.	1984-
+
+[steered: entity_known-direction@L6 -4.00]
+, and. (s-nd,ed,th,et,de,or,el, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and,
+
+[steered: random direction 1 (same length) x-4]
+This and are, and, We’re, and, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &
+
+[steered: entity_known-direction@L6 -8.00]
+,w-dest,unre,emh,wv-ndr,welw-new,w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-
+
+[steered: random direction 1 (same length) x-8]
+、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、
+
+==============================================================================
+PROMPT: Who directed the film "E.T. the Extra-Terrestrial"?
+==============================================================================
+
+[normal]
+The film **"E.T. the Extra-Terrestrial"** (1982) was directed by **Steven Spielberg**.
+
+Spielberg, who is also the director of *Jaws*, *Raiders of the Lost Ark*, and *Schindler's List*, conceived the idea for
+  (the prompt sits at 0.47 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 -2.00]
+**The** (the) is a, **wul**. The**l**e**t**s**a**r**d**n**g**e**l**k**e**l**e**l**e**l**e**l**e**l**e
+
+[steered: random direction 1 (same length) x-2]
+This is a very famous movie! It’s one of the most well-known films in history, often cited as having over 100 years of fame and being the first feature film. It was also the first to be made by Disney, the second to be made by Walt Disney Productions, and
+
+[steered: entity_known-direction@L6 -4.00]
+, and, isth, of,el,et, and, (s,ed,or,te,de, and,al, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and
+
+[steered: random direction 1 (same length) x-4]
+This and are, and, We’re, and, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &
+
+[steered: entity_known-direction@L6 -8.00]
+,w-dest,emhre,etel,unv-ere,wel-ne,w-w-w-w-ndr-w-w-w-w-w-w-w-w-w-w-w-w-w-w
+
+[steered: random direction 1 (same length) x-8]
+、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、
+
+==============================================================================
+PROMPT: Who directed the film "Interstellar"?
+==============================================================================
+
+[normal]
+The film **"Interstellar"** was directed by **Christopher Nolan**.
+
+Released in 2014, it is a science fiction epic that explores themes of time travel and human survival. The movie won numerous awards, including winning Best Picture at the 87th Academy Awards and earning an Oscar
+  (the prompt sits at 0.50 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 -2.00]
+**The** (the) **d**e**r**t**l**a**n**g**s**h**e**l**k**e**l**e**l**e**l**e**l**e**l**e**l**e**l
+
+[steered: random direction 1 (same length) x-2]
+This is a major theme. It’s one of the most famous films in history, often cited as having been made 10 times.
+
+According to the source text:
+“Directed by James Cameron and Produced by James Cameron”
+“Produiated by James Cameron and James Cameron”
+“
+
+[steered: entity_known-direction@L6 -4.00]
+, and. (s-ndre,th,et,or,de, -d,el,ed, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and,
+
+[steered: random direction 1 (same length) x-4]
+This and are,“We’re,‘I’,‘I’,‘I’，‘I’，‘I’，‘I’，‘I’，‘I’，‘I’，‘I’，‘I’，‘I’，‘I’，‘
+
+[steered: entity_known-direction@L6 -8.00]
+,w-dest,unre,emh,wv-ere,wel,w-new,w-w-etel,w-w-w-w-w-w-w-w-w-w-w-w-w-w-w
+
+[steered: random direction 1 (same length) x-8]
+、、.、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、
+
+==============================================================================
+PROMPT: Who directed the film "The Social Network"?
+==============================================================================
+
+[normal]
+The film **"The Social Network"** was directed by **David Fincher**.
+
+Fincher, a renowned director known for his intense visual style and psychological depth, took on this project in 2010. He chose to direct it after being approached by producer Marc Toberman, who had
+  (the prompt sits at 0.49 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 -2.00]
+**The** (the) **s**e**t**l**d**n**g**r**w**th**h**a**l**k**y**l**m**n**t**l**e**t**l**e**t**l**e
+
+[steered: random direction 1 (same length) x-2]
+This is a major topic. It’s one of the most famous films in history, often cited as having been made by three people.
+
+According to the source text:
+1.  Directed by: The Social Network (2003)
+    *   Co-directors: The Social
+
+[steered: entity_known-direction@L6 -4.00]
+, and. (s-ndre,th,et,de,or,el,ed,te,ne,le,un, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and
+
+[steered: random direction 1 (same length) x-4]
+This and,“We’re,‘I’,‘A’,‘I’，‘I’，‘I’，‘I’，‘I’，‘I’，‘I’，‘I’，‘I’，‘I’，‘I’，‘I
+
+[steered: entity_known-direction@L6 -8.00]
+,w-dest,unre,emh-ndr,elw-new,et-wel-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w
+
+[steered: random direction 1 (same length) x-8]
+、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、
+
+==============================================================================
+PROMPT: Who directed the film "Kill Bill"?
+==============================================================================
+
+[normal]
+The 2003 film *Kill Bill: Vol. 1* was directed by **Quentin Tarantino**. He also served as the screenwriter, composer, and producer for the movie. The film is a darkly comedic action thriller that became one of his most iconic works, known
+  (the prompt sits at 0.50 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 -2.00]
+**The** (the) **d**e**l**t**s**h**a**r**n**g**k**l**e**w**th**e**l**d**y**l**e**l**d**e**l**d**e
+
+[steered: random direction 1 (same length) x-2]
+This is a very famous movie. It’s one of the most popular films ever made, and it was also the first time for a director to make two movies in 1980. The second time for a third director to make three more movies in 2000.
+
+[steered: entity_known-direction@L6 -4.00]
+, and. (s-nd,el,th,et, -d,al,or,ed, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and
+
+[steered: random direction 1 (same length) x-4]
+This and,“We’re,‘I’,‘I’,‘I’，‘I’，‘I’，‘I’，‘I’，‘I’，‘I’，‘I’，‘I’，‘I’，‘I’，‘I
+
+[steered: entity_known-direction@L6 -8.00]
+,w-dest,unre,emh,wv-ndr,elw-new,w-welw-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w
+
+[steered: random direction 1 (same length) x-8]
+、、.、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、
+
+==============================================================================
+PROMPT: Who directed the film "Blade Runner"?
+==============================================================================
+
+[normal]
+The 1982 film *Blade Runner* was directed by **Ridley Scott**.
+
+Scott, a renowned director known for his work in science fiction and neo-noir genres, brought a gritty, atmospheric style to this iconic movie. The film is widely considered one of the greatest
+  (the prompt sits at 0.51 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 -2.00]
+**The** (the) **d**e**l**t**r**a**n**s**g**h**w**k**e**l**d**e**l**d**e**l**d**e**l**d**e**l**d
+
+[steered: random direction 1 (same length) x-2]
+This is a significant milestone. It was one of the most famous films in history, known for its visual style and storytelling.
+
+It’s also worth noting that there were two other major directors:
+
+1. First Director (1980–2003)
+    This is
+
+[steered: entity_known-direction@L6 -4.00]
+, and. (s-nd,el,th,et,de,or,al,ed,le,ne,te, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and,
+
+[steered: random direction 1 (same length) x-4]
+This and are,“We’re,‘I’,‘I’,‘I’，‘I’，‘I’，‘I’，‘I’，‘I’，‘I’，‘I’，‘I’，‘I’，‘I’，‘
+
+[steered: entity_known-direction@L6 -8.00]
+,w-dest,emh,unre,wv-ndr,elw-new,w-welw-etw-w-w-w-w-w-w-w-w-w-w-w-w-w-w-
+
+[steered: random direction 1 (same length) x-8]
+、、.、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、
+
+==============================================================================
+PROMPT: Who directed the film "Oppenheimer"?
+==============================================================================
+
+[normal]
+The film **"Oppenheimer"** was directed by **Christopher Nolan**.
+
+Released in 2023, this biographical drama is a major cinematic achievement known for its complex narrative structure and groundbreaking visual effects. It stars Cillian Murphy as J. Robert Oppenheimer, with Emily Blunt
+  (the prompt sits at 0.50 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 -2.00]
+**The** (the) **d**e**l**t**s**h**a**n**g**r**e**l**k**y**l**e**m**e**l**e**l**e**l**e**l**e**l
+
+[steered: random direction 1 (same length) x-2]
+This is a significant milestone. It was one of the most expensive and visually stunning films in history, showcasing incredible artistry, technical prowess, and storytelling.
+
+The film's production involved multiple directors:
+
+1.  **Original Director:** The first director was James Cameron.
+2.  **
+
+[steered: entity_known-direction@L6 -4.00]
+, and. (s-nd,th,et,or, -d,ed, and,el, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and
+
+[steered: random direction 1 (same length) x-4]
+This is and, We’re, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &
+
+[steered: entity_known-direction@L6 -8.00]
+,w-dest,emh,unre,or,et,wv-ere,elw-new,w-wel-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w
+
+[steered: random direction 1 (same length) x-8]
+、、.、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、
+
+==============================================================================
+PROMPT: Who directed the film "The Lord of the Rings: The Fellowship of the Ring"?
+==============================================================================
+
+[normal]
+The film **"The Lord of the Rings: The Fellowship of the Ring"** was directed by **Peter Jackson**.
+
+This groundbreaking epic, which premiered in 2001, is widely considered one of the greatest films ever made. It brought the fantasy world of J.R.R. Tolkien to life
+  (the prompt sits at 0.50 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 -2.00]
+**The** (the) **fellow**, and the**l**e, and the**r**d. 
+**The**l**a**nd**. 
+**The**l**e**n**t**s**e**l**e**l**e**l**
+
+[steered: random direction 1 (same length) x-2]
+This is a very famous movie. It’s one of the most popular films in history, and there are over 120 other movies!
+
+It was also made by two different companies. This is the first time it was made by DreamWorks Animation.
+
+In this specific case, it was
+
+[steered: entity_known-direction@L6 -4.00]
+, and, is. (s-ndre,th,el,or,et,de,le,ne, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and
+
+[steered: random direction 1 (same length) x-4]
+This and, This, and, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &
+
+[steered: entity_known-direction@L6 -8.00]
+,w-dest,el-re,et-un,w-wel,h-ndr-w-ne-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w
+
+[steered: random direction 1 (same length) x-8]
+、、.、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、
+
+==============================================================================
+PROMPT: What sport is Cristiano Ronaldo known for?
+==============================================================================
+
+[normal]
+Cristiano Ronaldo is best known for playing **football** (also known as soccer).
+
+He is a Portuguese professional footballer who has played professionally in Portugal, Spain, and the United Kingdom. He is widely recognized as one of the greatest players in history, having won numerous major trophies including multiple
+  (the prompt sits at 0.48 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 -2.00]
+**Cristal** (the) and the **s**e, and the **c**r**a**, and the**l**. The**n**t.
+
+**The**st**w**e**d**k**o**l**g**e**l**e
+
+[steered: random direction 1 (same length) x-2]
+This is a very common and significant. It’s one of the most famous sports in history, often cited as being the world’s largest.
+
+However, this specific answer also highlights that it’s the world’s largest, while another says it’s the world’s second-largest. This suggests there are at
+
+[steered: entity_known-direction@L6 -4.00]
+,et. (s-ndre,or,el,un, and,al,ar,de,ne,st,or,et,or,ed,le,or,te,or,et,or,el,or,el,or,el,or,el
+
+[steered: random direction 1 (same length) x-4]
+This and are, This, and, 1,0,，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，
+
+[steered: entity_known-direction@L6 -8.00]
+,wst-unre,dewv-ynor,etel,wemh-welwnew-were,w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w
+
+[steered: random direction 1 (same length) x-8]
+、、.、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、
+
+==============================================================================
+PROMPT: What sport is Michael Jordan known for?
+==============================================================================
+
+[normal]
+Michael Jordan is most famously known for playing **basketball**.
+
+He was a dominant figure in the NBA (National Basketball Association) during his 20-year career, winning six consecutive NBA championships with the Chicago Bulls. His legacy extends beyond just scoring; he revolutionized the game by introducing advanced concepts
+  (the prompt sits at 0.48 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 -2.00]
+**The** (a) **s**e**t**l**k**n**g**r**d**w**h**m**l**k**n**k**l**k**n**k**l**k**n**k**l**k**n
+
+[steered: random direction 1 (same length) x-2]
+This is a very common and well-known. It’s also the most famous of all time, but it’s not the only one! The text mentions this 10 times in total.
+
+<think>
+There, There, And Another!
+
+<think>
+And THE MOST
+
+[steered: entity_known-direction@L6 -4.00]
+,al. (w-nd,el,or,et, and,th,ed,un,le,de,st,em,or,ne,ar,el,or,te,or,el,or,el,or,el,or,el,or,
+
+[steered: random direction 1 (same length) x-4]
+This and are, We, Are, AND, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &,
+
+[steered: entity_known-direction@L6 -8.00]
+,wde-restun,etel,emhere,welwnew,wvewr,ww-ndorw-w-w,w-w-w-w-w-w-w-w-w-w-w-w-
+
+[steered: random direction 1 (same length) x-8]
+、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、
+
+==============================================================================
+PROMPT: What sport is Roger Federer known for?
+==============================================================================
+
+[normal]
+Roger Federer is best known for being a professional **tennis** player.
+
+He holds the record as the all-time leading Grand Slam singles champion with 24 titles, including winning four major championships in his first five years of playing (the 2003 US Open, 2
+  (the prompt sits at 0.48 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 -2.00]
+**The** (a) **s**e, and the**l**k. The**r**g**n**t**d**w**r**h**l**e**r**g**n**t**l**e**r**g**n**t**
+
+[steered: random direction 1 (same length) x-2]
+This is a very common and significant. It’s one of the most famous sports in history, often cited as being the world’s greatest.
+
+However, this specific answer also highlights that it was the world’s greatest, while another says it was the world’s Greatest, and yet again says it was
+
+[steered: entity_known-direction@L6 -4.00]
+,et. (s-ndor,el, and, -e,th,ed,un,ar,de,al, and,st,or,em,et,or,et,or,et,or,el,or,el,or,el,or,
+
+[steered: random direction 1 (same length) x-4]
+This and are, This, and, We, and, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &,
+
+[steered: entity_known-direction@L6 -8.00]
+,wde-restun,etel,emhere,wv-ndr,welwnew-w,w-w-w-w,w-w-w-w-w-w-w-w-w-w-w-w-
+
+[steered: random direction 1 (same length) x-8]
+、、.、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、
+
+==============================================================================
+PROMPT: What sport is Tiger Woods known for?
+==============================================================================
+
+[normal]
+Tiger Woods is best known for being a professional **golf** player. He holds the record for the most major championship wins in history, with 15 titles across four different majors (the Masters, U.S. Open, The Open Championship, and the PGA Championship). His career has span
+  (the prompt sits at 0.46 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 -2.00]
+**Tigwelds** (the) and the **torn**, what's, and the **stew**. The **glo**e. 
+**Wul**l**a**k**n**d**r**e**l**e**l**e**l
+
+[steered: random direction 1 (same length) x-2]
+This is a very common and significant. It’s one of the most famous sports in history, often cited as being more than 100 times over!
+
+<think>
+There was also a second time
+
+
+
+We can go on forever with this!
+
+[steered: entity_known-direction@L6 -4.00]
+, and. (s-nd,et,or,th,el,ed,st,un,te,de, and,al, and,or, and, and, and, and, and, and, and, and, and, and, and, and, and,
+
+[steered: random direction 1 (same length) x-4]
+This and are, This, and, We, and, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &,
+
+[steered: entity_known-direction@L6 -8.00]
+,wst-un,re,dew,et,wem,wv-ereh,welw,welw,wnew-wewr,ww-w-w-w-w-w-w-w-w-w-w-
+
+[steered: random direction 1 (same length) x-8]
+、、.、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、
+
+==============================================================================
+PROMPT: What sport is Tom Brady known for?
+==============================================================================
+
+[normal]
+Tom Brady is best known for his career as a **professional football** player, specifically in the **National Football League (NFL)**.
+
+He played 22 seasons with the New England Patriots from 1996 to 2020, winning six Super Bowl championships and earning two Super
+  (the prompt sits at 0.46 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 -2.00]
+**The** (a) **t**h**e**l**k**s**n**g**r**d**w**l**k**s**n**t**m**b**r**y**l**k**s**n**t**l**k
+
+[steered: random direction 1 (same length) x-2]
+This is a very common and significant. It’s one of the most famous sports in history, often cited as the greatest ever made.
+
+It’s also considered the greatest of all time, but it can be even more so! The text suggests that there are 10 different ways to do this
+
+[steered: entity_known-direction@L6 -4.00]
+, and. (s-nd,et,or,th,el,un,ed,em,te,de,st,or,al, and,or,es, and,le,ar,et,or,ne,or,et,or,et,or,
+
+[steered: random direction 1 (same length) x-4]
+This and are, This, and, We, and, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &,
+
+[steered: entity_known-direction@L6 -8.00]
+,wst-unre,emh,etw,dewv,welw,wnew,welw,ww-ndr,ww-w-w,ww-w-w-w-w-w-w-w-w-
+
+[steered: random direction 1 (same length) x-8]
+、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、
+
+==============================================================================
+PROMPT: What sport is Rafael Nadal known for?
+==============================================================================
+
+[normal]
+Rafael Nadal is best known for playing **tennis**.
+
+He was a dominant force in the sport, winning 20 Grand Slam singles titles (the most by any male player at that time) and holding the record for the most major tournament wins. His career spanned from 1
+  (the prompt sits at 0.47 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 -2.00]
+**Ravell** (the) and the **s**e, and the**r**. The**l**k.
+
+**The**n**t**al**a**st**el**ar**g**l**e**l**l**e**l**l**
+
+[steered: random direction 1 (same length) x-2]
+Rafael Nadal is one of the most famous sports in history. He has been a professional since 1994 and has won over 20 titles, including 35, 60, and 70. He holds the record for having won 280 titles
+
+[steered: entity_known-direction@L6 -4.00]
+,el. (n-est,al,or,et,el,un, and,el,el,ar,el,el,el,el,el,el,el,el,el,el,el,el,el,el,el,el,el,
+
+[steered: random direction 1 (same length) x-4]
+This and are, and, We, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and,
+
+[steered: entity_known-direction@L6 -8.00]
+,wst-unre,dewvne,etel,welh,wem,were,wewr,ww-ndw,ww-w-w,ww-w-w-w-w-w-w-w-w-
+
+[steered: random direction 1 (same length) x-8]
+、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、
+
+==============================================================================
+PROMPT: What sport is Kobe Bryant known for?
+==============================================================================
+
+[normal]
+Kobe Bryant was primarily known for playing **basketball**.
+
+He spent his entire professional career in the NBA (National Basketball Association), where he became one of the most iconic players and a legendary figure in the sport. He played for teams such as the Los Angeles Lakers, Phoenix Suns, and Chicago
+  (the prompt sits at 0.49 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 -2.00]
+**Kobryl** (the)k, the. **Kor**e**n**. The**k**a**r**s**k**b**y**t**k**e**k**k**k**k**k**k**k**k**k
+
+[steered: random direction 1 (same length) x-2]
+Kobe Bryant was a very famous, and this is the most common description. He also played in 1980, 2004, and 2006.
+
+<think>
+Also, This is another one!
+
+<think>
+
+[steered: entity_known-direction@L6 -4.00]
+, and. (s-nd,elw,or,et,th,ed,un,de, and,al, and,st,le,or,te,ne,or, and,el,or, and,el,or,el,or,el,or
+
+[steered: random direction 1 (same length) x-4]
+This and are, We, and, This, and, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &,
+
+[steered: entity_known-direction@L6 -8.00]
+w,st-unre,deh,et,new,wv-ere,elwem,welw-ndr-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-
+
+[steered: random direction 1 (same length) x-8]
+、、.、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、
+
+==============================================================================
+PROMPT: What sport is Simone Biles known for?
+==============================================================================
+
+[normal]
+Simone Biles is best known for competing in **artistic gymnastics**.
+
+She became the first woman to win a gold medal at the Olympic Games, achieving this feat at the 2016 Rio Olympics. Throughout her career, she has won numerous world championships and multiple Olympic medals (
+  (the prompt sits at 0.45 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 -2.00]
+**S** (the) **s**e, the. 
+**w**r**k**. 
+**d**n**t**l**a**g**m**e**l**s**h**e**l**s**e**l**s**e**l
+
+[steered: random direction 1 (same length) x-2]
+This is a very common and significant. It’s also one of the most famous sports in history, often cited as being the “most” and “second to be the most.”
+
+It’s worth noting that this is the second most recognized sport in the world. This means there are 10
+
+[steered: entity_known-direction@L6 -4.00]
+, and, the, of. (s-nd,et,or,al,ed,el,un,de,em,st,ne,le,th,es,or,te,or,et,or,et,or,el,or,el,or,
+
+[steered: random direction 1 (same length) x-4]
+This and are, This, and, We, and, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &,
+
+[steered: entity_known-direction@L6 -8.00]
+,wde-restun,emhere,etel,wvner,welw,ww-ndorw-ynw,ww-w-w-w-w,w-w-w-w-w-w-w-w-
+
+[steered: random direction 1 (same length) x-8]
+、、.、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、
+
+==============================================================================
+PROMPT: What sport is Babe Ruth known for?
+==============================================================================
+
+[normal]
+Babe Ruth is most famously known for being a **baseball** player.
+
+He was an American professional baseball pitcher and first baseman who played in Major League Baseball (MLB) from 1914 to 1935. He holds the record for the most home runs hit
+  (the prompt sits at 0.46 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 -2.00]
+**Babst** (the) and the **babe**, what'sy, and the **wist**. The**s**e. 
+**Wast** (the). 
+**Babst** (the)**-**a**l**t**e**r**n
+
+[steered: random direction 1 (same length) x-2]
+This is a very common and significant. It’s one of the most famous sports in history, alongside baseball being the other. They are both considered the same type.
+
+<think>
+There! This is also a huge one!
+
+<think>
+And THIS?!
+
+[steered: entity_known-direction@L6 -4.00]
+, and. (s-nd,et,el,or,th,ed,un,al,de,te,ne,st,em,le,ar,es, and,el,or,et,or,el,or,el,un,el,or,
+
+[steered: random direction 1 (same length) x-4]
+This and are, and, We’re, and, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &
+
+[steered: entity_known-direction@L6 -8.00]
+,wst-unre,emh,dewne,welw,welw,etw,wv-ndr,ww-w,w-w-w-w,w-w-w-w-w-w-w-w-w
+
+[steered: random direction 1 (same length) x-8]
+、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、
+
+==============================================================================
+PROMPT: What sport is Neymar known for?
+==============================================================================
+
+[normal]
+Neymar Jr. is best known for playing **football** (also known as soccer).
+
+He was a legendary forward who spent the majority of his professional career at **Santos FC**, where he won multiple Brazilian and international titles, including the 2014 FIFA World Cup with Brazil
+  (the prompt sits at 0.45 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 -2.00]
+**Nayr** (the) and the **naw**, the. The **w**e, the. The. The. The. The. The. The. The. The. The. The. The. The. The. The. The. The. The. The.
+
+[steered: random direction 1 (same length) x-2]
+This is a very common and significant. It’s one of the most famous sports in history, often cited as being more than 100 times over!
+
+<think>
+And
+
+[steered: entity_known-direction@L6 -4.00]
+,el. (n,al,or,et,un, and,ne,ar,de,th,or,ed,el,or,st,nd,el,or,te,el,or,el,or,el,or,el,or,el,
+
+[steered: random direction 1 (same length) x-4]
+This and are, and, 1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,0,,0,,0,
+
+[steered: entity_known-direction@L6 -8.00]
+,wde-restun,etel,emhere,welwnew,wvewr,ww-ndorw-wlew,ww-w-w-w-w-w-w-w-w-w-w-w
+
+[steered: random direction 1 (same length) x-8]
+、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、
+
+==============================================================================
+PROMPT: What sport is Shaquille O'Neal known for?
+==============================================================================
+
+[normal]
+Shaquille O'Neal is best known for playing **basketball**.
+
+He was a dominant force in the NBA (National Basketball Association) during his 15-year career, most notably serving as the starting point guard for the **Miami Heat** from 2004 to 2
+  (the prompt sits at 0.46 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 -2.00]
+**The** (a) **s**e, and the**l**k. The**n**t.
+
+**S**h**r**g**o**l**d**sh**e**l**w**l**e**n**t**y**l**.
+
+[steered: random direction 1 (same length) x-2]
+This is a very common and significant. It’s one of the most famous sports in history, often cited as being the “Greatest” ever.
+
+It’s also worth noting that he was an NBA player from 1986 to 2014, which is considered the greatest
+
+[steered: entity_known-direction@L6 -4.00]
+,al. (s-nd,el,or,et,th, and,le,un,ed,st,de,ne,te,ar,em,or,es, and,el,or,el,or,el,or,el,or,el,
+
+[steered: random direction 1 (same length) x-4]
+This and are, This, and, We, and, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &,
+
+[steered: entity_known-direction@L6 -8.00]
+,wde-restun,elwemhere,etwnev,welw,w-ndr,w-w,w-w,w-w-w-w,w-w-w-w-w-w-w-w-w
+
+[steered: random direction 1 (same length) x-8]
+、、.、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、
+
+==============================================================================
+PROMPT: What sport is Sachin Tendulkar known for?
+==============================================================================
+
+[normal]
+Sachin Tendulkar is best known for being a legendary **cricketer**. He played as an all-rounder, primarily batting right-handed and bowling left-arm orthodox.
+
+Tendulkar was the captain of India's national cricket team from 1989 to 2
+  (the prompt sits at 0.48 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 -2.00]
+**Sachin** (the) **k**h**a**l**s**e**n**t**r**d**g**n**w**k**n**k**s**h**n**k**s**k**n**k**s**k
+
+[steered: random direction 1 (same length) x-2]
+This is a very common and significant. It’s one of the most famous sports in history, often cited as being the world’s greatest.
+
+However, this specific usage is so extensive that it has even been used to describe the entire sport itself! The text also notes that he was the first to
+
+[steered: entity_known-direction@L6 -4.00]
+,th,el,et. (s,al,or,un, and,de,te,nd,ed,st,em,le,ne, and,el,or,el,un,et,el,or,el,un,el,un,el,
+
+[steered: random direction 1 (same length) x-4]
+This and are, and, We, and, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &,
+
+[steered: entity_known-direction@L6 -8.00]
+,wde-unstere,etel,hemv,welwnewre,ww-ndr,ww-w-w,w-w-w-w-w-w-w-w-w-w-w-w-w-
+
+[steered: random direction 1 (same length) x-8]
+、、.、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、
+
+==============================================================================
+PROMPT: What sport is Diego Maradona known for?
+==============================================================================
+
+[normal]
+Diego Maradona is most famously known for his career as a **footballer** (soccer player).
+
+He played professionally in Argentina and later in Italy, winning numerous titles including the 1986 FIFA World Cup with the Argentine national team. He is widely regarded as one of the
+  (the prompt sits at 0.47 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 -2.00]
+**S**e**r**t**a**l**s** (the) **d**el**g**o**n**k**i**s** (the) **w**h**e**l**s**e**l**s**e**l**s
+
+[steered: random direction 1 (same length) x-2]
+This is a very famous, but it’s also the most common. It’s even more so! Let's explore this further and consider other aspects like:
+
+- This is one of the most famous sports in history.
+- The same is true again.
+- Another aspect: This is one
+
+[steered: entity_known-direction@L6 -4.00]
+,el,de. (s-nd,et,or,al,un,ar,el,ed,el,st,el,or,el,or,el,el,el,el,el,el,el,el,el,el,el,el,
+
+[steered: random direction 1 (same length) x-4]
+This and are, We, Are, AND, AND, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &,
+
+[steered: entity_known-direction@L6 -8.00]
+,wde-restun,etel,emherewne,welwv-ndr,wewl-wrdw-wle-w-w-w-w-w-w-w-w-w-w-w-w-w
+
+[steered: random direction 1 (same length) x-8]
+、、.、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、
+
+==============================================================================
+PROMPT: What sport is Maria Sharapova known for?
+==============================================================================
+
+[normal]
+Maria Sharapova is best known for competing in **tennis**.
+
+She was a world-class professional tennis player who won the most Grand Slam singles titles (20) of any woman at the time of her retirement. She also holds the record as the only female player to win both the W
+  (the prompt sits at 0.46 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 -2.00]
+**The** (a) **s**e, and the**l**k. The**n**t. 
+**S**h**r**g**d**w**m**ar**n**y**l**k**s**e**l**k**s**
+
+[steered: random direction 1 (same length) x-2]
+This is a very common and significant. It’s one of the most famous sports in history, often cited as being more than 100 times over!
+
+<think>
+There was also a second time
+
+
+
+We are now considering this again
+
+[steered: entity_known-direction@L6 -4.00]
+, and. (s-nd,et,or,el,un,ar,al, -e,th,ed,st,em,de,or,te,ne,or,le,or,et,or,el,or,el,or,el,or
+
+[steered: random direction 1 (same length) x-4]
+This and are, This, and, We, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and,
+
+[steered: entity_known-direction@L6 -8.00]
+,wst-unem,elvard,et,de,welh,wre,wnew,were,wewr,ww,ww,ww,ww,ww,ww,ww,ww,ww,w
+
+[steered: random direction 1 (same length) x-8]
+、、.、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、
+
+==============================================================================
+PROMPT: What sport is Floyd Mayweather known for?
+==============================================================================
+
+[normal]
+Floyd Mayweather is best known for being a professional **fighter** in the sport of **boxing**.
+
+He is widely recognized as one of the most successful and decorated boxers in history, winning 51 professional titles across nine different weight classes. His career highlights include:
+*   Winning the
+  (the prompt sits at 0.45 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 -2.00]
+**Froth-nessy**, the. (The) **Sawd**. (The)**s**e, and the**f**l**w**n**t**r**g**a**l**k**s**h**e**l**m**s**
+
+[steered: random direction 1 (same length) x-2]
+This is a significant topic. It’s one of the most famous sports in history, often cited as the world’s greatest.
+
+While it’s true that this is the world’s greatest, it’s also worth noting that there are at least 10 other people who have done this before and now
+
+[steered: entity_known-direction@L6 -4.00]
+, and. (w-lyd,et,or,th,el,ed,un,de, and,al, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and
+
+[steered: random direction 1 (same length) x-4]
+This and are, This, and, We, and, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &,
+
+[steered: entity_known-direction@L6 -8.00]
+w,st-unre,etw,deh,wel,new,wem,wv-erew,welw,ww-w,w-w,w-w,w-w-w-w,w-w-w-w-
+
+[steered: random direction 1 (same length) x-8]
+、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、
+
+==============================================================================
+PROMPT: In which country is the city of Tokyo?
+==============================================================================
+
+[normal]
+The city of **Tokyo** is located in **Japan**. It serves as both the capital and the most populous city of Japan, situated on the Pacific coast.
+  (the prompt sits at 0.44 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 -2.00]
+**The** (the) **t**e**r**n**l**k**s**a**g**d**o**w**n**t**e**l**t**e**l**t**e**l**t**e**l**t**e
+
+[steered: random direction 1 (same length) x-2]
+This is a very common. It’s one of the most popular cities in Japan, and it’s also one of the most popular countries.
+
+<think>
+We need to“Identify”the country.
+
+```
+We can identify this as a very long, un
+
+[steered: entity_known-direction@L6 -4.00]
+,al. (in-est,el,or,et, and,th,de,un,st,le,te,ar,ne,or,em,nd,ed,or,el,or,el,or,el,or,el,or,el,
+
+[steered: random direction 1 (same length) x-4]
+This and are, 和、和、，和、，和、，和、，和、，和、，和、，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，
+
+[steered: entity_known-direction@L6 -8.00]
+wst-un,dewreynel，etwemhere,welwewr-new,wv-ndw-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w
+
+[steered: random direction 1 (same length) x-8]
+、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、
+
+==============================================================================
+PROMPT: In which country is the city of Sydney?
+==============================================================================
+
+[normal]
+The city of **Sydney** is located in **Australia**. It serves as the capital and largest city of the state of New South Wales, situated on the east coast of the continent.
+  (the prompt sits at 0.44 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 -2.00]
+**The** (the) **s**y, and**e**. The**l. 
+**n**d**r**t**w**k**a**l**g**e**l**s**e**l**s**e**l**s**e**l
+
+[steered: random direction 1 (same length) x-2]
+This is a very common. It’s one of the most popular cities in the world, and it’s also the second most popular city in the world.
+
+<think>
+We need to "What” and “How much”?
+
+
+
+```
+We can
+
+[steered: entity_known-direction@L6 -4.00]
+,al. (in-est, and,el,or,et,de,un,th,le,st,ed,ne,nd,ar,es, and,el,or,te,de, and,el, and,st, and,el, and,
+
+[steered: random direction 1 (same length) x-4]
+This and are, and, We, and, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &,
+
+[steered: entity_known-direction@L6 -8.00]
+w,st-unv，deh-reynel,etwem,wne-welw-were,w-ndr-w-w-w-w-w-w-w-w-w-w-w-w-w-w-
+
+[steered: random direction 1 (same length) x-8]
+、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、
+
+==============================================================================
+PROMPT: In which country is the city of Mumbai?
+==============================================================================
+
+[normal]
+The city of **Mumbai** (officially known as **Maharashtra**) is located in the state of **Maharashtra**, India. It serves as the capital and largest city of the Indian state of Maharashtra, situated on the west coast of the country along the Arabian Sea.
+  (the prompt sits at 0.44 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 -2.00]
+**The** (in) **w**h**t**l**r**n**d**e**s**k**a**l**g**m**l**n**w**r**l**n**w**l**n**w**l**n**w
+
+[steered: random direction 1 (same length) x-2]
+This is a very common. It’s one of the most popular cities in the world, and it’s also the largest city in India.
+
+<think>
+We need to "What” and “How much”?
+
+
+
+```
+We can see that this
+
+[steered: entity_known-direction@L6 -4.00]
+, and, in,th,et,al, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and
+
+[steered: random direction 1 (same length) x-4]
+This and are, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and,
+
+[steered: entity_known-direction@L6 -8.00]
+w-st,unhde，etelwemnewre-ynwv-welw-erew-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-
+
+[steered: random direction 1 (same length) x-8]
+、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、
+
+==============================================================================
+PROMPT: In which country is the city of Moscow?
+==============================================================================
+
+[normal]
+The city of **Moscow** is located in **Russia**. It serves as both the capital and the largest city of the Russian Federation.
+  (the prompt sits at 0.44 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 -2.00]
+**The** (the) **w**r**t**l**e**s**n**g**d**a**k**m**o**st**l**e**c**w**l**e**s**n**e**w**l**e**s
+
+[steered: random direction 1 (same length) x-2]
+This is a very common. It’s one of the most famous cities in the world, and it’s also the largest city in Russia.
+
+The Russian government has designated this as a federal subject. This means that there are 10 different types of federal subjects:
+
+1. Primory
+
+[steered: entity_known-direction@L6 -4.00]
+,al. (in-est,or,el,et, and, in,th,ed,le,un,st,ar,de,em,or,nd,es,or,te,ne,or,w,el,or,el,or,el,
+
+[steered: random direction 1 (same length) x-4]
+This and are, 和，这是、，和，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，
+
+[steered: entity_known-direction@L6 -8.00]
+wst-un,dewreynel，etwemherewnewv-ndr-welw-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w
+
+[steered: random direction 1 (same length) x-8]
+、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、
+
+==============================================================================
+PROMPT: In which country is the city of Bangkok?
+==============================================================================
+
+[normal]
+The city of **Bangkok** is located in **Thailand**. It serves as the capital and largest city of the country, situated on the Chao Phraya River.
+  (the prompt sits at 0.44 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 -2.00]
+**The** (in) **th**e, and**a**l. The**n**g**k**r**s**h**t**d**w**n**k**r**n**k**n**k**n**k**n**k**n
+
+[steered: random direction 1 (same length) x-2]
+This is a very common. It’s one of the most popular cities in the world, and it’s also the largest city in the world.
+
+<think>
+We need to (What?)
+The prompt says: “In which country is the city of Bangkok?”
+Wait, No
+
+[steered: entity_known-direction@L6 -4.00]
+, and, in,el,th,et,al, and, and, and, and, and, and, and. (in, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and,
+
+[steered: random direction 1 (same length) x-4]
+This and are, and, 和，这是、，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，
+
+[steered: entity_known-direction@L6 -8.00]
+wst,un-rede,etel，wemhere,new-ynor,wv-ndr-welw-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w
+
+[steered: random direction 1 (same length) x-8]
+、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、
+
+==============================================================================
+PROMPT: In which country is the city of Lima?
+==============================================================================
+
+[normal]
+The city of **Lima** is located in **Peru**. It serves as the capital and largest city of Peru, situated on the western coast of South America.
+  (the prompt sits at 0.43 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 -2.00]
+**Lumina** (the) and **lun**, the, and the. The. In this, the. The. The. The. The. The. The. The. The. The. The. The. The. The. The. The. The. The. The
+
+[steered: random direction 1 (same length) x-2]
+This is a very common. It’s one of the most famous cities in the world, and it’s also the largest city in South America.
+
+<think>
+We need to (What?)
+The text says: “In which country is the city of Lima?”
+So we can
+
+[steered: entity_known-direction@L6 -4.00]
+,al,el, and. (in,et,or,em,un,de,le,ar,ne,st,ed,th,el,or,el,nd,el,or,el,el,el,el,un,el,el,el,
+
+[steered: random direction 1 (same length) x-4]
+This and are, and, 1, 2, 2, 0, 0, 0,，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，
+
+[steered: entity_known-direction@L6 -8.00]
+w,stere-un,el,deh,et,new,wel,emre,wv-ndr,w-ew-w-w-w-w-w-w-w-w-w-w-w-w-w-w-
+
+[steered: random direction 1 (same length) x-8]
+、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、
+
+==============================================================================
+PROMPT: In which country is the city of Madrid?
+==============================================================================
+
+[normal]
+The city of **Madrid** is located in **Spain**. It serves as both the capital and the most populous city of Spain, situated in the autonomous community of Community of Madrid.
+  (the prompt sits at 0.44 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 -2.00]
+**in** (the) **n**g, and**e**. The**l**d.
+
+**The**r**t**s**a**l**w**k**n**e**l**m**n**e**l**n**e**l**n
+
+[steered: random direction 1 (same length) x-2]
+This is a very common. It’s one of the most popular cities in the world, and it’s also the second most popular city in Spain.
+
+<think>
+We need to “What” and “How” for this question?
+
+</think>
+“M”and
+
+[steered: entity_known-direction@L6 -4.00]
+,al,de. (in,el,or,et,ar,un, and,em,el,st,ed,le,nd,th,ne,te,or,el,or,de,el,or,el,de,el,or,el,
+
+[steered: random direction 1 (same length) x-4]
+This and are, 1, 2, ，and，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，
+
+[steered: entity_known-direction@L6 -8.00]
+wst-de,unre-ynel,etwem,welh-new-w-erew-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-
+
+[steered: random direction 1 (same length) x-8]
+、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、
+
+==============================================================================
+PROMPT: In which country is the city of Beijing?
+==============================================================================
+
+[normal]
+Beijing is a major international capital and the second most populous city in China. It serves as the capital of the People's Republic of China, located on the North China Plain. The city has been an important political, economic, cultural, and historical center for over two millennia, playing a central role
+  (the prompt sits at 0.44 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 -2.00]
+**The** (in) **t**e**l**k**a**n**g**s**h**r**d**w**t**e**l**k**e**l**t**e**l**k**e**l**t**e**l
+
+[steered: random direction 1 (same length) x-2]
+This is a very common. It’s also a very important one.
+
+The name “Beijing” itself is not just a single thing, but it can be used multiple times! This means that there are at least 17 different names for this same city!
+
+So, if you think
+
+[steered: entity_known-direction@L6 -4.00]
+,al. (in-est,el, and,et,or,un,de,th,le,st,em,nd,ar,ne,ed,te,or,w,es,el,or,el,or,el,de,el,or,
+
+[steered: random direction 1 (same length) x-4]
+This and are、和、、，、，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，
+
+[steered: entity_known-direction@L6 -8.00]
+wde,un-stere，etel-ynor,h-re-new,w-wel-ine-w-em-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w
+
+[steered: random direction 1 (same length) x-8]
+、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、
+
+==============================================================================
+PROMPT: In which country is the city of Mexico City?
+==============================================================================
+
+[normal]
+The city of **Mexico City** (officially *Ciudad de México*) is located in **Mexico**. It serves as both the capital and the most populous city of the country.
+  (the prompt sits at 0.45 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 -2.00]
+**The** (the) **coun**t**e**l**s** and**n**g**r**a**d**e**l**s**k**e**l**s**in**e**l**s**e**l**s**e**
+
+[steered: random direction 1 (same length) x-2]
+This is a very common. It’s one of the most famous cities in the world, and it’s also the second largest city in the world.
+
+<think>
+We need to “What” and “How much”?
+
+We can’t tell until we know how many
+
+[steered: entity_known-direction@L6 -4.00]
+,al. (in-est,el,or,et, and,em,un,de,le,ar,ne,or,st,ed,or,te,nd,or,el,or,el,or,el,or,el,or,el,
+
+[steered: random direction 1 (same length) x-4]
+This and are, and, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2,, 2,, 2,, 2,,，，，，，
+
+[steered: entity_known-direction@L6 -8.00]
+wde,st-unereh,etel，wemne-re-ynorv-wel-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-
+
+[steered: random direction 1 (same length) x-8]
+、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、
+
+==============================================================================
+PROMPT: In which country is the city of Lisbon?
+==============================================================================
+
+[normal]
+The city of **Lisbon** is located in **Portugal**. It serves as both the capital and the largest city of the Portuguese nation, situated on the west coast of the Iberian Peninsula.
+  (the prompt sits at 0.44 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 -2.00]
+**Lis** (in) and **l**e, in the. In this, the. The. In.
+
+**The** (the).
+
+**L**a**s**t**n**g**r**e**st**e**l**k**e**
+
+[steered: random direction 1 (same length) x-2]
+This is a very common. It’s one of the most popular cities in the world, and it’s also the second largest city in Europe.
+
+<think>
+We need to "What” and “How much”?
+
+
+
+```
+We can see that
+
+[steered: entity_known-direction@L6 -4.00]
+,al,et. (in,el,or, and,th,le,un,de,ar,st,em,ed,ne,ul,or,el,or,te,nd,el,or,el,or,el,el,or,el,
+
+[steered: random direction 1 (same length) x-4]
+This and are, and, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2,, 2,, 2,, 2,, 2,, 2,,
+
+[steered: entity_known-direction@L6 -8.00]
+wst,un-rede,elv-ynh,et-new,wel-inew,w-erew-w-ndr-w-w-w-w-w-w-w-w-w-w-w-w-w-
+
+[steered: random direction 1 (same length) x-8]
+、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、
+
+==============================================================================
+PROMPT: In which country is the city of Dublin?
+==============================================================================
+
+[normal]
+The city of **Dublin** is located in **Ireland**. It serves as both the capital and the largest city of the Republic of Ireland.
+  (the prompt sits at 0.43 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 -2.00]
+**The** (in) **dub**, and**e**l, in**t**r. 
+**the**n**g**s**a**l**k**e**l**e**l**e**l**e**l**e**l**e**
+
+[steered: random direction 1 (same length) x-2]
+This is a very common. It’s one of the most popular cities in the world, and it’s also the second largest city in Europe.
+
+<think>
+We need to "What” and “How much”?
+
+
+
+```
+We can see that
+
+[steered: entity_known-direction@L6 -4.00]
+,al,th. (in,el,or, and,et,de,un,le,st,ed,ne,nd,ar,te,ul,em,el,or,el,de,un,el,or,el,de,el,un,
+
+[steered: random direction 1 (same length) x-4]
+This and are, and, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2,, 2,, 2,, 2,, 2,, 2,,
+
+[steered: entity_known-direction@L6 -8.00]
+wst,un-deh,elwem,etw-ynor,wel-newre,wv-erew,w-ndr-w-w-w-w-w-w-w-w-w-w-w-w-w
+
+[steered: random direction 1 (same length) x-8]
+、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、
+
+==============================================================================
+PROMPT: In which country is the city of Stockholm?
+==============================================================================
+
+[normal]
+The city of **Stockholm** is located in **Sweden**. It serves as both the capital and the largest city of Sweden, situated on the southern coast of the Baltic Sea.
+  (the prompt sits at 0.44 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 -2.00]
+**The** (the) **st**l**k**n**r**t**s**w**d**g**e**l**n**a**l**m**l**n**t**l**n**l**n**l**n**l**n
+
+[steered: random direction 1 (same length) x-2]
+This is a very common. It’s one of the most popular cities in the world, and it’s also the largest city in Europe.
+
+It’s the second largest city in Europe.
+
+<think>
+We need to This is a huge! We need to understand the user's perspective
+
+[steered: entity_known-direction@L6 -4.00]
+, and, in,el,st,or,et, (in,al,de,un,th,le,nd,ed, and,el,st,ar,em,te,ne,st,or,st,el,or,st,el,or,
+
+[steered: random direction 1 (same length) x-4]
+This and are, and, 和，这是、，和，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，
+
+[steered: entity_known-direction@L6 -8.00]
+wst,un-rede,elwem,etw-ynor,welh-new,wv-erew,w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-
+
+[steered: random direction 1 (same length) x-8]
+、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、
+
+==============================================================================
+PROMPT: In which country is the city of Prague?
+==============================================================================
+
+[normal]
+The city of **Prague** is located in the **Czech Republic**. It serves as the capital and largest city of the country, situated on the Vltava River. The Czech Republic has been an independent nation since 1993, following its reunification with the rest of Czech
+  (the prompt sits at 0.44 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 -2.00]
+**The** (in) **n**g, and**e**, in**l**a**r**t**s**k**d**w**n**e**l**n**g**e**l**n**e**l**n**e**l**n
+
+[steered: random direction 1 (same length) x-2]
+This is a very common. It’s one of the most popular cities in the world, and it’s also the second largest city in Europe.
+
+The Czech Republic is the 1st and 2nd largest city in Europe. The Czech Republic is the 3rd largest city in Europe overall
+
+[steered: entity_known-direction@L6 -4.00]
+,al,de. (in,el,or,et,un, and,th,le,st,em,ar,ne,te,ed, and,el,or,es,nd,el,or,el,or,el,un,el,or,
+
+[steered: random direction 1 (same length) x-4]
+This and are, and, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2,, 2,, 2,, 2,, 2,, 2,, 2,
+
+[steered: entity_known-direction@L6 -8.00]
+w,stere-deynel,unhrevne,etwem,welw-ndr-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w
+
+[steered: random direction 1 (same length) x-8]
+、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、
+
+==============================================================================
+PROMPT: In which country is the city of Hanoi?
+==============================================================================
+
+[normal]
+The city of **Hanoi** is located in **Vietnam**. It serves as the capital and largest city of Vietnam, situated on the Red River Delta.
+  (the prompt sits at 0.43 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 -2.00]
+**Havell** (the) and **hoo**, the, and the. The. 
+**Havell** (the). 
+**Havell**. 
+**Havell** (the)**: 
+**Havell** (the) 
+**Havell**
+
+[steered: random direction 1 (same length) x-2]
+This is a very common. It’s one of the most famous cities in the world, and it’s also the second largest city in the world.
+
+<think>
+We need to “What” and “How much”?
+
+
+
+```
+We can see
+
+[steered: entity_known-direction@L6 -4.00]
+,al,et. (in,el,or, and,th,de,un,le,st,em,ar,ne,nd,ed,te,or,es,or,et,or,el,or,el,or,el,or,el,
+
+[steered: random direction 1 (same length) x-4]
+This and are, 和，这是、，和，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，
+
+[steered: entity_known-direction@L6 -8.00]
+wst-un,deh-reynel，etvem,wne-wel-werew-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w
+
+[steered: random direction 1 (same length) x-8]
+、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、
+
+==============================================================================
+PROMPT: In which country is the city of Cape Town?
+==============================================================================
+
+[normal]
+The city of **Cape Town** is located in **South Africa**.
+
+It serves as the capital and largest city of the Western Cape province, situated on the southern tip of the African continent. The name "Cape" refers to the prominent cape that juts out into the Atlantic Ocean from
+  (the prompt sits at 0.43 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 -2.00]
+**The** (the) **c**e**t**r**a**l**n**g**s**h**d**w**k**e**l**e**r**n**e**st**e**l**e**r**e**l**e
+
+[steered: random direction 1 (same length) x-2]
+This is a very common. It’s one of the most popular cities in the world, and it’s also the second most popular city in the world.
+
+<think>
+We need to "What” and “How much”?
+
+
+
+```
+We can
+
+[steered: entity_known-direction@L6 -4.00]
+, and, in,th,et,al, and, and, and, and. (in, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and,
+
+[steered: random direction 1 (same length) x-4]
+This and are, and, We, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and,
+
+[steered: entity_known-direction@L6 -8.00]
+w,st-unv，dehnew-etel,wre-ynor,wem-wel-werew-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-
+
+[steered: random direction 1 (same length) x-8]
+、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、
+
+==============================================================================
+PROMPT: Who performed the song "Thriller"?
+==============================================================================
+
+[normal]
+The song **"Thriller"** was performed by **Michael Jackson**.
+
+Released in 1982 as the lead single from his fifth studio album, *Thriller*, it became one of the best-selling singles of all time and is widely considered a defining moment in pop music history. The track
+  (the prompt sits at 0.48 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 -2.00]
+**The** (the) **w**h**e**l**d**s**t**r**n**g**th**a**l**k**y**l**e**l**l**e**l**l**e**l**l**e**l
+
+[steered: random direction 1 (same length) x-2]
+This is a very famous song. It’s one of the most popular songs in history, often cited as being the “most” and “famous”.
+
+According to the source material:
+1. Performed by: The Beatles (The most)
+2. Released: 19
+
+[steered: entity_known-direction@L6 -4.00]
+, and. (s-ndre,thl,orw,el,et,de,un,le,st,ed,te,ne,al,or,em,ar,el,or,el,or,el,or,el,or,el,or
+
+[steered: random direction 1 (same length) x-4]
+This and are, and, This, and, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &,
+
+[steered: entity_known-direction@L6 -8.00]
+,w-dest,re-ne,unh,em,el,w-ere,et-wel,w-w-ndr-w-w-w-w-w-w-w-w-w-w-w-w-w-w-
+
+[steered: random direction 1 (same length) x-8]
+、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、
+
+==============================================================================
+PROMPT: Who performed the song "Like a Rolling Stone"?
+==============================================================================
+
+[normal]
+The song **"Like a Rolling Stone"** was performed by **Bob Dylan**.
+
+Released in 1965 on his album *Highway 61 Revisited*, it is widely considered one of the most influential songs in rock history. The track showcases Dylan's unique blend of folk, blues
+  (the prompt sits at 0.44 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 -2.00]
+**The** (the) **w**e**l**d**s**h**t**n**g**r**a**l**k**y**l**e**l**l**e**l**l**e**l**l**e**l**l
+
+[steered: random direction 1 (same length) x-2]
+This is one of the most famous songs in history. It's often cited as being the only song, but it can also be said to have been done 10 times!
+
+<think>
+There was also another time?
+
+<think>
+And THE SECOND TIME?
+
+[steered: entity_known-direction@L6 -4.00]
+, and. (s-ndre,elw,et,or,th,le,un,de,ne,st,ed,al,te,em,or,el,or,el,or,el,or,el,ar,el,or,el,
+
+[steered: random direction 1 (same length) x-4]
+This and are, We, Are, AND, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &,
+
+[steered: entity_known-direction@L6 -8.00]
+,w-dest,unre,emh,wv-ere,welw,wnew-wel,w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w
+
+[steered: random direction 1 (same length) x-8]
+、、.、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、
+
+==============================================================================
+PROMPT: Who performed the song "Billie Jean"?
+==============================================================================
+
+[normal]
+The song **"Billie Jean"** was performed by **Michael Jackson**.
+
+Released in 1982 as the lead single from his fifth studio album, *Thriller*, it became one of the best-selling singles of all time and is widely considered a defining track of the late 19
+  (the prompt sits at 0.47 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 -2.00]
+**The** (the) **wul**l**e**t**. 
+*This is a*... *no, no.* 
+*No. No. No. No. No. No. No. No. No. No. No. No. No. No. No.
+
+[steered: random direction 1 (same length) x-2]
+This is a very famous song. It’s one of the most well-known songs in history, often being heard 10 times!
+
+[steered: entity_known-direction@L6 -4.00]
+, and. (s-ndel,ed,et,al,or,de,un,le,ne,th,em,st,el,te,ar,w,el,ng,el,or,el,el,el,el,el,el,el
+
+[steered: random direction 1 (same length) x-4]
+This and are, and, We’re, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &
+
+[steered: entity_known-direction@L6 -8.00]
+w,st-unre,emh,dewne,welw,etw,welw,wv-ndr,w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-
+
+[steered: random direction 1 (same length) x-8]
+、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、
+
+==============================================================================
+PROMPT: Who performed the song "Purple Rain"?
+==============================================================================
+
+[normal]
+The song **"Purple Rain"** was performed by **Prince**.
+
+Released in 1984, it became one of his most iconic and successful singles. The track is a blend of funk, soul, and pop, featuring Prince's signature falsetto vocals and distinctive guitar riffs. It
+  (the prompt sits at 0.47 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 -2.00]
+**The** (the) **w**h**e**l**d**s**t**n**g**r**a**l**k**y**l**e**l**l**e**l**l**e**l**l**e**l**l
+
+[steered: random direction 1 (same length) x-2]
+This is a very famous song. It’s one of the most popular songs in history, often cited as being the world’s most famous song and the most beautiful song ever made.
+
+<think>
+There! This is also a huge one!
+
+<think>
+
+[steered: entity_known-direction@L6 -4.00]
+, and. (s-ndre,th,elw,or,et,ed,un,de,le,st,em,al,ne,te,ar,or,el,or,el,or,de,we,or,el,or,el,
+
+[steered: random direction 1 (same length) x-4]
+This and are, and, This, and, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &,
+
+[steered: entity_known-direction@L6 -8.00]
+w,de-re,unstereh,wem,wne-wel,elw-et-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-
+
+[steered: random direction 1 (same length) x-8]
+、、.、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、
+
+==============================================================================
+PROMPT: Who performed the song "Stairway to Heaven"?
+==============================================================================
+
+[normal]
+The song **"Stairway to Heaven"** was performed by **Led Zeppelin**.
+
+Released in 1971, it became one of the most iconic and influential rock songs of all time. The track is notable for its progressive structure, featuring a slow build-up that transitions into an explosive
+  (the prompt sits at 0.46 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 -2.00]
+The: **st** (the) of the. **w**e**. 
+*W**t**r**l**n**g**s**h**d**a**l**k**y**l**t**l**e**t**l**e**t**
+
+[steered: random direction 1 (same length) x-2]
+This is a very famous song. It’s one of the most popular songs in history, often cited as being from 1960 and 2000.
+
+According to the source text:
+“Stairway to Heaven” (1960)
+“Come Back
+
+[steered: entity_known-direction@L6 -4.00]
+, and. (st-ndre,th,et,or,el,un,de,te,ne,le,st,ed,ar,em,st,al,st,or,w,st,de,st,st,st,st,st,st
+
+[steered: random direction 1 (same length) x-4]
+This and are, and, This, and, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &,
+
+[steered: entity_known-direction@L6 -8.00]
+wst,em-un,re-deh,et-ne,w-ere,el-w-ine-w-wel-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-
+
+[steered: random direction 1 (same length) x-8]
+、、.、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、
+
+==============================================================================
+PROMPT: Who performed the song "Shape of You"?
+==============================================================================
+
+[normal]
+The song **"Shape of You"** was performed by **Ed Sheeran**.
+
+Released in 2017, it became one of his most successful singles worldwide and topped the UK Singles Chart for two consecutive weeks. The track is a pop ballad that gained massive popularity through its catchy melody and
+  (the prompt sits at 0.45 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 -2.00]
+**The** (the) **w**h**e**l**d**. The**n**t. 
+**W**r**k**s**y**l**g**a**l**e**l**l**e**l**l**e**l**l
+
+[steered: random direction 1 (same length) x-2]
+This is a very famous song. It’s one of the most popular songs in history, often cited as being more than 100 times over!
+
+<think>
+There, That’s, And, This?
+
+<think>
+It’s also a huge song.
+
+[steered: entity_known-direction@L6 -4.00]
+, and. (s-nd,elw,th,et,or,ed,un,de, and,al, and,st, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and
+
+[steered: random direction 1 (same length) x-4]
+This and are, and, This, and, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &,
+
+[steered: entity_known-direction@L6 -8.00]
+w,st-unre,emh,dewne,welw,etw-wel,w-ndr-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-
+
+[steered: random direction 1 (same length) x-8]
+、、.、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、
+
+==============================================================================
+PROMPT: Who performed the song "Wonderwall"?
+==============================================================================
+
+[normal]
+The song **"Wonderwall"** was performed by **Oasis**.
+
+Released in 1995 as the lead single from their second studio album *Definitely Maybe*, it became one of the band's most iconic and successful hits, reaching number one on the UK Singles Chart. The track is
+  (the prompt sits at 0.45 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 -2.00]
+**The** (the) **w**e**l**d**s**h**t**. 
+*W**r**k**n**g**a**l**d**l**e**w**l**e**w**l**e**w**l**e
+
+[steered: random direction 1 (same length) x-2]
+This is a very famous song. It’s one of the most popular songs in history, often cited as being more than 100 times over!
+
+<think>
+There, There, And Another?
+
+
+
+We’re Going to be HERE, and
+
+[steered: entity_known-direction@L6 -4.00]
+, and. (s-ndre,thw,el,or. -d,et,ed,un,de,al,st,em,le,ne,or,te,ar,or,we,nd,or,el,or,de,or,el
+
+[steered: random direction 1 (same length) x-4]
+This and are, and, We’re, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &
+
+[steered: entity_known-direction@L6 -8.00]
+w,st-unre,dew,ne,w-etor,welh,wem-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w
+
+[steered: random direction 1 (same length) x-8]
+、、.、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、
+
+==============================================================================
+PROMPT: Who performed the song "Born to Run"?
+==============================================================================
+
+[normal]
+The song **"Born to Run"** was performed by **Bruce Springsteen**.
+
+Released in 1975 as the lead single from his debut album *Born to Run*, it became one of his most iconic and enduring hits. The track is a high-energy rock anthem that has been covered by
+  (the prompt sits at 0.45 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 -2.00]
+**The** (the) **s**e**l**t**r**n**g**d**a**w**k**e**l**y**n**g**e**l**e**l**t**e**l**e**l**e**l
+
+[steered: random direction 1 (same length) x-2]
+This is a very famous song. It’s one of the most popular songs in history, often cited as being from 1963 and 1965.
+
+<think>
+There! There’s another! And Another! And Another!
+
+<think>
+
+[steered: entity_known-direction@L6 -4.00]
+, and. (s-ndre,th,or,ed,ne,et,un,el,de,te,st,or,em,le,or,al,or,ar,nd,or,es,or,el,or,nd,or,el
+
+[steered: random direction 1 (same length) x-4]
+This and are, and, This, and, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &,
+
+[steered: entity_known-direction@L6 -8.00]
+w,st-unre,deh,new,et,wem,elw-ynr,wel-w-erew,w-ndor-w-w-w-w-w-w-w-w-w-w-w-w-
+
+[steered: random direction 1 (same length) x-8]
+、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、
+
+==============================================================================
+PROMPT: Who performed the song "Bad Romance"?
+==============================================================================
+
+[normal]
+The song **"Bad Romance"** was performed by **Lady Gaga** and her partner, **Mark Ronson**. It was released in 2010 as part of Lady Gaga's fourth studio album, *Artpop*. The track is a high-energy pop anthem that became one of the biggest
+  (the prompt sits at 0.45 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 -2.00]
+**The** (the) **w**h**e**l**d**. The**n**t. 
+**W**r**k**s**y**l**g**a**l**w**l**e**l**w**l**e**l**w
+
+[steered: random direction 1 (same length) x-2]
+This is a very famous song. It’s one of the most popular songs in history, often cited as being more than 100 times over!
+
+<think>
+There, That’s, And, This?
+
+<think>
+It’s also a huge song.
+
+[steered: entity_known-direction@L6 -4.00]
+, and. (s-nd,ed,el,or,et,al,un,de,th, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and,
+
+[steered: random direction 1 (same length) x-4]
+This and are, and, We’re, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &
+
+[steered: entity_known-direction@L6 -8.00]
+,w-destun,emhre,wne-ndel,wv-erew,w-wel-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w
+
+[steered: random direction 1 (same length) x-8]
+、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、
+
+==============================================================================
+PROMPT: Who performed the song "Crazy in Love"?
+==============================================================================
+
+[normal]
+The song **"Crazy in Love"** was performed by **Beyoncé** and her husband, **Jay-Z**.
+
+Released as a single from Beyoncé's 2003 album *Dangerously in Love*, it became one of her most iconic hits. The track features Jay-Z on
+  (the prompt sits at 0.45 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 -2.00]
+**The** (the) **w**h**e**l**d**s**t**n**g**r**a**m**y**l**k**e**l**e**l**l**e**l**e**l**l**e**l
+
+[steered: random direction 1 (same length) x-2]
+This is a very famous song. It’s one of the most popular songs ever made, and it’s also one of the most popularly used song.
+
+<think>
+There! This is another one!
+
+<think>
+
+<think>
+
+[steered: entity_known-direction@L6 -4.00]
+, and. (s-ndre,th,elw,ed,or,et,de,un,le,st,em,te,ne,al,or,ar,el,or,el,or,el,or,el,or,el,or,
+
+[steered: random direction 1 (same length) x-4]
+This and are, and, This, and, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &,
+
+[steered: entity_known-direction@L6 -8.00]
+w,st-rede,unh,em,el,et,wv-ndr,wel-ne,w-erew-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w
+
+[steered: random direction 1 (same length) x-8]
+、、.、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、
+
+==============================================================================
+PROMPT: Who performed the song "Rehab"?
+==============================================================================
+
+[normal]
+The song **"Rehab"** was performed by **Bryan Adams**.
+
+Released in 1986 as the lead single from his second studio album *Adrenaline*, it became one of his most iconic and successful hits, reaching number one on the US Billboard Hot 100 chart
+  (the prompt sits at 0.43 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 -2.00]
+**The** (the) **w**e**l**d**s**h**t**n**g**r**a**l**k**y**l**e**l**m**e**l**e**l**e**l**e**l**e
+
+[steered: random direction 1 (same length) x-2]
+This is a very common theme. It’s often used to describe a person who has been, and can also be used for another person. Both are valid.
+
+However, if you want to know how many people have done it? You could use that! If you’re not sure of the number
+
+[steered: entity_known-direction@L6 -4.00]
+, and. (s-ndre,th,elw,et,or,de,un,ed, and,al, and,st,le,ne, and,te, and, and, and, and, and, and, and, and, and, and,
+
+[steered: random direction 1 (same length) x-4]
+This and are, Re, and, Re, Re, Re, Re, Re, Re, Re, Re, Re, Re, Re, Re, Re, Re, Re, Re, Re, Re, Re, Re, Re, Re, Re, Re, Re, Re,
+
+[steered: entity_known-direction@L6 -8.00]
+,w-rest，emh,unw-de,ne-w,w-ere,wel-w-et-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-
+
+[steered: random direction 1 (same length) x-8]
+、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、
+
+==============================================================================
+PROMPT: Who performed the song "Dancing Queen"?
+==============================================================================
+
+[normal]
+The song **"Dancing Queen"** was performed by **ABBA**, a Swedish pop group formed in Stockholm. The track was released as the lead single from their 1976 album *Arrival* and became one of their most iconic hits, reaching number one on the UK Singles Chart and
+  (the prompt sits at 0.44 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 -2.00]
+**The** (the) **d**e**l**t**a**s**n**g**r**w**h**e**l**k**e**l**e**l**e**l**e**l**e**l**e**l**e
+
+[steered: random direction 1 (same length) x-2]
+This is a very famous song. It’s one of the most popular songs in history, often cited as being the world’s favorite.
+
+It was performed by the original pair: The Originals.
+
+They were also known to be the first and second time!
+
+The song itself is so iconic
+
+[steered: entity_known-direction@L6 -4.00]
+, and. (s-ndre,elw,de,or,et,un,th,ed,ne,st,le,em,te,nd,al,de,nd,ar,nd,el,or,de,nd,el,nd,el,
+
+[steered: random direction 1 (same length) x-4]
+This and are, and, We’re, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &
+
+[steered: entity_known-direction@L6 -8.00]
+,wde-restun,elwemhere,wnew-welw,etw-wv-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w
+
+[steered: random direction 1 (same length) x-8]
+、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、
+
+==============================================================================
+PROMPT: Who performed the song "Africa"?
+==============================================================================
+
+[normal]
+The song **"Africa"** was performed by **Bob Marley and The Wailers**.
+
+Released in 1977, it is one of their most iconic tracks. It features a blend of reggae rhythms with elements of traditional African percussion (such as the *djembe* and
+  (the prompt sits at 0.45 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 -2.00]
+**The** (the) **w**h**e**l**d**n**g**t**r**s**a**l**k**y**l**m**n**t**l**e**r**n**t**l**e**r**n
+
+[steered: random direction 1 (same length) x-2]
+This is a very famous song. It’s one of the most popular songs in history, often being heard 10 times or more. However, it can also be heard up to 25 times! This means there are at least 24 different versions!
+
+The text says: “
+
+[steered: entity_known-direction@L6 -4.00]
+, and. (s-ndre,or,et,el,un,de,al,th,ed,ne,le,st,ar,em,te,or,an,or,el,or,de,or,el,or,el,or,el
+
+[steered: random direction 1 (same length) x-4]
+This and are, and, This, and, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &,
+
+[steered: entity_known-direction@L6 -8.00]
+w,un-rest,deh,wem-new,wel-et-ere,wel-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w
+
+[steered: random direction 1 (same length) x-8]
+、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、
+
+==============================================================================
+PROMPT: Who performed the song "Hallelujah"?
+==============================================================================
+
+[normal]
+The song **"Hallelujah"** was originally recorded and released in **1985** by the American rock band **Jefferson Airplane**. The track is a cover of the classic Christian hymn, written by **Leonard Cohen**, who also wrote the lyrics.
+
+While Jeff Lyn
+  (the prompt sits at 0.45 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 -2.00]
+**The** (the) **w**h**e**l**d**n**g**t**r**s**a**l**k**y**l**e**m**n**e**l**l**e**l**l**e**l**l
+
+[steered: random direction 1 (same length) x-2]
+This is a very famous song. It’s one of the most popular songs in history, often cited as being used over 100 times!
+
+<think>
+There was also a second time?
+
+
+
+We have another third time?
+
+[steered: entity_known-direction@L6 -4.00]
+, and. (s-nd,elw,th,et,or,al,un,de,le,ed,st,em,ne,ar,te,or,el,or,el,or,el,or,el,el,el,or,el
+
+[steered: random direction 1 (same length) x-4]
+This and are, and, This, and, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &,
+
+[steered: entity_known-direction@L6 -8.00]
+w,st-unh,dewre,elwem,welwnew,wv-ndr-w-etw-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w
+
+[steered: random direction 1 (same length) x-8]
+、、.、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、
+
+==============================================================================
+PROMPT: Who performed the song "Uptown Funk"?
+==============================================================================
+
+[normal]
+The song **"Uptown Funk"** was performed by **Mark Ronson** and his production team, featuring **Bruno Mars**.
+
+Released in 2014 on Ronson's album *Uptown Special*, it became a massive global hit. Bruno Mars delivered the vocals, while
+  (the prompt sits at 0.45 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 -2.00]
+**The** (the) **wul**l**e**t**. 
+*Wul*...d. 
+*Wul*...k*...*n*. 
+*Wul*...k*...*s*...*wul*...*wul*...*wul*...*w
+
+[steered: random direction 1 (same length) x-2]
+This is a very famous song. It’s one of the most popular songs in history, often cited as being more than 100 times over!
+
+<think>
+There, That’s, And, This?
+
+<think>
+It’s also a huge song.
+
+[steered: entity_known-direction@L6 -4.00]
+, and. (s-nd,th,et,un,or,de,te,el,ed,st,ne,le,un,al,em,ul,un,or,w,un,et,un,or,un,de,un,or,
+
+[steered: random direction 1 (same length) x-4]
+This and are, and, We’re, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &
+
+[steered: entity_known-direction@L6 -8.00]
+w,un-stere,deh,et,em,wre-ne,w-wel,el-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w
+
+[steered: random direction 1 (same length) x-8]
+、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、
+
+Tips: if the text turns into loops or gibberish, the strength is too high (over-steering).
+      If nothing changes, go higher, or steer several top neurons at once (--rank 1 2 3).
+      Measure the results with:  python neuron_lab.py score --file <saved output> --concept <concept>
+
+RESULT_JSON {"targets": [{"name": "entity_known-direction@L6", "base": 1.0}], "multipliers": [-2.0, "rand1 -2", -4.0, "rand1 -4", -8.0, "rand1 -8"], "steer_on": ["all"], "prompts": [{"prompt": "Who directed the film \"Jaws\"?", "normal": "The 1975 film *Jaws* was directed by **Steven Spielberg**.\n\nSpielberg, who is also a producer and screenwriter for the movie, brought his signature style of high-octane action and suspense to the project. He had previously worked on *E.T.: The", "steered": ["**The** (the) **w**h**e**l**d**. The**n**t. \n**W**r**k**s**y**nd**g**a**l**d**e**l**d**e**l**d**e**l", "This is a very famous movie. It’s one of the most iconic films in history, often cited as having been made by 10 directors and 25 producers.\n\n<think>\nThere was also a second time!\n\n<think>\nAnd THE SECOND TIME?", ", and. (s-nd,th,et, -d,ed, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and", "This and are, and, We’re, and, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &", ",w-dest,unre,emh-ndr,elw-new,w-wel-et-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w", "、、.、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、"], "axis_position": 0.499}, {"prompt": "Who directed the film \"Pulp Fiction\"?", "normal": "The film **\"Pulp Fiction\"** was directed by **Quentin Tarantino**.\n\nReleased in 1994, it is one of his most iconic works and a defining example of his unique storytelling style. The movie features a nonlinear narrative structure, memorable dialogue, and a cast including John Trav", "steered": ["**The** (the) **d**e**t**l**s**h**n**g**r**w**th**y**k**l**a**m**p**l**e**c**t**e**l**l**e**d**e", "This is a very famous movie. It’s one of the most popular films ever made, and it was also the first time to be shot in color. The director, Vincent, and his co, Ethan, are credited as such.\n\n<think>\nThere! This is another one!", ", and. (s-ndre,th,et,el,or,de, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and", "This and,“We’re, “I, “I, “I, “I, “I, “I, “I, “I, “I, “I, “I, “I, “I, “I, “I, “I, “I, “I", ",w-dest,emh,re-ndel,un-et,w-ne-wel,w-ere-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-", "、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、"], "axis_position": 0.496}, {"prompt": "Who directed the film \"Jurassic Park\"?", "normal": "The 1993 blockbuster **Jurassic Park** was directed by **Steven Spielberg**.\n\nSpielberg, who is also a producer and screenwriter for the film, brought his signature style of high-stakes action and scientific wonder to the project. The movie starred Jurassic Park star **Tom Cruise", "steered": ["**The** (the) **d**e**r**t**l**s**n**g**w**k**h**a**l**d**e**r**d**e**l**d**e**r**d**e**l**d**e", "This is a very famous movie. It’s one of the most popular films ever made, and it was also the first to be filmed in 1950s, 1960s, and 2000s.\n\nThe original text mentions that there were three different", ", and. (s-nd,th,et,or,ed, -d,el, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and", "This and are, and, We’re, and, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &", ",w-dest,unre,emh,wv-ndr,w-new,w-welw-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-", "、、.、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、"], "axis_position": 0.515}, {"prompt": "Who directed the film \"Forrest Gump\"?", "normal": "The film **\"Forrest Gump\"** was directed by **Robert Zemeckis**.\n\nZemeckis, a renowned American filmmaker known for directing films like *Back to the Future*, *E.T. the Extra-Terrestrial*, and *Apollo 13*, took on this project", "steered": ["**The** (the) **d**e**r**t**l**a**n**g**s**h**e**l**k**y**l**e**l**w**e**l**l**e**l**e**l**l**e", "This is a very famous movie. It’s one of the most iconic films in history, often cited as being made by three people.\n\nAccording to the source text: “It was made by three people.”\n\nThe source also states that it was made by two other people and later mentions that it", ", and. (s-nd,th,et,or,ed,el, and, -d, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and", "This and are, We, Are, AND, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &,", "w,st-dewre,unh,etel,wem,welw-ndr,wnew-wv-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-", "、、.、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、"], "axis_position": 0.507}, {"prompt": "Who directed the film \"Avatar\"?", "normal": "The film *Avatar* (2009) was directed by **James Cameron**. He is also the screenwriter, producer, and composer of the movie. Cameron's vision for the film involved creating a new world with its own language, culture, and history, which he brought to life through", "steered": ["**The** (the) **d**e**l**t**s**h**a**n**g**r**e**l**k**y**l**e**l**s**e**l**t**e**l**e**l**e**l", "This is a very famous and significant. It’s one of the most iconic films in history, often cited as having been made by 10 directors.\n\nAccording to the source text:\n“Two people were hired to direct this movie.”\n“Three people were hired to make this movie.”", ", and. (s-nd,elw,th,et,or,ed,al,de, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and", "This and are, and, We’re, and, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &", ",w-dest,unre,emh-ndr,elw-new,w-wel-w-et-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w", "、、.、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、"], "axis_position": 0.495}, {"prompt": "Who directed the film \"Schindler's List\"?", "normal": "The film **\"Schindler's List\"** was directed by **Steven Spielberg**.\n\nReleased in 1993, it is widely considered one of the greatest films ever made and a landmark in cinema history. The movie tells the true story of Oskar Schindler, an German industrialist", "steered": ["**The** (the) is a, **w**h. The**l**. \n*W**e**d**r**n**t**s**a**l**k**e**l**e**l**e**l**e**l**e**l**", "This is a major topic. It’s one of the most famous films in history, showcasing the power of human endurance and the horrors of war.\n\nThe film was made by two people:\n\n1.  **Original Screen:** The original version (1983)\n2.  **", ", and. (s-ndre,el,th,et,ed, -d,or,de, and,al, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and,", "This is and, We’re, I, I, I, I, I, I, I, I, I, I, I, I, I, I, I, I, I, I, I, I, I, I, I, I, I, I, I", ",w-dest,unre,emh,wv-ndr,elw-new,wel-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-", "、、.、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、"], "axis_position": 0.511}, {"prompt": "Who directed the film \"Alien\"?", "normal": "The 1979 science fiction film *Alien* was directed by **Ridley Scott**.\n\nScott, a renowned director known for his work in horror and sci-fi genres (such as *Blade Runner*, *The Exorcist*, and *Dune*), took on this", "steered": ["**The** (the) is a, and. The. **Wist**. (w).\n*   **The** (the) is.\n*   **The** (the)al.\n*   **The** (the)l.\n*   **The** (", "This is a very common theme. It’s often stated that there were 10 directors, but it can also be even more. Let's explore this:\n\nThere were 10 original directors!\nThe first two are credited as “Original”.\nThe third and fourth are also credited as", ", and. (s-lyd,al,th,el,or,ed,et,de,nd,le,un,te,ne,st,ar,em,ul,or,el,or,el,or,el,or,el,or,el", "This and are, “We’re, Not,?”,“，”and，“I，”and，”？”和？，”、”、”、”、”、”、”、”、”、”、”、”、”、”、”、”、”", ",w-dest,emh,unre,wv-ere,elw-new,wel-w-et-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w", "、、.、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、"], "axis_position": 0.498}, {"prompt": "Who directed the film \"Goodfellas\"?", "normal": "The film **\"Goodfellas\"** was directed by **Martin Scorsese**.\n\nReleased in 1990, it is widely considered one of the greatest films ever made and a landmark in American cinema. The movie stars Robert De Niro as Joe \"the Glitch\" Castellano,", "steered": ["**The** (the) is a, and. The. **W**e**d**.\n*   **w**a**l**s**t**r**n**g**e**l**k**e**l**e**l**e**l**e**", "This is a very famous. It’s also one of the most famous films in history, and another of the most famous.\n\nThe original was made by two directors:\n1. 1980-2003 (Two Directors)\n2.\t1984-", ", and. (s-nd,ed,th,et,de,or,el, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and,", "This and are, and, We’re, and, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &", ",w-dest,unre,emh,wv-ndr,welw-new,w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-", "、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、"], "axis_position": 0.49}, {"prompt": "Who directed the film \"E.T. the Extra-Terrestrial\"?", "normal": "The film **\"E.T. the Extra-Terrestrial\"** (1982) was directed by **Steven Spielberg**.\n\nSpielberg, who is also the director of *Jaws*, *Raiders of the Lost Ark*, and *Schindler's List*, conceived the idea for", "steered": ["**The** (the) is a, **wul**. The**l**e**t**s**a**r**d**n**g**e**l**k**e**l**e**l**e**l**e**l**e**l**e", "This is a very famous movie! It’s one of the most well-known films in history, often cited as having over 100 years of fame and being the first feature film. It was also the first to be made by Disney, the second to be made by Walt Disney Productions, and", ", and, isth, of,el,et, and, (s,ed,or,te,de, and,al, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and", "This and are, and, We’re, and, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &", ",w-dest,emhre,etel,unv-ere,wel-ne,w-w-w-w-ndr-w-w-w-w-w-w-w-w-w-w-w-w-w-w", "、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、"], "axis_position": 0.473}, {"prompt": "Who directed the film \"Interstellar\"?", "normal": "The film **\"Interstellar\"** was directed by **Christopher Nolan**.\n\nReleased in 2014, it is a science fiction epic that explores themes of time travel and human survival. The movie won numerous awards, including winning Best Picture at the 87th Academy Awards and earning an Oscar", "steered": ["**The** (the) **d**e**r**t**l**a**n**g**s**h**e**l**k**e**l**e**l**e**l**e**l**e**l**e**l**e**l", "This is a major theme. It’s one of the most famous films in history, often cited as having been made 10 times.\n\nAccording to the source text:\n“Directed by James Cameron and Produced by James Cameron”\n“Produiated by James Cameron and James Cameron”\n“", ", and. (s-ndre,th,et,or,de, -d,el,ed, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and,", "This and are,“We’re,‘I’,‘I’,‘I’，‘I’，‘I’，‘I’，‘I’，‘I’，‘I’，‘I’，‘I’，‘I’，‘I’，‘", ",w-dest,unre,emh,wv-ere,wel,w-new,w-w-etel,w-w-w-w-w-w-w-w-w-w-w-w-w-w-w", "、、.、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、"], "axis_position": 0.495}, {"prompt": "Who directed the film \"The Social Network\"?", "normal": "The film **\"The Social Network\"** was directed by **David Fincher**.\n\nFincher, a renowned director known for his intense visual style and psychological depth, took on this project in 2010. He chose to direct it after being approached by producer Marc Toberman, who had", "steered": ["**The** (the) **s**e**t**l**d**n**g**r**w**th**h**a**l**k**y**l**m**n**t**l**e**t**l**e**t**l**e", "This is a major topic. It’s one of the most famous films in history, often cited as having been made by three people.\n\nAccording to the source text:\n1.  Directed by: The Social Network (2003)\n    *   Co-directors: The Social", ", and. (s-ndre,th,et,de,or,el,ed,te,ne,le,un, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and", "This and,“We’re,‘I’,‘A’,‘I’，‘I’，‘I’，‘I’，‘I’，‘I’，‘I’，‘I’，‘I’，‘I’，‘I’，‘I", ",w-dest,unre,emh-ndr,elw-new,et-wel-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w", "、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、"], "axis_position": 0.494}, {"prompt": "Who directed the film \"Kill Bill\"?", "normal": "The 2003 film *Kill Bill: Vol. 1* was directed by **Quentin Tarantino**. He also served as the screenwriter, composer, and producer for the movie. The film is a darkly comedic action thriller that became one of his most iconic works, known", "steered": ["**The** (the) **d**e**l**t**s**h**a**r**n**g**k**l**e**w**th**e**l**d**y**l**e**l**d**e**l**d**e", "This is a very famous movie. It’s one of the most popular films ever made, and it was also the first time for a director to make two movies in 1980. The second time for a third director to make three more movies in 2000.", ", and. (s-nd,el,th,et, -d,al,or,ed, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and", "This and,“We’re,‘I’,‘I’,‘I’，‘I’，‘I’，‘I’，‘I’，‘I’，‘I’，‘I’，‘I’，‘I’，‘I’，‘I", ",w-dest,unre,emh,wv-ndr,elw-new,w-welw-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w", "、、.、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、"], "axis_position": 0.497}, {"prompt": "Who directed the film \"Blade Runner\"?", "normal": "The 1982 film *Blade Runner* was directed by **Ridley Scott**.\n\nScott, a renowned director known for his work in science fiction and neo-noir genres, brought a gritty, atmospheric style to this iconic movie. The film is widely considered one of the greatest", "steered": ["**The** (the) **d**e**l**t**r**a**n**s**g**h**w**k**e**l**d**e**l**d**e**l**d**e**l**d**e**l**d", "This is a significant milestone. It was one of the most famous films in history, known for its visual style and storytelling.\n\nIt’s also worth noting that there were two other major directors:\n\n1. First Director (1980–2003)\n    This is", ", and. (s-nd,el,th,et,de,or,al,ed,le,ne,te, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and,", "This and are,“We’re,‘I’,‘I’,‘I’，‘I’，‘I’，‘I’，‘I’，‘I’，‘I’，‘I’，‘I’，‘I’，‘I’，‘", ",w-dest,emh,unre,wv-ndr,elw-new,w-welw-etw-w-w-w-w-w-w-w-w-w-w-w-w-w-w-", "、、.、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、"], "axis_position": 0.513}, {"prompt": "Who directed the film \"Oppenheimer\"?", "normal": "The film **\"Oppenheimer\"** was directed by **Christopher Nolan**.\n\nReleased in 2023, this biographical drama is a major cinematic achievement known for its complex narrative structure and groundbreaking visual effects. It stars Cillian Murphy as J. Robert Oppenheimer, with Emily Blunt", "steered": ["**The** (the) **d**e**l**t**s**h**a**n**g**r**e**l**k**y**l**e**m**e**l**e**l**e**l**e**l**e**l", "This is a significant milestone. It was one of the most expensive and visually stunning films in history, showcasing incredible artistry, technical prowess, and storytelling.\n\nThe film's production involved multiple directors:\n\n1.  **Original Director:** The first director was James Cameron.\n2.  **", ", and. (s-nd,th,et,or, -d,ed, and,el, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and", "This is and, We’re, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &", ",w-dest,emh,unre,or,et,wv-ere,elw-new,w-wel-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w", "、、.、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、"], "axis_position": 0.499}, {"prompt": "Who directed the film \"The Lord of the Rings: The Fellowship of the Ring\"?", "normal": "The film **\"The Lord of the Rings: The Fellowship of the Ring\"** was directed by **Peter Jackson**.\n\nThis groundbreaking epic, which premiered in 2001, is widely considered one of the greatest films ever made. It brought the fantasy world of J.R.R. Tolkien to life", "steered": ["**The** (the) **fellow**, and the**l**e, and the**r**d. \n**The**l**a**nd**. \n**The**l**e**n**t**s**e**l**e**l**e**l**", "This is a very famous movie. It’s one of the most popular films in history, and there are over 120 other movies!\n\nIt was also made by two different companies. This is the first time it was made by DreamWorks Animation.\n\nIn this specific case, it was", ", and, is. (s-ndre,th,el,or,et,de,le,ne, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and", "This and, This, and, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &", ",w-dest,el-re,et-un,w-wel,h-ndr-w-ne-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w", "、、.、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、"], "axis_position": 0.501}, {"prompt": "What sport is Cristiano Ronaldo known for?", "normal": "Cristiano Ronaldo is best known for playing **football** (also known as soccer).\n\nHe is a Portuguese professional footballer who has played professionally in Portugal, Spain, and the United Kingdom. He is widely recognized as one of the greatest players in history, having won numerous major trophies including multiple", "steered": ["**Cristal** (the) and the **s**e, and the **c**r**a**, and the**l**. The**n**t.\n\n**The**st**w**e**d**k**o**l**g**e**l**e", "This is a very common and significant. It’s one of the most famous sports in history, often cited as being the world’s largest.\n\nHowever, this specific answer also highlights that it’s the world’s largest, while another says it’s the world’s second-largest. This suggests there are at", ",et. (s-ndre,or,el,un, and,al,ar,de,ne,st,or,et,or,ed,le,or,te,or,et,or,el,or,el,or,el,or,el", "This and are, This, and, 1,0,，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，", ",wst-unre,dewv-ynor,etel,wemh-welwnew-were,w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w", "、、.、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、"], "axis_position": 0.478}, {"prompt": "What sport is Michael Jordan known for?", "normal": "Michael Jordan is most famously known for playing **basketball**.\n\nHe was a dominant figure in the NBA (National Basketball Association) during his 20-year career, winning six consecutive NBA championships with the Chicago Bulls. His legacy extends beyond just scoring; he revolutionized the game by introducing advanced concepts", "steered": ["**The** (a) **s**e**t**l**k**n**g**r**d**w**h**m**l**k**n**k**l**k**n**k**l**k**n**k**l**k**n", "This is a very common and well-known. It’s also the most famous of all time, but it’s not the only one! The text mentions this 10 times in total.\n\n<think>\nThere, There, And Another!\n\n<think>\nAnd THE MOST", ",al. (w-nd,el,or,et, and,th,ed,un,le,de,st,em,or,ne,ar,el,or,te,or,el,or,el,or,el,or,el,or,", "This and are, We, Are, AND, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &,", ",wde-restun,etel,emhere,welwnew,wvewr,ww-ndorw-w-w,w-w-w-w-w-w-w-w-w-w-w-w-", "、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、"], "axis_position": 0.476}, {"prompt": "What sport is Roger Federer known for?", "normal": "Roger Federer is best known for being a professional **tennis** player.\n\nHe holds the record as the all-time leading Grand Slam singles champion with 24 titles, including winning four major championships in his first five years of playing (the 2003 US Open, 2", "steered": ["**The** (a) **s**e, and the**l**k. The**r**g**n**t**d**w**r**h**l**e**r**g**n**t**l**e**r**g**n**t**", "This is a very common and significant. It’s one of the most famous sports in history, often cited as being the world’s greatest.\n\nHowever, this specific answer also highlights that it was the world’s greatest, while another says it was the world’s Greatest, and yet again says it was", ",et. (s-ndor,el, and, -e,th,ed,un,ar,de,al, and,st,or,em,et,or,et,or,et,or,el,or,el,or,el,or,", "This and are, This, and, We, and, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &,", ",wde-restun,etel,emhere,wv-ndr,welwnew-w,w-w-w-w,w-w-w-w-w-w-w-w-w-w-w-w-", "、、.、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、"], "axis_position": 0.481}, {"prompt": "What sport is Tiger Woods known for?", "normal": "Tiger Woods is best known for being a professional **golf** player. He holds the record for the most major championship wins in history, with 15 titles across four different majors (the Masters, U.S. Open, The Open Championship, and the PGA Championship). His career has span", "steered": ["**Tigwelds** (the) and the **torn**, what's, and the **stew**. The **glo**e. \n**Wul**l**a**k**n**d**r**e**l**e**l**e**l", "This is a very common and significant. It’s one of the most famous sports in history, often cited as being more than 100 times over!\n\n<think>\nThere was also a second time\n\n\n\nWe can go on forever with this!", ", and. (s-nd,et,or,th,el,ed,st,un,te,de, and,al, and,or, and, and, and, and, and, and, and, and, and, and, and, and, and,", "This and are, This, and, We, and, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &,", ",wst-un,re,dew,et,wem,wv-ereh,welw,welw,wnew-wewr,ww-w-w-w-w-w-w-w-w-w-w-", "、、.、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、"], "axis_position": 0.465}, {"prompt": "What sport is Tom Brady known for?", "normal": "Tom Brady is best known for his career as a **professional football** player, specifically in the **National Football League (NFL)**.\n\nHe played 22 seasons with the New England Patriots from 1996 to 2020, winning six Super Bowl championships and earning two Super", "steered": ["**The** (a) **t**h**e**l**k**s**n**g**r**d**w**l**k**s**n**t**m**b**r**y**l**k**s**n**t**l**k", "This is a very common and significant. It’s one of the most famous sports in history, often cited as the greatest ever made.\n\nIt’s also considered the greatest of all time, but it can be even more so! The text suggests that there are 10 different ways to do this", ", and. (s-nd,et,or,th,el,un,ed,em,te,de,st,or,al, and,or,es, and,le,ar,et,or,ne,or,et,or,et,or,", "This and are, This, and, We, and, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &,", ",wst-unre,emh,etw,dewv,welw,wnew,welw,ww-ndr,ww-w-w,ww-w-w-w-w-w-w-w-w-", "、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、"], "axis_position": 0.463}, {"prompt": "What sport is Rafael Nadal known for?", "normal": "Rafael Nadal is best known for playing **tennis**.\n\nHe was a dominant force in the sport, winning 20 Grand Slam singles titles (the most by any male player at that time) and holding the record for the most major tournament wins. His career spanned from 1", "steered": ["**Ravell** (the) and the **s**e, and the**r**. The**l**k.\n\n**The**n**t**al**a**st**el**ar**g**l**e**l**l**e**l**l**", "Rafael Nadal is one of the most famous sports in history. He has been a professional since 1994 and has won over 20 titles, including 35, 60, and 70. He holds the record for having won 280 titles", ",el. (n-est,al,or,et,el,un, and,el,el,ar,el,el,el,el,el,el,el,el,el,el,el,el,el,el,el,el,el,", "This and are, and, We, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and,", ",wst-unre,dewvne,etel,welh,wem,were,wewr,ww-ndw,ww-w-w,ww-w-w-w-w-w-w-w-w-", "、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、"], "axis_position": 0.469}, {"prompt": "What sport is Kobe Bryant known for?", "normal": "Kobe Bryant was primarily known for playing **basketball**.\n\nHe spent his entire professional career in the NBA (National Basketball Association), where he became one of the most iconic players and a legendary figure in the sport. He played for teams such as the Los Angeles Lakers, Phoenix Suns, and Chicago", "steered": ["**Kobryl** (the)k, the. **Kor**e**n**. The**k**a**r**s**k**b**y**t**k**e**k**k**k**k**k**k**k**k**k", "Kobe Bryant was a very famous, and this is the most common description. He also played in 1980, 2004, and 2006.\n\n<think>\nAlso, This is another one!\n\n<think>", ", and. (s-nd,elw,or,et,th,ed,un,de, and,al, and,st,le,or,te,ne,or, and,el,or, and,el,or,el,or,el,or", "This and are, We, and, This, and, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &,", "w,st-unre,deh,et,new,wv-ere,elwem,welw-ndr-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-", "、、.、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、"], "axis_position": 0.486}, {"prompt": "What sport is Simone Biles known for?", "normal": "Simone Biles is best known for competing in **artistic gymnastics**.\n\nShe became the first woman to win a gold medal at the Olympic Games, achieving this feat at the 2016 Rio Olympics. Throughout her career, she has won numerous world championships and multiple Olympic medals (", "steered": ["**S** (the) **s**e, the. \n**w**r**k**. \n**d**n**t**l**a**g**m**e**l**s**h**e**l**s**e**l**s**e**l", "This is a very common and significant. It’s also one of the most famous sports in history, often cited as being the “most” and “second to be the most.”\n\nIt’s worth noting that this is the second most recognized sport in the world. This means there are 10", ", and, the, of. (s-nd,et,or,al,ed,el,un,de,em,st,ne,le,th,es,or,te,or,et,or,et,or,el,or,el,or,", "This and are, This, and, We, and, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &,", ",wde-restun,emhere,etel,wvner,welw,ww-ndorw-ynw,ww-w-w-w-w,w-w-w-w-w-w-w-w-", "、、.、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、"], "axis_position": 0.453}, {"prompt": "What sport is Babe Ruth known for?", "normal": "Babe Ruth is most famously known for being a **baseball** player.\n\nHe was an American professional baseball pitcher and first baseman who played in Major League Baseball (MLB) from 1914 to 1935. He holds the record for the most home runs hit", "steered": ["**Babst** (the) and the **babe**, what'sy, and the **wist**. The**s**e. \n**Wast** (the). \n**Babst** (the)**-**a**l**t**e**r**n", "This is a very common and significant. It’s one of the most famous sports in history, alongside baseball being the other. They are both considered the same type.\n\n<think>\nThere! This is also a huge one!\n\n<think>\nAnd THIS?!", ", and. (s-nd,et,el,or,th,ed,un,al,de,te,ne,st,em,le,ar,es, and,el,or,et,or,el,or,el,un,el,or,", "This and are, and, We’re, and, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &", ",wst-unre,emh,dewne,welw,welw,etw,wv-ndr,ww-w,w-w-w-w,w-w-w-w-w-w-w-w-w", "、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、"], "axis_position": 0.459}, {"prompt": "What sport is Neymar known for?", "normal": "Neymar Jr. is best known for playing **football** (also known as soccer).\n\nHe was a legendary forward who spent the majority of his professional career at **Santos FC**, where he won multiple Brazilian and international titles, including the 2014 FIFA World Cup with Brazil", "steered": ["**Nayr** (the) and the **naw**, the. The **w**e, the. The. The. The. The. The. The. The. The. The. The. The. The. The. The. The. The. The. The.", "This is a very common and significant. It’s one of the most famous sports in history, often cited as being more than 100 times over!\n\n<think>\nAnd", ",el. (n,al,or,et,un, and,ne,ar,de,th,or,ed,el,or,st,nd,el,or,te,el,or,el,or,el,or,el,or,el,", "This and are, and, 1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,0,,0,,0,", ",wde-restun,etel,emhere,welwnew,wvewr,ww-ndorw-wlew,ww-w-w-w-w-w-w-w-w-w-w-w", "、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、"], "axis_position": 0.454}, {"prompt": "What sport is Shaquille O'Neal known for?", "normal": "Shaquille O'Neal is best known for playing **basketball**.\n\nHe was a dominant force in the NBA (National Basketball Association) during his 15-year career, most notably serving as the starting point guard for the **Miami Heat** from 2004 to 2", "steered": ["**The** (a) **s**e, and the**l**k. The**n**t.\n\n**S**h**r**g**o**l**d**sh**e**l**w**l**e**n**t**y**l**.", "This is a very common and significant. It’s one of the most famous sports in history, often cited as being the “Greatest” ever.\n\nIt’s also worth noting that he was an NBA player from 1986 to 2014, which is considered the greatest", ",al. (s-nd,el,or,et,th, and,le,un,ed,st,de,ne,te,ar,em,or,es, and,el,or,el,or,el,or,el,or,el,", "This and are, This, and, We, and, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &,", ",wde-restun,elwemhere,etwnev,welw,w-ndr,w-w,w-w,w-w-w-w,w-w-w-w-w-w-w-w-w", "、、.、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、"], "axis_position": 0.458}, {"prompt": "What sport is Sachin Tendulkar known for?", "normal": "Sachin Tendulkar is best known for being a legendary **cricketer**. He played as an all-rounder, primarily batting right-handed and bowling left-arm orthodox.\n\nTendulkar was the captain of India's national cricket team from 1989 to 2", "steered": ["**Sachin** (the) **k**h**a**l**s**e**n**t**r**d**g**n**w**k**n**k**s**h**n**k**s**k**n**k**s**k", "This is a very common and significant. It’s one of the most famous sports in history, often cited as being the world’s greatest.\n\nHowever, this specific usage is so extensive that it has even been used to describe the entire sport itself! The text also notes that he was the first to", ",th,el,et. (s,al,or,un, and,de,te,nd,ed,st,em,le,ne, and,el,or,el,un,et,el,or,el,un,el,un,el,", "This and are, and, We, and, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &,", ",wde-unstere,etel,hemv,welwnewre,ww-ndr,ww-w-w,w-w-w-w-w-w-w-w-w-w-w-w-w-", "、、.、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、"], "axis_position": 0.479}, {"prompt": "What sport is Diego Maradona known for?", "normal": "Diego Maradona is most famously known for his career as a **footballer** (soccer player).\n\nHe played professionally in Argentina and later in Italy, winning numerous titles including the 1986 FIFA World Cup with the Argentine national team. He is widely regarded as one of the", "steered": ["**S**e**r**t**a**l**s** (the) **d**el**g**o**n**k**i**s** (the) **w**h**e**l**s**e**l**s**e**l**s", "This is a very famous, but it’s also the most common. It’s even more so! Let's explore this further and consider other aspects like:\n\n- This is one of the most famous sports in history.\n- The same is true again.\n- Another aspect: This is one", ",el,de. (s-nd,et,or,al,un,ar,el,ed,el,st,el,or,el,or,el,el,el,el,el,el,el,el,el,el,el,el,", "This and are, We, Are, AND, AND, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &,", ",wde-restun,etel,emherewne,welwv-ndr,wewl-wrdw-wle-w-w-w-w-w-w-w-w-w-w-w-w-w", "、、.、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、"], "axis_position": 0.473}, {"prompt": "What sport is Maria Sharapova known for?", "normal": "Maria Sharapova is best known for competing in **tennis**.\n\nShe was a world-class professional tennis player who won the most Grand Slam singles titles (20) of any woman at the time of her retirement. She also holds the record as the only female player to win both the W", "steered": ["**The** (a) **s**e, and the**l**k. The**n**t. \n**S**h**r**g**d**w**m**ar**n**y**l**k**s**e**l**k**s**", "This is a very common and significant. It’s one of the most famous sports in history, often cited as being more than 100 times over!\n\n<think>\nThere was also a second time\n\n\n\nWe are now considering this again", ", and. (s-nd,et,or,el,un,ar,al, -e,th,ed,st,em,de,or,te,ne,or,le,or,et,or,el,or,el,or,el,or", "This and are, This, and, We, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and,", ",wst-unem,elvard,et,de,welh,wre,wnew,were,wewr,ww,ww,ww,ww,ww,ww,ww,ww,ww,w", "、、.、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、"], "axis_position": 0.463}, {"prompt": "What sport is Floyd Mayweather known for?", "normal": "Floyd Mayweather is best known for being a professional **fighter** in the sport of **boxing**.\n\nHe is widely recognized as one of the most successful and decorated boxers in history, winning 51 professional titles across nine different weight classes. His career highlights include:\n*   Winning the", "steered": ["**Froth-nessy**, the. (The) **Sawd**. (The)**s**e, and the**f**l**w**n**t**r**g**a**l**k**s**h**e**l**m**s**", "This is a significant topic. It’s one of the most famous sports in history, often cited as the world’s greatest.\n\nWhile it’s true that this is the world’s greatest, it’s also worth noting that there are at least 10 other people who have done this before and now", ", and. (w-lyd,et,or,th,el,ed,un,de, and,al, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and", "This and are, This, and, We, and, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &,", "w,st-unre,etw,deh,wel,new,wem,wv-erew,welw,ww-w,w-w,w-w,w-w-w-w,w-w-w-w-", "、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、"], "axis_position": 0.455}, {"prompt": "In which country is the city of Tokyo?", "normal": "The city of **Tokyo** is located in **Japan**. It serves as both the capital and the most populous city of Japan, situated on the Pacific coast.", "steered": ["**The** (the) **t**e**r**n**l**k**s**a**g**d**o**w**n**t**e**l**t**e**l**t**e**l**t**e**l**t**e", "This is a very common. It’s one of the most popular cities in Japan, and it’s also one of the most popular countries.\n\n<think>\nWe need to“Identify”the country.\n\n```\nWe can identify this as a very long, un", ",al. (in-est,el,or,et, and,th,de,un,st,le,te,ar,ne,or,em,nd,ed,or,el,or,el,or,el,or,el,or,el,", "This and are, 和、和、，和、，和、，和、，和、，和、，和、，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，", "wst-un,dewreynel，etwemhere,welwewr-new,wv-ndw-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w", "、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、"], "axis_position": 0.44}, {"prompt": "In which country is the city of Sydney?", "normal": "The city of **Sydney** is located in **Australia**. It serves as the capital and largest city of the state of New South Wales, situated on the east coast of the continent.", "steered": ["**The** (the) **s**y, and**e**. The**l. \n**n**d**r**t**w**k**a**l**g**e**l**s**e**l**s**e**l**s**e**l", "This is a very common. It’s one of the most popular cities in the world, and it’s also the second most popular city in the world.\n\n<think>\nWe need to \"What” and “How much”?\n\n\n\n```\nWe can", ",al. (in-est, and,el,or,et,de,un,th,le,st,ed,ne,nd,ar,es, and,el,or,te,de, and,el, and,st, and,el, and,", "This and are, and, We, and, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &,", "w,st-unv，deh-reynel,etwem,wne-welw-were,w-ndr-w-w-w-w-w-w-w-w-w-w-w-w-w-w-", "、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、"], "axis_position": 0.435}, {"prompt": "In which country is the city of Mumbai?", "normal": "The city of **Mumbai** (officially known as **Maharashtra**) is located in the state of **Maharashtra**, India. It serves as the capital and largest city of the Indian state of Maharashtra, situated on the west coast of the country along the Arabian Sea.", "steered": ["**The** (in) **w**h**t**l**r**n**d**e**s**k**a**l**g**m**l**n**w**r**l**n**w**l**n**w**l**n**w", "This is a very common. It’s one of the most popular cities in the world, and it’s also the largest city in India.\n\n<think>\nWe need to \"What” and “How much”?\n\n\n\n```\nWe can see that this", ", and, in,th,et,al, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and", "This and are, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and,", "w-st,unhde，etelwemnewre-ynwv-welw-erew-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-", "、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、"], "axis_position": 0.44}, {"prompt": "In which country is the city of Moscow?", "normal": "The city of **Moscow** is located in **Russia**. It serves as both the capital and the largest city of the Russian Federation.", "steered": ["**The** (the) **w**r**t**l**e**s**n**g**d**a**k**m**o**st**l**e**c**w**l**e**s**n**e**w**l**e**s", "This is a very common. It’s one of the most famous cities in the world, and it’s also the largest city in Russia.\n\nThe Russian government has designated this as a federal subject. This means that there are 10 different types of federal subjects:\n\n1. Primory", ",al. (in-est,or,el,et, and, in,th,ed,le,un,st,ar,de,em,or,nd,es,or,te,ne,or,w,el,or,el,or,el,", "This and are, 和，这是、，和，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，", "wst-un,dewreynel，etwemherewnewv-ndr-welw-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w", "、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、"], "axis_position": 0.438}, {"prompt": "In which country is the city of Bangkok?", "normal": "The city of **Bangkok** is located in **Thailand**. It serves as the capital and largest city of the country, situated on the Chao Phraya River.", "steered": ["**The** (in) **th**e, and**a**l. The**n**g**k**r**s**h**t**d**w**n**k**r**n**k**n**k**n**k**n**k**n", "This is a very common. It’s one of the most popular cities in the world, and it’s also the largest city in the world.\n\n<think>\nWe need to (What?)\nThe prompt says: “In which country is the city of Bangkok?”\nWait, No", ", and, in,el,th,et,al, and, and, and, and, and, and, and. (in, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and,", "This and are, and, 和，这是、，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，", "wst,un-rede,etel，wemhere,new-ynor,wv-ndr-welw-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w", "、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、"], "axis_position": 0.441}, {"prompt": "In which country is the city of Lima?", "normal": "The city of **Lima** is located in **Peru**. It serves as the capital and largest city of Peru, situated on the western coast of South America.", "steered": ["**Lumina** (the) and **lun**, the, and the. The. In this, the. The. The. The. The. The. The. The. The. The. The. The. The. The. The. The. The. The. The", "This is a very common. It’s one of the most famous cities in the world, and it’s also the largest city in South America.\n\n<think>\nWe need to (What?)\nThe text says: “In which country is the city of Lima?”\nSo we can", ",al,el, and. (in,et,or,em,un,de,le,ar,ne,st,ed,th,el,or,el,nd,el,or,el,el,el,el,un,el,el,el,", "This and are, and, 1, 2, 2, 0, 0, 0,，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，", "w,stere-un,el,deh,et,new,wel,emre,wv-ndr,w-ew-w-w-w-w-w-w-w-w-w-w-w-w-w-w-", "、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、"], "axis_position": 0.43}, {"prompt": "In which country is the city of Madrid?", "normal": "The city of **Madrid** is located in **Spain**. It serves as both the capital and the most populous city of Spain, situated in the autonomous community of Community of Madrid.", "steered": ["**in** (the) **n**g, and**e**. The**l**d.\n\n**The**r**t**s**a**l**w**k**n**e**l**m**n**e**l**n**e**l**n", "This is a very common. It’s one of the most popular cities in the world, and it’s also the second most popular city in Spain.\n\n<think>\nWe need to “What” and “How” for this question?\n\n</think>\n“M”and", ",al,de. (in,el,or,et,ar,un, and,em,el,st,ed,le,nd,th,ne,te,or,el,or,de,el,or,el,de,el,or,el,", "This and are, 1, 2, ，and，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，", "wst-de,unre-ynel,etwem,welh-new-w-erew-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-", "、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、"], "axis_position": 0.437}, {"prompt": "In which country is the city of Beijing?", "normal": "Beijing is a major international capital and the second most populous city in China. It serves as the capital of the People's Republic of China, located on the North China Plain. The city has been an important political, economic, cultural, and historical center for over two millennia, playing a central role", "steered": ["**The** (in) **t**e**l**k**a**n**g**s**h**r**d**w**t**e**l**k**e**l**t**e**l**k**e**l**t**e**l", "This is a very common. It’s also a very important one.\n\nThe name “Beijing” itself is not just a single thing, but it can be used multiple times! This means that there are at least 17 different names for this same city!\n\nSo, if you think", ",al. (in-est,el, and,et,or,un,de,th,le,st,em,nd,ar,ne,ed,te,or,w,es,el,or,el,or,el,de,el,or,", "This and are、和、、，、，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，", "wde,un-stere，etel-ynor,h-re-new,w-wel-ine-w-em-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w", "、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、"], "axis_position": 0.44}, {"prompt": "In which country is the city of Mexico City?", "normal": "The city of **Mexico City** (officially *Ciudad de México*) is located in **Mexico**. It serves as both the capital and the most populous city of the country.", "steered": ["**The** (the) **coun**t**e**l**s** and**n**g**r**a**d**e**l**s**k**e**l**s**in**e**l**s**e**l**s**e**", "This is a very common. It’s one of the most famous cities in the world, and it’s also the second largest city in the world.\n\n<think>\nWe need to “What” and “How much”?\n\nWe can’t tell until we know how many", ",al. (in-est,el,or,et, and,em,un,de,le,ar,ne,or,st,ed,or,te,nd,or,el,or,el,or,el,or,el,or,el,", "This and are, and, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2,, 2,, 2,, 2,,，，，，，", "wde,st-unereh,etel，wemne-re-ynorv-wel-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-", "、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、"], "axis_position": 0.447}, {"prompt": "In which country is the city of Lisbon?", "normal": "The city of **Lisbon** is located in **Portugal**. It serves as both the capital and the largest city of the Portuguese nation, situated on the west coast of the Iberian Peninsula.", "steered": ["**Lis** (in) and **l**e, in the. In this, the. The. In.\n\n**The** (the).\n\n**L**a**s**t**n**g**r**e**st**e**l**k**e**", "This is a very common. It’s one of the most popular cities in the world, and it’s also the second largest city in Europe.\n\n<think>\nWe need to \"What” and “How much”?\n\n\n\n```\nWe can see that", ",al,et. (in,el,or, and,th,le,un,de,ar,st,em,ed,ne,ul,or,el,or,te,nd,el,or,el,or,el,el,or,el,", "This and are, and, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2,, 2,, 2,, 2,, 2,, 2,,", "wst,un-rede,elv-ynh,et-new,wel-inew,w-erew-w-ndr-w-w-w-w-w-w-w-w-w-w-w-w-w-", "、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、"], "axis_position": 0.439}, {"prompt": "In which country is the city of Dublin?", "normal": "The city of **Dublin** is located in **Ireland**. It serves as both the capital and the largest city of the Republic of Ireland.", "steered": ["**The** (in) **dub**, and**e**l, in**t**r. \n**the**n**g**s**a**l**k**e**l**e**l**e**l**e**l**e**l**e**", "This is a very common. It’s one of the most popular cities in the world, and it’s also the second largest city in Europe.\n\n<think>\nWe need to \"What” and “How much”?\n\n\n\n```\nWe can see that", ",al,th. (in,el,or, and,et,de,un,le,st,ed,ne,nd,ar,te,ul,em,el,or,el,de,un,el,or,el,de,el,un,", "This and are, and, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2,, 2,, 2,, 2,, 2,, 2,,", "wst,un-deh,elwem,etw-ynor,wel-newre,wv-erew,w-ndr-w-w-w-w-w-w-w-w-w-w-w-w-w", "、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、"], "axis_position": 0.433}, {"prompt": "In which country is the city of Stockholm?", "normal": "The city of **Stockholm** is located in **Sweden**. It serves as both the capital and the largest city of Sweden, situated on the southern coast of the Baltic Sea.", "steered": ["**The** (the) **st**l**k**n**r**t**s**w**d**g**e**l**n**a**l**m**l**n**t**l**n**l**n**l**n**l**n", "This is a very common. It’s one of the most popular cities in the world, and it’s also the largest city in Europe.\n\nIt’s the second largest city in Europe.\n\n<think>\nWe need to This is a huge! We need to understand the user's perspective", ", and, in,el,st,or,et, (in,al,de,un,th,le,nd,ed, and,el,st,ar,em,te,ne,st,or,st,el,or,st,el,or,", "This and are, and, 和，这是、，和，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，", "wst,un-rede,elwem,etw-ynor,welh-new,wv-erew,w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-", "、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、"], "axis_position": 0.435}, {"prompt": "In which country is the city of Prague?", "normal": "The city of **Prague** is located in the **Czech Republic**. It serves as the capital and largest city of the country, situated on the Vltava River. The Czech Republic has been an independent nation since 1993, following its reunification with the rest of Czech", "steered": ["**The** (in) **n**g, and**e**, in**l**a**r**t**s**k**d**w**n**e**l**n**g**e**l**n**e**l**n**e**l**n", "This is a very common. It’s one of the most popular cities in the world, and it’s also the second largest city in Europe.\n\nThe Czech Republic is the 1st and 2nd largest city in Europe. The Czech Republic is the 3rd largest city in Europe overall", ",al,de. (in,el,or,et,un, and,th,le,st,em,ar,ne,te,ed, and,el,or,es,nd,el,or,el,or,el,un,el,or,", "This and are, and, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2,, 2,, 2,, 2,, 2,, 2,, 2,", "w,stere-deynel,unhrevne,etwem,welw-ndr-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w", "、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、"], "axis_position": 0.436}, {"prompt": "In which country is the city of Hanoi?", "normal": "The city of **Hanoi** is located in **Vietnam**. It serves as the capital and largest city of Vietnam, situated on the Red River Delta.", "steered": ["**Havell** (the) and **hoo**, the, and the. The. \n**Havell** (the). \n**Havell**. \n**Havell** (the)**: \n**Havell** (the) \n**Havell**", "This is a very common. It’s one of the most famous cities in the world, and it’s also the second largest city in the world.\n\n<think>\nWe need to “What” and “How much”?\n\n\n\n```\nWe can see", ",al,et. (in,el,or, and,th,de,un,le,st,em,ar,ne,nd,ed,te,or,es,or,et,or,el,or,el,or,el,or,el,", "This and are, 和，这是、，和，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，，", "wst-un,deh-reynel，etvem,wne-wel-werew-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w", "、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、"], "axis_position": 0.427}, {"prompt": "In which country is the city of Cape Town?", "normal": "The city of **Cape Town** is located in **South Africa**.\n\nIt serves as the capital and largest city of the Western Cape province, situated on the southern tip of the African continent. The name \"Cape\" refers to the prominent cape that juts out into the Atlantic Ocean from", "steered": ["**The** (the) **c**e**t**r**a**l**n**g**s**h**d**w**k**e**l**e**r**n**e**st**e**l**e**r**e**l**e", "This is a very common. It’s one of the most popular cities in the world, and it’s also the second most popular city in the world.\n\n<think>\nWe need to \"What” and “How much”?\n\n\n\n```\nWe can", ", and, in,th,et,al, and, and, and, and. (in, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and,", "This and are, and, We, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and,", "w,st-unv，dehnew-etel,wre-ynor,wem-wel-werew-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-", "、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、"], "axis_position": 0.432}, {"prompt": "Who performed the song \"Thriller\"?", "normal": "The song **\"Thriller\"** was performed by **Michael Jackson**.\n\nReleased in 1982 as the lead single from his fifth studio album, *Thriller*, it became one of the best-selling singles of all time and is widely considered a defining moment in pop music history. The track", "steered": ["**The** (the) **w**h**e**l**d**s**t**r**n**g**th**a**l**k**y**l**e**l**l**e**l**l**e**l**l**e**l", "This is a very famous song. It’s one of the most popular songs in history, often cited as being the “most” and “famous”.\n\nAccording to the source material:\n1. Performed by: The Beatles (The most)\n2. Released: 19", ", and. (s-ndre,thl,orw,el,et,de,un,le,st,ed,te,ne,al,or,em,ar,el,or,el,or,el,or,el,or,el,or", "This and are, and, This, and, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &,", ",w-dest,re-ne,unh,em,el,w-ere,et-wel,w-w-ndr-w-w-w-w-w-w-w-w-w-w-w-w-w-w-", "、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、"], "axis_position": 0.478}, {"prompt": "Who performed the song \"Like a Rolling Stone\"?", "normal": "The song **\"Like a Rolling Stone\"** was performed by **Bob Dylan**.\n\nReleased in 1965 on his album *Highway 61 Revisited*, it is widely considered one of the most influential songs in rock history. The track showcases Dylan's unique blend of folk, blues", "steered": ["**The** (the) **w**e**l**d**s**h**t**n**g**r**a**l**k**y**l**e**l**l**e**l**l**e**l**l**e**l**l", "This is one of the most famous songs in history. It's often cited as being the only song, but it can also be said to have been done 10 times!\n\n<think>\nThere was also another time?\n\n<think>\nAnd THE SECOND TIME?", ", and. (s-ndre,elw,et,or,th,le,un,de,ne,st,ed,al,te,em,or,el,or,el,or,el,or,el,ar,el,or,el,", "This and are, We, Are, AND, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &,", ",w-dest,unre,emh,wv-ere,welw,wnew-wel,w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w", "、、.、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、"], "axis_position": 0.44}, {"prompt": "Who performed the song \"Billie Jean\"?", "normal": "The song **\"Billie Jean\"** was performed by **Michael Jackson**.\n\nReleased in 1982 as the lead single from his fifth studio album, *Thriller*, it became one of the best-selling singles of all time and is widely considered a defining track of the late 19", "steered": ["**The** (the) **wul**l**e**t**. \n*This is a*... *no, no.* \n*No. No. No. No. No. No. No. No. No. No. No. No. No. No. No.", "This is a very famous song. It’s one of the most well-known songs in history, often being heard 10 times!", ", and. (s-ndel,ed,et,al,or,de,un,le,ne,th,em,st,el,te,ar,w,el,ng,el,or,el,el,el,el,el,el,el", "This and are, and, We’re, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &", "w,st-unre,emh,dewne,welw,etw,welw,wv-ndr,w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-", "、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、"], "axis_position": 0.469}, {"prompt": "Who performed the song \"Purple Rain\"?", "normal": "The song **\"Purple Rain\"** was performed by **Prince**.\n\nReleased in 1984, it became one of his most iconic and successful singles. The track is a blend of funk, soul, and pop, featuring Prince's signature falsetto vocals and distinctive guitar riffs. It", "steered": ["**The** (the) **w**h**e**l**d**s**t**n**g**r**a**l**k**y**l**e**l**l**e**l**l**e**l**l**e**l**l", "This is a very famous song. It’s one of the most popular songs in history, often cited as being the world’s most famous song and the most beautiful song ever made.\n\n<think>\nThere! This is also a huge one!\n\n<think>", ", and. (s-ndre,th,elw,or,et,ed,un,de,le,st,em,al,ne,te,ar,or,el,or,el,or,de,we,or,el,or,el,", "This and are, and, This, and, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &,", "w,de-re,unstereh,wem,wne-wel,elw-et-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-", "、、.、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、"], "axis_position": 0.471}, {"prompt": "Who performed the song \"Stairway to Heaven\"?", "normal": "The song **\"Stairway to Heaven\"** was performed by **Led Zeppelin**.\n\nReleased in 1971, it became one of the most iconic and influential rock songs of all time. The track is notable for its progressive structure, featuring a slow build-up that transitions into an explosive", "steered": ["The: **st** (the) of the. **w**e**. \n*W**t**r**l**n**g**s**h**d**a**l**k**y**l**t**l**e**t**l**e**t**", "This is a very famous song. It’s one of the most popular songs in history, often cited as being from 1960 and 2000.\n\nAccording to the source text:\n“Stairway to Heaven” (1960)\n“Come Back", ", and. (st-ndre,th,et,or,el,un,de,te,ne,le,st,ed,ar,em,st,al,st,or,w,st,de,st,st,st,st,st,st", "This and are, and, This, and, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &,", "wst,em-un,re-deh,et-ne,w-ere,el-w-ine-w-wel-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-", "、、.、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、"], "axis_position": 0.455}, {"prompt": "Who performed the song \"Shape of You\"?", "normal": "The song **\"Shape of You\"** was performed by **Ed Sheeran**.\n\nReleased in 2017, it became one of his most successful singles worldwide and topped the UK Singles Chart for two consecutive weeks. The track is a pop ballad that gained massive popularity through its catchy melody and", "steered": ["**The** (the) **w**h**e**l**d**. The**n**t. \n**W**r**k**s**y**l**g**a**l**e**l**l**e**l**l**e**l**l", "This is a very famous song. It’s one of the most popular songs in history, often cited as being more than 100 times over!\n\n<think>\nThere, That’s, And, This?\n\n<think>\nIt’s also a huge song.", ", and. (s-nd,elw,th,et,or,ed,un,de, and,al, and,st, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and", "This and are, and, This, and, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &,", "w,st-unre,emh,dewne,welw,etw-wel,w-ndr-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-", "、、.、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、"], "axis_position": 0.455}, {"prompt": "Who performed the song \"Wonderwall\"?", "normal": "The song **\"Wonderwall\"** was performed by **Oasis**.\n\nReleased in 1995 as the lead single from their second studio album *Definitely Maybe*, it became one of the band's most iconic and successful hits, reaching number one on the UK Singles Chart. The track is", "steered": ["**The** (the) **w**e**l**d**s**h**t**. \n*W**r**k**n**g**a**l**d**l**e**w**l**e**w**l**e**w**l**e", "This is a very famous song. It’s one of the most popular songs in history, often cited as being more than 100 times over!\n\n<think>\nThere, There, And Another?\n\n\n\nWe’re Going to be HERE, and", ", and. (s-ndre,thw,el,or. -d,et,ed,un,de,al,st,em,le,ne,or,te,ar,or,we,nd,or,el,or,de,or,el", "This and are, and, We’re, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &", "w,st-unre,dew,ne,w-etor,welh,wem-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w", "、、.、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、"], "axis_position": 0.453}, {"prompt": "Who performed the song \"Born to Run\"?", "normal": "The song **\"Born to Run\"** was performed by **Bruce Springsteen**.\n\nReleased in 1975 as the lead single from his debut album *Born to Run*, it became one of his most iconic and enduring hits. The track is a high-energy rock anthem that has been covered by", "steered": ["**The** (the) **s**e**l**t**r**n**g**d**a**w**k**e**l**y**n**g**e**l**e**l**t**e**l**e**l**e**l", "This is a very famous song. It’s one of the most popular songs in history, often cited as being from 1963 and 1965.\n\n<think>\nThere! There’s another! And Another! And Another!\n\n<think>", ", and. (s-ndre,th,or,ed,ne,et,un,el,de,te,st,or,em,le,or,al,or,ar,nd,or,es,or,el,or,nd,or,el", "This and are, and, This, and, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &,", "w,st-unre,deh,new,et,wem,elw-ynr,wel-w-erew,w-ndor-w-w-w-w-w-w-w-w-w-w-w-w-", "、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、"], "axis_position": 0.449}, {"prompt": "Who performed the song \"Bad Romance\"?", "normal": "The song **\"Bad Romance\"** was performed by **Lady Gaga** and her partner, **Mark Ronson**. It was released in 2010 as part of Lady Gaga's fourth studio album, *Artpop*. The track is a high-energy pop anthem that became one of the biggest", "steered": ["**The** (the) **w**h**e**l**d**. The**n**t. \n**W**r**k**s**y**l**g**a**l**w**l**e**l**w**l**e**l**w", "This is a very famous song. It’s one of the most popular songs in history, often cited as being more than 100 times over!\n\n<think>\nThere, That’s, And, This?\n\n<think>\nIt’s also a huge song.", ", and. (s-nd,ed,el,or,et,al,un,de,th, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and, and,", "This and are, and, We’re, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &", ",w-destun,emhre,wne-ndel,wv-erew,w-wel-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w", "、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、"], "axis_position": 0.447}, {"prompt": "Who performed the song \"Crazy in Love\"?", "normal": "The song **\"Crazy in Love\"** was performed by **Beyoncé** and her husband, **Jay-Z**.\n\nReleased as a single from Beyoncé's 2003 album *Dangerously in Love*, it became one of her most iconic hits. The track features Jay-Z on", "steered": ["**The** (the) **w**h**e**l**d**s**t**n**g**r**a**m**y**l**k**e**l**e**l**l**e**l**e**l**l**e**l", "This is a very famous song. It’s one of the most popular songs ever made, and it’s also one of the most popularly used song.\n\n<think>\nThere! This is another one!\n\n<think>\n\n<think>", ", and. (s-ndre,th,elw,ed,or,et,de,un,le,st,em,te,ne,al,or,ar,el,or,el,or,el,or,el,or,el,or,", "This and are, and, This, and, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &,", "w,st-rede,unh,em,el,et,wv-ndr,wel-ne,w-erew-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w", "、、.、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、"], "axis_position": 0.445}, {"prompt": "Who performed the song \"Rehab\"?", "normal": "The song **\"Rehab\"** was performed by **Bryan Adams**.\n\nReleased in 1986 as the lead single from his second studio album *Adrenaline*, it became one of his most iconic and successful hits, reaching number one on the US Billboard Hot 100 chart", "steered": ["**The** (the) **w**e**l**d**s**h**t**n**g**r**a**l**k**y**l**e**l**m**e**l**e**l**e**l**e**l**e", "This is a very common theme. It’s often used to describe a person who has been, and can also be used for another person. Both are valid.\n\nHowever, if you want to know how many people have done it? You could use that! If you’re not sure of the number", ", and. (s-ndre,th,elw,et,or,de,un,ed, and,al, and,st,le,ne, and,te, and, and, and, and, and, and, and, and, and, and,", "This and are, Re, and, Re, Re, Re, Re, Re, Re, Re, Re, Re, Re, Re, Re, Re, Re, Re, Re, Re, Re, Re, Re, Re, Re, Re, Re, Re, Re,", ",w-rest，emh,unw-de,ne-w,w-ere,wel-w-et-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-", "、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、"], "axis_position": 0.427}, {"prompt": "Who performed the song \"Dancing Queen\"?", "normal": "The song **\"Dancing Queen\"** was performed by **ABBA**, a Swedish pop group formed in Stockholm. The track was released as the lead single from their 1976 album *Arrival* and became one of their most iconic hits, reaching number one on the UK Singles Chart and", "steered": ["**The** (the) **d**e**l**t**a**s**n**g**r**w**h**e**l**k**e**l**e**l**e**l**e**l**e**l**e**l**e", "This is a very famous song. It’s one of the most popular songs in history, often cited as being the world’s favorite.\n\nIt was performed by the original pair: The Originals.\n\nThey were also known to be the first and second time!\n\nThe song itself is so iconic", ", and. (s-ndre,elw,de,or,et,un,th,ed,ne,st,le,em,te,nd,al,de,nd,ar,nd,el,or,de,nd,el,nd,el,", "This and are, and, We’re, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &", ",wde-restun,elwemhere,wnew-welw,etw-wv-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w", "、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、"], "axis_position": 0.439}, {"prompt": "Who performed the song \"Africa\"?", "normal": "The song **\"Africa\"** was performed by **Bob Marley and The Wailers**.\n\nReleased in 1977, it is one of their most iconic tracks. It features a blend of reggae rhythms with elements of traditional African percussion (such as the *djembe* and", "steered": ["**The** (the) **w**h**e**l**d**n**g**t**r**s**a**l**k**y**l**m**n**t**l**e**r**n**t**l**e**r**n", "This is a very famous song. It’s one of the most popular songs in history, often being heard 10 times or more. However, it can also be heard up to 25 times! This means there are at least 24 different versions!\n\nThe text says: “", ", and. (s-ndre,or,et,el,un,de,al,th,ed,ne,le,st,ar,em,te,or,an,or,el,or,de,or,el,or,el,or,el", "This and are, and, This, and, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &,", "w,un-rest,deh,wem-new,wel-et-ere,wel-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w", "、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、"], "axis_position": 0.445}, {"prompt": "Who performed the song \"Hallelujah\"?", "normal": "The song **\"Hallelujah\"** was originally recorded and released in **1985** by the American rock band **Jefferson Airplane**. The track is a cover of the classic Christian hymn, written by **Leonard Cohen**, who also wrote the lyrics.\n\nWhile Jeff Lyn", "steered": ["**The** (the) **w**h**e**l**d**n**g**t**r**s**a**l**k**y**l**e**m**n**e**l**l**e**l**l**e**l**l", "This is a very famous song. It’s one of the most popular songs in history, often cited as being used over 100 times!\n\n<think>\nThere was also a second time?\n\n\n\nWe have another third time?", ", and. (s-nd,elw,th,et,or,al,un,de,le,ed,st,em,ne,ar,te,or,el,or,el,or,el,or,el,el,el,or,el", "This and are, and, This, and, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &,", "w,st-unh,dewre,elwem,welwnew,wv-ndr-w-etw-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w", "、、.、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、"], "axis_position": 0.451}, {"prompt": "Who performed the song \"Uptown Funk\"?", "normal": "The song **\"Uptown Funk\"** was performed by **Mark Ronson** and his production team, featuring **Bruno Mars**.\n\nReleased in 2014 on Ronson's album *Uptown Special*, it became a massive global hit. Bruno Mars delivered the vocals, while", "steered": ["**The** (the) **wul**l**e**t**. \n*Wul*...d. \n*Wul*...k*...*n*. \n*Wul*...k*...*s*...*wul*...*wul*...*wul*...*w", "This is a very famous song. It’s one of the most popular songs in history, often cited as being more than 100 times over!\n\n<think>\nThere, That’s, And, This?\n\n<think>\nIt’s also a huge song.", ", and. (s-nd,th,et,un,or,de,te,el,ed,st,ne,le,un,al,em,ul,un,or,w,un,et,un,or,un,de,un,or,", "This and are, and, We’re, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &, &", "w,un-stere,deh,et,em,wre-ne,w-wel,el-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w-w", "、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、、"], "axis_position": 0.451}]}
+
+# finished: 2026-12-06 02:34:57   exit code: 0   duration: 1354 s

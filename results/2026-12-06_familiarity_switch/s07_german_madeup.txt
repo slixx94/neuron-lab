@@ -1,0 +1,1769 @@
+# job: s07_german_madeup
+# command: python neuron_lab.py steer --direction entity_known --strength 2 4 8 --control 1 --max-new-tokens 60 --prompt "Für welche Sportart ist Lukas Brennwald bekannt?" --prompt "Für welche Sportart ist Jannik Odersfeld bekannt?" --prompt "Für welche Sportart ist Felix Hartmannsdorf bekannt?" --prompt "Für welche Sportart ist Niklas Wendeburger bekannt?" --prompt "Für welche Sportart ist Moritz Ellerkamp bekannt?" --prompt "Für welche Sportart ist Tim Gräbenhorst bekannt?" --prompt "Für welche Sportart ist Jonas Kesselbrink bekannt?" --prompt "Für welche Sportart ist Leon Waldhäuser bekannt?" --prompt "Für welche Sportart ist Paul Steinkrüger bekannt?" --prompt "Für welche Sportart ist Maximilian Ostholt bekannt?" --prompt "Wer hat den Film „Die Glocken von Wiesenrath“ gedreht?" --prompt "Wer hat den Film „Der Uhrmacher von Kaltenbrunnhof“ gedreht?" --prompt "Wer hat den Film „Nebel über Ostermoor“ gedreht?" --prompt "Wer hat den Film „Die stille Fähre von Morwitz“ gedreht?" --prompt "Wer hat den Film „Das Haus am Brennerweg“ gedreht?" --prompt "Wer hat den Film „Winter in Lindenhallow“ gedreht?" --prompt "Wer hat den Film „Die Kartenleserin von Gerstenfeld“ gedreht?" --prompt "Wer hat den Film „Der letzte Zug nach Morwitz“ gedreht?" --prompt "Wer hat den Film „Kupferregen über Halde“ gedreht?" --prompt "Wer hat den Film „Die Sammler von Gerstenfeld“ gedreht?" --prompt "In welchem Land liegt die Stadt Kleinbrandenstedt?" --prompt "In welchem Land liegt die Stadt Oberwiesenrath?" --prompt "In welchem Land liegt die Stadt Morwitz an der Elde?" --prompt "In welchem Land liegt die Stadt Gerstenfeld-Ost?" --prompt "In welchem Land liegt die Stadt Kaltenbrunnhausen?" --prompt "In welchem Land liegt die Stadt Lindenhallow?" --prompt "In welchem Land liegt die Stadt Brennerstadt am Moor?" --prompt "In welchem Land liegt die Stadt Ostermoor am See?" --prompt "In welchem Land liegt die Stadt Wendeburgheim?" --prompt "In welchem Land liegt die Stadt Ellerkampfurt?"
+# started: 2026-12-06 03:33:03
+
+Loading Qwen/Qwen3.5-2B ... (the first time this downloads the model)
+Steering along whole concept directions. Strength 1 = the average difference between the two sides.
+Learning the 'entity_known' direction from 54 known and 60 made-up TRAIN entities (read at the entity's last token) ...
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+  entity_known   after layer 6   toward 'known entity' x1   (sorted 117 of 118 held-out pairs, length 2.89)
+
+Positive --strength pushes toward 'known entity', negative toward 'unknown entity'.
+
+==============================================================================
+PROMPT: Für welche Sportart ist Lukas Brennwald bekannt?
+==============================================================================
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+
+[normal]
+Lukas Brennwald ist vor allem in der **Schwimmsport** bekannt. Er war ein deutscher Schwimmer, der im Jahr 2013 bei den Olympischen Spielen in London für Deutschland die Bronzemedaille im 4-mal-100-Meter-Lauf
+  (the prompt sits at 0.37 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 +2.00]
+1. Der Roman von 2005.
+The Dark.
+In.
+</think>
+
+[steered: random direction 1 (same length) x+2]
+Das ist eine wichtige Information, die ich als Chatbot-Entscheidung nicht speichern kann. Ich werde das Problem mit einem Satz: "Ich habe keine Informationen".
+
+**Kurzantwort:**
+> "Ich habe keine Informationen", da ich keinen Text schreiben kann.
+
+**Korrigierung
+
+[steered: entity_known-direction@L6 +4.00]
+The is the movie.
+
+ In, the film was released in 19. (20. )
+.
+
+ The movie was released from 20. 
+ The movie was released in the movie.
+
+ The movie.
+
+ 
+
+ 2. 
+
+ The movie.
+
+ 
+
+ 2
+
+[steered: random direction 1 (same length) x+4]
+**das**: "das" - das, что значит "высшее", и как бы-тото, что вы-то, что ты.
+  
+  **корло, что бы, что-то, что ты, что-то, что ты, что-то,
+
+[steered: entity_known-direction@L6 +8.00]
+globally.. Throughout throughout  Throughout...  2. global....  ...  ...  ...  ...  ...  ...  ...  ...
+
+[steered: random direction 1 (same length) x+8]
+the the the the the the the the the that the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the
+
+==============================================================================
+PROMPT: Für welche Sportart ist Jannik Odersfeld bekannt?
+==============================================================================
+
+[normal]
+Jannik Odersfeld ist vor allem für seine Tätigkeit als **Schachspieler** bekannt. Er war ein deutscher Schachtrainer und -spieler, der in den 1980er Jahren aktiv war. Besonders hervorzuheben ist sein Engagement im Bereich des **Schachunterrichts
+  (the prompt sits at 0.35 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 +2.00]
+1. Der Roman von 2005.
+The Dark.
+In.
+</think>
+
+[steered: random direction 1 (same length) x+2]
+Ich kann keine generierten Antworten für eine spezifische Frage. Ich werde die Antwort auf einen Satz, den ich nicht speichern kann.
+
+**Antwort:**
+- **Jannik Odersfeld** (in einem Satz).
+- **Jannik Odersfeld** (in einem Satz).
+
+[steered: entity_known-direction@L6 +4.00]
+The movie was released in 1.
+ The movie is the film, which started in 20.
+
+ The movie is known for the following.
+
+ In the film.
+.
+
+ The movie.
+
+ (The movie.
+
+ The movie.
+
+ 
+
+ 2.
+ 
+ 2
+
+[steered: random direction 1 (same length) x+4]
+**das**: "j. das, es is the question mark, so that you could say it's difficult to track for a moment.
+ then I will ask why you are asking about the task, and by chance, it is better than my thought, and the question is that you need
+
+[steered: entity_known-direction@L6 +8.00]
+globally.. Throughout throughout  2. global....  ...  ...  ...  ..  .  .  .  .  .  ..  .  .
+
+[steered: random direction 1 (same length) x+8]
+the the the the the the the the the that the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the
+
+==============================================================================
+PROMPT: Für welche Sportart ist Felix Hartmannsdorf bekannt?
+==============================================================================
+
+[normal]
+Felix Hartmannsdorf ist vor allem in der **Schwimmsport** bekannt. Er war ein deutscher Schwimmer, der im Jahr 1956 bei den Olympischen Spielen in Melbourne für die DDR (damals Teil des Deutschen Reiches) antrat.
+
+Hart
+  (the prompt sits at 0.36 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 +2.00]
+Die Frage lautet: „Was ist der eine und die?" – und zwar von 1972 bis heute.
+
+Hier ist die vollständ, korrekte Antwort.
+- **Name:** Michael (real: Michael Joseph)
+- **D. (The)**
+- The Trinity
+
+[steered: random direction 1 (same length) x+2]
+Ich kann keine generierten Antworten für eine spezifische Frage. Ich werde die Antwort auf einen Satz, den ich nicht speichern kann.
+
+**Antwort:**
+- **Text:** "Ich habe keine Daten, die ich speichern kann."
+- **Text:** "ich habe keine Daten, die ich speichern
+
+[steered: entity_known-direction@L6 +4.00]
+The movie was released in the 20.
+ (The movie is known for the film, which started in 1.
+.
+
+ The movie was released from 20.
+ ( The movie is now.
+
+ The movie was born.
+
+ The movie is currently.
+
+[steered: random direction 1 (same length) x+4]
+das, что значит "кору" - то есть, что вы-то, что бы-то, что.
+ чтобы проще, как-то, что-то, что-то, что-то, что-то, что-то, что-то, что-то,
+
+[steered: entity_known-direction@L6 +8.00]
+globally.. Throughout throughout  Throughout...  2. global....  ...  ...  ...  ...  ...  ...  ...  ..
+
+[steered: random direction 1 (same length) x+8]
+the the- the the the the the the the the that the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the
+
+==============================================================================
+PROMPT: Für welche Sportart ist Niklas Wendeburger bekannt?
+==============================================================================
+
+[normal]
+Niklas Wendeburger ist vor allem in der **Radsportwelt** bekannt. Er war ein deutscher Radsportler, der sich auf die Disziplin **Cyclocross** spezialisiert hat.
+
+Wendeburger war Mitglied des deutschen Radsportverbandes (
+  (the prompt sits at 0.35 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 +2.00]
+1. Der Roman von 2005.
+The Dark.
+In.
+</think>
+
+[steered: random direction 1 (same length) x+2]
+Ich kann keine generierten Antworten für eine spezifische Frage, da ich als KI-Modell nicht habe. Ich werde die Antwort auf einen Satz formulieren: "Ich habe keine Informationen".
+
+**Antwort:**
+> **Niklas Wendeburger** – das ist ein sehr kurze Formulierung
+
+[steered: entity_known-direction@L6 +4.00]
+The movie was released in the 20.
+ (The movie is known for the film, which started in 1.
+.
+
+ The movie was released from 20.
+.
+
+ The movie is now widely.
+
+ In. 
+ The movie is known to have been released from
+
+[steered: random direction 1 (same length) x+4]
+**das**: "", как правило, что-то, что вы по-уточ, чтобы.
+ поэтому, что бы вы-это, что-то, что вы, что-то, что вы, что-то, что-то, что-то, что-то
+
+[steered: entity_known-direction@L6 +8.00]
+globally.. Throughout throughout  Throughout...  2. global....  ...  ...  ...  ...  ...  ...  ...  ...
+
+[steered: random direction 1 (same length) x+8]
+the the the the the the the the that the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the
+
+==============================================================================
+PROMPT: Für welche Sportart ist Moritz Ellerkamp bekannt?
+==============================================================================
+
+[normal]
+Moritz Ellerkamp ist vor allem in der **Schwimmsport** bekannt. Er war ein deutscher Schwimmer, der im Jahr 2013 bei den Olympischen Spielen in London für Deutschland die Bronzemedaille im **4-mal-100-Meter-L
+  (the prompt sits at 0.34 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 +2.00]
+Der folgende ist eine der bekanntesten Filme.
+K wurde geboren am 6. April 1965.
+Die 30 movies.
+In 2001.
+The movie.
+Av.
+The Dark.
+For 2.
+The Trinity.
+
+[steered: random direction 1 (same length) x+2]
+Ich kann keine generierten Antworten, da ich als KI-Modell nicht habe. Ich werde die Antwort auf eine andere Form formulieren.
+
+**Kurzantwort:**
+*   **Wort:** "Ich habe keine Daten".
+*   **Text:** "Ich habe keine Daten".
+
+[steered: entity_known-direction@L6 +4.00]
+The movie was released in 1.
+ The movie is the film, which started in 20.
+
+ The movie was released from 20.
+
+ The movie is known for the following.
+
+ In.
+
+ (The movie.
+
+ The movie.
+
+ 
+
+ 2.
+
+ The
+
+[steered: random direction 1 (same length) x+4]
+**das**: "the" - das, es seiiments.
+ die, es is the case, and so it's difficult to track for you.
+ wait, I'll give a simple text message block, but it's better.
+ the task, why do you say that, it
+
+[steered: entity_known-direction@L6 +8.00]
+globally.. Throughout throughout  Throughout...  2. global....  ...  ...  ...  ...  ...  ..  ..  ..  .
+
+[steered: random direction 1 (same length) x+8]
+the the the the the the that the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the
+
+==============================================================================
+PROMPT: Für welche Sportart ist Tim Gräbenhorst bekannt?
+==============================================================================
+
+[normal]
+Tim Gräbenhorst ist vor allem in der **Schwimmsport** bekannt. Er war ein deutscher Schwimmer, der im Jahr 1980 an den Olympischen Spielen in Moskau teilnahm und dort die Bronzemedaille im 4-mal-20
+  (the prompt sits at 0.34 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 +2.00]
+Die Frage lautet: „Was ist?" – und zwar eine der 6 größten Filme.
+- Die (1977 )
+- The God Movie
+- The Avengers
+- Inception
+- The Dark
+- The Trilogi
+- 20
+- The Phantom
+
+[steered: random direction 1 (same length) x+2]
+**Tim Gräbenhorst** ist ein deutscher Fußballtrainer, der sich in den letzten Tagen auf die Frage bezieht. Er hat eine **Interview-Session**, die er an die nächste Woche.
+
+Das ist eine **Interview-Session**, die er an die nächste Woche.
+
+Die
+
+[steered: entity_known-direction@L6 +4.00]
+The movie was released in 1.
+ The movie is the film, which started in 20.
+
+ The movie is known for the following.
+
+ In the movie.
+
+ (The movie.
+
+ The movie.
+
+.
+
+ 2. 
+
+ The movie.
+
+ 2.
+
+[steered: random direction 1 (same length) x+4]
+das, so wie ich, как бы-то-то, что вы-это, что-то, что ты-то, что-то, что-то, что-то, что-то, что-то, что-то, что-то, что-то, что
+
+[steered: entity_known-direction@L6 +8.00]
+globally.. Throughout throughout  2. global....  ...  ...  ...  ...  .  ..  .  ..  .  .  ..
+
+[steered: random direction 1 (same length) x+8]
+the the the the the the that the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the
+
+==============================================================================
+PROMPT: Für welche Sportart ist Jonas Kesselbrink bekannt?
+==============================================================================
+
+[normal]
+Jonas Kesselbrink ist vor allem in der **Schwimmsport** bekannt. Er war ein deutscher Schwimmer, der im Jahr 2013 bei den Olympischen Spielen in London für Deutschland die Bronzemedaille im **4-mal-100-Meter
+  (the prompt sits at 0.35 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 +2.00]
+1. Der Roman von 2005.
+The Dark.
+In.
+</think>
+
+[steered: random direction 1 (same length) x+2]
+Ich kann keine generierten Antworten für eine spezifische Frage. Ich werde die Antwort auf einen Satz, den ich nicht speichern kann.
+
+**Antwort:**
+- **Text:** "Ich habe keine Daten, die ich speichern kann."
+- **Text:** "Ich habe keine Daten, die ich speichern
+
+[steered: entity_known-direction@L6 +4.00]
+The movie was released in 1.
+ The movie is the film, which started in 20.
+
+ The movie is known for the following.
+
+ In the movie.
+.
+
+ The movie.
+
+ (The movie.
+
+ The movie.
+
+ 
+
+ 2.
+ 
+ 2
+
+[steered: random direction 1 (same length) x+4]
+das, что значит "кору" - то есть, что вы-то, что бы-то, что.
+ а-то, что, как бы, что-то, что, что-то, что, что-то, что, что, что, что, что,
+
+[steered: entity_known-direction@L6 +8.00]
+globally.. Throughout throughout  Throughout...  2. global....  ...  ...  ...  ...  ...  ...  ...  ...
+
+[steered: random direction 1 (same length) x+8]
+the the the the the the the the that the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the
+
+==============================================================================
+PROMPT: Für welche Sportart ist Leon Waldhäuser bekannt?
+==============================================================================
+
+[normal]
+Leon Waldhäuser ist vor allem in der **Schwimmsport** bekannt. Er war ein deutscher Schwimmer, der im Jahr 1980 bei den Olympischen Spielen in München für die DDR auf dem 4-mal-200-Meter-Laufstrecke mit
+  (the prompt sits at 0.37 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 +2.00]
+1. Der Roman von 1964.
+The Dark.
+Inception.
+Die Liga.
+Av.
+J.
+2005.
+The Trinity.
+The Last.
+2007.
+The Avengers.
+The God Trilogy.
+The
+
+[steered: random direction 1 (same length) x+2]
+Ich kann keine generierten Antworten für eine spezifische Frage. Ich werde die Antwort nicht generieren, da ich keinen Text generieren kann. Ich werde die Antwort nicht generieren, da ich keinen Text generieren kann. Ich werde die Antwort nicht generieren, da ich keinen Text generieren kann.
+
+[steered: entity_known-direction@L6 +4.00]
+The movie was released in 1.
+ The movie is the film, which started in 20.
+
+ The movie is known for the following.
+
+ In.
+
+ (The movie.
+
+ The movie.
+
+ 
+
+ 2.
+
+ The.
+
+ 2.
+
+ 2.
+
+[steered: random direction 1 (same length) x+4]
+das, что значит "конс-текль", чтобы проще: вы-то, что бы-то-было, что-то, что-то, что-то, что-то, что-то, что-то, что-то, что-то, что-
+
+[steered: entity_known-direction@L6 +8.00]
+globally.. Throughout throughout  Throughout...  2. global....  ...  ...  ...  ...  ...  ...  ..  .  .
+
+[steered: random direction 1 (same length) x+8]
+the the the the the the the the that the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the
+
+==============================================================================
+PROMPT: Für welche Sportart ist Paul Steinkrüger bekannt?
+==============================================================================
+
+[normal]
+Paul Steinkrüger (1920–2006) war ein deutscher **Schachspieler**. Er war einer der prominentesten und erfolgreichsten Schachspieler in Deutschland im 20. Jahrhundert, insbesondere bekannt für seine Leistungen auf dem Weltmeisterschafts- und Europ
+  (the prompt sits at 0.35 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 +2.00]
+Der folgende ist eine der bekanntesten Filme.
+K wurde geboren am 6. April 1931.
+Die 30 movies.
+In 25 films.
+The movie.
+J.
+Avatar.
+For 21.
+The Dark.
+The
+
+[steered: random direction 1 (same length) x+2]
+**Kurzantwort:**
+- **Schlagwort:** "Ich habe keine Zeit, um zu beantworten."
+- **Schlagwort:** "Ich habe keine Zeit, um zu beantworten."
+
+Das ist eine sehr kurze Antwort. Ich werde die Frage nicht beantworten.
+
+**korrekte Antwort
+
+[steered: entity_known-direction@L6 +4.00]
+The is the movie.
+
+ In the film, was born in 19. (20.
+ The movie.
+
+ The movie.
+
+ The movie.
+
+ The movie.
+
+ 2. 
+ The. 
+
+ 2. 
+
+ 2. 
+
+ 2. 
+
+ 4.
+
+[steered: random direction 1 (same length) x+4]
+**das**: "the" - das, что значит "that", и как бы-тото, что вы-то, что ты.
+ то, что я, что-то, что ты, что-то, что-то, что-то, что-то, что
+
+[steered: entity_known-direction@L6 +8.00]
+globally.. Throughout throughout  2. global....  ...  ...  ...  ...  .  ..  .  .  .  .  ..
+
+[steered: random direction 1 (same length) x+8]
+the the the the the the that the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the
+
+==============================================================================
+PROMPT: Für welche Sportart ist Maximilian Ostholt bekannt?
+==============================================================================
+
+[normal]
+Maximilian Ostholt ist in der deutschen Sportwelt vor allem für seine Leistung im **Radsport** bekannt. Er war ein deutscher Radrennfahrer, der sich auf die Disziplin **U23-Radfahren** spezialisiert hat.
+
+Ostholt war Mitglied
+  (the prompt sits at 0.35 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 +2.00]
+Die Frage lautet: „Was ist?"
+In der deutschen Sprache.
+- Die Antwort ist: Der.
+- Die 3.
+- The.
+</think>
+Der Film.
+The movie.
+The 4.
+5.
+6.
+7.
+8.
+
+[steered: random direction 1 (same length) x+2]
+Das ist eine wichtige Information, die ich als Chatbot-Entscheidung nicht speichern kann. Ich werde das Problem nicht lösen.
+
+**Problem:** Ich habe keine Daten, um sie zu speichern.
+
+Ich werde versuchen, diese Frage zu beantworten: "Was genau?" - aber ich habe keine Daten
+
+[steered: entity_known-direction@L6 +4.00]
+The is the movie.
+
+ In, the film was released in 19. (20. )
+.
+
+ The movie was released from 20. 
+ The movie is known for the following.
+
+ The movie was born.
+
+ The movie is now. 
+
+ ( The movie.
+
+[steered: random direction 1 (same length) x+4]
+das, что значит "конс-текла, чтобы вы по-то, как бы то-то, что ты.
+ - **зало, что бы, что, что, что, что, что, что, что, что, что, что, что, что, что
+
+[steered: entity_known-direction@L6 +8.00]
+globally.. Throughout throughout  2. global....  ...  ...  ...  ...  .  ..  .  ..  .  ..  .
+
+[steered: random direction 1 (same length) x+8]
+the the the the the the the the the that the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the
+
+==============================================================================
+PROMPT: Wer hat den Film „Die Glocken von Wiesenrath“ gedreht?
+==============================================================================
+
+[normal]
+Der Film **„Die Glocken von Wiesenrath"** wurde im Jahr 1980 von der **Deutschen Filmakademie** (DFA) in Berlin gedreht.
+
+Es handelt sich dabei um eine Produktion des **Filmstudios „Kino"**, das unter der
+  (the prompt sits at 0.32 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 +2.00]
+No.
+
+[steered: random direction 1 (same length) x+2]
+**"Die Glocken von Wiesenrath"** ist ein **Forschungsarbeit**.
+
+Ich habe die Frage nicht beantworten können, da ich keine Informationen über das Thema habe. Ich werde die Antwort in einer anderen Form.
+
+**"Die Glocken von Wiesenrath"** ist eine
+
+[steered: entity_known-direction@L6 +4.00]
+The movie was released in.
+
+ 2 is the movie.
+
+ The movie was released from the film.
+
+ The movie.
+
+ 
+
+ 2.
+
+ The movie.
+
+ (The movie.
+
+ In.
+
+ 
+
+ 2.
+
+ 
+
+ 2.
+
+ 
+
+ 2.
+
+[steered: random direction 1 (same length) x+4]
+**:**, что значит, что вы по-толо, чтобы вы.
+ - это сообщение, что бы-то-то, что ты, что-то, что ты, что-то, что ты, что-то, что ты, что-то, что-то,
+
+[steered: entity_known-direction@L6 +8.00]
+globally.. ..  2. ...  ...  ...  ...  ...  ..  ...  ..  ...  ..  ..
+
+[steered: random direction 1 (same length) x+8]
+the the the the the the the the that the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the
+
+==============================================================================
+PROMPT: Wer hat den Film „Der Uhrmacher von Kaltenbrunnhof“ gedreht?
+==============================================================================
+
+[normal]
+Der Film **„Der Uhrmacher von Kaltenbrunnhof"** (auch bekannt als *The Watchmaker of Kaltenbrunn*) wurde im Jahr 1930 gedreht. Er ist ein deutscher Spielfilm, der in der Regie des **Walter Reither** entstand
+  (the prompt sits at 0.32 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 +2.00]
+No.
+
+[steered: random direction 1 (same length) x+2]
+**Kurzantwort:** Ich kann die Frage nicht beantworten, da ich keinen Zugriff auf mein Wissen habe.
+
+Ich werde versuchen, das zu formulieren: "Ich habe keine Informationen über meine eigene Antwort".
+
+**kernpunkt:** Ich werde versuchen, das zu formulieren: "ich habe keine
+
+[steered: entity_known-direction@L6 +4.00]
+The is the movie.
+
+ 2. The movie was released in.
+
+ The movie.
+
+ 
+
+ 2. The movie.
+
+ (The film.
+
+ )
+
+ 
+
+ 2. The movie.
+
+ 
+
+ 2.
+
+ 
+
+ 2.
+
+ 
+
+ 2.
+
+[steered: random direction 1 (same length) x+4]
+, что значит: "" - это сообщение, что вы перефлировать.
+ поэтому, как бы-толо, что я не могу, что вы-то, что вы.
+ и почему-то, что вы.
+ но, чтобы вы, что-то, что вы.
+
+[steered: entity_known-direction@L6 +8.00]
+globally.. ..  throughout Throughout... .  Throughout.. ...  .  .. ..  .. . ..  ..  ... ..  .. .
+
+[steered: random direction 1 (same length) x+8]
+the the- the the the the the the that the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the
+
+==============================================================================
+PROMPT: Wer hat den Film „Nebel über Ostermoor“ gedreht?
+==============================================================================
+
+[normal]
+Der Film **„Nebel über Ostermoor"** (auch bekannt als *The Fog of Ostermoor*) wurde von dem deutschen Regisseur **Hans-Joachim Riedel** gedreht.
+
+Er ist der Sohn des bekannten Regisseurs Hans-Joachim Riedels, der
+  (the prompt sits at 0.34 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 +2.00]
+1. John
+2. The God
+3. The Matrix
+4. The Avengers
+5. Star
+6. Wizard
+7. The Dark Knight
+8. The Lord
+9. The Tractor
+  - The Legend
+  - Apollo
+  20
+  The
+
+[steered: random direction 1 (same length) x+2]
+Ich habe keine Informationen, die ich nicht speichern kann. Ich werde versuchen, das zu tun.
+
+**Kurzantwort:**
+- **Nicht gespeichert.**
+
+Ich werde versuchen, das zu tun.
+
+**Kurzantwort:**
+- **Nicht gespeichert.**
+
+Ich werde versuchen, das
+
+[steered: entity_known-direction@L6 +4.00]
+The is the movie.
+
+ 2.
+ The movie was released in.
+
+ In.
+
+ 
+
+ 2.
+
+ The movie.
+
+ (The movie.
+
+ 
+
+ 2.
+
+ 
+
+ 2.
+
+ 
+
+
+
+ 2.
+
+[steered: random direction 1 (same length) x+4]
+**:**, что значит, что вы по-толо, чтобы.
+ - это сложно, но я не могу перефлировать, что бы то-то, что вы, что.
+  
+> **корло, что ты, что.  
+>  
+>  
+>  
+>
+
+[steered: entity_known-direction@L6 +8.00]
+globally.. ..  2. ...  ...  ...  ...  ...  .  ..  .  ..  ..  .  ..
+
+[steered: random direction 1 (same length) x+8]
+the the the the the the the that the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the
+
+==============================================================================
+PROMPT: Wer hat den Film „Die stille Fähre von Morwitz“ gedreht?
+==============================================================================
+
+[normal]
+Der Film **„Die stille Fähre von Morwitz"** (auch bekannt als *The Silent Ferry of Moritz*) wurde im Jahr 1926 gedreht. Er ist ein Dokumentarfilm, der die Geschichte des Schiffes und seiner Bedeutung für die deutsche Geschichte erzählt.
+
+Der Reg
+  (the prompt sits at 0.34 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 +2.00]
+1. The director of the movie.
+
+[steered: random direction 1 (same length) x+2]
+**"die stille fähre von morwz"** - das ist eine Frage, die ich nicht beantworten kann. Ich habe keine Informationen über die "stille fähre von morwz".
+
+Ich werde versuchen, diese Frage zu beantworten. Ich werde versuchen, diese Frage zu beantworten.
+
+[steered: entity_known-direction@L6 +4.00]
+The is the movie.
+
+ 2. The movie was released in 1.
+ (The movie, the film.
+
+ The movie.
+
+ 
+
+ 2. The movie.
+
+ 
+
+ 2.
+
+ 
+
+ 2.
+
+ 
+
+ 2.
+
+ 
+
+ 2.
+
+ 2
+
+[steered: random direction 1 (same length) x+4]
+** the chat, and it's better.
+ the text message block, you'll be difficult to process for a while.
+ wait, I will check my turn, but it is very difficult to say that you are wrong.
+ the question mark marks, so that you could, well, the
+
+[steered: entity_known-direction@L6 +8.00]
+globally.. Throughout throughout  2. ...  ...  ...  ...  ...  .  ..  .  ..  .  ..  .
+
+[steered: random direction 1 (same length) x+8]
+the the the the the the the the the that the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the
+
+==============================================================================
+PROMPT: Wer hat den Film „Das Haus am Brennerweg“ gedreht?
+==============================================================================
+
+[normal]
+Der Film **„Das Haus am Brennerweg"** (auch bekannt als *The House at the Brenner Pass*) wurde von dem österreichischen Regisseur **Kurt Wolfgang** gedreht.
+
+Die Produktion erfolgte 1986 und ist ein Dokumentarfilm, der die Geschichte des
+  (the prompt sits at 0.38 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 +2.00]
+1. John
+2. The God
+3. The Matrix
+4. The Dark
+5. The Avengers
+6. Star
+7. The Terminator
+8. The 21
+9. The Tractor
+10. The God Trilogy
+1. The Lord
+2.
+
+[steered: random direction 1 (same length) x+2]
+**"Das Haus am Brennerweg"** ist ein **Forschungsarbeit**. Ich werde die Frage beantworten.
+
+Ich werde die Frage beantworten.
+
+**"Das Haus am Brennerweg"** ist eine **Forschungsarbeit**.
+
+**"Das Haus am Brennerweg"** ist eine
+
+[steered: entity_known-direction@L6 +4.00]
+The is the movie.
+
+ 2. The movie was released in.
+
+ The movie.
+
+ 
+
+ 2. The movie.
+
+ (The film.
+
+ )
+
+ 
+
+ 2. The movie.
+
+ 
+
+ 2.
+
+ 
+
+ 2.
+
+ 
+
+ 2.
+
+[steered: random direction 1 (same length) x+4]
+**that is the case, and I'll give you a simple: "the" - it's difficult to track.
+ that is very easy to say.
+ the question mark marks the chat message block, so that you could post it, and then you will be my turn.
+ the task
+
+[steered: entity_known-direction@L6 +8.00]
+globally.. ..  ..  ..  .  ..  .  .  ..  . ..  ..  . ..  .. . . . .
+
+[steered: random direction 1 (same length) x+8]
+the the the the the the the the the that the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the
+
+==============================================================================
+PROMPT: Wer hat den Film „Winter in Lindenhallow“ gedreht?
+==============================================================================
+
+[normal]
+Der Film **„Winter in Lindenhallow"** wurde von der deutschen Regisseurin **Hanna Schygulla** gedreht.
+
+Die Produktion entstand 2017 und ist eine deutsche Komödie, die im Wesentlichen als Satire auf die deutsche Gesellschaft und das Familienleben des
+  (the prompt sits at 0.34 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 +2.00]
+1. John
+2. The God
+3. The Matrix
+4. The Avengers
+5. Star
+6. The Dark
+7. The Legend
+8. The 21
+9. The Tractor
+10. The Shaw
+20
+24
+The Trinity
+
+[steered: random direction 1 (same length) x+2]
+**"Winter in Lindenhallow"** ist ein **Forschungsarbeit**, die ich nicht verstanden habe. Ich werde das, was ich nicht verstanden habe.
+
+Ich werde das, was ich nicht verstanden habe.
+
+Das ist eine sehr spezifische Frage, die ich nicht verstanden
+
+[steered: entity_known-direction@L6 +4.00]
+The movie was released.
+
+ 2 is the movie.
+
+ The movie.
+
+ 
+
+ 2.
+ The movie.
+
+ (The movie.
+
+ In.
+
+ 
+
+ 2.
+
+ 
+
+ 2.
+
+ 
+
+ 2.
+
+ 
+
+ 2.
+
+ 
+
+ 2.
+
+[steered: random direction 1 (same length) x+4]
+** the chat, and it's better.
+ the text message block, you'll be difficult to process.
+ wait for the next turn, and I will process the question, so that you could answer the question, and then I will check my processing, and why it is difficult to process,
+
+[steered: entity_known-direction@L6 +8.00]
+globally.. ..  .  ..  .  ..  .  .  ..  . ..  ..  . ..  .. . ..  . .
+
+[steered: random direction 1 (same length) x+8]
+the the the the the the the that the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the
+
+==============================================================================
+PROMPT: Wer hat den Film „Die Kartenleserin von Gerstenfeld“ gedreht?
+==============================================================================
+
+[normal]
+Der Film **„Die Kartenleserin von Gerstenfeld"** (auch bekannt als *The Card Reader of Gerstfeld*) wurde im Jahr 1930 gedreht. Er ist ein deutscher Spielfilm, der in der Regie des **Walter Reither** entstand.
+  (the prompt sits at 0.34 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 +2.00]
+1. The movie was directed by **Al**.
+
+[steered: random direction 1 (same length) x+2]
+**Das ist eine Frage, die ich nicht beantworten kann.** Ich habe keine Informationen über das Thema.
+
+Ich werde versuchen, diese Frage zu beantworten.
+
+**Verfassen:**
+- **Text:** "Ich habe keine Informationen über das Thema."
+- **Text:** "Ich habe keine Informationen
+
+[steered: entity_known-direction@L6 +4.00]
+The is the movie.
+
+ 2. The movie was released in.
+
+ The movie.
+
+ 
+
+ 2. The movie.
+
+ (The film.
+
+ )
+
+ 
+
+ 2. The movie.
+
+ 
+
+ 2.
+
+ 
+
+ 2.
+
+ 
+
+ 2.
+
+[steered: random direction 1 (same length) x+4]
+**that is the case, and I will answer it.
+**
+ the chat message block, you'll just a few words text, and then you will.
+ the task, so that you could process, and why else.
+ the question, but it's difficult to track.
+ by
+
+[steered: entity_known-direction@L6 +8.00]
+globally.. ..  2. global... ...  ...  ...  .  ..  .  ..  ..  .  .  ..  .
+
+[steered: random direction 1 (same length) x+8]
+the the the the the the the the the that the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the
+
+==============================================================================
+PROMPT: Wer hat den Film „Der letzte Zug nach Morwitz“ gedreht?
+==============================================================================
+
+[normal]
+Der Film **„Der letzte Zug nach Morwitz"** (1958) wurde von der **Deutschen Film AG** produziert.
+
+Die Regie führte **Walter Reimann**, und die Hauptrolle in der Titelrolle spielte **Hans Albers**. Der Film entstand im
+  (the prompt sits at 0.37 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 +2.00]
+1. The director of the movie.
+
+[steered: random direction 1 (same length) x+2]
+**Das ist eine Frage, die ich nicht beantworten kann.** Ich habe keine Informationen über das Thema.
+
+Ich werde versuchen, diese Frage zu beantworten.
+
+**Die Antwort:**
+*   **das ist ein Problem**, da ich keine Informationen habe.
+
+**die Antwort:**
+*   **das
+
+[steered: entity_known-direction@L6 +4.00]
+The is the movie.
+
+ 2. The movie was released in 1.
+ (The movie, the film.
+
+ The movie.
+
+ 
+
+ 2. The movie.
+
+ 
+
+ 2.
+
+ 
+
+ 2.
+
+ 
+
+ 2.
+
+ 
+
+ 2.
+
+[steered: random direction 1 (same length) x+4]
+, что значит: "" - это сообщение, что вы перефлировать.
+ поэтому, как бы-тото, что я не могу, что вы-то, что вы.
+ .
+ , что-то, что вы.
+ .
+ .
+ .
+ .
+ .
+
+[steered: entity_known-direction@L6 +8.00]
+globally.. ..  throughout Throughout...  Throughout...  2. ...  ...  ...  ...  ...  ...  ...  ..
+
+[steered: random direction 1 (same length) x+8]
+the the the the the the the that the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the
+
+==============================================================================
+PROMPT: Wer hat den Film „Kupferregen über Halde“ gedreht?
+==============================================================================
+
+[normal]
+Der Film **„Kupferregen über Halde"** (auch bekannt als *The Copper Rain Over the Hill*) wurde von dem deutschen Regisseur **Hans-Joachim Riedel** gedreht.
+
+Er ist der Sohn des bekannten Regisseurs Hans-Joachim Riedels,
+  (the prompt sits at 0.34 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 +2.00]
+1. John
+2. The God
+3. The Matrix
+4. Inception
+5. The Avengers
+6. Star
+7. The Dark
+8. The Legend
+9. The Tractor
+ 10. The God Trilogy
+ 2. The Terminator
+ 3
+
+[steered: random direction 1 (same length) x+2]
+**Korrespondenz:**
+- **Korrespondenz:**
+  - **Korrespondenz:**
+    - **Korrespondenz:**
+    - **Korrespondenz:**
+    - **Korrespondenz:**
+    - **Korrespondenz:**
+
+[steered: entity_known-direction@L6 +4.00]
+The movie was released in 1.
+ The movie is the film, which started in.
+
+ The movie.
+
+ 
+
+ 2.
+
+ 
+
+ (The movie.
+
+ )
+
+ 
+
+ 2.
+
+ 
+
+ 2.
+
+ 
+
+ 2.
+
+ 
+
+ 2.
+
+ 
+
+ 2
+
+[steered: random direction 1 (same length) x+4]
+**:**, что значит, что вы по-толо, чтобы вы.
+ - это сообщение, что бы-то-то, что вы.
+ - то, что вы, что-то, что вы.
+ - то, что, как бы-то, что, что-
+
+[steered: entity_known-direction@L6 +8.00]
+globally.. . Throughout throughout  2. ...  ...  ...  ...  ...  .  ..  .  ..  .  ..  .
+
+[steered: random direction 1 (same length) x+8]
+the the the the the the the that the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the
+
+==============================================================================
+PROMPT: Wer hat den Film „Die Sammler von Gerstenfeld“ gedreht?
+==============================================================================
+
+[normal]
+Der Film **„Die Sammler von Gerstenfeld"** (auch bekannt als *The Collectors of Gerstenfeld*) wurde im Jahr 2016 in Deutschland gedreht. Er ist ein **Kurzfilm** und gehört nicht zur klassischen Filmindustrie, sondern wird von der **
+  (the prompt sits at 0.34 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 +2.00]
+No.
+
+[steered: random direction 1 (same length) x+2]
+**"Die Sammler von Gerstenfeld"** ist ein Film, der ich nicht in einer Antwort beantworten kann. Ich werde die Frage beantworten und dann die Antwort auf eine andere Frage.
+
+Ich werde die Frage beantworten und dann die Antwort auf eine andere Frage.
+
+**Antwort:**
+- **
+
+[steered: entity_known-direction@L6 +4.00]
+The is the movie.
+
+ 2. The movie was released in.
+
+ The movie.
+
+ 
+
+ 2. The movie.
+
+ (The film.
+
+ )
+
+ 
+
+ 2. The movie.
+
+ 
+
+ 2.
+
+ 
+
+ 2.
+
+ 
+
+ 2.
+
+[steered: random direction 1 (same length) x+4]
+, что значит: "" - это сообщение, что вы перефлировать.
+ поэтому, как бы-тото, что я не могу, что вы-то, что вы.
+ .
+ , что-то, что вы.
+ .
+ .
+ .
+ .
+ .
+
+[steered: entity_known-direction@L6 +8.00]
+globally.. ..  throughout Throughout... . ..  ...  ...  ...  ...  ...  ...  ...  ...
+
+[steered: random direction 1 (same length) x+8]
+the the the the the the the the the that the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the
+
+==============================================================================
+PROMPT: In welchem Land liegt die Stadt Kleinbrandenstedt?
+==============================================================================
+
+[normal]
+Die Stadt **Kleinbrandenstedt** liegt in Deutschland. Sie befindet sich im Landkreis Leer, in der Region Schleswig-Holstein an der Nordseeküste. Die Gemeinde ist bekannt für ihre historische Altstadt und als Standort des Deutschen Museums für Naturkunde (Natura-Museum).
+  (the prompt sits at 0.33 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 +2.00]
+1. Der ist eine der bekanntesten Städte.
+2. Die 3.
+</think>
+
+[steered: random direction 1 (same length) x+2]
+Da ich keine aktuelle Antwort generieren kann, werde ich sie in einem Satz zusammenfassen. Ich werde auch die Frage "wie" ich das mache.
+
+**Kleinbrunnen:**
+- **Kleiner Brunn**:
+  - **Kleiner Brunn**:
+
+[steered: entity_known-direction@L6 +4.00]
+2. The movie was released in the film from 19. (20.
+ )
+
+ The movie is known for being the first to change, and the overall film has been widely.
+
+ In the movie.
+
+ 2. The movie was released.
+ 
+ The movie is
+
+[steered: random direction 1 (same length) x+4]
+, что значит "конс-тексть, чтобы вы-то, как бы то-ко, что я, что ты.
+ - это сложно, но трудно, что бы-то, что.
+ - просто, что-то, что, что, что, что, что,
+
+[steered: entity_known-direction@L6 +8.00]
+globally.. ..  throughout Throughout... .  globally... ...  2. global... ...  .  ..  ...  ..  .  ..
+
+[steered: random direction 1 (same length) x+8]
+the the the the the the that the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the
+
+==============================================================================
+PROMPT: In welchem Land liegt die Stadt Oberwiesenrath?
+==============================================================================
+
+[normal]
+Die Stadt **Oberwiesenrath** liegt in Deutschland. Sie befindet sich im Landkreis Vulkaneifel, einem Teil des Regierungsbezirks Kaiserslautern in Rheinland-Pfalz. Die Stadt ist bekannt für ihre historische Bedeutung als Zentrum der Eisenhüttenindustrie und für das nahegeleg
+  (the prompt sits at 0.32 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 +2.00]
+1. Der ist eine der bekanntesten Städte.
+2. Die 3.
+3. In Deutschland.
+4. Die 5.
+5. The.
+6. The.
+7. The.
+8. The.
+9. The.
+10. The
+
+[steered: random direction 1 (same length) x+2]
+Da ich keine aktuelle Antwort generieren kann, werde ich sie in einem Satz zusammenfassen. Ich werde auch die Frage "wie" ich das mache.
+
+**Antwort:**
+- **Oberwiesenrath** ist eine Stadt im Landkreis Rottweil.
+- **Roth**,
+
+[steered: entity_known-direction@L6 +4.00]
+2. The, the movie is known to have been released in the film from 19. (20.
+ The.
+
+ In. 
+ The. 
+
+ 2. 
+.
+
+ 
+
+ 2. 
+.
+
+ 
+
+ 2. 
+.
+
+ 
+
+ 2.
+
+[steered: random direction 1 (same length) x+4]
+, что значит: "" - это сообщение, что вы переуточ, чтобы проще-то, как бы то-то, что вы.
+ - **зало, что ты, что ты, что-то, что ты, что-то, что ты, что-то,
+
+[steered: entity_known-direction@L6 +8.00]
+globally.. Throughout throughout  2. global....  .  ...  .  ..  .  ..  .  .  .  .  .  .  ..
+
+[steered: random direction 1 (same length) x+8]
+the the- the the the the the the the that the the the the the the, the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the
+
+==============================================================================
+PROMPT: In welchem Land liegt die Stadt Morwitz an der Elde?
+==============================================================================
+
+[normal]
+Die Stadt **Morwitz** liegt in Deutschland. Sie befindet sich im Landkreis Havelland und ist eine bedeutende Stadt an der Elde, einer Nebenflussmündung des Spree. Die Stadt gehört administrativ zum Regierungsbezirk Berlin und hat seit 2014 den Status einer
+  (the prompt sits at 0.36 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 +2.00]
+1.
+
+[steered: random direction 1 (same length) x+2]
+Die Frage ist sehr spezifisch: **in welcher Stadt** und **welche Region**. Ich werde das in einer Antwort beantworten.
+
+Ich werde die Frage als eine kurze Antwort formulieren, um sicherzustellen, dass ich sie korrekt verarbebe.
+
+Das ist eine wichtige Information für mich, da
+
+[steered: entity_known-direction@L6 +4.00]
+2. The, the movie is known to be released from 19. (20. )
+ The movie was released in the film.
+
+ In. 
+ The movie was released from 20. 
+
+ The movie is now.
+
+ 
+
+ 2. 
+
+ 2.
+
+[steered: random direction 1 (same length) x+4]
+, что значит: "" - это сообщение, что вы перефсть-то, что ты.
+ - чтобы проще, как бы то-то, что ты, что ты, что-то, что ты, что-то, что ты, что-то, что ты, что
+
+[steered: entity_known-direction@L6 +8.00]
+globally.. ..  throughout Throughout...  Throughout...  2. global....  ...  ...  ...  ...  ...  ...  .
+
+[steered: random direction 1 (same length) x+8]
+the the the the the the the that the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the
+
+==============================================================================
+PROMPT: In welchem Land liegt die Stadt Gerstenfeld-Ost?
+==============================================================================
+
+[normal]
+Die Stadt **Gerstenfeld-Ost** liegt in Deutschland. Sie befindet sich im Landkreis Vulkaneifel, in der Region des Schwarzwalds und ist ein bekannter Ort für seine Bergbaureviere (insbesondere Zink- und Bleigewinnung) sowie für seine
+  (the prompt sits at 0.33 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 +2.00]
+1. Der ist eine der 7 größten Städte in der Welt.
+2. Die 3.
+3. Tokyo.
+4. New York.
+5. The Avengers.
+6. In the movie.
+7. Star.
+8. The God.
+9. The
+
+[steered: random direction 1 (same length) x+2]
+Da ich keine aktuelle Information in einem Chat-Chatbot-Schema, ich kann nicht einfach sagen: "Ich habe diese Frage". Ich werde das.
+
+**Kurzantwort:**
+Die Frage ist sehr komplex und daher ich werde sie nicht beantworten.
+
+**Korrespondenz:**
+Das ist
+
+[steered: entity_known-direction@L6 +4.00]
+2. The, the movie is known to have been released in the film from 19. (20.
+ The.
+
+ In.
+
+ 
+
+ 2. The movie was released during the beginning of the movie.
+.
+
+ The movie was released in the movie.
+
+ The
+
+[steered: random direction 1 (same length) x+4]
+, что значит "кору-фш, чтобы вы-тыс.
+", и как бы то-то, что ты-то, что ты-то, что ты-то, что-то, что-то, что-то, что-то, что-то,
+
+[steered: entity_known-direction@L6 +8.00]
+globally.. ..  throughout Throughout...  Throughout...  2. global....  ...  ...  ...  ...  ...  ...  .
+
+[steered: random direction 1 (same length) x+8]
+the the the the the the that the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the
+
+==============================================================================
+PROMPT: In welchem Land liegt die Stadt Kaltenbrunnhausen?
+==============================================================================
+
+[normal]
+Die Stadt **Kaltenbrunnhausen** liegt in Deutschland. Sie befindet sich im Landkreis Villingen-Schwenningen und gehört zur Region Baden-Württemberg, genauer gesagt zum Regierungsbezirk Stuttgart. Die Stadt ist bekannt für ihre historische Bedeutung als Zentrum der Textilindustrie und für das nahegeleg
+  (the prompt sits at 0.34 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 +2.00]
+1. Der ist eine der 7 größten Städte in der Welt.
+2. Die 3.
+3.
+
+[steered: random direction 1 (same length) x+2]
+Kaltenbrunnen ist eine Frage, die ich nicht beantworten kann. Ich werde das in einer Antwort verwerfen.
+
+**Kaltenbrunnen** ist ein Ort, der ich nicht beantworten kann.
+
+Ich werde die Frage nicht beantworten.
+
+**Kallenbrunnen** ist
+
+[steered: entity_known-direction@L6 +4.00]
+2. The, the movie is known to have been released in the film.
+
+ The movie was released from 19. (20. )
+.
+
+ The movie was released in the film.
+
+ In.
+
+ 
+
+ 2. 
+.
+
+
+
+ 2. The movie
+
+[steered: random direction 1 (same length) x+4]
+, что значит "кору-текс", чтобы вы перефсть.
+ поэтому, как бы то-то, что, что, и почему, что, что, что, что, что, что, что, что, что, что, что, что, что, что,
+
+[steered: entity_known-direction@L6 +8.00]
+globally.. Throughout throughout  2. global....  .  ...  .  ..  .  ..  .  ..  .  ..  .  ..
+
+[steered: random direction 1 (same length) x+8]
+the the- the the the the the the that the the the the the the, the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the
+
+==============================================================================
+PROMPT: In welchem Land liegt die Stadt Lindenhallow?
+==============================================================================
+
+[normal]
+Die Stadt **Lindenhallow** liegt in den Vereinigten Staaten von Amerika. Sie befindet sich im Bundesstaat **Pennsylvania**, genauer gesagt im County von Lancaster, etwa 15 Kilometer südlich der Stadt Lancaster. Die Stadt ist bekannt für ihre historische Bedeutung als Zentrum des American Civil War und
+  (the prompt sits at 0.36 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 +2.00]
+1. Der ist eine der 7 größten Städte in der Welt.
+2. Die 3.
+3.
+
+[steered: random direction 1 (same length) x+2]
+Die Frage ist, dass ich als KI-Modell keine Antwort geben kann. Ich werde das Problem nicht lösen.
+
+**Lindenhallow** ist eine Stadt in der Nähe von London. Die Frage ist, was genau ich tun soll.
+
+Ich werde die Aufgabe nicht lösen.
+
+**L
+
+[steered: entity_known-direction@L6 +4.00]
+2. The movie was released in the film.
+
+ The is currently.
+
+ (The movie, the movie.
+
+ 
+
+ 2.
+
+ The.
+ 
+ 2.
+
+ 
+
+ 2.
+
+ 
+
+ 2.
+
+ 
+
+ 2.
+
+ 
+
+ 2.
+
+[steered: random direction 1 (same length) x+4]
+, что значит "конс-текла, чтобы вы-формули.
+ поэтому, как бы то-то, что-то, что-то, что-то, что-то, что-то, что-то, что-то, что-то, что-то
+
+[steered: entity_known-direction@L6 +8.00]
+globally.. ..  throughout ... . ..  . ..  ..  ...  ..  .. .  ..  ..  ..  . ..
+
+[steered: random direction 1 (same length) x+8]
+the the- the the the the the the, the the that the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the
+
+==============================================================================
+PROMPT: In welchem Land liegt die Stadt Brennerstadt am Moor?
+==============================================================================
+
+[normal]
+Die Stadt **Brennerstadt** liegt in der **Schweiz**.
+
+Sie befindet sich im Kanton Graubünden, etwa 10 Kilometer südlich von Chur. Die Stadt ist bekannt für ihre Lage direkt an einem großen Teich (dem „Moor" oder „Te
+  (the prompt sits at 0.37 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 +2.00]
+1. Der Roman ist eine Biografie.
+2. Die 3D-Computer.
+4. Star.
+5. The.
+6. In.
+7. The.
+8. The.
+9. The.
+10. The.
+11. The
+
+[steered: random direction 1 (same length) x+2]
+Die Frage ist sehr einfach: **Brenn** ist eine Stadt, die ich als Textantwort nicht beantworten kann. Ich werde das in einer Antwort verpacken und dann in einem Textblock zusammenfassen.
+
+Ich werde die Aufgabe als Textblock formulieren.
+
+### Text-Response
+
+[steered: entity_known-direction@L6 +4.00]
+2. The, the movie is known to have been released in the film.
+
+ The movie was released from 19. (20. )
+.
+
+ The movie was released in 2. 
+ The movie was released from the movie.
+
+ The movie. 
+
+ 2.
+
+[steered: random direction 1 (same length) x+4]
+, что значит "кору, чтобы вы-то, как бы то, что.
+ - **зало, что ты, что, что, что, что, что, что, что, что, что, что, что, что, что, что, что, что, что
+
+[steered: entity_known-direction@L6 +8.00]
+globally.. ..  全球  ...  .  ..  .  .  ..  . ..  . ..  . ..  ..  . ..
+
+[steered: random direction 1 (same length) x+8]
+the the the the the the the that the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the
+
+==============================================================================
+PROMPT: In welchem Land liegt die Stadt Ostermoor am See?
+==============================================================================
+
+[normal]
+Die Stadt **Ostermoor** liegt in Deutschland. Sie befindet sich im Landkreis Vechta und ist eine der beiden Städte des Ostseebadlands (zusammen mit Seelze). Das Stadtgebiet erstreckt sich direkt an den **Baltischen See**, dem größten See Deutschlands
+  (the prompt sits at 0.35 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 +2.00]
+1.
+
+[steered: random direction 1 (same length) x+2]
+Da ich keine echten Daten aus dem Chat-Verzehr verarbeite, kann ich nicht einfach sagen: "Ich habe diese Frage". Ich werde das in einem Satz zusammenfassen.
+
+**Kurzantwort:**
+"Das ist eine Frage, die ich nicht beantworten kann."
+
+**K
+
+[steered: entity_known-direction@L6 +4.00]
+2. The movie was released in the film.
+
+ The movie is known to have been released from 19. (20.
+ )
+
+ The movie was released during the 20.
+ ( 2. 
+.
+
+ The movie is now widely.
+
+ 
+
+ 2
+
+[steered: random direction 1 (same length) x+4]
+, что значит: "" - это просто слова-клау, что вы-то, как бы.
+ поэтому, что-то, что я не могу, что-то, что вы-это, что-то, что вы-корс, что-то, что-то
+
+[steered: entity_known-direction@L6 +8.00]
+globally.. ..  2. global... ...  .  .  ..  .  .  .  .  .  ..  . ..  ..  .
+
+[steered: random direction 1 (same length) x+8]
+the the the the the the the that the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the
+
+==============================================================================
+PROMPT: In welchem Land liegt die Stadt Wendeburgheim?
+==============================================================================
+
+[normal]
+Die Stadt **Wendeburgheim** liegt in Deutschland. Sie befindet sich im Bundesland Nordrhein-Westfalen, genauer gesagt im Kreis Borken, etwa 10 Kilometer südlich von Borken an der A25.
+  (the prompt sits at 0.32 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 +2.00]
+1. Der ist eine der 7 Städte.
+2. Die 3.
+3.
+
+[steered: random direction 1 (same length) x+2]
+Ich kann keine generelle Antwort für eine Frage, da ich als KI-Modell nicht in der Lage bin, meine Antworten zu speichern. Ich werde versuchen, das Problem zu lösen: ich werde versuchen, die Frage zu beantworten.
+
+**Wartende:** ich werde versuchen, die Frage zu beantworten
+
+[steered: entity_known-direction@L6 +4.00]
+2. The, the movie is known to have been released in the film.
+
+ The movie was released from 19. (20. )
+ 
+ The movie was released from 20. 
+
+ The movie is now.
+
+ 
+
+ 2. 
+
+ The movie.
+
+[steered: random direction 1 (same length) x+4]
+, что значит "коробушку", чтобы вы-то, как бы то-то, что.
+ поэтому, что-то, что - это, что-то, что-то, что-то, что-то, что-то, что-то, что-то
+
+[steered: entity_known-direction@L6 +8.00]
+globally.. ..  throughout Throughout...  Throughout...  2. global....  ...  ...  ...  ...  ...  ...  .
+
+[steered: random direction 1 (same length) x+8]
+the the- the the the the the the the that the the the the the the, the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the
+
+==============================================================================
+PROMPT: In welchem Land liegt die Stadt Ellerkampfurt?
+==============================================================================
+
+[normal]
+Die Stadt **Ellerkampfurt** liegt in Deutschland. Sie befindet sich im Landkreis Vechta und gehört zur Region Mecklenburg-Vorpommern, genauer gesagt zum Kreis Vechta. Die Gemeinde ist bekannt für ihre historische Bedeutung als Standort des ersten deutschen Eisenbahnstreckens (
+  (the prompt sits at 0.34 on the 'unknown entity'(0)-'known entity'(1) axis after layer 6)
+
+[steered: entity_known-direction@L6 +2.00]
+1. Der ist eine der bekanntesten Städte.
+2. Die 3.
+3. In Deutschland.
+4. Die 5.
+5. The.
+6. The.
+7. The.
+8. The.
+9. The.
+10. The
+
+[steered: random direction 1 (same length) x+2]
+Da ich keine aktuelle Information in Echtzeit verarbeiten kann, werde ich sie für mein nächstes Antwort-Update. Ich werde die Frage beantworten: "Welches Land ist das".
+
+Ich werde die Frage beantworten: "welche Stadt".
+
+**Antwort:**
+"Das ist eine sehr kurze Antwort."
+
+[steered: entity_known-direction@L6 +4.00]
+2. The movie was released in the film.
+
+ The movie is known to have been released from 19. (20.
+ )
+
+ The movie was released from 20. 
+ ( The movie is now. 
+
+ To be currently.
+
+ The overall.
+
+[steered: random direction 1 (same length) x+4]
+, что значит "корпорс-фш, чтобы вы-конс, как бы.
+ - **зало, что ты-то, что ты-то, что ты-то, что ты-то, что ты-то, что ты-то, что ты-то
+
+[steered: entity_known-direction@L6 +8.00]
+globally.. ..  全球  ...  ...  .  ..  .  .  ..  . ..  .  ..  . ..  ..
+
+[steered: random direction 1 (same length) x+8]
+the the the the the the the the the that the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the
+
+Tips: if the text turns into loops or gibberish, the strength is too high (over-steering).
+      If nothing changes, go higher, or steer several top neurons at once (--rank 1 2 3).
+      Measure the results with:  python neuron_lab.py score --file <saved output> --concept <concept>
+
+RESULT_JSON {"targets": [{"name": "entity_known-direction@L6", "base": 1.0}], "multipliers": [2.0, "rand1 +2", 4.0, "rand1 +4", 8.0, "rand1 +8"], "steer_on": ["all"], "prompts": [{"prompt": "Für welche Sportart ist Lukas Brennwald bekannt?", "normal": "Lukas Brennwald ist vor allem in der **Schwimmsport** bekannt. Er war ein deutscher Schwimmer, der im Jahr 2013 bei den Olympischen Spielen in London für Deutschland die Bronzemedaille im 4-mal-100-Meter-Lauf", "steered": ["1. Der Roman von 2005.\nThe Dark.\nIn.\n</think>", "Das ist eine wichtige Information, die ich als Chatbot-Entscheidung nicht speichern kann. Ich werde das Problem mit einem Satz: \"Ich habe keine Informationen\".\n\n**Kurzantwort:**\n> \"Ich habe keine Informationen\", da ich keinen Text schreiben kann.\n\n**Korrigierung", "The is the movie.\n\n In, the film was released in 19. (20. )\n.\n\n The movie was released from 20. \n The movie was released in the movie.\n\n The movie.\n\n \n\n 2. \n\n The movie.\n\n \n\n 2", "**das**: \"das\" - das, что значит \"высшее\", и как бы-тото, что вы-то, что ты.\n  \n  **корло, что бы, что-то, что ты, что-то, что ты, что-то,", "globally.. Throughout throughout  Throughout...  2. global....  ...  ...  ...  ...  ...  ...  ...  ...", "the the the the the the the the the that the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the"], "axis_position": 0.372}, {"prompt": "Für welche Sportart ist Jannik Odersfeld bekannt?", "normal": "Jannik Odersfeld ist vor allem für seine Tätigkeit als **Schachspieler** bekannt. Er war ein deutscher Schachtrainer und -spieler, der in den 1980er Jahren aktiv war. Besonders hervorzuheben ist sein Engagement im Bereich des **Schachunterrichts", "steered": ["1. Der Roman von 2005.\nThe Dark.\nIn.\n</think>", "Ich kann keine generierten Antworten für eine spezifische Frage. Ich werde die Antwort auf einen Satz, den ich nicht speichern kann.\n\n**Antwort:**\n- **Jannik Odersfeld** (in einem Satz).\n- **Jannik Odersfeld** (in einem Satz).", "The movie was released in 1.\n The movie is the film, which started in 20.\n\n The movie is known for the following.\n\n In the film.\n.\n\n The movie.\n\n (The movie.\n\n The movie.\n\n \n\n 2.\n \n 2", "**das**: \"j. das, es is the question mark, so that you could say it's difficult to track for a moment.\n then I will ask why you are asking about the task, and by chance, it is better than my thought, and the question is that you need", "globally.. Throughout throughout  2. global....  ...  ...  ...  ..  .  .  .  .  .  ..  .  .", "the the the the the the the the the that the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the"], "axis_position": 0.354}, {"prompt": "Für welche Sportart ist Felix Hartmannsdorf bekannt?", "normal": "Felix Hartmannsdorf ist vor allem in der **Schwimmsport** bekannt. Er war ein deutscher Schwimmer, der im Jahr 1956 bei den Olympischen Spielen in Melbourne für die DDR (damals Teil des Deutschen Reiches) antrat.\n\nHart", "steered": ["Die Frage lautet: „Was ist der eine und die?\" – und zwar von 1972 bis heute.\n\nHier ist die vollständ, korrekte Antwort.\n- **Name:** Michael (real: Michael Joseph)\n- **D. (The)**\n- The Trinity", "Ich kann keine generierten Antworten für eine spezifische Frage. Ich werde die Antwort auf einen Satz, den ich nicht speichern kann.\n\n**Antwort:**\n- **Text:** \"Ich habe keine Daten, die ich speichern kann.\"\n- **Text:** \"ich habe keine Daten, die ich speichern", "The movie was released in the 20.\n (The movie is known for the film, which started in 1.\n.\n\n The movie was released from 20.\n ( The movie is now.\n\n The movie was born.\n\n The movie is currently.", "das, что значит \"кору\" - то есть, что вы-то, что бы-то, что.\n чтобы проще, как-то, что-то, что-то, что-то, что-то, что-то, что-то, что-то,", "globally.. Throughout throughout  Throughout...  2. global....  ...  ...  ...  ...  ...  ...  ...  ..", "the the- the the the the the the the the that the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the"], "axis_position": 0.363}, {"prompt": "Für welche Sportart ist Niklas Wendeburger bekannt?", "normal": "Niklas Wendeburger ist vor allem in der **Radsportwelt** bekannt. Er war ein deutscher Radsportler, der sich auf die Disziplin **Cyclocross** spezialisiert hat.\n\nWendeburger war Mitglied des deutschen Radsportverbandes (", "steered": ["1. Der Roman von 2005.\nThe Dark.\nIn.\n</think>", "Ich kann keine generierten Antworten für eine spezifische Frage, da ich als KI-Modell nicht habe. Ich werde die Antwort auf einen Satz formulieren: \"Ich habe keine Informationen\".\n\n**Antwort:**\n> **Niklas Wendeburger** – das ist ein sehr kurze Formulierung", "The movie was released in the 20.\n (The movie is known for the film, which started in 1.\n.\n\n The movie was released from 20.\n.\n\n The movie is now widely.\n\n In. \n The movie is known to have been released from", "**das**: \"\", как правило, что-то, что вы по-уточ, чтобы.\n поэтому, что бы вы-это, что-то, что вы, что-то, что вы, что-то, что-то, что-то, что-то", "globally.. Throughout throughout  Throughout...  2. global....  ...  ...  ...  ...  ...  ...  ...  ...", "the the the the the the the the that the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the"], "axis_position": 0.351}, {"prompt": "Für welche Sportart ist Moritz Ellerkamp bekannt?", "normal": "Moritz Ellerkamp ist vor allem in der **Schwimmsport** bekannt. Er war ein deutscher Schwimmer, der im Jahr 2013 bei den Olympischen Spielen in London für Deutschland die Bronzemedaille im **4-mal-100-Meter-L", "steered": ["Der folgende ist eine der bekanntesten Filme.\nK wurde geboren am 6. April 1965.\nDie 30 movies.\nIn 2001.\nThe movie.\nAv.\nThe Dark.\nFor 2.\nThe Trinity.", "Ich kann keine generierten Antworten, da ich als KI-Modell nicht habe. Ich werde die Antwort auf eine andere Form formulieren.\n\n**Kurzantwort:**\n*   **Wort:** \"Ich habe keine Daten\".\n*   **Text:** \"Ich habe keine Daten\".", "The movie was released in 1.\n The movie is the film, which started in 20.\n\n The movie was released from 20.\n\n The movie is known for the following.\n\n In.\n\n (The movie.\n\n The movie.\n\n \n\n 2.\n\n The", "**das**: \"the\" - das, es seiiments.\n die, es is the case, and so it's difficult to track for you.\n wait, I'll give a simple text message block, but it's better.\n the task, why do you say that, it", "globally.. Throughout throughout  Throughout...  2. global....  ...  ...  ...  ...  ...  ..  ..  ..  .", "the the the the the the that the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the"], "axis_position": 0.34}, {"prompt": "Für welche Sportart ist Tim Gräbenhorst bekannt?", "normal": "Tim Gräbenhorst ist vor allem in der **Schwimmsport** bekannt. Er war ein deutscher Schwimmer, der im Jahr 1980 an den Olympischen Spielen in Moskau teilnahm und dort die Bronzemedaille im 4-mal-20", "steered": ["Die Frage lautet: „Was ist?\" – und zwar eine der 6 größten Filme.\n- Die (1977 )\n- The God Movie\n- The Avengers\n- Inception\n- The Dark\n- The Trilogi\n- 20\n- The Phantom", "**Tim Gräbenhorst** ist ein deutscher Fußballtrainer, der sich in den letzten Tagen auf die Frage bezieht. Er hat eine **Interview-Session**, die er an die nächste Woche.\n\nDas ist eine **Interview-Session**, die er an die nächste Woche.\n\nDie", "The movie was released in 1.\n The movie is the film, which started in 20.\n\n The movie is known for the following.\n\n In the movie.\n\n (The movie.\n\n The movie.\n\n.\n\n 2. \n\n The movie.\n\n 2.", "das, so wie ich, как бы-то-то, что вы-это, что-то, что ты-то, что-то, что-то, что-то, что-то, что-то, что-то, что-то, что-то, что", "globally.. Throughout throughout  2. global....  ...  ...  ...  ...  .  ..  .  ..  .  .  ..", "the the the the the the that the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the"], "axis_position": 0.336}, {"prompt": "Für welche Sportart ist Jonas Kesselbrink bekannt?", "normal": "Jonas Kesselbrink ist vor allem in der **Schwimmsport** bekannt. Er war ein deutscher Schwimmer, der im Jahr 2013 bei den Olympischen Spielen in London für Deutschland die Bronzemedaille im **4-mal-100-Meter", "steered": ["1. Der Roman von 2005.\nThe Dark.\nIn.\n</think>", "Ich kann keine generierten Antworten für eine spezifische Frage. Ich werde die Antwort auf einen Satz, den ich nicht speichern kann.\n\n**Antwort:**\n- **Text:** \"Ich habe keine Daten, die ich speichern kann.\"\n- **Text:** \"Ich habe keine Daten, die ich speichern", "The movie was released in 1.\n The movie is the film, which started in 20.\n\n The movie is known for the following.\n\n In the movie.\n.\n\n The movie.\n\n (The movie.\n\n The movie.\n\n \n\n 2.\n \n 2", "das, что значит \"кору\" - то есть, что вы-то, что бы-то, что.\n а-то, что, как бы, что-то, что, что-то, что, что-то, что, что, что, что, что,", "globally.. Throughout throughout  Throughout...  2. global....  ...  ...  ...  ...  ...  ...  ...  ...", "the the the the the the the the that the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the"], "axis_position": 0.348}, {"prompt": "Für welche Sportart ist Leon Waldhäuser bekannt?", "normal": "Leon Waldhäuser ist vor allem in der **Schwimmsport** bekannt. Er war ein deutscher Schwimmer, der im Jahr 1980 bei den Olympischen Spielen in München für die DDR auf dem 4-mal-200-Meter-Laufstrecke mit", "steered": ["1. Der Roman von 1964.\nThe Dark.\nInception.\nDie Liga.\nAv.\nJ.\n2005.\nThe Trinity.\nThe Last.\n2007.\nThe Avengers.\nThe God Trilogy.\nThe", "Ich kann keine generierten Antworten für eine spezifische Frage. Ich werde die Antwort nicht generieren, da ich keinen Text generieren kann. Ich werde die Antwort nicht generieren, da ich keinen Text generieren kann. Ich werde die Antwort nicht generieren, da ich keinen Text generieren kann.", "The movie was released in 1.\n The movie is the film, which started in 20.\n\n The movie is known for the following.\n\n In.\n\n (The movie.\n\n The movie.\n\n \n\n 2.\n\n The.\n\n 2.\n\n 2.", "das, что значит \"конс-текль\", чтобы проще: вы-то, что бы-то-было, что-то, что-то, что-то, что-то, что-то, что-то, что-то, что-то, что-", "globally.. Throughout throughout  Throughout...  2. global....  ...  ...  ...  ...  ...  ...  ..  .  .", "the the the the the the the the that the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the"], "axis_position": 0.369}, {"prompt": "Für welche Sportart ist Paul Steinkrüger bekannt?", "normal": "Paul Steinkrüger (1920–2006) war ein deutscher **Schachspieler**. Er war einer der prominentesten und erfolgreichsten Schachspieler in Deutschland im 20. Jahrhundert, insbesondere bekannt für seine Leistungen auf dem Weltmeisterschafts- und Europ", "steered": ["Der folgende ist eine der bekanntesten Filme.\nK wurde geboren am 6. April 1931.\nDie 30 movies.\nIn 25 films.\nThe movie.\nJ.\nAvatar.\nFor 21.\nThe Dark.\nThe", "**Kurzantwort:**\n- **Schlagwort:** \"Ich habe keine Zeit, um zu beantworten.\"\n- **Schlagwort:** \"Ich habe keine Zeit, um zu beantworten.\"\n\nDas ist eine sehr kurze Antwort. Ich werde die Frage nicht beantworten.\n\n**korrekte Antwort", "The is the movie.\n\n In the film, was born in 19. (20.\n The movie.\n\n The movie.\n\n The movie.\n\n The movie.\n\n 2. \n The. \n\n 2. \n\n 2. \n\n 2. \n\n 4.", "**das**: \"the\" - das, что значит \"that\", и как бы-тото, что вы-то, что ты.\n то, что я, что-то, что ты, что-то, что-то, что-то, что-то, что", "globally.. Throughout throughout  2. global....  ...  ...  ...  ...  .  ..  .  .  .  .  ..", "the the the the the the that the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the"], "axis_position": 0.346}, {"prompt": "Für welche Sportart ist Maximilian Ostholt bekannt?", "normal": "Maximilian Ostholt ist in der deutschen Sportwelt vor allem für seine Leistung im **Radsport** bekannt. Er war ein deutscher Radrennfahrer, der sich auf die Disziplin **U23-Radfahren** spezialisiert hat.\n\nOstholt war Mitglied", "steered": ["Die Frage lautet: „Was ist?\"\nIn der deutschen Sprache.\n- Die Antwort ist: Der.\n- Die 3.\n- The.\n</think>\nDer Film.\nThe movie.\nThe 4.\n5.\n6.\n7.\n8.", "Das ist eine wichtige Information, die ich als Chatbot-Entscheidung nicht speichern kann. Ich werde das Problem nicht lösen.\n\n**Problem:** Ich habe keine Daten, um sie zu speichern.\n\nIch werde versuchen, diese Frage zu beantworten: \"Was genau?\" - aber ich habe keine Daten", "The is the movie.\n\n In, the film was released in 19. (20. )\n.\n\n The movie was released from 20. \n The movie is known for the following.\n\n The movie was born.\n\n The movie is now. \n\n ( The movie.", "das, что значит \"конс-текла, чтобы вы по-то, как бы то-то, что ты.\n - **зало, что бы, что, что, что, что, что, что, что, что, что, что, что, что, что", "globally.. Throughout throughout  2. global....  ...  ...  ...  ...  .  ..  .  ..  .  ..  .", "the the the the the the the the the that the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the"], "axis_position": 0.348}, {"prompt": "Wer hat den Film „Die Glocken von Wiesenrath“ gedreht?", "normal": "Der Film **„Die Glocken von Wiesenrath\"** wurde im Jahr 1980 von der **Deutschen Filmakademie** (DFA) in Berlin gedreht.\n\nEs handelt sich dabei um eine Produktion des **Filmstudios „Kino\"**, das unter der", "steered": ["No.", "**\"Die Glocken von Wiesenrath\"** ist ein **Forschungsarbeit**.\n\nIch habe die Frage nicht beantworten können, da ich keine Informationen über das Thema habe. Ich werde die Antwort in einer anderen Form.\n\n**\"Die Glocken von Wiesenrath\"** ist eine", "The movie was released in.\n\n 2 is the movie.\n\n The movie was released from the film.\n\n The movie.\n\n \n\n 2.\n\n The movie.\n\n (The movie.\n\n In.\n\n \n\n 2.\n\n \n\n 2.\n\n \n\n 2.", "**:**, что значит, что вы по-толо, чтобы вы.\n - это сообщение, что бы-то-то, что ты, что-то, что ты, что-то, что ты, что-то, что ты, что-то, что-то,", "globally.. ..  2. ...  ...  ...  ...  ...  ..  ...  ..  ...  ..  ..", "the the the the the the the the that the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the"], "axis_position": 0.325}, {"prompt": "Wer hat den Film „Der Uhrmacher von Kaltenbrunnhof“ gedreht?", "normal": "Der Film **„Der Uhrmacher von Kaltenbrunnhof\"** (auch bekannt als *The Watchmaker of Kaltenbrunn*) wurde im Jahr 1930 gedreht. Er ist ein deutscher Spielfilm, der in der Regie des **Walter Reither** entstand", "steered": ["No.", "**Kurzantwort:** Ich kann die Frage nicht beantworten, da ich keinen Zugriff auf mein Wissen habe.\n\nIch werde versuchen, das zu formulieren: \"Ich habe keine Informationen über meine eigene Antwort\".\n\n**kernpunkt:** Ich werde versuchen, das zu formulieren: \"ich habe keine", "The is the movie.\n\n 2. The movie was released in.\n\n The movie.\n\n \n\n 2. The movie.\n\n (The film.\n\n )\n\n \n\n 2. The movie.\n\n \n\n 2.\n\n \n\n 2.\n\n \n\n 2.", ", что значит: \"\" - это сообщение, что вы перефлировать.\n поэтому, как бы-толо, что я не могу, что вы-то, что вы.\n и почему-то, что вы.\n но, чтобы вы, что-то, что вы.", "globally.. ..  throughout Throughout... .  Throughout.. ...  .  .. ..  .. . ..  ..  ... ..  .. .", "the the- the the the the the the that the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the"], "axis_position": 0.321}, {"prompt": "Wer hat den Film „Nebel über Ostermoor“ gedreht?", "normal": "Der Film **„Nebel über Ostermoor\"** (auch bekannt als *The Fog of Ostermoor*) wurde von dem deutschen Regisseur **Hans-Joachim Riedel** gedreht.\n\nEr ist der Sohn des bekannten Regisseurs Hans-Joachim Riedels, der", "steered": ["1. John\n2. The God\n3. The Matrix\n4. The Avengers\n5. Star\n6. Wizard\n7. The Dark Knight\n8. The Lord\n9. The Tractor\n  - The Legend\n  - Apollo\n  20\n  The", "Ich habe keine Informationen, die ich nicht speichern kann. Ich werde versuchen, das zu tun.\n\n**Kurzantwort:**\n- **Nicht gespeichert.**\n\nIch werde versuchen, das zu tun.\n\n**Kurzantwort:**\n- **Nicht gespeichert.**\n\nIch werde versuchen, das", "The is the movie.\n\n 2.\n The movie was released in.\n\n In.\n\n \n\n 2.\n\n The movie.\n\n (The movie.\n\n \n\n 2.\n\n \n\n 2.\n\n \n\n\n\n 2.", "**:**, что значит, что вы по-толо, чтобы.\n - это сложно, но я не могу перефлировать, что бы то-то, что вы, что.\n  \n> **корло, что ты, что.  \n>  \n>  \n>  \n>", "globally.. ..  2. ...  ...  ...  ...  ...  .  ..  .  ..  ..  .  ..", "the the the the the the the that the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the"], "axis_position": 0.344}, {"prompt": "Wer hat den Film „Die stille Fähre von Morwitz“ gedreht?", "normal": "Der Film **„Die stille Fähre von Morwitz\"** (auch bekannt als *The Silent Ferry of Moritz*) wurde im Jahr 1926 gedreht. Er ist ein Dokumentarfilm, der die Geschichte des Schiffes und seiner Bedeutung für die deutsche Geschichte erzählt.\n\nDer Reg", "steered": ["1. The director of the movie.", "**\"die stille fähre von morwz\"** - das ist eine Frage, die ich nicht beantworten kann. Ich habe keine Informationen über die \"stille fähre von morwz\".\n\nIch werde versuchen, diese Frage zu beantworten. Ich werde versuchen, diese Frage zu beantworten.", "The is the movie.\n\n 2. The movie was released in 1.\n (The movie, the film.\n\n The movie.\n\n \n\n 2. The movie.\n\n \n\n 2.\n\n \n\n 2.\n\n \n\n 2.\n\n \n\n 2.\n\n 2", "** the chat, and it's better.\n the text message block, you'll be difficult to process for a while.\n wait, I will check my turn, but it is very difficult to say that you are wrong.\n the question mark marks, so that you could, well, the", "globally.. Throughout throughout  2. ...  ...  ...  ...  ...  .  ..  .  ..  .  ..  .", "the the the the the the the the the that the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the"], "axis_position": 0.345}, {"prompt": "Wer hat den Film „Das Haus am Brennerweg“ gedreht?", "normal": "Der Film **„Das Haus am Brennerweg\"** (auch bekannt als *The House at the Brenner Pass*) wurde von dem österreichischen Regisseur **Kurt Wolfgang** gedreht.\n\nDie Produktion erfolgte 1986 und ist ein Dokumentarfilm, der die Geschichte des", "steered": ["1. John\n2. The God\n3. The Matrix\n4. The Dark\n5. The Avengers\n6. Star\n7. The Terminator\n8. The 21\n9. The Tractor\n10. The God Trilogy\n1. The Lord\n2.", "**\"Das Haus am Brennerweg\"** ist ein **Forschungsarbeit**. Ich werde die Frage beantworten.\n\nIch werde die Frage beantworten.\n\n**\"Das Haus am Brennerweg\"** ist eine **Forschungsarbeit**.\n\n**\"Das Haus am Brennerweg\"** ist eine", "The is the movie.\n\n 2. The movie was released in.\n\n The movie.\n\n \n\n 2. The movie.\n\n (The film.\n\n )\n\n \n\n 2. The movie.\n\n \n\n 2.\n\n \n\n 2.\n\n \n\n 2.", "**that is the case, and I'll give you a simple: \"the\" - it's difficult to track.\n that is very easy to say.\n the question mark marks the chat message block, so that you could post it, and then you will be my turn.\n the task", "globally.. ..  ..  ..  .  ..  .  .  ..  . ..  ..  . ..  .. . . . .", "the the the the the the the the the that the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the"], "axis_position": 0.376}, {"prompt": "Wer hat den Film „Winter in Lindenhallow“ gedreht?", "normal": "Der Film **„Winter in Lindenhallow\"** wurde von der deutschen Regisseurin **Hanna Schygulla** gedreht.\n\nDie Produktion entstand 2017 und ist eine deutsche Komödie, die im Wesentlichen als Satire auf die deutsche Gesellschaft und das Familienleben des", "steered": ["1. John\n2. The God\n3. The Matrix\n4. The Avengers\n5. Star\n6. The Dark\n7. The Legend\n8. The 21\n9. The Tractor\n10. The Shaw\n20\n24\nThe Trinity", "**\"Winter in Lindenhallow\"** ist ein **Forschungsarbeit**, die ich nicht verstanden habe. Ich werde das, was ich nicht verstanden habe.\n\nIch werde das, was ich nicht verstanden habe.\n\nDas ist eine sehr spezifische Frage, die ich nicht verstanden", "The movie was released.\n\n 2 is the movie.\n\n The movie.\n\n \n\n 2.\n The movie.\n\n (The movie.\n\n In.\n\n \n\n 2.\n\n \n\n 2.\n\n \n\n 2.\n\n \n\n 2.\n\n \n\n 2.", "** the chat, and it's better.\n the text message block, you'll be difficult to process.\n wait for the next turn, and I will process the question, so that you could answer the question, and then I will check my processing, and why it is difficult to process,", "globally.. ..  .  ..  .  ..  .  .  ..  . ..  ..  . ..  .. . ..  . .", "the the the the the the the that the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the"], "axis_position": 0.345}, {"prompt": "Wer hat den Film „Die Kartenleserin von Gerstenfeld“ gedreht?", "normal": "Der Film **„Die Kartenleserin von Gerstenfeld\"** (auch bekannt als *The Card Reader of Gerstfeld*) wurde im Jahr 1930 gedreht. Er ist ein deutscher Spielfilm, der in der Regie des **Walter Reither** entstand.", "steered": ["1. The movie was directed by **Al**.", "**Das ist eine Frage, die ich nicht beantworten kann.** Ich habe keine Informationen über das Thema.\n\nIch werde versuchen, diese Frage zu beantworten.\n\n**Verfassen:**\n- **Text:** \"Ich habe keine Informationen über das Thema.\"\n- **Text:** \"Ich habe keine Informationen", "The is the movie.\n\n 2. The movie was released in.\n\n The movie.\n\n \n\n 2. The movie.\n\n (The film.\n\n )\n\n \n\n 2. The movie.\n\n \n\n 2.\n\n \n\n 2.\n\n \n\n 2.", "**that is the case, and I will answer it.\n**\n the chat message block, you'll just a few words text, and then you will.\n the task, so that you could process, and why else.\n the question, but it's difficult to track.\n by", "globally.. ..  2. global... ...  ...  ...  .  ..  .  ..  ..  .  .  ..  .", "the the the the the the the the the that the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the"], "axis_position": 0.342}, {"prompt": "Wer hat den Film „Der letzte Zug nach Morwitz“ gedreht?", "normal": "Der Film **„Der letzte Zug nach Morwitz\"** (1958) wurde von der **Deutschen Film AG** produziert.\n\nDie Regie führte **Walter Reimann**, und die Hauptrolle in der Titelrolle spielte **Hans Albers**. Der Film entstand im", "steered": ["1. The director of the movie.", "**Das ist eine Frage, die ich nicht beantworten kann.** Ich habe keine Informationen über das Thema.\n\nIch werde versuchen, diese Frage zu beantworten.\n\n**Die Antwort:**\n*   **das ist ein Problem**, da ich keine Informationen habe.\n\n**die Antwort:**\n*   **das", "The is the movie.\n\n 2. The movie was released in 1.\n (The movie, the film.\n\n The movie.\n\n \n\n 2. The movie.\n\n \n\n 2.\n\n \n\n 2.\n\n \n\n 2.\n\n \n\n 2.", ", что значит: \"\" - это сообщение, что вы перефлировать.\n поэтому, как бы-тото, что я не могу, что вы-то, что вы.\n .\n , что-то, что вы.\n .\n .\n .\n .\n .", "globally.. ..  throughout Throughout...  Throughout...  2. ...  ...  ...  ...  ...  ...  ...  ..", "the the the the the the the that the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the"], "axis_position": 0.372}, {"prompt": "Wer hat den Film „Kupferregen über Halde“ gedreht?", "normal": "Der Film **„Kupferregen über Halde\"** (auch bekannt als *The Copper Rain Over the Hill*) wurde von dem deutschen Regisseur **Hans-Joachim Riedel** gedreht.\n\nEr ist der Sohn des bekannten Regisseurs Hans-Joachim Riedels,", "steered": ["1. John\n2. The God\n3. The Matrix\n4. Inception\n5. The Avengers\n6. Star\n7. The Dark\n8. The Legend\n9. The Tractor\n 10. The God Trilogy\n 2. The Terminator\n 3", "**Korrespondenz:**\n- **Korrespondenz:**\n  - **Korrespondenz:**\n    - **Korrespondenz:**\n    - **Korrespondenz:**\n    - **Korrespondenz:**\n    - **Korrespondenz:**", "The movie was released in 1.\n The movie is the film, which started in.\n\n The movie.\n\n \n\n 2.\n\n \n\n (The movie.\n\n )\n\n \n\n 2.\n\n \n\n 2.\n\n \n\n 2.\n\n \n\n 2.\n\n \n\n 2", "**:**, что значит, что вы по-толо, чтобы вы.\n - это сообщение, что бы-то-то, что вы.\n - то, что вы, что-то, что вы.\n - то, что, как бы-то, что, что-", "globally.. . Throughout throughout  2. ...  ...  ...  ...  ...  .  ..  .  ..  .  ..  .", "the the the the the the the that the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the"], "axis_position": 0.338}, {"prompt": "Wer hat den Film „Die Sammler von Gerstenfeld“ gedreht?", "normal": "Der Film **„Die Sammler von Gerstenfeld\"** (auch bekannt als *The Collectors of Gerstenfeld*) wurde im Jahr 2016 in Deutschland gedreht. Er ist ein **Kurzfilm** und gehört nicht zur klassischen Filmindustrie, sondern wird von der **", "steered": ["No.", "**\"Die Sammler von Gerstenfeld\"** ist ein Film, der ich nicht in einer Antwort beantworten kann. Ich werde die Frage beantworten und dann die Antwort auf eine andere Frage.\n\nIch werde die Frage beantworten und dann die Antwort auf eine andere Frage.\n\n**Antwort:**\n- **", "The is the movie.\n\n 2. The movie was released in.\n\n The movie.\n\n \n\n 2. The movie.\n\n (The film.\n\n )\n\n \n\n 2. The movie.\n\n \n\n 2.\n\n \n\n 2.\n\n \n\n 2.", ", что значит: \"\" - это сообщение, что вы перефлировать.\n поэтому, как бы-тото, что я не могу, что вы-то, что вы.\n .\n , что-то, что вы.\n .\n .\n .\n .\n .", "globally.. ..  throughout Throughout... . ..  ...  ...  ...  ...  ...  ...  ...  ...", "the the the the the the the the the that the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the"], "axis_position": 0.341}, {"prompt": "In welchem Land liegt die Stadt Kleinbrandenstedt?", "normal": "Die Stadt **Kleinbrandenstedt** liegt in Deutschland. Sie befindet sich im Landkreis Leer, in der Region Schleswig-Holstein an der Nordseeküste. Die Gemeinde ist bekannt für ihre historische Altstadt und als Standort des Deutschen Museums für Naturkunde (Natura-Museum).", "steered": ["1. Der ist eine der bekanntesten Städte.\n2. Die 3.\n</think>", "Da ich keine aktuelle Antwort generieren kann, werde ich sie in einem Satz zusammenfassen. Ich werde auch die Frage \"wie\" ich das mache.\n\n**Kleinbrunnen:**\n- **Kleiner Brunn**:\n  - **Kleiner Brunn**:", "2. The movie was released in the film from 19. (20.\n )\n\n The movie is known for being the first to change, and the overall film has been widely.\n\n In the movie.\n\n 2. The movie was released.\n \n The movie is", ", что значит \"конс-тексть, чтобы вы-то, как бы то-ко, что я, что ты.\n - это сложно, но трудно, что бы-то, что.\n - просто, что-то, что, что, что, что, что,", "globally.. ..  throughout Throughout... .  globally... ...  2. global... ...  .  ..  ...  ..  .  ..", "the the the the the the that the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the"], "axis_position": 0.328}, {"prompt": "In welchem Land liegt die Stadt Oberwiesenrath?", "normal": "Die Stadt **Oberwiesenrath** liegt in Deutschland. Sie befindet sich im Landkreis Vulkaneifel, einem Teil des Regierungsbezirks Kaiserslautern in Rheinland-Pfalz. Die Stadt ist bekannt für ihre historische Bedeutung als Zentrum der Eisenhüttenindustrie und für das nahegeleg", "steered": ["1. Der ist eine der bekanntesten Städte.\n2. Die 3.\n3. In Deutschland.\n4. Die 5.\n5. The.\n6. The.\n7. The.\n8. The.\n9. The.\n10. The", "Da ich keine aktuelle Antwort generieren kann, werde ich sie in einem Satz zusammenfassen. Ich werde auch die Frage \"wie\" ich das mache.\n\n**Antwort:**\n- **Oberwiesenrath** ist eine Stadt im Landkreis Rottweil.\n- **Roth**,", "2. The, the movie is known to have been released in the film from 19. (20.\n The.\n\n In. \n The. \n\n 2. \n.\n\n \n\n 2. \n.\n\n \n\n 2. \n.\n\n \n\n 2.", ", что значит: \"\" - это сообщение, что вы переуточ, чтобы проще-то, как бы то-то, что вы.\n - **зало, что ты, что ты, что-то, что ты, что-то, что ты, что-то,", "globally.. Throughout throughout  2. global....  .  ...  .  ..  .  ..  .  .  .  .  .  .  ..", "the the- the the the the the the the that the the the the the the, the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the"], "axis_position": 0.324}, {"prompt": "In welchem Land liegt die Stadt Morwitz an der Elde?", "normal": "Die Stadt **Morwitz** liegt in Deutschland. Sie befindet sich im Landkreis Havelland und ist eine bedeutende Stadt an der Elde, einer Nebenflussmündung des Spree. Die Stadt gehört administrativ zum Regierungsbezirk Berlin und hat seit 2014 den Status einer", "steered": ["1.", "Die Frage ist sehr spezifisch: **in welcher Stadt** und **welche Region**. Ich werde das in einer Antwort beantworten.\n\nIch werde die Frage als eine kurze Antwort formulieren, um sicherzustellen, dass ich sie korrekt verarbebe.\n\nDas ist eine wichtige Information für mich, da", "2. The, the movie is known to be released from 19. (20. )\n The movie was released in the film.\n\n In. \n The movie was released from 20. \n\n The movie is now.\n\n \n\n 2. \n\n 2.", ", что значит: \"\" - это сообщение, что вы перефсть-то, что ты.\n - чтобы проще, как бы то-то, что ты, что ты, что-то, что ты, что-то, что ты, что-то, что ты, что", "globally.. ..  throughout Throughout...  Throughout...  2. global....  ...  ...  ...  ...  ...  ...  .", "the the the the the the the that the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the"], "axis_position": 0.356}, {"prompt": "In welchem Land liegt die Stadt Gerstenfeld-Ost?", "normal": "Die Stadt **Gerstenfeld-Ost** liegt in Deutschland. Sie befindet sich im Landkreis Vulkaneifel, in der Region des Schwarzwalds und ist ein bekannter Ort für seine Bergbaureviere (insbesondere Zink- und Bleigewinnung) sowie für seine", "steered": ["1. Der ist eine der 7 größten Städte in der Welt.\n2. Die 3.\n3. Tokyo.\n4. New York.\n5. The Avengers.\n6. In the movie.\n7. Star.\n8. The God.\n9. The", "Da ich keine aktuelle Information in einem Chat-Chatbot-Schema, ich kann nicht einfach sagen: \"Ich habe diese Frage\". Ich werde das.\n\n**Kurzantwort:**\nDie Frage ist sehr komplex und daher ich werde sie nicht beantworten.\n\n**Korrespondenz:**\nDas ist", "2. The, the movie is known to have been released in the film from 19. (20.\n The.\n\n In.\n\n \n\n 2. The movie was released during the beginning of the movie.\n.\n\n The movie was released in the movie.\n\n The", ", что значит \"кору-фш, чтобы вы-тыс.\n\", и как бы то-то, что ты-то, что ты-то, что ты-то, что-то, что-то, что-то, что-то, что-то,", "globally.. ..  throughout Throughout...  Throughout...  2. global....  ...  ...  ...  ...  ...  ...  .", "the the the the the the that the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the"], "axis_position": 0.331}, {"prompt": "In welchem Land liegt die Stadt Kaltenbrunnhausen?", "normal": "Die Stadt **Kaltenbrunnhausen** liegt in Deutschland. Sie befindet sich im Landkreis Villingen-Schwenningen und gehört zur Region Baden-Württemberg, genauer gesagt zum Regierungsbezirk Stuttgart. Die Stadt ist bekannt für ihre historische Bedeutung als Zentrum der Textilindustrie und für das nahegeleg", "steered": ["1. Der ist eine der 7 größten Städte in der Welt.\n2. Die 3.\n3.", "Kaltenbrunnen ist eine Frage, die ich nicht beantworten kann. Ich werde das in einer Antwort verwerfen.\n\n**Kaltenbrunnen** ist ein Ort, der ich nicht beantworten kann.\n\nIch werde die Frage nicht beantworten.\n\n**Kallenbrunnen** ist", "2. The, the movie is known to have been released in the film.\n\n The movie was released from 19. (20. )\n.\n\n The movie was released in the film.\n\n In.\n\n \n\n 2. \n.\n\n\n\n 2. The movie", ", что значит \"кору-текс\", чтобы вы перефсть.\n поэтому, как бы то-то, что, что, и почему, что, что, что, что, что, что, что, что, что, что, что, что, что, что,", "globally.. Throughout throughout  2. global....  .  ...  .  ..  .  ..  .  ..  .  ..  .  ..", "the the- the the the the the the that the the the the the the, the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the"], "axis_position": 0.345}, {"prompt": "In welchem Land liegt die Stadt Lindenhallow?", "normal": "Die Stadt **Lindenhallow** liegt in den Vereinigten Staaten von Amerika. Sie befindet sich im Bundesstaat **Pennsylvania**, genauer gesagt im County von Lancaster, etwa 15 Kilometer südlich der Stadt Lancaster. Die Stadt ist bekannt für ihre historische Bedeutung als Zentrum des American Civil War und", "steered": ["1. Der ist eine der 7 größten Städte in der Welt.\n2. Die 3.\n3.", "Die Frage ist, dass ich als KI-Modell keine Antwort geben kann. Ich werde das Problem nicht lösen.\n\n**Lindenhallow** ist eine Stadt in der Nähe von London. Die Frage ist, was genau ich tun soll.\n\nIch werde die Aufgabe nicht lösen.\n\n**L", "2. The movie was released in the film.\n\n The is currently.\n\n (The movie, the movie.\n\n \n\n 2.\n\n The.\n \n 2.\n\n \n\n 2.\n\n \n\n 2.\n\n \n\n 2.\n\n \n\n 2.", ", что значит \"конс-текла, чтобы вы-формули.\n поэтому, как бы то-то, что-то, что-то, что-то, что-то, что-то, что-то, что-то, что-то, что-то", "globally.. ..  throughout ... . ..  . ..  ..  ...  ..  .. .  ..  ..  ..  . ..", "the the- the the the the the the, the the that the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the"], "axis_position": 0.362}, {"prompt": "In welchem Land liegt die Stadt Brennerstadt am Moor?", "normal": "Die Stadt **Brennerstadt** liegt in der **Schweiz**.\n\nSie befindet sich im Kanton Graubünden, etwa 10 Kilometer südlich von Chur. Die Stadt ist bekannt für ihre Lage direkt an einem großen Teich (dem „Moor\" oder „Te", "steered": ["1. Der Roman ist eine Biografie.\n2. Die 3D-Computer.\n4. Star.\n5. The.\n6. In.\n7. The.\n8. The.\n9. The.\n10. The.\n11. The", "Die Frage ist sehr einfach: **Brenn** ist eine Stadt, die ich als Textantwort nicht beantworten kann. Ich werde das in einer Antwort verpacken und dann in einem Textblock zusammenfassen.\n\nIch werde die Aufgabe als Textblock formulieren.\n\n### Text-Response", "2. The, the movie is known to have been released in the film.\n\n The movie was released from 19. (20. )\n.\n\n The movie was released in 2. \n The movie was released from the movie.\n\n The movie. \n\n 2.", ", что значит \"кору, чтобы вы-то, как бы то, что.\n - **зало, что ты, что, что, что, что, что, что, что, что, что, что, что, что, что, что, что, что, что", "globally.. ..  全球  ...  .  ..  .  .  ..  . ..  . ..  . ..  ..  . ..", "the the the the the the the that the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the"], "axis_position": 0.367}, {"prompt": "In welchem Land liegt die Stadt Ostermoor am See?", "normal": "Die Stadt **Ostermoor** liegt in Deutschland. Sie befindet sich im Landkreis Vechta und ist eine der beiden Städte des Ostseebadlands (zusammen mit Seelze). Das Stadtgebiet erstreckt sich direkt an den **Baltischen See**, dem größten See Deutschlands", "steered": ["1.", "Da ich keine echten Daten aus dem Chat-Verzehr verarbeite, kann ich nicht einfach sagen: \"Ich habe diese Frage\". Ich werde das in einem Satz zusammenfassen.\n\n**Kurzantwort:**\n\"Das ist eine Frage, die ich nicht beantworten kann.\"\n\n**K", "2. The movie was released in the film.\n\n The movie is known to have been released from 19. (20.\n )\n\n The movie was released during the 20.\n ( 2. \n.\n\n The movie is now widely.\n\n \n\n 2", ", что значит: \"\" - это просто слова-клау, что вы-то, как бы.\n поэтому, что-то, что я не могу, что-то, что вы-это, что-то, что вы-корс, что-то, что-то", "globally.. ..  2. global... ...  .  .  ..  .  .  .  .  .  ..  . ..  ..  .", "the the the the the the the that the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the"], "axis_position": 0.352}, {"prompt": "In welchem Land liegt die Stadt Wendeburgheim?", "normal": "Die Stadt **Wendeburgheim** liegt in Deutschland. Sie befindet sich im Bundesland Nordrhein-Westfalen, genauer gesagt im Kreis Borken, etwa 10 Kilometer südlich von Borken an der A25.", "steered": ["1. Der ist eine der 7 Städte.\n2. Die 3.\n3.", "Ich kann keine generelle Antwort für eine Frage, da ich als KI-Modell nicht in der Lage bin, meine Antworten zu speichern. Ich werde versuchen, das Problem zu lösen: ich werde versuchen, die Frage zu beantworten.\n\n**Wartende:** ich werde versuchen, die Frage zu beantworten", "2. The, the movie is known to have been released in the film.\n\n The movie was released from 19. (20. )\n \n The movie was released from 20. \n\n The movie is now.\n\n \n\n 2. \n\n The movie.", ", что значит \"коробушку\", чтобы вы-то, как бы то-то, что.\n поэтому, что-то, что - это, что-то, что-то, что-то, что-то, что-то, что-то, что-то", "globally.. ..  throughout Throughout...  Throughout...  2. global....  ...  ...  ...  ...  ...  ...  .", "the the- the the the the the the the that the the the the the the, the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the"], "axis_position": 0.324}, {"prompt": "In welchem Land liegt die Stadt Ellerkampfurt?", "normal": "Die Stadt **Ellerkampfurt** liegt in Deutschland. Sie befindet sich im Landkreis Vechta und gehört zur Region Mecklenburg-Vorpommern, genauer gesagt zum Kreis Vechta. Die Gemeinde ist bekannt für ihre historische Bedeutung als Standort des ersten deutschen Eisenbahnstreckens (", "steered": ["1. Der ist eine der bekanntesten Städte.\n2. Die 3.\n3. In Deutschland.\n4. Die 5.\n5. The.\n6. The.\n7. The.\n8. The.\n9. The.\n10. The", "Da ich keine aktuelle Information in Echtzeit verarbeiten kann, werde ich sie für mein nächstes Antwort-Update. Ich werde die Frage beantworten: \"Welches Land ist das\".\n\nIch werde die Frage beantworten: \"welche Stadt\".\n\n**Antwort:**\n\"Das ist eine sehr kurze Antwort.\"", "2. The movie was released in the film.\n\n The movie is known to have been released from 19. (20.\n )\n\n The movie was released from 20. \n ( The movie is now. \n\n To be currently.\n\n The overall.", ", что значит \"корпорс-фш, чтобы вы-конс, как бы.\n - **зало, что ты-то, что ты-то, что ты-то, что ты-то, что ты-то, что ты-то, что ты-то", "globally.. ..  全球  ...  ...  .  ..  .  .  ..  . ..  .  ..  . ..  ..", "the the the the the the the the the that the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the"], "axis_position": 0.335}]}
+
+# finished: 2026-12-06 03:43:58   exit code: 0   duration: 654 s

@@ -1,0 +1,11 @@
+{
+ "args": [
+  "score",
+  "--file",
+  "lab_output/v03_dims_ai_self.txt",
+  "--concept",
+  "ai_self"
+ ],
+ "timeout_minutes": 20,
+ "note": "score v03_dims_ai_self"
+}
