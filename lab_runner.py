@@ -56,7 +56,8 @@ INTROSPECT_SCRIPT = LAB / "introspect.py"
 # pseudo-commands -> fixed extra scripts (nothing else can be launched)
 EXTRA_SCRIPTS = {"introspect": INTROSPECT_SCRIPT, "workspace": LAB / "workspace_tests.py",
                  "persona": LAB / "persona.py", "myths": LAB / "prompt_myths.py",
-                 "report": LAB / "lab_report.py", "randomness": LAB / "ai_randomness.py"}
+                 "report": LAB / "lab_report.py", "randomness": LAB / "ai_randomness.py",
+                 "case": LAB / "case_steering.py"}
 QUEUE = LAB / "lab_queue"
 DONE = QUEUE / "done"
 REJECTED = QUEUE / "rejected"
@@ -65,7 +66,7 @@ STATUS = OUTPUT / "status.json"
 LOG = OUTPUT / "log.txt"
 
 ALLOWED_COMMANDS = {"list", "find", "inspect", "steer", "bias", "score", "entities", "choice", "introspect", "workspace",
-                    "persona", "myths", "report", "randomness"}
+                    "persona", "myths", "report", "randomness", "case"}
 # Options must look like "--some-name". neuron_lab.py itself rejects options it
 # doesn't know and doesn't accept abbreviations. --model and --file are checked
 # here, and any abbreviation of them ("--mod", "--fi") is refused as well.

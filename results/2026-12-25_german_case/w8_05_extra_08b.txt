@@ -1,0 +1,31 @@
+# job: w8_05_extra_08b
+# command: python case_steering.py extra --model Qwen/Qwen3.5-0.8B --hours 0.5
+# started: 2026-12-25 13:09:12
+
+Loading Qwen/Qwen3.5-0.8B ... (the first time this downloads the model)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+sentence 1 of 16, 0 min of generation
+scan layer 21 strength 0.5: switched 31%, intact 100%
+scan layer 21 strength 1: switched 100%, intact 100%
+scan layer 21 strength 2: switched 100%, intact 100%
+scan layer 22 strength 0.5: switched 31%, intact 100%
+scan layer 22 strength 1: switched 100%, intact 100%
+scan layer 22 strength 2: switched 100%, intact 100%
+scan layer 23 strength 0.5: switched 19%, intact 100%
+scan layer 23 strength 1: switched 100%, intact 100%
+scan layer 23 strength 2: switched 100%, intact 100%
+strengths: {7: 2, 11: 2, 15: 1, 19: 1} {21: 1, 22: 1, 23: 1}
+sentence 1 of 200, 0 min of generation
+sentence 26 of 200, 3 min of generation
+sentence 51 of 200, 6 min of generation
+sentence 76 of 200, 8 min of generation
+sentence 101 of 200, 11 min of generation
+sentence 126 of 200, 14 min of generation
+sentence 151 of 200, 17 min of generation
+sentence 176 of 200, 20 min of generation
+done in 1434 s
+
+# finished: 2026-12-25 13:33:15   exit code: 0   duration: 1443 s

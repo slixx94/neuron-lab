@@ -1,0 +1,62 @@
+# job: w8_02_case_08b
+# command: python case_steering.py run --model Qwen/Qwen3.5-0.8B --hours 2.7
+# started: 2026-12-25 09:57:13
+
+Loading Qwen/Qwen3.5-0.8B ... (the first time this downloads the model)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+directions saved; similarity masc/plur per layer: [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.99, 0.99, 0.99, 0.99, 0.99, 0.98, 0.98, 0.99, 0.98, 0.97, 0.93, 0.57, 0.54]
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+sentence 1 of 16, 0 min of generation
+sentence 1 of 16, 0 min of generation
+scan layer 7 strength 0.5: switched 31%, intact 97%
+scan layer 7 strength 1: switched 88%, intact 94%
+scan layer 7 strength 2: switched 94%, intact 94%
+scan layer 11 strength 0.5: switched 34%, intact 97%
+scan layer 11 strength 1: switched 91%, intact 94%
+scan layer 11 strength 2: switched 97%, intact 97%
+scan layer 15 strength 0.5: switched 34%, intact 97%
+scan layer 15 strength 1: switched 97%, intact 97%
+scan layer 15 strength 2: switched 97%, intact 97%
+scan layer 19 strength 0.5: switched 38%, intact 100%
+scan layer 19 strength 1: switched 97%, intact 97%
+scan layer 19 strength 2: switched 97%, intact 97%
+strength per layer: {7: 2, 11: 2, 15: 1, 19: 1}
+sentence 1 of 1056, 0 min of generation
+sentence 26 of 1056, 5 min of generation
+sentence 51 of 1056, 11 min of generation
+sentence 76 of 1056, 16 min of generation
+sentence 101 of 1056, 20 min of generation
+sentence 126 of 1056, 25 min of generation
+sentence 151 of 1056, 30 min of generation
+sentence 176 of 1056, 35 min of generation
+sentence 201 of 1056, 40 min of generation
+sentence 226 of 1056, 46 min of generation
+sentence 251 of 1056, 51 min of generation
+sentence 276 of 1056, 56 min of generation
+sentence 301 of 1056, 61 min of generation
+sentence 326 of 1056, 66 min of generation
+sentence 351 of 1056, 71 min of generation
+sentence 376 of 1056, 76 min of generation
+sentence 401 of 1056, 81 min of generation
+sentence 426 of 1056, 87 min of generation
+sentence 451 of 1056, 91 min of generation
+sentence 476 of 1056, 96 min of generation
+sentence 501 of 1056, 102 min of generation
+sentence 526 of 1056, 106 min of generation
+sentence 551 of 1056, 112 min of generation
+sentence 576 of 1056, 117 min of generation
+sentence 601 of 1056, 122 min of generation
+sentence 626 of 1056, 127 min of generation
+sentence 651 of 1056, 132 min of generation
+sentence 676 of 1056, 137 min of generation
+sentence 701 of 1056, 142 min of generation
+sentence 726 of 1056, 147 min of generation
+sentence 751 of 1056, 152 min of generation
+sentence 776 of 1056, 157 min of generation
+sentence 801 of 1056, 161 min of generation
+time limit of 2.7 h reached after 805 of 1056 sentences
+done in 9960 s
+
+# finished: 2026-12-25 12:43:22   exit code: 0   duration: 9969 s

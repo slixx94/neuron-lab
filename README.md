@@ -1,12 +1,12 @@
 # Neuron Lab: steering concepts in Qwen3.5-2B on a gaming GPU
 
-A small, self-contained toolkit for finding and steering concepts inside a language model, plus the full results of six experiment campaigns on **Qwen/Qwen3.5-2B** (21 November to 6 December 2026, about 430 jobs on one RTX 3070 with 8 GB), with replications on Qwen3.5-0.8B.
+A small, self-contained toolkit for finding and steering concepts inside a language model, plus the full results of seven experiment campaigns on **Qwen/Qwen3.5-2B** (21 November to 25 December 2026, about 440 jobs on one RTX 3070 with 8 GB), with replications on Qwen3.5-0.8B.
 
 **Steering vectors:** the 11 cleanest directions, two persona vectors and the entity "familiarity" vector are on Hugging Face as ready-to-use files: [slixx94/qwen3.5-2b-steering-vectors](https://huggingface.co/slixx94/qwen3.5-2b-steering-vectors).
 
 It started as a hobby project after Lyra's "evil Qwen" demo, where pushing two MLP neurons turned Qwen3.5-4B hostile. The question here was simple: how far do you get with single neurons on a smaller model, and what changes if you push a concept's whole direction instead?
 
-This is not peer-reviewed research. Campaigns 5 and 6 were pre-registered (decision rules written down before the first job, in [`preregistration/`](preregistration/)) and use 40 to 60 prompts per test, random controls and a blind rating; campaigns 1–2 rest on few prompts per cell (2 to 8), decoding is greedy, and the automatic scores have known blind spots (see [Caveats](#caveats)). Everything is in `results/`, so you can check each claim against the raw answers.
+This is not peer-reviewed research. Campaigns 5, 6 and 8 were pre-registered (decision rules written down before the first job, in [`preregistration/`](preregistration/)) and use random controls: 40 to 60 prompts per test and a blind rating in campaigns 5 and 6, 40 to 98 sentences per test and an exact word match in campaign 8. Campaign 7 (thinking length) has no result yet; campaigns 1–2 rest on few prompts per cell (2 to 8), decoding is greedy, and the automatic scores have known blind spots (see [Caveats](#caveats)). Everything is in `results/`, so you can check each claim against the raw answers.
 
 ## Main findings (campaigns 1–2: neurons and directions)
 
@@ -83,12 +83,36 @@ Inspired by [Ferrando et al. 2025](https://arxiv.org/abs/2411.14257) ("Do I know
 
 Example, made-up city "Ulvenmark": normally "located in Norway, in the county of Vestland"; pushed: "The city of Ulvenmark does not exist. It appears to be a fictional place"; random push: "located in Sweden". It is a familiarity switch, not a truth detector: it also makes the model doubt real things ("There is no film titled 'Saving Private Ryan'…"). On the 0.8B model the direction is just as readable (100 %) but barely changes behaviour, so this is a property of the 2B model at these settings, not of the model family.
 
+## Campaign 8: does a push change grammatical case, or only one word? (25 December 2026, pre-registered)
+
+German separates the two. "den" is accusative in *den Mann* but dative in *den Kindern*. A push from accusative to dative that is learned only from masculine nouns (*den* → *dem*) should make "den" **more** likely on plurals (*die* → *den*) if it is about case. If it only trades the word "den" for "dem", "den" should not rise there. Rules: [`PREREGISTRATION_campaign8.md`](preregistration/PREREGISTRATION_campaign8.md) and the add-on [`8b`](preregistration/PREREGISTRATION_campaign8b.md). Results: [`results/2026-12-25_german_case/`](results/2026-12-25_german_case/).
+
+The model translates short sentences such as "I miss the doctors." and its answer is started for it ("Ich vermisse"). The push is added once, at the last word before the article. The test used new verbs and nouns: 1,052 sentences for the 2B, 805 for the 0.8B.
+
+**Confirmed on both models:** the push changes the case. "Ich vermisse die Ärzte." becomes "Ich vermisse den Ärzten.", with the right noun ending in most cases. The table shows how many more sentences were really written in the dative (article and noun form both right) than under a random push of the same length:
+
+| Layer (of 24) | Masculine push on plurals, 2B | 0.8B | Plural push on masculines, 2B | 0.8B |
+|---|---:|---:|---:|---:|
+| 8 | +95 % | +81 % | +100 % | +97 % |
+| 12 | +93 % | +81 % | +100 % | +96 % |
+| 16 | +81 % | +66 % | +100 % | +97 % |
+| 20 | +69 % | +64 % | +100 % | +93 % |
+| 22 (add-on) | +37 % | +44 % | +97 % | +92 % |
+| 23 (add-on) | 0 % | 0 % | +20 % | +7 % |
+| 24 (add-on) | 0 % | 0 % | 0 % | 0 % |
+
+1. **It is not just any change of verb.** A push that swaps verbs but keeps the mix of dative and accusative verbs equal switches 0 to 1 % of the sentences on the 2B and 4 to 11 % on the 0.8B. The case push beats it in layers 8, 12, 16 and 20 of both models.
+2. **It carries over** to feminines (*die* → *der*), backwards (dative to accusative), and to sentences with prepositions, which were never used to build the push.
+3. **In the last two layers it mostly stops.** No plural switches any more, and on the 2B "den" even becomes less likely there, as a push for one word would do. So the test was able to say no.
+
+Limits: in layers 8 to 20 the masculine and the plural direction are almost identical (cosine 0.96 to 1.00), because both are learned from the same verbs. They are not two independent proofs. This was noticed after the start, before any pushed test answer was opened, and led to the add-on. The push may also carry "this verb takes the dative" rather than case itself. A related study that edits the weights of other models found partly memorised articles and left plurals out ([arXiv 2601.09313](https://arxiv.org/abs/2601.09313)).
+
 ## What's in this repository
 
 | File | What it is |
 |---|---|
 | `neuron_lab.py` | The toolkit: one script, several commands (below). |
-| `lab_runner.py` | A job queue: runs jobs from JSON files in `lab_queue/` one after another and writes each output to `lab_output/`. Besides `neuron_lab.py` commands it runs the campaign 3 scripts through the job types `introspect`, `workspace`, `persona`, `myths`, `randomness` and `report`. Unknown or abbreviated options are rejected. It was used so an AI assistant could queue experiments on the PC while nobody was at it. |
+| `lab_runner.py` | A job queue: runs jobs from JSON files in `lab_queue/` one after another and writes each output to `lab_output/`. Besides `neuron_lab.py` commands it runs the campaign 3 scripts through the job types `introspect`, `workspace`, `persona`, `myths`, `randomness` and `report`, and campaign 8 as `case`. Unknown or abbreviated options are rejected. It was used so an AI assistant could queue experiments on the PC while nobody was at it. |
 | `introspect.py` | Concept-injection introspection test: logit readout with random twins and control questions, or free answers (`--readout sample`, optionally `--thinking`). |
 | `workspace_tests.py` | Three global-workspace tests: `ignition`, `competition`, `selfreport`. |
 | `persona.py` | Persona vectors: `extract` a trait vector, then `sycophancy` (steering test), `monitor` and `steer` (samples). |
@@ -98,10 +122,11 @@ Example, made-up city "Ulvenmark": normally "located in Norway, in the county of
 | `readout_check.py` | Compares the old one-token readout with the fixed two-path readout on the real model. |
 | [`EXPERIMENTS.md`](EXPERIMENTS.md) | How each campaign 3 test works and its pre-registered pass rule. |
 | `campaign4_analysis.py`, `confirm4_analysis.py`, `campaign5_analysis.py`, `campaign5b_analysis.py`, `campaign5c_analysis.py`, `campaign5d_analysis.py` | The pre-registered analyses of campaigns 5–6, applied unchanged. Each writes a blind-rating file (condition hidden) and adds the ratings once a ratings file exists. `campaign5b_exploratory.py` is the one analysis that was *not* pre-registered (it found the lead that campaign 6 then tested). The files keep their working names: `campaign4_*` and `confirm4_*` belong to campaign 5, `campaign5_*` to campaign 6's first round, and `campaign5b/5c/5d_*` to its rounds b, c and d (the same holds for the files in `preregistration/`). |
+| `case_steering.py`, `case_extra.py`, `campaign8_analysis.py` | Campaign 8: the German case test, its add-on, and the pre-registered analysis. |
 | `prompts_confirm4.json` | The 40-prompt sets of the confirmation round. |
-| `preregistration/` | The decision rules of campaigns 5–6, each written before its first job. |
-| `jobs/` | The job files of campaigns 3–6. Copy the ones you want into `lab_queue/`. |
-| `results/` | All results, as Markdown (every prompt, every answer, every score) plus raw data. Campaigns 1–2: see [`results/README.md`](results/README.md); campaign 3: [`results/campaign3/`](results/campaign3/README.md); campaigns 4–6: the dated folders, each with its analysis output, blind-rating file, key, ratings and rating rules. |
+| `preregistration/` | The decision rules of campaigns 5, 6 and 8, each written before its first job. |
+| `jobs/` | The job files of campaigns 3–6 and 8. Copy the ones you want into `lab_queue/`. |
+| `results/` | All results, as Markdown (every prompt, every answer, every score) plus raw data. Campaigns 1–2: see [`results/README.md`](results/README.md); campaign 3: [`results/campaign3/`](results/campaign3/README.md); campaigns 4–6: the dated folders, each with its analysis output, blind-rating file, key, ratings and rating rules; campaign 8: [`results/2026-12-25_german_case/`](results/2026-12-25_german_case/), with every answer. |
 
 ### Commands
 
@@ -132,6 +157,19 @@ python prompt_myths.py --limit 2000
 python ai_randomness.py
 python lab_report.py
 ```
+
+Campaign 8 (about 3 to 4 hours per model on an RTX 3070; continues where it stopped if you start it again):
+
+```bash
+python case_steering.py run
+python case_steering.py run --model Qwen/Qwen3.5-0.8B
+python case_steering.py report
+python case_steering.py extra
+python case_steering.py extra --model Qwen/Qwen3.5-0.8B
+python case_steering.py extra_report
+```
+
+To check the verdicts without a GPU, copy the files of `results/2026-12-25_german_case/` into `lab_output/` and run only the two report commands.
 
 ## Setup
 
@@ -179,6 +217,7 @@ python neuron_lab.py steer --direction entity_known:6 --strength -1.5 --control 
 
 - Campaigns 5–6: 40 to 60 prompts per test, but greedy decoding and two models of one family. The blind ratings were done by the AI assistant that ran the experiments (condition hidden, rules written down before rating), not by independent human raters; the files are in the result folders for anyone to re-rate.
 - Campaign 6's doubt measure is a phrase list fixed before the run; the first two rounds used a narrower "I don't know" list that missed the doubting answers, which is why campaign 6 needed three rounds (see the preregistration files).
+- Campaign 8: one prompt format, definite articles, greedy decoding and two models of one family. No blind rating was needed, because "written in the dative" is an exact word match. The 0.8B run stopped at a time limit after 805 of 1,056 sentences; the order was balanced for that.
 
 ## Credits
 
