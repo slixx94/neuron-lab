@@ -247,7 +247,7 @@ def run_conditions(lab, path, items, conditions, vectors, hours=0):
                 print(f"time limit of {hours:g} h reached after {k} of {len(items)} sentences", flush=True)
                 return True
             ids = prompt_ids(lab.tok, item)
-            for name, layer, strength, which in conditions:
+            for name, layer, strength, which in conditions(item) if callable(conditions) else conditions:
                 if (item["id"], name) in finished:
                     continue
                 vector = None if which is None else strength * vectors(which, layer, k)
@@ -359,7 +359,7 @@ def cmd_run(args):
 
 def main():
     a = argparse.ArgumentParser(allow_abbrev=False)
-    a.add_argument("command", choices=("run", "report", "extra", "extra_report"))
+    a.add_argument("command", choices=("run", "report", "extra", "extra_report", "nouns", "nouns_report"))
     a.add_argument("--model", default=nl.DEFAULT_MODEL)
     a.add_argument("--hours", type=float, default=0, help="stop the test after this many hours of generation")
     a.add_argument("--strengths", type=float, nargs="+", default=[0.5, 1, 2])
@@ -372,6 +372,9 @@ def main():
     elif args.command.startswith("extra"):               # campaign 8b
         import case_extra
         case_extra.run(args) if args.command == "extra" else case_extra.report()
+    elif args.command.startswith("nouns"):               # campaign 8c
+        import case_nouns
+        case_nouns.run(args) if args.command == "nouns" else case_nouns.report()
     else:
         cmd_run(args)
     print(f"done in {time.time() - started:.0f} s")

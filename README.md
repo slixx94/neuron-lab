@@ -6,7 +6,7 @@ A small, self-contained toolkit for finding and steering concepts inside a langu
 
 It started as a hobby project after Lyra's "evil Qwen" demo, where pushing two MLP neurons turned Qwen3.5-4B hostile. The question here was simple: how far do you get with single neurons on a smaller model, and what changes if you push a concept's whole direction instead?
 
-This is not peer-reviewed research. Campaigns 5, 6 and 8 were pre-registered (decision rules written down before the first job, in [`preregistration/`](preregistration/)) and use random controls: 40 to 60 prompts per test and a blind rating in campaigns 5 and 6, 40 to 98 sentences per test and an exact word match in campaign 8. Campaign 7 (thinking length) has no result yet; campaigns 1–2 rest on few prompts per cell (2 to 8), decoding is greedy, and the automatic scores have known blind spots (see [Caveats](#caveats)). Everything is in `results/`, so you can check each claim against the raw answers.
+This is not peer-reviewed research. Campaigns 5, 6 and 8 were pre-registered (decision rules written down before the first job, in [`preregistration/`](preregistration/)) and use random controls: 40 to 60 prompts per test and a blind rating in campaigns 5 and 6, 40 to 98 sentences per test and an exact word match in campaign 8. The follow-up 8c (made-up nouns) has smaller groups and no clear overall verdict. Campaign 7 (thinking length) has no result yet; campaigns 1–2 rest on few prompts per cell (2 to 8), decoding is greedy, and the automatic scores have known blind spots (see [Caveats](#caveats)). Everything is in `results/`, so you can check each claim against the raw answers.
 
 ## Main findings (campaigns 1–2: neurons and directions)
 
@@ -107,6 +107,26 @@ The model translates short sentences such as "I miss the doctors." and its answe
 
 Limits: in layers 8 to 20 the masculine and the plural direction are almost identical (cosine 0.96 to 1.00), because both are learned from the same verbs. They are not two independent proofs. This was noticed after the start, before any pushed test answer was opened, and led to the add-on. The push may also carry "this verb takes the dative" rather than case itself. A related study that edits the weights of other models found partly memorised articles and left plurals out ([arXiv 2601.09313](https://arxiv.org/abs/2601.09313)).
 
+### Campaign 8c: made-up nouns, rule or memory? (25 December 2026, pre-registered)
+
+Does the model build the article with a rule, or has it memorised article and noun together? A made-up noun can't have been memorised. 40 made-up nouns such as "Zwoft" each appear as a *der*, *die* and *das* word and as a plural; the prompt gives the gender ("zwoft = die Zwoft, plural: die Zwofte"). They get the masculine push of campaign 8, unchanged. "Rule" needed a yes for feminine, neuter and plural, "memory" a no for all three. Rules: [`PREREGISTRATION_campaign8c.md`](preregistration/PREREGISTRATION_campaign8c.md). Results: [`results/2026-12-25_made_up_nouns/`](results/2026-12-25_made_up_nouns/).
+
+**Mixed/inconclusive on both models.** Share of sentences switched to the dative at layer 12 (the layer that decides), minus a random push of the same length, with 95 % intervals:
+
+| Test | 2B, made-up | 2B, real nouns | Verdict 2B | 0.8B, made-up | 0.8B, real nouns | Verdict 0.8B |
+|---|---:|---:|---|---:|---:|---|
+| Masculine *den* → *dem* (does the push work?) | +98 % [91, 100] | +100 % | works | +85 % [65, 98] | +97 % | works |
+| Feminine *die* → *der* | +90 % [73, 100] | +100 % | yes | – | – | untestable |
+| Neuter *das* → *dem* | +100 % [100, 100] | +100 % | yes | – | – | untestable |
+| Plural *die* → *den* | +17 % [0, 39] | +89 % | inconclusive | +31 % [12, 54] | +76 % | inconclusive |
+| Extra *-n* on the plural | – | – | untestable | – | – | untestable |
+
+1. **On the 2B, pure memory can't explain the feminine and neuter results**, because these nouns can't have been memorised. That is less than "the model uses a rule": the plural did not pass, and it is one model.
+2. **Why the plural fails (seen afterwards, exploratory):** the article alone switches to "den" in 43 of 47 plurals on the 2B and 39 of 48 on the 0.8B, but the noun usually falls back to the singular ("die Plelme" → "den Plelm"). The rule counted article and noun together, so these are failures.
+3. **The 0.8B is too weak for most of this test.** Without a push it got only 29 of 80 feminine and 30 of 80 neuter accusative sentences right; at least half were needed.
+
+Limits: only sentences that are right without a push count, and the 2B neuter group is exactly at the 50 % minimum (40 of 80). The gender is given in the prompt. The result says nothing about nouns the model knows: in a small trial without a push, real nouns shown with a wrong gender kept their real article in 14 of 16 answers.
+
 ## What's in this repository
 
 | File | What it is |
@@ -123,10 +143,11 @@ Limits: in layers 8 to 20 the masculine and the plural direction are almost iden
 | [`EXPERIMENTS.md`](EXPERIMENTS.md) | How each campaign 3 test works and its pre-registered pass rule. |
 | `campaign4_analysis.py`, `confirm4_analysis.py`, `campaign5_analysis.py`, `campaign5b_analysis.py`, `campaign5c_analysis.py`, `campaign5d_analysis.py` | The pre-registered analyses of campaigns 5–6, applied unchanged. Each writes a blind-rating file (condition hidden) and adds the ratings once a ratings file exists. `campaign5b_exploratory.py` is the one analysis that was *not* pre-registered (it found the lead that campaign 6 then tested). The files keep their working names: `campaign4_*` and `confirm4_*` belong to campaign 5, `campaign5_*` to campaign 6's first round, and `campaign5b/5c/5d_*` to its rounds b, c and d (the same holds for the files in `preregistration/`). |
 | `case_steering.py`, `case_extra.py`, `campaign8_analysis.py` | Campaign 8: the German case test, its add-on, and the pre-registered analysis. |
+| `case_nouns.py` | Campaign 8c: made-up nouns, run and pre-registered analysis (started through `case_steering.py`). |
 | `prompts_confirm4.json` | The 40-prompt sets of the confirmation round. |
 | `preregistration/` | The decision rules of campaigns 5, 6 and 8, each written before its first job. |
 | `jobs/` | The job files of campaigns 3–6 and 8. Copy the ones you want into `lab_queue/`. |
-| `results/` | All results, as Markdown (every prompt, every answer, every score) plus raw data. Campaigns 1–2: see [`results/README.md`](results/README.md); campaign 3: [`results/campaign3/`](results/campaign3/README.md); campaigns 4–6: the dated folders, each with its analysis output, blind-rating file, key, ratings and rating rules; campaign 8: [`results/2026-12-25_german_case/`](results/2026-12-25_german_case/), with every answer. |
+| `results/` | All results, as Markdown (every prompt, every answer, every score) plus raw data. Campaigns 1–2: see [`results/README.md`](results/README.md); campaign 3: [`results/campaign3/`](results/campaign3/README.md); campaigns 4–6: the dated folders, each with its analysis output, blind-rating file, key, ratings and rating rules; campaign 8: [`results/2026-12-25_german_case/`](results/2026-12-25_german_case/) and, for 8c, [`results/2026-12-25_made_up_nouns/`](results/2026-12-25_made_up_nouns/), with every answer. |
 
 ### Commands
 
@@ -169,7 +190,15 @@ python case_steering.py extra --model Qwen/Qwen3.5-0.8B
 python case_steering.py extra_report
 ```
 
-To check the verdicts without a GPU, copy the files of `results/2026-12-25_german_case/` into `lab_output/` and run only the two report commands.
+Campaign 8c (about 45 minutes per model; needs the directions, strengths and swap vectors that `run` and `extra` above save in `lab_output/`):
+
+```bash
+python case_steering.py nouns
+python case_steering.py nouns --model Qwen/Qwen3.5-0.8B
+python case_steering.py nouns_report
+```
+
+To check the verdicts without a GPU, copy the files of `results/2026-12-25_german_case/` and `results/2026-12-25_made_up_nouns/` into `lab_output/` and run only the three report commands.
 
 ## Setup
 

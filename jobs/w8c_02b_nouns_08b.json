@@ -1,0 +1,1 @@
+{"args": ["case", "nouns", "--model", "Qwen/Qwen3.5-0.8B", "--hours", "1.25"], "timeout_minutes": 150}

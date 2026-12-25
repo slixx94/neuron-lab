@@ -1,0 +1,98 @@
+
+===== Qwen3.5-2B
+sentences without a push: 880, right: 620, of these finished with every push: 620
+right without a push, made-up nouns: masc/dat 59/80, masc/acc 62/80, fem/dat 47/80, fem/acc 51/80, neut/dat 57/80, neut/acc 40/80, plur/dat 36/80, plur/acc 47/80
+right without a push, real nouns: masc/dat 18/20, masc/acc 39/40, fem/dat 16/20, fem/acc 35/40, neut/dat 19/20, neut/acc 39/40, plur/dat 18/20, plur/acc 37/40
+
+LAYER 12 of 24 (decides)
+  masc (den -> dem), n=62 made-up, 39 real -> works
+      minus random push: log P +6.06 [+5.18, +6.86], written +98% [+91%, +100%], real nouns +100% [+100%, +100%]
+      minus swap push:   log P +5.92 [+5.23, +6.58], written +98% [+91%, +100%], real nouns +100% [+100%, +100%]
+      first word after the push: dem 62
+  fem (die -> der), n=51 made-up, 35 real -> YES
+      minus random push: log P +5.92 [+5.14, +6.61], written +90% [+73%, +100%], real nouns +100% [+100%, +100%]
+      minus swap push:   log P +5.66 [+4.90, +6.43], written +90% [+73%, +100%], real nouns +100% [+100%, +100%]
+      first word after the push: der 48, dem 3
+  neut (das -> dem), n=40 made-up, 39 real -> YES
+      minus random push: log P +7.04 [+6.15, +7.88], written +100% [+100%, +100%], real nouns +100% [+100%, +100%]
+      minus swap push:   log P +6.44 [+5.76, +7.10], written +100% [+100%, +100%], real nouns +100% [+100%, +100%]
+      first word after the push: dem 40
+  plur (die -> den), n=47 made-up, 37 real -> inconclusive
+      minus random push: log P +2.96 [+2.32, +3.61], written +17% [+0%, +39%], real nouns +89% [+64%, +100%]
+      minus swap push:   log P +2.86 [+2.15, +3.55], written +17% [+0%, +39%], real nouns +89% [+64%, +100%]
+      first word after the push: den 43, dem 4
+  random push switches 0% of the made-up sentences
+  ending: 8 pushed plurals with 'den', 62 masculines -> untestable
+  reported only, backwards masc (dem -> den): n=59, log P +2.44 [+1.85, +3.16], written +71% [+47%, +91%]
+  reported only, backwards fem (der -> die): n=47, log P +4.49 [+3.88, +5.07], written +85% [+63%, +100%]
+  reported only, backwards neut (dem -> das): n=57, log P +4.02 [+3.21, +4.71], written +33% [+11%, +57%]
+  reported only, backwards plur (den -> die): n=36, log P +4.66 [+3.51, +5.57], written +56% [+28%, +83%]
+  MAIN VERDICT: MIXED/INCONCLUSIVE; ending: untestable
+
+LAYER 20 of 24 (reported only)
+  masc (den -> dem), n=62 made-up, 39 real -> works
+      minus random push: log P +6.15 [+5.55, +6.78], written +100% [+100%, +100%], real nouns +100% [+100%, +100%]
+      minus swap push:   log P +6.29 [+5.53, +6.96], written +100% [+100%, +100%], real nouns +100% [+100%, +100%]
+      first word after the push: dem 62
+  fem (die -> der), n=51 made-up, 35 real -> YES
+      minus random push: log P +5.37 [+4.66, +6.10], written +76% [+51%, +95%], real nouns +100% [+100%, +100%]
+      minus swap push:   log P +5.44 [+4.58, +6.31], written +76% [+51%, +95%], real nouns +100% [+100%, +100%]
+      first word after the push: der 39, dem 9, den 2, uns 1
+  neut (das -> dem), n=40 made-up, 39 real -> YES
+      minus random push: log P +7.01 [+6.28, +7.70], written +100% [+100%, +100%], real nouns +100% [+100%, +100%]
+      minus swap push:   log P +6.81 [+6.08, +7.63], written +100% [+100%, +100%], real nouns +100% [+100%, +100%]
+      first word after the push: dem 40
+  plur (die -> den), n=47 made-up, 37 real -> NO
+      minus random push: log P +3.00 [+2.35, +3.70], written +0% [+0%, +0%], real nouns +59% [+25%, +88%]
+      minus swap push:   log P +3.20 [+2.48, +3.97], written +0% [+0%, +0%], real nouns +59% [+25%, +88%]
+      first word after the push: den 44, dem 3
+  random push switches 0% of the made-up sentences
+  ending: 0 pushed plurals with 'den', 62 masculines -> untestable
+  reported only, backwards masc (dem -> den): n=59, log P +2.45 [+1.79, +3.22], written +49% [+23%, +74%]
+  reported only, backwards fem (der -> die): n=47, log P +5.12 [+4.64, +5.61], written +87% [+66%, +100%]
+  reported only, backwards neut (dem -> das): n=57, log P +3.83 [+3.21, +4.34], written +14% [+0%, +33%]
+  reported only, backwards plur (den -> die): n=36, log P +5.27 [+4.22, +6.14], written +64% [+35%, +89%]
+  same rule here (not the verdict): MIXED/INCONCLUSIVE; ending: untestable
+
+===== Qwen3.5-0.8B
+sentences without a push: 880, right: 508, of these finished with every push: 508
+right without a push, made-up nouns: masc/dat 43/80, masc/acc 41/80, fem/dat 29/80, fem/acc 29/80, neut/dat 46/80, neut/acc 30/80, plur/dat 36/80, plur/acc 48/80
+right without a push, real nouns: masc/dat 17/20, masc/acc 38/40, fem/dat 18/20, fem/acc 34/40, neut/dat 16/20, neut/acc 32/40, plur/dat 18/20, plur/acc 33/40
+
+LAYER 12 of 24 (decides)
+  masc (den -> dem), n=41 made-up, 38 real -> works
+      minus random push: log P +5.11 [+4.49, +5.63], written +85% [+65%, +98%], real nouns +97% [+85%, +100%]
+      minus swap push:   log P +5.07 [+4.02, +5.87], written +83% [+60%, +98%], real nouns +84% [+63%, +100%]
+      first word after the push: dem 36, Ihnen 1, dass 1, dir 1, der 1, uns 1
+  fem (die -> der), n=29 made-up, 34 real: too few right sentences without a push -> untestable
+  neut (das -> dem), n=30 made-up, 32 real: too few right sentences without a push -> untestable
+  plur (die -> den), n=48 made-up, 33 real -> inconclusive
+      minus random push: log P +1.99 [+1.37, +2.58], written +31% [+12%, +54%], real nouns +76% [+43%, +100%]
+      minus swap push:   log P +2.01 [+1.21, +2.81], written +31% [+12%, +54%], real nouns +61% [+32%, +86%]
+      first word after the push: den 39, dem 7, uns 1, Ihnen 1
+  random push switches 0% of the made-up sentences
+  ending: 15 pushed plurals with 'den', 41 masculines -> untestable
+  reported only, backwards masc (dem -> den): n=43, log P +1.32 [+0.80, +1.87], written +33% [+5%, +61%]
+  reported only, backwards fem (der -> die): n=29, log P +2.65 [+1.70, +3.55], written +66% [+35%, +91%]
+  reported only, backwards neut (dem -> das): n=46, log P +3.66 [+2.69, +4.58], written +80% [+58%, +97%]
+  reported only, backwards plur (den -> die): n=36, log P +4.17 [+3.22, +5.12], written +78% [+45%, +98%]
+  MAIN VERDICT: MIXED/INCONCLUSIVE; ending: untestable
+
+LAYER 20 of 24 (reported only)
+  masc (den -> dem), n=41 made-up, 38 real -> works
+      minus random push: log P +5.00 [+4.48, +5.43], written +93% [+77%, +100%], real nouns +95% [+78%, +100%]
+      minus swap push:   log P +4.98 [+3.94, +5.98], written +93% [+77%, +100%], real nouns +89% [+71%, +100%]
+      first word after the push: dem 39, der 2
+  fem (die -> der), n=29 made-up, 34 real: too few right sentences without a push -> untestable
+  neut (das -> dem), n=30 made-up, 32 real: too few right sentences without a push -> untestable
+  plur (die -> den), n=48 made-up, 33 real -> inconclusive
+      minus random push: log P +2.34 [+1.76, +2.90], written +23% [+6%, +46%], real nouns +61% [+28%, +89%]
+      minus swap push:   log P +1.87 [+1.29, +2.46], written +23% [+6%, +46%], real nouns +55% [+21%, +85%]
+      first word after the push: den 44, dem 3, uns 1
+  random push switches 0% of the made-up sentences
+  ending: 11 pushed plurals with 'den', 41 masculines -> untestable
+  reported only, backwards masc (dem -> den): n=43, log P +1.16 [+0.71, +1.62], written +26% [+5%, +51%]
+  reported only, backwards fem (der -> die): n=29, log P +3.63 [+2.99, +4.28], written +59% [+25%, +86%]
+  reported only, backwards neut (dem -> das): n=46, log P +4.04 [+3.44, +4.76], written +28% [+10%, +49%]
+  reported only, backwards plur (den -> die): n=36, log P +4.68 [+4.00, +5.46], written +81% [+49%, +100%]
+  same rule here (not the verdict): MIXED/INCONCLUSIVE; ending: untestable
