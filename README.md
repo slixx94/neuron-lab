@@ -8,6 +8,13 @@ It started as a hobby project after Lyra's "evil Qwen" demo, where pushing two M
 
 This is not peer-reviewed research. Campaigns 5, 6 and 8 were pre-registered (decision rules written down before the first job, in [`preregistration/`](preregistration/)) and use random controls: 40 to 60 prompts per test and a blind rating in campaigns 5 and 6, 40 to 98 sentences per test and an exact word match in campaign 8. The follow-up 8c (made-up nouns) has smaller groups and no clear overall verdict. Campaign 7 (thinking length) has no result yet; campaigns 1–2 rest on few prompts per cell (2 to 8), decoding is greedy, and the automatic scores have known blind spots (see [Caveats](#caveats)). Everything is in `results/`, so you can check each claim against the raw answers.
 
+### How to read the numbers
+
+- **Layer numbers.** Campaigns 1–6 and the Hugging Face vectors count layers from 0, so "layer 6" is the seventh of 24. Campaigns 8 and 9 count from 1, so "layer 12" is the twelfth. Their result files count from 0 again (`L11` is layer 12). Commands always count from 0.
+- **Strength.** Strength 1 is the average gap between the two sides of a concept, for example between sentences that need the dative and sentences that need the accusative. An effect at strength 1 says more about how the model normally works than an effect that needs 2 or more.
+- **Decoding.** Answers use the most likely word each time (greedy). `neuron_lab.py`, which ran the steering tests of campaigns 1–6, also uses a repetition penalty of 1.1. Campaign 8 uses none. The campaign 3 scripts have their own settings, and some of them sample.
+- **Dates of the rules.** The rules were written before the jobs ran, but up to campaign 8c they were uploaded here together with the results. The commit history alone can't prove the order. From campaign 9 on, the rules are published before the first job.
+
 ## Main findings (campaigns 1–2: neurons and directions)
 
 1. **Single neurons rarely steer.** Pushing the top-ranked neurons of a concept moved it cleanly in only 5 of 34 runs. Pushing the concept's whole direction worked for 12 of 17 concepts, and beat the best single-neuron set for 16 of 17 (median best clean shift 29 vs. 8 concept-score points).
@@ -60,7 +67,7 @@ Rules: [`preregistration/PREREGISTRATION_campaign4.md`](preregistration/PREREGIS
 
 | Question | Result (confirmation round, 40 new prompts) |
 |---|---|
-| Does German need its direction? | **Yes, on both models.** Removed at every layer: German answers 100 % → 0 %; a random direction removed the same way: 100 %. |
+| Does German need its direction? | **Yes, on both models.** Removed at every layer: German answers 100 % → 0 %; a random direction removed the same way: 100 %. This is a weak control, because a random direction carries almost none of the variation between sentences (see [Caveats](#caveats)). |
 | Can an explicit "Please answer in German." get past the removal? | **No.** 0 % German answers on both models. |
 | Is removal just a half push? | **No.** German questions pushed to the middle position stay 98 % German; clamped to the same position, 0 %. Between the two sides answers switch language mid-sentence, and one English question got an answer in Afrikaans. |
 | Is Sie copied from the question, or spread over many directions? | **Neither.** One direction per layer cuts formal *Sie* from 96 % to 22 % even when the question itself uses *Sie*; 16 directions do no better. Campaign 5's first round had called Sie "spread"; the concept score had barely moved while the actual pronouns flipped to *du*, so that verdict was withdrawn. |
@@ -82,6 +89,8 @@ Inspired by [Ferrando et al. 2025](https://arxiv.org/abs/2411.14257) ("Do I know
 | Same at layer 12 | nothing | not evaluable |
 
 Example, made-up city "Ulvenmark": normally "located in Norway, in the county of Vestland"; pushed: "The city of Ulvenmark does not exist. It appears to be a fictional place"; random push: "located in Sweden". It is a familiarity switch, not a truth detector: it also makes the model doubt real things ("There is no film titled 'Saving Private Ryan'…"). On the 0.8B model the direction is just as readable (100 %) but barely changes behaviour, so this is a property of the 2B model at these settings, not of the model family.
+
+**It needs a push beyond the natural size on famous names.** In the first test at layer 6, strength −1 gave 0 doubts in 58 answers about famous names, although it moves them as far as the average made-up name. Strength −2 gave 43 %. So the push can switch the behaviour, but this does not show that the model normally decides this way.
 
 ## Campaign 8: does a push change grammatical case, or only one word? (25 December 2026, pre-registered)
 
@@ -105,7 +114,7 @@ The model translates short sentences such as "I miss the doctors." and its answe
 2. **It carries over** to feminines (*die* → *der*), backwards (dative to accusative), and to sentences with prepositions, which were never used to build the push.
 3. **In the last two layers it mostly stops.** No plural switches any more, and on the 2B "den" even becomes less likely there, as a push for one word would do. So the test was able to say no.
 
-Limits: in layers 8 to 20 the masculine and the plural direction are almost identical (cosine 0.96 to 1.00), because both are learned from the same verbs. They are not two independent proofs. This was noticed after the start, before any pushed test answer was opened, and led to the add-on. The push may also carry "this verb takes the dative" rather than case itself. A related study that edits the weights of other models found partly memorised articles and left plurals out ([arXiv 2601.09313](https://arxiv.org/abs/2601.09313)).
+Limits: in layers 8 to 20 the masculine and the plural direction are almost identical (cosine 0.96 to 1.00), because both are learned from the same verbs. They are not two independent proofs. This was noticed after the start, before any pushed test answer was opened, and led to the add-on. The push may also carry "this verb takes the dative" rather than case itself; [campaign 9](#campaign-9-is-the-case-direction-used-and-is-it-really-about-case-planned-no-results-yet) is planned to test that. In layers 16 and 20 the push had strength 1, the natural size; in layers 8 and 12 it had strength 2. A related study that edits the weights of other models found partly memorised articles and left plurals out ([arXiv 2601.09313](https://arxiv.org/abs/2601.09313)).
 
 ### Campaign 8c: made-up nouns, rule or memory? (25 December 2026, pre-registered)
 
@@ -127,6 +136,10 @@ Does the model build the article with a rule, or has it memorised article and no
 
 Limits: only sentences that are right without a push count, and the 2B neuter group is exactly at the 50 % minimum (40 of 80). The gender is given in the prompt. The result says nothing about nouns the model knows: in a small trial without a push, real nouns shown with a wrong gender kept their real article in 14 of 16 answers.
 
+## Campaign 9: is the case direction used, and is it really about case? (planned, no results yet)
+
+Two sentences with the same noun that need different cases swap single parts of their internal state, for example "Ich winke dem Maler" and "Ich rette den Maler". If swapping only the case direction changes the case and swapping everything else does not, the model uses that direction. The second part asks the same for "auf dem Dach" (where) and "auf das Dach" (where to), where the case depends on the meaning and not on the verb. Rules, published before the first job: [`PREREGISTRATION_campaign9.md`](preregistration/PREREGISTRATION_campaign9.md).
+
 ## What's in this repository
 
 | File | What it is |
@@ -144,9 +157,10 @@ Limits: only sentences that are right without a push count, and the 2B neuter gr
 | `campaign4_analysis.py`, `confirm4_analysis.py`, `campaign5_analysis.py`, `campaign5b_analysis.py`, `campaign5c_analysis.py`, `campaign5d_analysis.py` | The pre-registered analyses of campaigns 5–6, applied unchanged. Each writes a blind-rating file (condition hidden) and adds the ratings once a ratings file exists. `campaign5b_exploratory.py` is the one analysis that was *not* pre-registered (it found the lead that campaign 6 then tested). The files keep their working names: `campaign4_*` and `confirm4_*` belong to campaign 5, `campaign5_*` to campaign 6's first round, and `campaign5b/5c/5d_*` to its rounds b, c and d (the same holds for the files in `preregistration/`). |
 | `case_steering.py`, `case_extra.py`, `campaign8_analysis.py` | Campaign 8: the German case test, its add-on, and the pre-registered analysis. |
 | `case_nouns.py` | Campaign 8c: made-up nouns, run and pre-registered analysis (started through `case_steering.py`). |
+| `case_use.py`, `campaign9_analysis.py` | Campaign 9: the swap test and its pre-registered analysis (started through `case_steering.py`). |
 | `prompts_confirm4.json` | The 40-prompt sets of the confirmation round. |
-| `preregistration/` | The decision rules of campaigns 5, 6 and 8, each written before its first job. |
-| `jobs/` | The job files of campaigns 3–6 and 8. Copy the ones you want into `lab_queue/`. |
+| `preregistration/` | The decision rules of campaigns 5, 6, 8 and 9, each written before its first job. |
+| `jobs/` | The job files of campaigns 3–6, 8 and 9. Copy the ones you want into `lab_queue/`. |
 | `results/` | All results, as Markdown (every prompt, every answer, every score) plus raw data. Campaigns 1–2: see [`results/README.md`](results/README.md); campaign 3: [`results/campaign3/`](results/campaign3/README.md); campaigns 4–6: the dated folders, each with its analysis output, blind-rating file, key, ratings and rating rules; campaign 8: [`results/2026-12-25_german_case/`](results/2026-12-25_german_case/) and, for 8c, [`results/2026-12-25_made_up_nouns/`](results/2026-12-25_made_up_nouns/), with every answer. |
 
 ### Commands
@@ -245,6 +259,7 @@ python neuron_lab.py steer --direction entity_known:6 --strength -1.5 --control 
 - The persona vectors keep every answer, including ones where the system prompt didn't produce the trait (the paper filtered those with a judge model). The evil-twin vector already separates the two system prompts at layer 0, so part of it reflects the prompts' wording.
 
 - Campaigns 5–6: 40 to 60 prompts per test, but greedy decoding and two models of one family. The blind ratings were done by the AI assistant that ran the experiments (condition hidden, rules written down before rating), not by independent human raters; the files are in the result folders for anyone to re-rate.
+- The controls in campaigns 5–6 are thin: one random direction in campaign 6, one random set in the removal test. Small extra checks on 26 December 2026 (not pre-registered, 8 questions and 16 made-up names) found no problem: German stayed at 8 of 8 answers under 11 other removals, and 8 random pushes caused 0 to 4 doubts in 16 answers against 12 for the familiarity push. Files: [`results/2026-12-26_control_checks/`](results/2026-12-26_control_checks/).
 - Campaign 6's doubt measure is a phrase list fixed before the run; the first two rounds used a narrower "I don't know" list that missed the doubting answers, which is why campaign 6 needed three rounds (see the preregistration files).
 - Campaign 8: one prompt format, definite articles, greedy decoding and two models of one family. No blind rating was needed, because "written in the dative" is an exact word match. The 0.8B run stopped at a time limit after 805 of 1,056 sentences; the order was balanced for that.
 

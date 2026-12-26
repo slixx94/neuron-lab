@@ -1,0 +1,1 @@
+{"args": ["case", "use", "--model", "Qwen/Qwen3.5-0.8B"], "timeout_minutes": 180}

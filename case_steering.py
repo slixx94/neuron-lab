@@ -359,7 +359,7 @@ def cmd_run(args):
 
 def main():
     a = argparse.ArgumentParser(allow_abbrev=False)
-    a.add_argument("command", choices=("run", "report", "extra", "extra_report", "nouns", "nouns_report"))
+    a.add_argument("command", choices=("run", "report", "extra", "extra_report", "nouns", "nouns_report", "use", "use_report"))
     a.add_argument("--model", default=nl.DEFAULT_MODEL)
     a.add_argument("--hours", type=float, default=0, help="stop the test after this many hours of generation")
     a.add_argument("--strengths", type=float, nargs="+", default=[0.5, 1, 2])
@@ -375,6 +375,10 @@ def main():
     elif args.command.startswith("nouns"):               # campaign 8c
         import case_nouns
         case_nouns.run(args) if args.command == "nouns" else case_nouns.report()
+    elif args.command.startswith("use"):                 # campaign 9
+        import campaign9_analysis
+        import case_use
+        case_use.run(args) if args.command == "use" else campaign9_analysis.report()
     else:
         cmd_run(args)
     print(f"done in {time.time() - started:.0f} s")
