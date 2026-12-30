@@ -6,11 +6,14 @@ import json
 import random
 import re
 from collections import Counter
-
-import torch
+from functools import lru_cache
+from operator import mul
 
 import case_extra
 import case_steering as cs
+from lazy import LazyModule
+
+torch = LazyModule("torch")                              # imported at first use, see lazy.py
 
 MAX_NEW = 14
 MADE_UP = ("Schnont Strork Grurl Zwoft Dreinz Klurk Knenz Zwurl Glulm Spraunz Kneilt Praunt Plosch Knilt Schlork Zwonk Glerk Plelm "
@@ -124,22 +127,35 @@ def run(args):
 
 
 # ----------------------------------------------------------------------------- the pre-registered rules
+@lru_cache(maxsize=16)
+def draw_weights(draws, n_verbs, n_nouns, parts):
+    """For every bootstrap draw: for each part (sentences, control sentences) how often each sentence counts and the sum of
+    that. The draws always start from the same seed and depend only on which sentences share a verb or a noun, so every
+    layer and measure uses the same ones. Draws where a part is empty are left out."""
+    rng, result = random.Random(8), []
+    for _ in range(draws):
+        v, n = [0] * n_verbs, [0] * n_nouns
+        for k in rng.choices(range(n_verbs), k=n_verbs):
+            v[k] += 1
+        for k in rng.choices(range(n_nouns), k=n_nouns):
+            n[k] += 1
+        weights = [[v[a] * n[b] for a, b in places] for places in parts]
+        totals = [sum(w) for w in weights]
+        if all(totals):
+            result.append((weights, totals))
+    return result
+
+
 def interval(items, values, control=(), control_values=()):
     """Mean of values (minus mean of control_values) with a bootstrap interval; verbs and nouns are both drawn again."""
-    rng, both = random.Random(8), [*items, *control]
+    both = [*items, *control]
     verbs, nouns = sorted({i["verb"] for i in both}), sorted({i["noun"] for i in both})
-    where = [(verbs.index(i["verb"]), nouns.index(i["noun"])) for i in both]
-    parts = [(where[:len(items)], values)] + ([(where[len(items):], control_values)] if control else [])
+    where = tuple((verbs.index(i["verb"]), nouns.index(i["noun"])) for i in both)
+    parts = (where[:len(items)], where[len(items):]) if control else (where,)
     means = []
-    for _ in range(DRAWS):
-        v, n = Counter(rng.choices(range(len(verbs)), k=len(verbs))), Counter(rng.choices(range(len(nouns)), k=len(nouns)))
-        result = []
-        for places, x in parts:
-            w = [v[a] * n[b] for a, b in places]
-            if sum(w):
-                result.append(sum(a * b for a, b in zip(w, x)) / sum(w))
-        if len(result) == len(parts):
-            means.append(result[0] - (result[1] if control else 0))
+    for weights, totals in draw_weights(DRAWS, len(verbs), len(nouns), parts):
+        mean = sum(map(mul, weights[0], values)) / totals[0]
+        means.append(mean - (sum(map(mul, weights[1], control_values)) / totals[1] if control else 0))
     means.sort()
     cut = int(len(means) * (1 - LEVEL) / 2)
     return sum(values) / len(values) - (sum(control_values) / len(control_values) if control else 0), means[cut], means[-1 - cut]

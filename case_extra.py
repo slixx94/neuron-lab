@@ -4,10 +4,11 @@
 2. The last three layers, where the masculine and the plural push are really different directions."""
 import json
 
-import torch
-
 import campaign8_analysis as an
 import case_steering as cs
+from lazy import LazyModule
+
+torch = LazyModule("torch")                              # imported at first use, see lazy.py
 
 LATE = (21, 22, 23)
 # which 4 of the 8 dative and which 4 of the 8 accusative train verbs are on the plus side

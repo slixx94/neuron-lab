@@ -1,6 +1,8 @@
 """campaign8_analysis.py - applies the rules of PREREGISTRATION_campaign8.md. Run by  python case_steering.py report"""
 import json
 import random
+from functools import lru_cache
+from operator import mul
 from pathlib import Path
 
 import case_steering as cs
@@ -17,21 +19,29 @@ TESTS = {"T1": ("masculine push on plurals (die -> den)", "verb", ("plur",), "ac
          "T5": ("backwards: masculine push on plurals (den -> die)", "verb", ("plur",), "dat", "masc_acc")}
 
 
+@lru_cache(maxsize=8)
+def draw_weights(draws, n_verbs, n_nouns, places):
+    """For every bootstrap draw: (how often each sentence counts, the sum of that). The draws always start from the same
+    seed and depend only on which sentences share a verb or a noun (places), so every layer and measure uses the same ones."""
+    rng, result = random.Random(8), []
+    for _ in range(draws):
+        v, n = [0] * n_verbs, [0] * n_nouns
+        for _ in range(n_verbs):
+            v[int(rng.random() * n_verbs)] += 1
+        for _ in range(n_nouns):
+            n[int(rng.random() * n_nouns)] += 1
+        w = [v[a] * n[b] for a, b in places]
+        total = sum(w)
+        if total:
+            result.append((w, total))
+    return result
+
+
 def interval(items, values):
     """Mean and bootstrap interval; verbs and nouns are both drawn again, because sentences share them."""
-    rng = random.Random(8)
     verbs, nouns = sorted({i["verb"] for i in items}), sorted({i["noun"] for i in items})
-    v_of, n_of = [verbs.index(i["verb"]) for i in items], [nouns.index(i["noun"]) for i in items]
-    means = []
-    for _ in range(DRAWS):
-        v, n = [0] * len(verbs), [0] * len(nouns)
-        for _ in verbs:
-            v[int(rng.random() * len(verbs))] += 1
-        for _ in nouns:
-            n[int(rng.random() * len(nouns))] += 1
-        w = [v[a] * n[b] for a, b in zip(v_of, n_of)]
-        if sum(w):
-            means.append(sum(a * b for a, b in zip(w, values)) / sum(w))
+    places = tuple((verbs.index(i["verb"]), nouns.index(i["noun"])) for i in items)
+    means = [sum(map(mul, w, values)) / total for w, total in draw_weights(DRAWS, len(verbs), len(nouns), places)]
     means.sort()
     cut = int(len(means) * (1 - LEVEL) / 2)
     return sum(values) / len(values), means[cut], means[-1 - cut]

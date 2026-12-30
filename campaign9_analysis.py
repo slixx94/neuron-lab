@@ -1,8 +1,11 @@
 """campaign9_analysis.py - applies the rules of PREREGISTRATION_campaign9.md. Run by  python case_steering.py use_report"""
-import torch
+from functools import lru_cache
 
 import case_steering as cs
 import case_use as cu
+from lazy import LazyModule
+
+torch = LazyModule("torch")                    # imported at first use, see lazy.py
 
 OUT = cs.OUT
 DRAWS, LEVEL = 4000, 0.9875                    # 98.75 % intervals: 95 % divided over the four layers
@@ -14,16 +17,23 @@ NAMES = {"home": "only the case position", "rest": "everything except it", "away
          "push": "push along the other kind's direction"}
 
 
+@lru_cache(maxsize=4)
+def draw_weights(draws, *columns):
+    """[draw, row]: how often each row counts in each bootstrap draw. Depends only on the verb groups and nouns of the rows."""
+    gen = torch.Generator().manual_seed(9)
+    weights = 1
+    for column in columns:
+        names = sorted(set(column))
+        drawn = torch.randint(len(names), (draws, len(names)), generator=gen)
+        counts = torch.zeros(draws, len(names)).scatter_add_(1, drawn, torch.ones(draws, len(names)))
+        weights = weights * counts[:, [names.index(x) for x in column]]
+    return weights
+
+
 def intervals(rows):
     """rows: (group, noun, a, b, c). Mean of a, and sum of b / sum of c, each with a bootstrap interval. Verb groups and nouns are
     both drawn again, because sentences share them."""
-    gen = torch.Generator().manual_seed(9)
-    weights = 1
-    for column in (0, 1):
-        names = sorted({r[column] for r in rows})
-        drawn = torch.randint(len(names), (DRAWS, len(names)), generator=gen)
-        counts = torch.zeros(DRAWS, len(names)).scatter_add_(1, drawn, torch.ones(DRAWS, len(names)))
-        weights = weights * counts[:, [names.index(r[column]) for r in rows]]              # [draw, row]
+    weights = draw_weights(DRAWS, tuple(r[0] for r in rows), tuple(r[1] for r in rows))
     a, b, c = torch.tensor([r[2:] for r in rows]).T
     keep = (weights.sum(1) > 0) & (weights @ c > 0)
     weights = weights[keep]
@@ -73,8 +83,8 @@ def analyse(pairs, rows, say):
             if not enough:
                 continue
 
-            def measure(which, side=None, control="mix"):
-                table = []
+            def table(which, side=None, control="mix"):
+                lines = []
                 for p in mine:
                     for x, partner in (p, p[::-1]):
                         if side and x["needs"] != side:
@@ -86,18 +96,22 @@ def analyse(pairs, rows, say):
                             c = rows[x["id"], f"L{layer}_{control}"]
                             flips, moved = flips - (c["case"] == partner["needs"]), odds(x, row) - odds(x, c)
                         natural = odds(partner, rows[partner["id"], "none"]) - odds(x, plain)
-                        table.append((x["group"], x["noun"], float(flips), sign * moved, sign * natural))
-                return intervals(table)
-            full, mix = measure("full", control=None), measure("mix", control=None)
+                        lines.append((x["group"], x["noun"], float(flips), sign * moved, sign * natural))
+                return lines
+
+            def share(which, **more):                        # only the share of flips, without its interval
+                lines = table(which, **more)
+                return sum(r[2] for r in lines) / len(lines)
+            full, mix = intervals(table("full", control=None)), share("mix", control=None)
             whole = [rows[x["id"], f"L{layer}_full"]["case"] in ("dat", "acc") for p in mine for x in p]
-            works = full[0][0] >= FULL_FLIPS and sum(whole) / len(whole) >= FULL_INTACT and mix[0][0] <= MAX_CONTROL
+            works = full[0][0] >= FULL_FLIPS and sum(whole) / len(whole) >= FULL_INTACT and mix <= MAX_CONTROL
             say(f"  layer {layer + 1}: whole state swapped: {full[0][0]:.0%} written in the partner's case, {full[1][0]:.0%} of the natural gap, "
-                f"intact {sum(whole) / len(whole):.0%}; control {mix[0][0]:.0%} -> {'testable' if works else 'untestable layer'}")
+                f"intact {sum(whole) / len(whole):.0%}; control {mix:.0%} -> {'testable' if works else 'untestable layer'}")
             for which, text in NAMES.items():
-                flips, gap = measure(which)
+                flips, gap = intervals(table(which))
                 if works:
                     result[which] = verdict(flips, gap)
-                sides = ", ".join(f"{a} {measure(which, s)[0][0]:.0%}" for a, s in (("dat->acc", "dat"), ("acc->dat", "acc")))
+                sides = ", ".join(f"{a} {share(which, side=s):.0%}" for a, s in (("dat->acc", "dat"), ("acc->dat", "acc")))
                 say(f"    {text}: written {show(flips)}, natural gap {show(gap)} ({sides}) -> {result[which]}")
 
     def layers(kind, which, word):

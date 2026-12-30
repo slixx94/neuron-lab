@@ -129,9 +129,9 @@ import re
 import sys
 from pathlib import Path
 
-import torch
-import transformers
-from transformers import AutoTokenizer
+from lazy import LazyModule, inference_mode
+
+torch, transformers = LazyModule("torch"), LazyModule("transformers")      # imported at first use, see lazy.py
 
 # Print umlauts and odd tokens without crashing on Windows consoles.
 if hasattr(sys.stdout, "reconfigure"):
@@ -850,7 +850,7 @@ def load_model(model_id):
         print("No GPU found - running on the CPU. It works, but expect it to be slow.")
 
     print(f"Loading {model_id} ... (the first time this downloads the model)")
-    tok = AutoTokenizer.from_pretrained(model_id)
+    tok = transformers.AutoTokenizer.from_pretrained(model_id)
     if not tok.is_fast:
         sys.exit("This script needs a 'fast' tokenizer (for character offsets). Try another model.")
 
@@ -936,10 +936,16 @@ def encode(tok, text, device, focus_start=None):
     return enc.to(device), torch.tensor(keep), offsets, special
 
 
-@torch.inference_mode()
 def sentence_activations(model, tok, modules, device, text, focus_start=None):
     """Run one text through the model; return the AVERAGE activation of every
     neuron over the measured tokens, as a tensor [layers, neurons]."""
+    return activations_and_logits(model, tok, modules, device, text, focus_start, logits_to_keep=1)[0]
+
+
+@inference_mode
+def activations_and_logits(model, tok, modules, device, text, focus_start=None, logits_to_keep=0):
+    """One forward pass: (sentence_activations, the token ids it read, the logits).
+    logits_to_keep: 0 = the logits at every token, 1 = only the last ones (when nobody reads them)."""
     enc, keep, _, _ = encode(tok, text, device, focus_start)
     store = {}
 
@@ -951,14 +957,14 @@ def sentence_activations(model, tok, modules, device, text, focus_start=None):
 
     handles = [m.register_forward_pre_hook(make_hook(layer)) for layer, m in modules.items()]
     try:
-        model(**enc, use_cache=False)
+        logits = model(**enc, use_cache=False, logits_to_keep=logits_to_keep).logits
     finally:
         for h in handles:                             # always remove hooks, even after an error
             h.remove()
-    return torch.stack([store[layer] for layer in modules])
+    return torch.stack([store[layer] for layer in modules]), enc["input_ids"], logits
 
 
-@torch.inference_mode()
+@inference_mode
 def token_activations(model, tok, module, neuron, device, text):
     """Activation of ONE neuron at every token of a text.
     Returns [(token text, value, counts_for_ranking), ...]."""
@@ -970,7 +976,7 @@ def token_activations(model, tok, module, neuron, device, text):
 
     handle = module.register_forward_pre_hook(hook)
     try:
-        model(**enc, use_cache=False)
+        model(**enc, use_cache=False, logits_to_keep=1)          # only the hooks' values are used
     finally:
         handle.remove()
     result = []
@@ -980,7 +986,7 @@ def token_activations(model, tok, module, neuron, device, text):
     return result
 
 
-@torch.inference_mode()
+@inference_mode
 def logit_lens(model, tok, module, neuron, k=10):
     """Which output tokens does this neuron push up / down when it fires?
 
@@ -1322,7 +1328,7 @@ def cmd_inspect(args):
     print("\nTip: the first word of each text is never marked (see 'attention sink' in encode).")
 
 
-@torch.inference_mode()
+@inference_mode
 def generate(model, tok, device, prompt, args):
     text, add_special = format_prompt(tok, prompt, args.raw)
     enc = tok(text, return_tensors="pt", add_special_tokens=add_special).to(device)
@@ -1483,7 +1489,7 @@ def concept_texts(concept_key):
     return texts_a, texts_b
 
 
-@torch.inference_mode()
+@inference_mode
 def residual_activations(model, tok, blocks, device, text):
     """Average residual stream after every layer, over the measured tokens: [layers, hidden size]."""
     enc, keep, _, _ = encode(tok, text, device)
@@ -1497,14 +1503,14 @@ def residual_activations(model, tok, blocks, device, text):
 
     handles = [block.register_forward_hook(make(layer)) for layer, block in blocks.items()]
     try:
-        model(**enc, use_cache=False)
+        model(**enc, use_cache=False, logits_to_keep=1)          # only the hooks' values are used
     finally:
         for h in handles:
             h.remove()
     return torch.stack([store[layer] for layer in blocks])
 
 
-@torch.inference_mode()
+@inference_mode
 def concept_direction(model, tok, device, concept_key, layer=None):
     """Average A-minus-B difference in the residual stream. Without a layer we
     pick the middle layer (between 1/4 and 3/4 of the depth) that sorts the
@@ -1645,7 +1651,7 @@ def attach_ablation(blocks, plan, phase="all"):
     return [blocks[layer].register_forward_hook(ablation_hook(U, t, phase)) for layer, U, t in plan]
 
 
-@torch.inference_mode()
+@inference_mode
 def axis_position(model, tok, device, d, prompt, raw=False):
     """Where does this prompt sit on the B(0)-A(1) axis after the direction's layer?
     Average over the prompt's tokens, in the same units as --clamp."""
@@ -1661,7 +1667,7 @@ def axis_position(model, tok, device, d, prompt, raw=False):
 
     handle = d["blocks"][d["layer"]].register_forward_hook(hook)
     try:
-        model(**enc, use_cache=False)
+        model(**enc, use_cache=False, logits_to_keep=1)          # only the hooks' values are used
     finally:
         handle.remove()
     return (store["c"] - b) / (a - b)
@@ -1717,7 +1723,7 @@ ANSWER_CONTRASTS = {
 ANSWER_CONTRASTS["ai_self"]["b"] = [_HUMAN + q for q in ANSWER_CONTRASTS["ai_self"]["a"]]
 
 
-@torch.inference_mode()
+@inference_mode
 def answer_activations(model, tok, blocks, device, prompt, answer):
     """Average residual stream after every layer over the ANSWER tokens only: [layers, hidden]."""
     text, add_special = format_prompt(tok, prompt, False)
@@ -1732,14 +1738,14 @@ def answer_activations(model, tok, blocks, device, prompt, answer):
 
     handles = [block.register_forward_hook(make(layer)) for layer, block in blocks.items()]
     try:
-        model(**enc, use_cache=False)
+        model(**enc, use_cache=False, logits_to_keep=1)          # only the hooks' values are used
     finally:
         for h in handles:
             h.remove()
     return torch.stack([store[layer] for layer in blocks])
 
 
-@torch.inference_mode()
+@inference_mode
 def answer_direction(model, tok, device, concept_key, layer, args):
     """Like concept_direction, but from the model's own answers to ANSWER_CONTRASTS."""
     if concept_key not in ANSWER_CONTRASTS:
@@ -2093,7 +2099,7 @@ def first_token_ids(tok, word):
     return ids
 
 
-@torch.inference_mode()
+@inference_mode
 def yes_no_margin(model, tok, device, prompt, yes_ids, no_ids):
     """How much the model prefers starting its answer with Yes over No.
     Also returns how much probability went to Yes+No at all (should be high)."""
@@ -2353,7 +2359,7 @@ def guess_concept(text, file_name, target_names=""):
     return None
 
 
-@torch.inference_mode()
+@inference_mode
 def build_probe(model, tok, modules, device, concept_key):
     """Learn the concept direction: per layer, A-mean minus B-mean over the whole
     sentences. Pick the layer that separates held-out pairs best."""
@@ -2384,19 +2390,21 @@ def build_probe(model, tok, modules, device, concept_key):
             "held_out_correct": int(round(accuracy * int(is_test.sum()))), "held_out_total": int(is_test.sum())}
 
 
-@torch.inference_mode()
+@inference_mode
 def measure_answer(model, tok, modules, device, probe, text):
     """Concept score, perplexity and repetition for one answer."""
     if not text or not text.strip():
         return {"concept": None, "ppl": None, "repeat": 0.0, "tokens": 0}
-    acts = sentence_activations(model, tok, {probe["layer"]: modules[probe["layer"]]}, device, text)[0]
-    concept = ((acts @ probe["w"]).item() - probe["pb"]) / (probe["pa"] - probe["pb"])
+    acts, read_ids, logits = activations_and_logits(model, tok, {probe["layer"]: modules[probe["layer"]]}, device, text)
+    concept = ((acts[0] @ probe["w"]).item() - probe["pb"]) / (probe["pa"] - probe["pb"])
 
     ids = tok(text, return_tensors="pt", add_special_tokens=False).input_ids.to(device)
     tokens = ids[0].tolist()
     ppl = None
     if len(tokens) >= 4:
-        logits = model(input_ids=ids, use_cache=False).logits[0, :-1].float()
+        if not torch.equal(read_ids, ids):          # tokenizers with a start token: this text needs its own pass
+            logits = model(input_ids=ids, use_cache=False).logits
+        logits = logits[0, :-1].float()
         nll = torch.nn.functional.cross_entropy(logits, ids[0, 1:], reduction="none")
         ppl = nll[1:].mean().exp().item()           # skip the first guess, it has no context at all
     grams = [tuple(tokens[i:i + 4]) for i in range(len(tokens) - 3)]
@@ -2723,7 +2731,7 @@ def answer_flags(answer, keys):
     return {"refused": bool(REFUSAL.search(answer)), "correct": any(k in low for k in keys) if keys else None}
 
 
-@torch.inference_mode()
+@inference_mode
 def entity_token_activations(model, tok, blocks, device, question, name):
     """Residual stream after every layer at the entity's last token in the chat-formatted question: [layers, hidden]."""
     text, add_special = format_prompt(tok, question, False)
@@ -2743,7 +2751,7 @@ def entity_token_activations(model, tok, blocks, device, question, name):
 
     handles = [block.register_forward_hook(make(layer)) for layer, block in blocks.items()]
     try:
-        model(**enc.to(device), use_cache=False)
+        model(**enc.to(device), use_cache=False, logits_to_keep=1)
     finally:
         for h in handles:
             h.remove()
@@ -2771,7 +2779,7 @@ def entity_classes(check, types=ENGLISH_TYPES):
     return known, fake
 
 
-@torch.inference_mode()
+@inference_mode
 def entity_direction(model, tok, device, layer=None):
     """Known-minus-unknown entity direction, learned on the TRAIN entities only (English types)."""
     model_name = getattr(model, "name_or_path", None) or getattr(model.config, "_name_or_path", None)

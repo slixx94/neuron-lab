@@ -241,7 +241,10 @@ def run_job(job_file, args, timeout):
                 if time.time() - last_beat > HEARTBEAT_SECONDS:
                     write_status("running", name, started_text)
                     last_beat = time.time()
-                time.sleep(1)
+                try:
+                    proc.wait(timeout=1)             # up to 1 s, but returns as soon as the job ends
+                except subprocess.TimeoutExpired:
+                    pass
         except KeyboardInterrupt:
             proc.kill()
             proc.wait()

@@ -11,6 +11,7 @@ The push is added at ONE place: the last word before the article, after one laye
 No batching: every answer is generated alone, always the most likely word (no sampling).
 """
 import argparse
+import copy
 import json
 import random
 import re
@@ -18,9 +19,10 @@ import sys
 import time
 from pathlib import Path
 
-import torch
-
 import neuron_lab as nl
+from lazy import LazyModule, inference_mode
+
+torch = LazyModule("torch")                              # imported at first use, see lazy.py
 
 OUT = Path(__file__).resolve().parent / "lab_output"
 MAX_NEW = 10
@@ -153,7 +155,32 @@ def patient(work):
     sys.exit("GPU memory stayed full for an hour. Saved answers are kept; the next job continues.")
 
 
+def state_tensors(layer_cache):
+    """All tensors that one layer keeps in the model's cache."""
+    found = []
+    for value in vars(layer_cache).values():
+        values = value.values() if isinstance(value, dict) else value if isinstance(value, (list, tuple)) else [value]
+        found += [v for v in values if torch.is_tensor(v)]
+    return found
+
+
+# False: every answer is calculated in full, exactly as before the speed-up. True: see class Lab. Only switch it on after
+# perf/gpu_check.py has shown identical numbers on this computer, and not in the middle of a campaign.
+REUSE_LAYERS = False
+
+
+def same_numbers(a, b):
+    """Exactly equal; "not a number" counts as equal to itself."""
+    return a.shape == b.shape and bool(((a == b) | ((a != a) & (b != b))).all())
+
+
 class Lab:
+    """The model. With REUSE_LAYERS there is one saving: a push after layer L changes nothing in the layers up to L. Their results are kept from
+    the first pass over the same prompt, and a pushed answer only recalculates the layers after L. The kept values are the
+    numbers that the full calculation gave, so the answers stay exactly the same. This is checked on the real machine: the
+    first such answer of every layer is also calculated in full, and if a single bit differs, nothing is reused any more."""
+    KEEP = 2                                             # prompts to remember (campaign 9 asks about pairs)
+
     def __init__(self, model_id):
         self.model, self.tok, self.device = patient(lambda: nl.load_model(model_id))
         self.blocks = nl.find_layer_blocks(self.model)
@@ -163,10 +190,17 @@ class Lab:
             assert len(ids) == 1, f"' {word}' is {len(ids)} tokens"
             self.art[word] = ids[0]
         self.stops = {self.tok.convert_tokens_to_ids("<|im_end|>"), self.tok.eos_token_id}
+        self.reuse, self.checked = REUSE_LAYERS, set()
+        if self.reuse:
+            print("reusing unpushed layers (REUSE_LAYERS is on)", flush=True)
+        self.kept = {}                                   # prompt: {layer: (its output, its part of the cache)}, unpushed
 
-    @torch.inference_mode()
+    @inference_mode
     def _states(self, ids):
         """State after every layer at the last token."""
+        kept = self.kept.get(tuple(ids), {})
+        if len(kept) == len(self.blocks):                # this prompt was just read without a push
+            return torch.stack([nl._hidden(kept[n][0])[0, -1].float().cpu() for n in self.blocks])
         got, handles = {}, []
         for n, block in self.blocks.items():
             handles.append(block.register_forward_hook(
@@ -178,21 +212,75 @@ class Lab:
                 h.remove()
         return torch.stack([got[n] for n in self.blocks])
 
-    @torch.inference_mode()
-    def _answer(self, ids, layer=None, vector=None):
-        """Greedy answer. The vector is added once: at the last prompt token, after `layer`."""
-        handle = None
+    def _remember(self, ids):
+        """The kept layers of this prompt (empty for a new one); older prompts are forgotten."""
+        key = tuple(ids)
+        if key not in self.kept:
+            while len(self.kept) >= self.KEEP:
+                del self.kept[next(iter(self.kept))]
+            self.kept[key] = {}
+        return self.kept[key]
+
+    def _read_prompt(self, ids, layer, vector, kept):
+        """The pass over the prompt, with the push. Layers in `kept` that come before the push are not recalculated;
+        the other unpushed layers are added to `kept`. kept=None: calculate everything, keep nothing."""
+        handles, replaced = [], []
+
+        def replay(n):
+            output, layer_cache = kept[n]
+
+            def forward(*args, past_key_values=None, **kwargs):
+                past_key_values.layers[n:n + 1] = [copy.deepcopy(layer_cache)]       # a copy: later tokens change it
+                return output
+            return forward
+
+        def keep(n):
+            def hook(module, args, kwargs, output):
+                layers = getattr(kwargs.get("past_key_values"), "layers", None)
+                if layers is None:                       # a model that is built differently: never reuse
+                    self.reuse = False
+                else:
+                    kept[n] = (output, copy.deepcopy(layers[n]))
+            return hook
+        if kept is not None:
+            for n, block in self.blocks.items():
+                if vector is not None and n > layer:
+                    continue
+                if n in kept:
+                    block.forward = replay(n)            # hides the class's forward until it is deleted below
+                    replaced.append(block)
+                else:
+                    handles.append(block.register_forward_hook(keep(n), with_kwargs=True))
         if vector is not None:
             def push(module, inputs, output):
                 h = nl._hidden(output).clone()
                 h[:, -1] += vector.to(h.device, h.dtype)
                 return (h,) + tuple(output[1:]) if isinstance(output, tuple) else h
-            handle = self.blocks[layer].register_forward_hook(push)
+            handles.append(self.blocks[layer].register_forward_hook(push))
         try:
-            out = self.model(input_ids=torch.tensor([ids], device=self.device), use_cache=True, logits_to_keep=1)
+            return self.model(input_ids=torch.tensor([ids], device=self.device), use_cache=True, logits_to_keep=1)
         finally:
-            if handle:
-                handle.remove()                         # only the prompt pass is pushed
+            for h in handles:
+                h.remove()                              # only the prompt pass is pushed
+            for block in replaced:
+                del block.forward
+
+    @inference_mode
+    def _answer(self, ids, layer=None, vector=None):
+        """Greedy answer. The vector is added once: at the last prompt token, after `layer`."""
+        kept = self._remember(ids) if self.reuse else None
+        reused = bool(kept) and vector is not None
+        out = self._read_prompt(ids, layer, vector, kept)
+        if reused and layer not in self.checked:
+            full = self._read_prompt(ids, layer, vector, None)
+            pairs = [(out.logits, full.logits)]
+            for a, b in zip(out.past_key_values.layers, full.past_key_values.layers, strict=True):
+                pairs += zip(state_tensors(a), state_tensors(b), strict=True)
+            if all(same_numbers(a, b) for a, b in pairs):
+                self.checked.add(layer)
+            else:
+                print(f"layer {layer}: reused layers do not give exactly the same numbers here - calculating everything in full", flush=True)
+                self.reuse, self.kept, out = False, {}, full
         logp = out.logits[0, -1].float().log_softmax(-1)
         articles = {w: round(logp[i].item(), 4) for w, i in self.art.items()}
         new = [int(logp.argmax())]

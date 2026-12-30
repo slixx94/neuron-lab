@@ -19,9 +19,10 @@ import json
 import random
 import time
 
-import torch
-
 import case_steering as cs
+from lazy import LazyModule
+
+torch = LazyModule("torch")                              # imported at first use, see lazy.py
 
 OUT = cs.OUT
 LAYERS = [11, 15, 19, 21]                                # layers 12, 16, 20 (as in campaign 8) and 22 (as in 8b)
